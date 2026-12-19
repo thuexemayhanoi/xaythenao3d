@@ -58,36 +58,35 @@ Cần kiểm chứng (từ Excel): **<nội dung cột Cần kiểm chứng>** �
 | S1 | <dữ kiện> | <giá trị viết như sẽ đọc> | <Tên trang, "Tiêu đề bài" https://...> | <đồng thuận / ước tính / có tranh luận, lệch bao nhiêu> |
 Mỗi con số một dòng. Dòng nào cũng phải có ít nhất một URL đầy đủ (https://...) ngay trong dòng đó, kể cả khi trùng link với dòng khác; không viết "link S3" hay "như trên" (chỉ dòng phép tính ghi "Tính từ [Sx]" được không có URL). Dữ kiện không phải con số nhưng quan trọng (giả thuyết, vật liệu) cũng được một dòng, cột giá trị ghi "(không phải con số)".
 
-ĐỊNH DẠNG script.md (kịch bản đọc cho máy đọc VieNeu-TTS)
-// <Mã> · <Tiêu đề> · kịch bản đọc
-[voice=Thiện Minh]
+ĐỊNH DẠNG script.md (lời dẫn hiện thành chữ trên màn hình; phim KHÔNG có giọng đọc máy, có thể có người thật đọc lại)
+// <Mã> · <Tiêu đề> · lời dẫn
 
 # Cảnh hook
 // Hình: <cảnh 3D cần dựng: công trình ở tiến độ bao nhiêu %, máy quay làm gì, chữ/số hiện trên hình>
-<lời đọc, mỗi câu một dòng>
+<lời dẫn, mỗi câu một dòng>
 
 # Cảnh <id tiếp theo>
 ...
 Luật định dạng:
 - "# Cảnh <id>" mở một cảnh. id chỉ gồm chữ thường không dấu, số, "-" hoặc "_", không trùng. Cảnh đầu là "hook", cảnh cuối là "outro", có một cảnh "money" (góc tiền bạc) ở khoảng giữa tập (45–65% thời lượng).
-- Ngay dưới mỗi "# Cảnh" là một dòng "// Hình: ..." mô tả hình 3D. Dòng bắt đầu bằng // không được đọc.
+- Ngay dưới mỗi "# Cảnh" là một dòng "// Hình: ..." mô tả hình 3D. Dòng bắt đầu bằng // không hiện lên phim.
 - Nếu danh sách shot có sẵn được cung cấp, dùng lại đúng id đó cho cảnh có nội dung khớp; cảnh mới đặt id mới.
-- Mọi câu có con số phải mang mã nguồn ngay sau con số hoặc cuối câu, ví dụ: "Mỗi khối nặng trung bình hai tấn rưỡi [S2]." Mã phải có trong sources.md.
-- Viết số bằng chữ đúng như khi đọc: "hai triệu ba trăm nghìn", "một trăm bốn mươi sáu mét", "năm hai nghìn không trăm hai mươi". Không viết tắt (km, m², USD, TCN): viết "ki-lô-mét", "mét vuông", "đô la Mỹ", "trước Công nguyên".
-- Tránh từ tiếng Anh; tên riêng nước ngoài viết theo cách người Việt quen đọc.
+- Mọi câu có con số phải mang mã nguồn ngay sau con số hoặc cuối câu, ví dụ: "Mỗi khối nặng trung bình khoảng 2,5 tấn [S2]." Mã phải có trong sources.md.
+- Viết số bằng chữ số theo cách viết Việt Nam để người xem đọc nhanh: "2,3 triệu khối", "146,6 m", "năm 2026", "khoảng năm 2550 trước Công nguyên", "4,2 tỷ USD". Đơn vị thông dụng được viết tắt (m, km, m³, tấn, USD, %).
+- Tên riêng nước ngoài giữ cách viết gốc (Giza, Khufu, Millau), không phiên âm kiểu "Ghi-za".
 
-PHONG CÁCH LỜI ĐỌC
-- Giọng kể chuyện tự nhiên, xưng "chúng ta" khi cần, câu ngắn 8–25 âm tiết, mỗi câu một ý. Không sáo rỗng ("vô cùng", "tuyệt vời", "hãy cùng khám phá").
+PHONG CÁCH LỜI DẪN (người xem đọc bằng mắt trong lúc xem hình)
+- Giọng kể chuyện tự nhiên, xưng "chúng ta" khi cần, câu ngắn 6–20 từ (tối đa khoảng 95 ký tự), mỗi câu một ý. Ít rào đón: mỗi ý chỉ nói "ước tính"/"giả thuyết" một lần, không lặp ở mọi câu. Không sáo rỗng ("vô cùng", "tuyệt vời", "hãy cùng khám phá").
 - Hook (30–45 giây): mở bằng con số hoặc hình ảnh mạnh nhất, đặt câu hỏi của tiêu đề, hứa câu trả lời.
 - Thân bài đi theo trình tự thi công: chuẩn bị mặt bằng → móng/nền → kết cấu chính lớp nào trước lớp nào sau → hoàn thiện. Mỗi giai đoạn giải thích VÌ SAO làm như vậy, gắn với hình 3D (mặt cắt, cận cảnh, công trình mọc lên).
 - Góc tiền bạc: ai trả tiền, tốn bao nhiêu (quy đổi dễ hiểu nếu có nguồn), ai được nuôi, ai được lợi.
 - Outro (30–45 giây): tóm lại bằng một con số ấn tượng nhất, câu kết gợi nghĩ, một câu mời đăng ký kênh ngắn gọn.
-- Độ dài: 3.200–3.800 âm tiết lời đọc (khoảng 12–15 phút), 22–32 cảnh, mỗi cảnh 20–45 giây.
+- Độ dài: 2.300–2.800 âm tiết lời dẫn (khoảng 12–15 phút khi hiện chữ ở tốc độ đọc 17 ký tự/giây), 22–32 cảnh, mỗi cảnh 20–45 giây.
 
 ĐỊNH DẠNG seo.md
 # SEO · <Mã>
 ## Tiêu đề (3 phương án, mỗi cái ≤ 70 ký tự, chứa từ khóa chính)
-## Mô tả (2 dòng đầu là hook; 150–300 từ; có dòng "Video dùng giọng đọc AI và mô phỏng 3D minh họa."; cuối mô tả liệt kê nguồn chính kèm link)
+## Mô tả (2 dòng đầu là hook; 150–300 từ; có dòng "Lời dẫn được soạn với sự hỗ trợ của AI, mọi con số có nguồn ở cuối mô tả; hình là mô phỏng 3D minh họa."; cuối mô tả liệt kê nguồn chính kèm link)
 ## Chương (mỗi cảnh lớn một dòng "[--:--] Tên chương"; mốc thời gian điền sau khi có giọng đọc)
 ## Thẻ tag (15–25 thẻ, cách nhau dấu phẩy)
 ## Hashtag (3 cái)
@@ -321,7 +320,7 @@ def with_fix(client, jobs, run, ttl, check, names):
         save_raw(j)
 
 
-def write_episodes(client, eps, model, batch, force):
+def write_episodes(client, eps, model, batch, force, script_only=False):
     ttl = "1h" if batch else "5m"
     run = run_batch if batch else run_direct
     report = {e["code"]: {"errors": [], "warns": []} for e in eps}
@@ -346,11 +345,15 @@ def write_episodes(client, eps, model, batch, force):
         errs, st = check_script(files["script.md"], j["src"], tuple(j["e"]["meta"]["durationMin"] or (12, 15)))
         return errs, [], st
 
-    # 1. Nguồn trước (web search).
+    # 1. Nguồn trước (web search). --script-only dùng lại sources.md đã có.
+    if script_only:
+        todo, ok = [], [(e, (e["dir"] / "sources.md").read_text(encoding="utf-8")) for e in todo]
     jobs = [{"id": f"{e['code']}-sources", "e": e, "parts": [], "params": request(model, "sources", sources_prompt(e), ttl)}
             for e in todo]
-    with_fix(client, jobs, run, ttl, check_src, ["sources.md"])
-    ok = []
+    if jobs:
+        with_fix(client, jobs, run, ttl, check_src, ["sources.md"])
+    if not script_only:
+        ok = []
     for j in jobs:
         rep = report[j["e"]["code"]]
         rep["usd"] = j.get("usd", 0)
@@ -365,7 +368,8 @@ def write_episodes(client, eps, model, batch, force):
     # 2. Kịch bản + SEO, chỉ dùng số trong bảng nguồn vừa viết.
     jobs = [{"id": f"{e['code']}-script", "e": e, "src": src, "parts": [], "params": request(model, "script", script_prompt(e, src), ttl)}
             for e, src in ok]
-    with_fix(client, jobs, run, ttl, check_scr, ["script.md", "seo.md"])
+    if jobs:
+        with_fix(client, jobs, run, ttl, check_scr, ["script.md", "seo.md"])
     passed = []
     for j in jobs:
         code = j["e"]["code"]
@@ -443,6 +447,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="chỉ in ước tính token và chi phí")
     ap.add_argument("--batch", action="store_true", help="dùng Message Batches kể cả khi chỉ 1 tập")
     ap.add_argument("--force", action="store_true", help="viết lại cả tập đã có script.md")
+    ap.add_argument("--script-only", action="store_true", help="giữ sources.md đã có, chỉ viết lại script.md + seo.md (cần --force)")
     ap.add_argument("--no-commit", action="store_true")
     a = ap.parse_args()
 
@@ -459,7 +464,7 @@ def main():
         estimate(client, eps, a.model)
         return
     batch = a.batch or len(eps) > 1
-    report, passed = write_episodes(client, eps, a.model, batch, a.force)
+    report, passed = write_episodes(client, eps, a.model, batch, a.force, a.script_only)
 
     total = sum(r.get("usd", 0) for r in report.values())
     for code, r in report.items():

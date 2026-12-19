@@ -66,12 +66,14 @@ const BUILD = {
   label: s => el('label3d', `${esc(s.text)}${s.sub ? `<small>${esc(s.sub)}</small>` : ''}`),
   bignum: s => el('bignum', `<div class="n">${esc(s.value)}</div><div class="t">${esc(s.text)}</div>`),
   disclaimer: s => el('disclaimer', esc(s.text || 'Mô phỏng minh họa')),
+  caption: s => el('caption', esc(s.text)),  // lời dẫn: phim không có giọng đọc máy
 };
 
 // Build DOM for a shot's overlays; returns an updater(tSec, ctx) to call each frame.
 export function mountOverlays(specs) {
   const r = root();
   r.innerHTML = '';
+  r.classList.toggle('with-caption', specs.some(s => s.type === 'caption'));
   const items = specs.map(s => { const node = BUILD[s.type](s); r.appendChild(node); return { s, node }; });
   return (t, ctx) => {
     for (const { s, node } of items) {

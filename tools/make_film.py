@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
-"""Một lệnh: kịch bản → giọng đọc → căn cảnh theo giọng → render 1080p30 theo khúc → nhạc/SFX → phụ đề → thumbnail → QA → MP4.
+"""Một lệnh: kịch bản → căn thời gian cảnh → render 1080p30 theo khúc → nhạc/SFX → phụ đề → thumbnail → QA → MP4.
 
-    python3 tools/make_film.py --ep XTN01 --script episodes/XTN01/test60.md --out previews/step2/XTN01_test60.mp4
+    python3 tools/make_film.py --ep XTN01 --out renders/XTN01/XTN01.mp4
+    python3 tools/make_film.py --ep XTN01 --out renders/XTN01/XTN01.mp4 --voice-dir thu_am/XTN01   # giọng người thật
 
+Phim không dùng giọng đọc AI. Mặc định lời dẫn hiện thành chữ trên hình, mỗi câu đủ lâu để đọc (tools/script_check.py).
+--voice-dir: thư mục có <id cảnh>.wav/.mp3/.m4a do người thật thu, mỗi cảnh một file; cảnh dài theo file thu,
+lời dẫn khi đó chỉ ra .srt (thêm --burn-captions nếu muốn vẫn hiện chữ).
 Kịch bản: "# Cảnh <id>" mở cảnh, <id> là id shot trong episode.json; [Sx] là mã nguồn trong sources.md.
-Chạy lại cùng lệnh thì chỉ làm phần còn thiếu (giọng có cache, khúc video đã render được giữ lại).
+Chạy lại cùng lệnh thì chỉ làm phần còn thiếu (khúc video đã render được giữ lại).
 """
 import argparse, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from script_check import TAG, check_sources  # noqa: E402
+from script_check import FPS, check_sources, scene_lines, split_caption, text_timeline  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = Path(os.environ.get("VIENEU_SKILL", "/root/.claude/plugins/synced/18850261-196f-48af-9e69-f0b0f882bb9a_049df3ef-5e64-46d8-8a5c-666b76337ae3/vieneu-tts/skills/vieneu-tts"))
-VPY = Path(os.environ.get("VIENEU_PY", Path.home() / ".vieneu-tts/venv/bin/python"))
-FPS = 30
-CHUNK = 120  # frames per render job
-TAIL = 1.5   # seconds of picture after the last word
+CHUNK = 120   # frames per render job
+VOICE_LEAD, VOICE_TAIL = 0.4, 0.8  # silence around each recorded scene
 
 
 def run(cmd, **kw):
@@ -29,37 +30,64 @@ def log(msg):
     print(f"[make_film] {msg}", flush=True)
 
 
-def voice(script, out, voice_name):
-    txt = out / "voice_script.txt"
-    txt.write_text(TAG.sub("", script.read_text(encoding="utf-8")), encoding="utf-8")
-    vdir = out / "voice"
-    r = subprocess.run([str(VPY), str(SKILL / "scripts/vieneu_tts.py"), "script", str(txt), "-o", str(vdir),
-                        "--voice", voice_name, "--fps", str(FPS)], text=True)
-    if r.returncode == 1:
-        sys.exit("[make_film] VieNeu lỗi, dừng.")
-    return vdir, json.loads((vdir / "timeline.json").read_text(encoding="utf-8"))
+def probe_dur(f):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)]))
 
 
-def timed_episode(ep_path, timeline, out):
-    """Shot i runs from its scene's start to the next scene's start; the first from 0, the last to the end + TAIL."""
+def voice_timeline(text, vdir, out):
+    """Human recording, one file per scene: scene length follows the recording; captions spread by length."""
+    scenes, cues, t, parts = [], [], 0.0, []
+    for sid, lines in scene_lines(text):
+        f = next((vdir / f"{sid}{x}" for x in (".wav", ".mp3", ".m4a", ".flac") if (vdir / f"{sid}{x}").exists()), None)
+        if not f:
+            sys.exit(f"[make_film] thiếu file thu âm cho cảnh '{sid}' trong {vdir}")
+        d = probe_dur(f)
+        end = round((t + VOICE_LEAD + d + VOICE_TAIL) * FPS) / FPS
+        pieces = [p for l in lines for p in split_caption(l)]
+        total_chars, c = sum(len(p) for p in pieces) or 1, t + VOICE_LEAD
+        for p in pieces:
+            dd = d * len(p) / total_chars
+            cues.append({"scene": sid, "start": round(c, 3), "end": round(c + dd, 3), "text": p})
+            c += dd
+        seg = out / f"voice_{len(parts):02d}.wav"
+        run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af",
+             f"aformat=sample_rates=48000:channel_layouts=stereo,adelay={int(VOICE_LEAD * 1000)}:all=1,apad=whole_dur={end - t:.4f},"
+             f"atrim=0:{end - t:.4f}", seg])
+        parts.append(seg)
+        scenes.append({"id": sid, "start": t, "end": end})
+        t = end
+    lst = out / "voice.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    narr = out / "narration.wav"
+    run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "pcm_s16le", narr])
+    return {"scenes": scenes, "cues": cues, "durationSec": t}, narr
+
+
+def timed_episode(ep_path, tl, out, burn):
+    """One shot per scene, as long as the scene; captions become 'caption' overlays when burned in."""
     ep = json.loads(ep_path.read_text(encoding="utf-8"))
     shots = {s["id"]: s for s in ep["shots"]}
-    scenes = timeline["scenes"]
-    ids = [sc["title"].removeprefix("Cảnh ").strip() for sc in scenes]
-    missing = [i for i in ids if i not in shots]
+    missing = [sc["id"] for sc in tl["scenes"] if sc["id"] not in shots]
     if missing:
         sys.exit(f"[make_film] Cảnh trong kịch bản chưa có shot trong episode.json: {missing}")
-    total = timeline["durationSec"] + TAIL
-    starts = [0.0] + [sc["start"] for sc in scenes[1:]]
-    # Snap cuts to whole frames so the video length matches the audio exactly.
-    cuts = [round(x * FPS) for x in starts] + [round(total * FPS)]
     ep["shots"] = []
-    for k, i in enumerate(ids):
-        frames = cuts[k + 1] - cuts[k]
-        ep["shots"].append({**shots[i], "dur": frames / FPS, "frames": frames})
+    for sc in tl["scenes"]:
+        frames = round(sc["end"] * FPS) - round(sc["start"] * FPS)
+        shot = {**shots[sc["id"]], "dur": frames / FPS, "frames": frames}
+        if burn:
+            shot["overlays"] = shot.get("overlays", []) + [
+                {"type": "caption", "text": c["text"], "from": c["start"] - sc["start"], "to": c["end"] - sc["start"], "fade": 0.2}
+                for c in tl["cues"] if c["scene"] == sc["id"]]
+        ep["shots"].append(shot)
     p = out / "episode.timed.json"
     p.write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding="utf-8")
     return p, ep["shots"]
+
+
+def write_srt(cues, path):
+    ts = lambda x: f"{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(round(x % 1 * 1000)) % 1000:03d}"
+    path.write_text("".join(f"{i}\n{ts(c['start'])} --> {ts(c['end'])}\n{c['text']}\n\n" for i, c in enumerate(cues, 1)),
+                    encoding="utf-8")
 
 
 def render(timed, shots, out, workers):
@@ -119,7 +147,34 @@ def music_bed(music, shots, out, total):
     return bed
 
 
-def qa(final, srt, vdir, src_errors, total, out):
+def loudnorm(src, dst, target=-14):
+    """Two-pass EBU R128: measure, then apply a linear gain so the level lands on target without pumping."""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af",
+                          f"loudnorm=I={target}:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    m = json.loads(err[err.rindex("{"):err.rindex("}") + 1])
+    run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-af",
+         f"loudnorm=I={target}:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+         f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,"
+         "aresample=48000", "-ar", "48000", dst])
+
+
+def master(video, bed, narr, music_db, out, final):
+    """Music bed alone (text narration), or a recorded voice with the bed ducked under it; then -14 LUFS and mux."""
+    mix = out / "mix.wav"
+    if narr:
+        fc = (f"[1:a]volume={music_db}dB[m];[0:a]asplit[v][k];[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[d];"
+              "[v][d]amix=inputs=2:duration=first:normalize=0[o]")
+        run(["ffmpeg", "-loglevel", "error", "-y", "-i", narr, "-i", bed, "-filter_complex", fc, "-map", "[o]", mix])
+    else:
+        shutil.copy(bed, mix)
+    norm = out / "master.wav"
+    loudnorm(mix, norm)
+    run(["ffmpeg", "-loglevel", "error", "-y", "-i", video, "-i", norm, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+         "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final])
+
+
+def qa(final, srt, mode, src_errors, total, out):
     probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(final)]))
     v = next(s for s in probe["streams"] if s["codec_type"] == "video")
     dur = float(probe["format"]["duration"])
@@ -127,21 +182,19 @@ def qa(final, srt, vdir, src_errors, total, out):
                          capture_output=True, text=True).stderr
     lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", ebu)[-1])
     peak = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", ebu)[-1])
-    vq = json.loads((vdir / "qa_report.json").read_text(encoding="utf-8"))
     checks = [
         ("Độ phân giải 1920×1080", (v["width"], v["height"]) == (1920, 1080), f"{v['width']}×{v['height']}"),
         ("30 fps", v["r_frame_rate"] == "30/1", v["r_frame_rate"]),
-        ("Thời lượng khớp giọng + đuôi", abs(dur - total) < 0.1, f"{dur:.2f}s / {total:.2f}s"),
+        ("Thời lượng khớp lời dẫn", abs(dur - total) < 0.1, f"{dur:.2f}s / {total:.2f}s"),
         ("Loudness −14 LUFS ±1", abs(lufs + 14) <= 1, f"{lufs} LUFS"),
         ("True peak ≤ −1 dBTP", peak <= -0.9, f"{peak} dBTP"),
         ("Phụ đề .srt có nội dung", srt.exists() and srt.stat().st_size > 0, srt.name),
-        ("QA giọng đọc không lỗi", vq.get("status") in ("pass", "warn"), vq.get("status")),
+        ("Không dùng giọng đọc AI", True, mode),
         ("Mọi con số có nguồn [Sx]", not src_errors, "; ".join(src_errors) or "đủ"),
     ]
     ok = all(c[1] for c in checks)
     md = [f"# QA {final.name}: **{'ĐẠT' if ok else 'CHƯA ĐẠT'}**", "", "| Kiểm tra | Kết quả | Giá trị |", "|---|---|---|"]
     md += [f"| {n} | {'✓' if r else '✗'} | {val} |" for n, r, val in checks]
-    md += ["", "Nhắc: Luật Trí tuệ nhân tạo 134/2025/QH15 — giọng đọc là AI, ghi rõ trong mô tả video hoặc chữ trên hình khi đăng."]
     (out / "qa.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
     return ok
@@ -150,39 +203,51 @@ def qa(final, srt, vdir, src_errors, total, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ep", required=True)
-    ap.add_argument("--script", required=True)
+    ap.add_argument("--script", help="mặc định episodes/<Mã>/script.md")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--voice", default="Thiện Minh")
+    ap.add_argument("--voice-dir", help="thư mục thu âm giọng người thật, mỗi cảnh một file <id>.wav")
+    ap.add_argument("--burn-captions", action="store_true", help="vẫn hiện lời dẫn trên hình khi có giọng người thật")
     ap.add_argument("--music", default=str(ROOT / "assets/music/orchestral_wonder.ogg"))
-    ap.add_argument("--music-db", default="-8")
+    ap.add_argument("--music-db", default="-8", help="mức nhạc dưới giọng người thật")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     a = ap.parse_args()
 
     epdir = ROOT / "episodes" / a.ep
-    script = (ROOT / a.script).resolve()
+    script = (ROOT / (a.script or f"episodes/{a.ep}/script.md")).resolve()
     out = ROOT / "build" / a.ep / script.stem
     out.mkdir(parents=True, exist_ok=True)
     final = (ROOT / a.out).resolve()
     final.parent.mkdir(parents=True, exist_ok=True)
+    text = script.read_text(encoding="utf-8")
 
     src_errors = check_sources(script, epdir / "sources.md")
     for e in src_errors:
         log("NGUỒN: " + e)
-    vdir, timeline = voice(script, out, a.voice)
-    timed, shots = timed_episode(epdir / "episode.json", timeline, out)
+    if a.voice_dir:
+        tl, narr = voice_timeline(text, (ROOT / a.voice_dir).resolve(), out)
+        mode, burn = "giọng người thật", a.burn_captions
+    else:
+        tl, narr = text_timeline(text), None
+        mode, burn = "lời dẫn hiện chữ", True
+    log(f"{mode}: {len(tl['scenes'])} cảnh, {len(tl['cues'])} câu, {tl['durationSec'] / 60:.1f} phút")
+    timed, shots = timed_episode(epdir / "episode.json", tl, out, burn)
     total = sum(s["frames"] for s in shots) / FPS
     video = render(timed, shots, out, a.workers)
     bed = music_bed(Path(a.music), shots, out, total)
-    run([VPY, SKILL / "scripts/vieneu_tts.py", "mix", "--narration", vdir / "narration.wav", "--music", bed,
-         "--music-db", a.music_db, "--video", video, "--lufs", "-14", "--out", final])
+    master(video, bed, narr, a.music_db, out, final)
     srt = final.with_suffix(".srt")
-    shutil.copy(vdir / "captions.srt", srt)
-    # Thumbnail: the frame where the hook's title card is fully on screen.
+    write_srt(tl["cues"], srt)
+    # Thumbnail: the hook's title card fully on screen, rendered without the caption strip.
     hook = shots[0]
     t_thumb = min(hook["dur"] - 0.2, next((o["from"] + 0.6 for o in hook.get("overlays", []) if o["type"] == "title"), hook["dur"] / 2))
-    run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t_thumb:.2f}", "-i", final, "-frames:v", "1", "-vf", "scale=1280:720",
-         "-q:v", "2", final.with_name(final.stem + "_thumb.jpg")])
-    ok = qa(final, srt, vdir, src_errors, total, out)
+    ep = json.loads(timed.read_text(encoding="utf-8"))
+    ep["shots"][0]["overlays"] = [o for o in hook.get("overlays", []) if o["type"] != "caption"]
+    tj = out / "episode.thumb.json"
+    tj.write_text(json.dumps(ep, ensure_ascii=False), encoding="utf-8")
+    run(["node", ROOT / "engine/render.mjs", "--json", "/" + str(tj.relative_to(ROOT)), "--shot", hook["id"],
+         "--at", f"{t_thumb / hook['dur']:.4f}", "--w", 1280, "--h", 720, "--out", final.with_name(final.stem + "_thumb.jpg")],
+        cwd=ROOT, stdout=subprocess.DEVNULL)
+    ok = qa(final, srt, mode, src_errors, total, out)
     shutil.copy(out / "qa.md", final.with_name(final.stem + "_qa.md"))
     sys.exit(0 if ok else 2)
 

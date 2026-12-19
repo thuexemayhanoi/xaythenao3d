@@ -1,4 +1,4 @@
-"""Checks shared by make_film.py and api_write.py: sources for every number, scene structure, spoken length."""
+"""Checks shared by make_film.py and api_write.py: sources for every number, scene structure, on-screen narration timing."""
 import re
 from pathlib import Path
 
@@ -6,8 +6,11 @@ NUM = re.compile(r"\d|\b(mươi|trăm|nghìn|triệu|tỷ|phần trăm|rưỡi)\
 TAG = re.compile(r" ?\[(S\d+)\]")
 SCENE = re.compile(r"^# Cảnh (\S+)\s*$")
 SCENE_ID = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
-# VieNeu (Thiện Minh) measured on test60.md: 243 syllables, 7 scenes, 7 paragraphs -> 63.7 s.
-SYL_PER_SEC, SCENE_PAUSE, PARA_PAUSE = 4.7, 1.1, 0.65
+# Narration is on-screen text (no AI voice). Each caption stays up long enough to read:
+# CPS characters per second plus a beat, clamped; long lines split at commas.
+CPS, CUE_PAD, CUE_MIN, CUE_MAX, CUE_GAP = 17, 0.5, 2.0, 8.0, 0.15
+SCENE_LEAD, SCENE_TAIL, SCENE_MIN, MAX_CUE_CHARS = 0.6, 0.8, 4.0, 95
+FPS = 30
 
 
 def source_ids(sources_text):
@@ -31,24 +34,68 @@ def check_sources(script, sources):
     return errors
 
 
-def spoken_stats(text):
-    """Scene ids, syllable count and the estimated read-out length in seconds."""
-    scenes, words, paras, prev_blank = [], 0, 0, True
+def scene_lines(text):
+    """[(scene id, [caption lines])]: comments, [voice]/[pause] lines and source tags removed."""
+    out = []
     for line in text.splitlines():
         s = line.strip()
         m = SCENE.match(s)
         if m:
-            scenes.append(m.group(1))
-            prev_blank = True
-            continue
-        if not s or s.startswith(("//", "#", "[voice", "[pause")):
-            prev_blank = True
-            continue
-        paras += prev_blank
-        prev_blank = False
-        words += len(re.findall(r"\w+", TAG.sub("", s)))
-    secs = words / SYL_PER_SEC + len(scenes) * SCENE_PAUSE + paras * PARA_PAUSE
-    return {"scenes": scenes, "syllables": words, "seconds": round(secs)}
+            out.append((m.group(1), []))
+        elif out and s and not s.startswith(("//", "#", "[voice", "[pause")):
+            out[-1][1].append(TAG.sub("", s).strip())
+    return out
+
+
+def split_caption(line, limit=MAX_CUE_CHARS):
+    """Break a long sentence at commas/semicolons (else spaces) into pieces of at most ~limit chars."""
+    if len(line) <= limit:
+        return [line]
+    parts, cur = [], ""
+    for tok in re.split(r"(?<=[,;:])\s+", line):
+        if cur and len(cur) + 1 + len(tok) > limit:
+            parts.append(cur)
+            cur = tok
+        else:
+            cur = f"{cur} {tok}".strip()
+    parts.append(cur)
+    res = []
+    for p in parts:  # a comma-less run that is still too long: split on words
+        while len(p) > limit:
+            cut = p.rfind(" ", 0, limit)
+            cut = cut if cut > 0 else limit
+            res.append(p[:cut])
+            p = p[cut:].strip()
+        res.append(p)
+    return res
+
+
+def cue_seconds(piece):
+    return min(CUE_MAX, max(CUE_MIN, len(piece) / CPS + CUE_PAD))
+
+
+def text_timeline(text):
+    """Scene and caption timing for a text-narrated film. Scene bounds fall on whole frames."""
+    scenes, cues, t = [], [], 0.0
+    for sid, lines in scene_lines(text):
+        start = t
+        c = start + SCENE_LEAD
+        for line in lines:
+            for piece in split_caption(line):
+                d = cue_seconds(piece)
+                cues.append({"scene": sid, "start": round(c, 3), "end": round(c + d, 3), "text": piece})
+                c += d + CUE_GAP
+        end = max(c - CUE_GAP + SCENE_TAIL, start + SCENE_MIN)
+        t = round(end * FPS) / FPS
+        scenes.append({"id": sid, "start": start, "end": t})
+    return {"scenes": scenes, "cues": cues, "durationSec": t}
+
+
+def spoken_stats(text):
+    """Scene ids, syllable count and the on-screen narration length in seconds."""
+    tl = text_timeline(text)
+    words = sum(len(re.findall(r"\w+", l)) for _, ls in scene_lines(text) for l in ls)
+    return {"scenes": [s["id"] for s in tl["scenes"]], "syllables": words, "seconds": round(tl["durationSec"])}
 
 
 def check_script(text, sources_text, minutes=(12, 15)):
@@ -76,5 +123,5 @@ def check_script(text, sources_text, minutes=(12, 15)):
             errors.append("cảnh hook chưa có câu hỏi (dấu '?')")
     lo, hi = minutes
     if not lo * 60 <= st["seconds"] <= hi * 60:
-        errors.append(f"độ dài ước tính {st['seconds'] / 60:.1f} phút ({st['syllables']} âm tiết), cần {lo}–{hi} phút")
+        errors.append(f"độ dài {st['seconds'] / 60:.1f} phút khi hiện chữ ({st['syllables']} âm tiết), cần {lo}–{hi} phút")
     return errors, st
