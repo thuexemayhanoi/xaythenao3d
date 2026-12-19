@@ -15,7 +15,7 @@ Engine (`engine/stage.js`) nạp mọi thứ theo tên, nên thêm công trình 
 | `stages` | có | `[{id, label, from, to}]` các giai đoạn thi công theo tiến độ, ví dụ móng, thân, mái |
 | `views` | có | `{tên: spec máy quay}` các góc máy đặt sẵn (preset trong `camera/presets.js`); nên có ít nhất `hero`, `wide`, `low`, `top`, `cut`, `frontier` |
 | `frontier(p)` | nên có | `THREE.Vector3` điểm đang thi công ở tiến độ p (cho `zoomDetail` target `"frontier"`) |
-| `setCut(c)` | nên có | mặt cắt: c = toạ độ mặt cắt (null = tắt). Dùng cho preset `sectionCut` |
+| `setCut(c)` | nên có | mặt cắt: c = `{axis: 'x'|'z', offset}`, ẩn mọi thứ có toạ độ > offset; `null` = tắt. Preset `sectionCut` gọi hàm này mỗi khung (nên bỏ qua nếu c không đổi) |
 | `heightAt(p)` | tuỳ | độ cao hiện tại |
 
 Mẫu đầy đủ: `builders/layered.js`.
@@ -36,13 +36,16 @@ Mẫu đầy đủ: `builders/layered.js`.
 ```json
 { "id": "rise", "dur": 8,
   "progress": "body",                    // tên giai đoạn, hoặc [0, 0.5], hoặc ["base", "top:end"]
-  "camera": { "view": "hero", "sweep": 40 },  // góc máy có tên + ghi đè; hoặc spec preset đầy đủ
-  "cut": [120, 0],                        // tuỳ chọn, mặt cắt chạy từ..đến
+  "camera": { "view": "hero", "sweep": 40 },  // góc máy có tên + ghi đè; hoặc spec preset đầy đủ; mặt cắt = view/preset sectionCut
   "hide": ["crowd"],                      // ẩn đạo cụ
   "overlays": [ ... ] }                   // xem overlays/overlays.js
 ```
 
 `episode.json` có thể thêm `"stages"` và `"views"` riêng của tập; chúng ghi đè của builder.
+
+Một cảnh có thể chia nhiều đoạn hình: `{ "id": "rise", "parts": [ {"weight": 1, ...trường shot}, {"weight": 2, ...} ] }`.
+`tools/make_film.py` chia thời lượng cảnh theo `weight`, đặt điểm cắt vào khoảng lặng giữa hai câu lời dẫn.
+`tools/api_shots.py` viết danh sách cảnh này từ `script.md` qua Claude API, chỉ dùng `stages`, `views`, đạo cụ mà engine báo (`node engine/render.mjs --ep <Mã> --info`).
 
 ## Thế giới
 

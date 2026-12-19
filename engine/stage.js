@@ -115,6 +115,7 @@ function project(at, progress, offset) {
 window.shotList = ep.shots.map(s => ({ id: s.id, dur: s.dur }));
 window.stageList = Object.values(stages);
 window.viewList = Object.keys(views);
+window.propList = Object.entries(props).map(([id, p]) => ({ id, anchor: !!p.anchor }));
 window.renderAt = (shotId, u) => {
   const shot = ep.shots.find(s => s.id === shotId);
   if (!shot) throw new Error(`No shot ${shotId}`);

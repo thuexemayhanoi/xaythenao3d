@@ -6,9 +6,10 @@ export const SKIES = {
   day: { top: 0x3d8fe0, horizon: 0xcfe8f7, sun: 0xfff3d0 },
   golden: { top: 0x4a74b8, horizon: 0xffc98a, sun: 0xffb060 },
   dusk: { top: 0x23305e, horizon: 0xf08a5d, sun: 0xff8040 },
+  space: { top: 0x02040c, horizon: 0x08122a, sun: 0xfff8ea },
 };
 
-export function makeSky({ preset = 'day', sunDir = new THREE.Vector3(0.5, 0.6, 0.4), clouds = 14, seed = 7, radius = 3000 } = {}) {
+export function makeSky({ preset = 'day', sunDir = new THREE.Vector3(0.5, 0.6, 0.4), clouds = preset === 'space' ? 0 : 14, seed = 7, radius = 3000 } = {}) {
   const p = SKIES[preset];
   const g = new THREE.Group();
   const dome = new THREE.Mesh(
@@ -48,6 +49,16 @@ export function makeSky({ preset = 'day', sunDir = new THREE.Vector3(0.5, 0.6, 0
     }
     c.lookAt(0, c.position.y, 0);
     g.add(c);
+  }
+  if (preset === 'space') {  // star field on the dome
+    const pos = new Float32Array(2400 * 3);
+    for (let i = 0; i < 2400; i++) {
+      const u = rand() * 2 - 1, a = rand() * Math.PI * 2, r = radius * 0.95, q = Math.sqrt(1 - u * u);
+      pos.set([Math.cos(a) * q * r, u * r, Math.sin(a) * q * r], i * 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, fog: false })));
   }
   g.userData.sunDir = sunDir.clone().normalize();
   return g;

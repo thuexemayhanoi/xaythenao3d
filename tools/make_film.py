@@ -64,7 +64,8 @@ def voice_timeline(text, vdir, out):
 
 
 def timed_episode(ep_path, tl, out, burn):
-    """One shot per scene, as long as the scene; captions become 'caption' overlays when burned in."""
+    """One shot per scene, as long as the scene. A shot with "parts" is split by weight, each cut moved to the nearest
+    gap between captions so no line is cut in half. Captions become 'caption' overlays when burned in."""
     ep = json.loads(ep_path.read_text(encoding="utf-8"))
     shots = {s["id"]: s for s in ep["shots"]}
     missing = [sc["id"] for sc in tl["scenes"] if sc["id"] not in shots]
@@ -72,13 +73,28 @@ def timed_episode(ep_path, tl, out, burn):
         sys.exit(f"[make_film] Cảnh trong kịch bản chưa có shot trong episode.json: {missing}")
     ep["shots"] = []
     for sc in tl["scenes"]:
-        frames = round(sc["end"] * FPS) - round(sc["start"] * FPS)
-        shot = {**shots[sc["id"]], "dur": frames / FPS, "frames": frames}
-        if burn:
-            shot["overlays"] = shot.get("overlays", []) + [
-                {"type": "caption", "text": c["text"], "from": c["start"] - sc["start"], "to": c["end"] - sc["start"], "fade": 0.2}
-                for c in tl["cues"] if c["scene"] == sc["id"]]
-        ep["shots"].append(shot)
+        base = {k: v for k, v in shots[sc["id"]].items() if k != "parts"}
+        parts = shots[sc["id"]].get("parts") or [{}]
+        cues = [c for c in tl["cues"] if c["scene"] == sc["id"]]
+        gaps = [(c["end"] + n["start"]) / 2 for c, n in zip(cues, cues[1:])]
+        f0, f1 = round(sc["start"] * FPS), round(sc["end"] * FPS)
+        weights = [p.get("weight", 1) for p in parts]
+        cuts, acc = [f0], 0
+        for w in weights[:-1]:
+            acc += w
+            t = sc["start"] + (sc["end"] - sc["start"]) * acc / sum(weights)
+            t = min(gaps, key=lambda g: abs(g - t)) if gaps else t
+            cuts.append(min(max(round(t * FPS), cuts[-1] + FPS), f1 - FPS))
+        cuts.append(f1)
+        for k, part in enumerate(parts):
+            a, b = cuts[k] / FPS, cuts[k + 1] / FPS
+            shot = {**base, **{x: y for x, y in part.items() if x != "weight"},
+                    "id": sc["id"] if len(parts) == 1 else f"{sc['id']}~{k + 1}", "dur": b - a, "frames": cuts[k + 1] - cuts[k]}
+            if burn:
+                shot["overlays"] = shot.get("overlays", []) + [
+                    {"type": "caption", "text": c["text"], "from": max(0, c["start"] - a), "to": min(b - a, c["end"] - a), "fade": 0.2}
+                    for c in cues if c["start"] < b and c["end"] > a]
+            ep["shots"].append(shot)
     p = out / "episode.timed.json"
     p.write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding="utf-8")
     return p, ep["shots"]
@@ -90,13 +106,17 @@ def write_srt(cues, path):
                     encoding="utf-8")
 
 
-def render(timed, shots, out, workers):
+def render(timed, shots, out, workers, shard=None):
+    """Render every shot in CHUNK-frame pieces (kept between runs). shard=(i, n): only pieces i, i+n, i+2n...,
+    so n machines can share one episode; the run without a shard then finds every piece and only joins them."""
     chunks = out / "chunks"
     chunks.mkdir(exist_ok=True)
     jobs = []
     for k, s in enumerate(shots):
         for a in range(0, s["frames"], CHUNK):
             jobs.append((k, s["id"], s["frames"], a, min(a + CHUNK, s["frames"])))
+    if shard:
+        jobs = jobs[shard[0]::shard[1]]
     rel = "/" + str(timed.relative_to(ROOT))
 
     def job(j):
@@ -116,6 +136,8 @@ def render(timed, shots, out, workers):
     log(f"render {sum(s['frames'] for s in shots)} khung, {len(jobs)} khúc, {workers} luồng")
     with ThreadPoolExecutor(workers) as ex:
         files = list(ex.map(job, jobs))
+    if shard:
+        return None
     lst = out / "chunks.txt"
     lst.write_text("".join(f"file '{f.resolve()}'\n" for f in files))
     video = out / "video.mp4"
@@ -210,6 +232,7 @@ def main():
     ap.add_argument("--music", default=str(ROOT / "assets/music/orchestral_wonder.ogg"))
     ap.add_argument("--music-db", default="-8", help="mức nhạc dưới giọng người thật")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    ap.add_argument("--shard", help="i/n: chỉ render phần khúc thứ i trên n máy (GitHub Actions), không ghép")
     a = ap.parse_args()
 
     epdir = ROOT / "episodes" / a.ep
@@ -232,6 +255,11 @@ def main():
     log(f"{mode}: {len(tl['scenes'])} cảnh, {len(tl['cues'])} câu, {tl['durationSec'] / 60:.1f} phút")
     timed, shots = timed_episode(epdir / "episode.json", tl, out, burn)
     total = sum(s["frames"] for s in shots) / FPS
+    if a.shard:
+        i, n = map(int, a.shard.split("/"))
+        render(timed, shots, out, a.workers, (i, n))
+        log(f"xong phần {i}/{n}: {out / 'chunks'}")
+        return
     video = render(timed, shots, out, a.workers)
     bed = music_bed(Path(a.music), shots, out, total)
     master(video, bed, narr, a.music_db, out, final)

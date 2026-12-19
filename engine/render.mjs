@@ -15,8 +15,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) =>
   (x.startsWith('--') ? [...a, [x.slice(2), all[i + 1]?.startsWith('--') || all[i + 1] === undefined ? true : all[i + 1]]] : a), []));
 const W = +(args.w || 1920), H = +(args.h || 1080);
-if (!args.shot || !(args.ep || args.json)) {
-  console.error('Cách dùng: node engine/render.mjs --ep XTN01 --shot <id> [--at 0.5 --out file.png | --frames N --outdir dir]');
+if (!(args.shot || args.info) || !(args.ep || args.json)) {
+  console.error('Cách dùng: node engine/render.mjs --ep XTN01 --shot <id> [--at 0.5 --out file.png | --frames N --outdir dir]  |  --ep XTN01 --info');
   process.exit(2);
 }
 
@@ -52,7 +52,9 @@ const shot = async (id, u, file) => {
 };
 
 const t0 = Date.now();
-if (args.frames) {
+if (args.info) {  // what the shot planner may use: named stages, camera views, props
+  console.log(JSON.stringify(await page.evaluate(() => ({ stages: window.stageList, views: window.viewList, props: window.propList }))));
+} else if (args.frames) {
   const n = +args.frames, dir = args.outdir;
   const [a, b] = args.range ? args.range.split(':').map(Number) : [0, n];
   fs.mkdirSync(dir, { recursive: true });

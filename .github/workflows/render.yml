@@ -1,0 +1,99 @@
+# Render hàng loạt trên GitHub Actions (repo công khai: phút chạy miễn phí).
+# Mỗi tập chia cho `shards` máy render song song; máy cuối ghép khúc, trộn nhạc, phụ đề, thumbnail, QA, xuất MP4.
+# Chạy: sửa render-queue.txt (mỗi dòng một mã tập) rồi push — chạy được trên mọi nhánh;
+# hoặc Actions → "Render phim" → Run workflow (cần file này có ở nhánh mặc định).
+name: Render phim
+on:
+  push:
+    paths: [render-queue.txt]
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: 'Mã tập, cách nhau dấu phẩy (XTN01,XTN04). Tối đa 20 tập mỗi lần.'
+        required: true
+      shards:
+        description: 'Số máy render mỗi tập (mỗi máy ≤ 6 giờ)'
+        default: '10'
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      eps: ${{ steps.m.outputs.eps }}
+      shards: ${{ steps.m.outputs.shards }}
+      n: ${{ steps.m.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          EPS: ${{ github.event.inputs.episodes }}
+          SHARDS: ${{ github.event.inputs.shards }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          raw = os.environ.get("EPS") or open("render-queue.txt").read()
+          eps = [e for e in re.findall(r"XTN\d\d", raw)][:20]
+          n = max(1, min(20, int(os.environ.get("SHARDS") or 10)))
+          print("eps=" + json.dumps(eps))
+          print("shards=" + json.dumps(list(range(n))))
+          print("n=" + str(n))
+          PY
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.eps != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        ep: ${{ fromJSON(needs.plan.outputs.eps) }}
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Render phần ${{ matrix.shard }}
+        env:
+          PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
+        run: |
+          python3 tools/make_film.py --ep ${{ matrix.ep }} --out renders/${{ matrix.ep }}/${{ matrix.ep }}.mp4 \
+            --shard ${{ matrix.shard }}/${{ needs.plan.outputs.n }} --workers 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunks-${{ matrix.ep }}-${{ matrix.shard }}
+          path: build/${{ matrix.ep }}/script/chunks/*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
+  finish:
+    needs: [plan, render]
+    if: needs.plan.outputs.eps != '[]' && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: ${{ fromJSON(needs.plan.outputs.eps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunks-${{ matrix.ep }}-*
+          path: build/${{ matrix.ep }}/script/chunks
+          merge-multiple: true
+      - name: Ghép, trộn âm, phụ đề, thumbnail, QA
+        env:
+          PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
+        run: python3 tools/make_film.py --ep ${{ matrix.ep }} --out renders/${{ matrix.ep }}/${{ matrix.ep }}.mp4 --workers 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-${{ matrix.ep }}
+          path: renders/${{ matrix.ep }}/
+          retention-days: 30
