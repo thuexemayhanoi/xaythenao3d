@@ -146,6 +146,24 @@ export function buildLayered(params = {}) {
     const H = params.height ?? 146.6, B = params.base ?? 230.3;
     api.faceAt = y => (B / 2) * (1 - y / H); // z of the +z face at height y
   }
+  // Named phases and camera setups for the shot planner (see docs/BUILDER_CONTRACT.md).
+  api.stages = [
+    { id: 'base', label: 'Các lớp đáy', from: 0, to: BLOCK_SHARE * 0.3 },
+    { id: 'body', label: 'Thân công trình lên cao', from: BLOCK_SHARE * 0.3, to: BLOCK_SHARE * 0.85 },
+    { id: 'top', label: 'Những lớp trên cùng', from: BLOCK_SHARE * 0.85, to: BLOCK_SHARE },
+    ...(casingMesh ? [{ id: 'casing', label: 'Ốp lớp vỏ ngoài', from: BLOCK_SHARE, to: 1 }] : []),
+  ];
+  const R = radius, cy = topY * 0.3;
+  api.views = {
+    hero: { preset: 'orbit', center: [0, cy, 0], radius: R * 2.2, height: topY * 0.7, startDeg: 30, sweep: 25 },
+    wide: { preset: 'orbit', center: [0, cy, 0], radius: R * 3, height: topY * 1.2, startDeg: 120, sweep: 40 },
+    low: { preset: 'orbit', center: [0, topY * 0.5, 0], radius: R * 1.6, height: 4, startDeg: 200, sweep: 20, lookUp: topY * 0.2 },
+    top: { preset: 'orbit', center: [0, 0, 0], radius: R * 0.6, height: R * 3.2, startDeg: 0, sweep: 30 },
+    cut: { preset: 'sectionCut', axis: 'x', cutFrom: R * 0.6, cutTo: 0, center: [0, cy, 0], radius: R * 1.9, height: topY * 0.55, startDeg: 58, sweep: 12 },
+    frontier: { preset: 'zoomDetail', target: 'frontier', dir: [1, 0.6, 0.8], fromDist: 90, toDist: 35 },
+  };
   api.setProgress(1);
   return api;
 }
+
+export default buildLayered;

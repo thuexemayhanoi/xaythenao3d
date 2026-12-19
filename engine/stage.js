@@ -10,12 +10,10 @@ import { makeScaffold } from '../kit/scaffold.js';
 import { makeWorker, setWorkerPose } from '../kit/worker.js';
 import { makeStoneBlock, makeSledge } from '../kit/stone.js';
 import { makeStraightRamp, makeHaulTeams, makeCrowd, makeBlockPiles } from '../kit/site.js';
-import { buildLayered } from '../builders/layered.js';
 import { cameraAt } from '../camera/presets.js';
 import { mountOverlays, loadMapData } from '../overlays/overlays.js';
 import { SKIES } from '../kit/sky.js';
 
-const BUILDERS = { layered: buildLayered };
 const VN_GROUP = 'Siêu dự án Việt Nam';
 
 const q = new URLSearchParams(location.search);
@@ -42,7 +40,8 @@ scene.add(makeSky({ preset: skyPreset, sunDir }));
 scene.fog = new THREE.Fog(SKIES[skyPreset].horizon, world.fogNear ?? 900, world.fogFar ?? 3200);
 if (world.terrain) scene.add(makeTerrain(world.terrain));
 
-const building = ep.building ? BUILDERS[ep.building.builder](ep.building) : null;
+// Builders and props load by name: builders/<builder>.js and props/<type>.js export a default factory.
+const building = ep.building ? (await import(`../builders/${ep.building.builder}.js`)).default(ep.building) : null;
 if (building) scene.add(building.group);
 setupLighting(scene, { sunDir, subjectRadius: building?.radius ?? 120, preset: skyPreset });
 
@@ -67,7 +66,7 @@ for (const p of ep.props || []) {
   else if (p.type === 'haulTeams') prop = makeHaulTeams({ ...p, ramp: props[p.ramp] });
   else if (p.type === 'crowd') prop = makeCrowd(p);
   else if (p.type === 'blockPiles') prop = makeBlockPiles(p);
-  else throw new Error(`Unknown prop type: ${p.type}`);
+  else prop = (await import(`../props/${p.type}.js`)).default({ ...p, building, props, scene });
   place(prop.group, p);
   scene.add(prop.group);
   props[p.id || p.type + Object.keys(props).length] = prop;
@@ -78,6 +77,20 @@ await loadMapData();
 await document.fonts.ready;
 
 const isVN = ep.meta?.group === VN_GROUP;
+// Named construction phases ('stage') and camera setups ('view'): the builder's defaults, overridden by episode.json.
+const stages = Object.fromEntries([...(building?.stages || []), ...(ep.stages || [])].map(s => [s.id, s]));
+const views = { ...(building?.views || {}), ...(ep.views || {}) };
+const progressOf = pr => {
+  if (pr == null) return [1, 1];
+  if (typeof pr === 'string') { if (!stages[pr]) throw new Error(`No stage ${pr}`); return [stages[pr].from, stages[pr].to]; }
+  return pr.map(x => (typeof x === 'string' ? (x.endsWith(':end') ? stages[x.slice(0, -4)].to : stages[x].from) : x));
+};
+const cameraOf = c => {
+  if (!c?.view) return c;
+  if (!views[c.view]) throw new Error(`No view ${c.view}`);
+  const { view, ...rest } = c;
+  return { ...views[view], ...rest };
+};
 const starts = {};
 let acc = 0;
 for (const s of ep.shots) { starts[s.id] = acc; acc += s.dur; }
@@ -100,6 +113,8 @@ function project(at, progress, offset) {
 }
 
 window.shotList = ep.shots.map(s => ({ id: s.id, dur: s.dur }));
+window.stageList = Object.values(stages);
+window.viewList = Object.keys(views);
 window.renderAt = (shotId, u) => {
   const shot = ep.shots.find(s => s.id === shotId);
   if (!shot) throw new Error(`No shot ${shotId}`);
@@ -109,7 +124,7 @@ window.renderAt = (shotId, u) => {
     updateOverlays = mountOverlays(ovs);
     current = shotId;
   }
-  const [p0, p1] = shot.progress || [1, 1];
+  const [p0, p1] = progressOf(shot.progress);
   const progress = p0 + (p1 - p0) * u;
   const t = starts[shotId] + u * shot.dur;
   const ctx = { t, u, progress, building };
@@ -118,7 +133,7 @@ window.renderAt = (shotId, u) => {
     prop.group.visible = !(shot.hide || []).includes(id);
     prop.update(ctx);
   }
-  const camSpec = { ...shot.camera };
+  const camSpec = { ...cameraOf(shot.camera) };
   for (const k of ['target', 'center']) if (typeof camSpec[k] === 'string') camSpec[k] = anchor(camSpec[k], progress).toArray();
   if (camSpec.targetOffset) camSpec.target = camSpec.target.map((x, i) => x + camSpec.targetOffset[i]);
   const c = cameraAt(camSpec, u);

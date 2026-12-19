@@ -14,7 +14,7 @@ Mọi thứ chạy trên CPU (three.js r187 headless qua Chromium SwiftShader), 
 | 2 | Bản thử 60 giây XTN01 có giọng đọc (VieNeu-TTS, giọng Thiện Minh) | **Xong, chờ duyệt** (`previews/step2/`) |
 | 3 | Full tập XTN01 12–15 phút | Chờ duyệt Bước 2 |
 
-Chưa có: builder tầng lặp / nhịp cầu / đường hầm / đập; cắt Shorts 9:16 (cần bố cục chữ dọc riêng). Làm ở Bước 3.
+Chưa có: builder tầng lặp / nhịp cầu / đường hầm / đập. Làm ở Bước 3.
 
 ## Cấu trúc
 
@@ -73,7 +73,7 @@ node engine/render.mjs --json /engine/showcase.json --shot kit                  
 
 ## Viết chữ bằng Claude API
 
-Phần chữ (nguồn, kịch bản, tiêu đề/mô tả SEO, ý tưởng Shorts) do `tools/api_write.py` viết qua Claude API, không viết tay trong phiên Claude Code.
+Phần chữ (nguồn, kịch bản, tiêu đề/mô tả SEO) do `tools/api_write.py` viết qua Claude API, không viết tay trong phiên Claude Code.
 
 ```sh
 pip install anthropic openpyxl
@@ -87,7 +87,7 @@ Tùy chọn: `--model` (mặc định `claude-sonnet-5-5`), `--batch` (dùng Bat
 
 Mỗi tập chạy hai bước:
 1. **Nguồn trước:** đọc dòng Excel + `episode.json`, bật web search, viết `sources.md` (mỗi con số một dòng [Sx] kèm link). Nếu đã có bảng nguồn thì giữ mã cũ, chỉ sửa và thêm. Tự kiểm: đủ dòng, dòng nào cũng có link, link phải xuất hiện trong kết quả tìm kiếm của lần chạy đó (không có thì cảnh báo).
-2. **Kịch bản + SEO:** viết `script.md` 12–15 phút theo khung hook (câu hỏi) → các phần thi công (cảnh khớp shot có sẵn, mỗi cảnh có dòng `// Hình:` mô tả hình 3D cần dựng) → `money` (góc tiền bạc) → `outro` (con số), và `seo.md` (3 tiêu đề, mô tả, chương, tag, 3 ý tưởng Shorts).
+2. **Kịch bản + SEO:** viết `script.md` 12–15 phút theo khung hook (câu hỏi) → các phần thi công (cảnh khớp shot có sẵn, mỗi cảnh có dòng `// Hình:` mô tả hình 3D cần dựng) → `money` (góc tiền bạc) → `outro` (con số), và `seo.md` (3 tiêu đề, mô tả, chương, tag).
 
 `script_check.py` kiểm kịch bản: mọi câu có số đều có [Sx] nằm trong sources.md, cấu trúc hook/money/outro, cảnh hook có câu hỏi, độ dài ước tính 12–15 phút. Còn lỗi thì gửi lại cho model sửa một lượt. Tập đạt được ghi vào `episodes/<Mã>/`, cột Trạng thái trong Excel thành "Kịch bản", rồi commit cả lô. Bản nháp thô của mọi lần gọi nằm ở `build/api/` (không commit).
 

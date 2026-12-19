@@ -91,7 +91,6 @@ PHONG CÁCH LỜI ĐỌC
 ## Chương (mỗi cảnh lớn một dòng "[--:--] Tên chương"; mốc thời gian điền sau khi có giọng đọc)
 ## Thẻ tag (15–25 thẻ, cách nhau dấu phẩy)
 ## Hashtag (3 cái)
-## Ý tưởng Shorts (3 ý; mỗi ý: tiêu đề, câu hook 3 giây đầu, lời đọc 45–55 giây có mã [Sx], cảnh 3D cần cắt từ tập dài)
 
 CÁCH TRẢ KẾT QUẢ
 Mỗi file nằm giữa hai dòng đánh dấu, không bọc trong ```:
@@ -146,7 +145,7 @@ def context(e):
     lines = [
         f"Mã: {m['code']} (ưu tiên {m['priority']})", f"Nhóm: {m['group']}", f"Công trình: {m['name']}",
         f"Quốc gia: {m['country']}", f"Tiêu đề video: {m['title']}", f"Góc tiền bạc: {m['moneyAngle']}",
-        f"Ý tưởng Shorts: {m['shortsIdea']}", f"Từ khóa SEO: {', '.join(m['seoKeywords'])}",
+        f"Từ khóa SEO: {', '.join(m['seoKeywords'])}",
         f"Thời lượng: {'–'.join(map(str, m['durationMin'] or [12, 15]))} phút", f"Cần kiểm chứng: {m['verify']}",
     ]
     if m.get("illustrative"):
