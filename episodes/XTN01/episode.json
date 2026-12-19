@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "code": "XTN01",
+    "priority": "A",
+    "group": "Kỳ quan cổ đại",
+    "name": "Đại Kim Tự Tháp Giza",
+    "country": "Ai Cập",
+    "title": "2,3 triệu khối đá được đưa lên đỉnh Kim Tự Tháp bằng cách nào?",
+    "moneyAngle": "Ai nuôi hàng chục nghìn thợ suốt hai thập kỷ",
+    "shortsIdea": "Một khối đá 2,5 tấn đi từ mỏ đá lên đỉnh tháp",
+    "seoKeywords": [
+      "kim tự tháp",
+      "ai cập",
+      "bí ẩn cổ đại",
+      "xây kim tự tháp"
+    ],
+    "durationMin": [
+      12,
+      15
+    ],
+    "status": "Chưa làm",
+    "verify": "Số khối đá thường được ước tính khoảng 2,3 triệu",
+    "illustrative": false
+  },
+  "building": {
+    "builder": "layered",
+    "shape": "pyramid",
+    "base": 230.3,
+    "height": 146.6,
+    "courses": 48,
+    "casing": true
+  },
+  "props": [
+    {
+      "id": "ramp",
+      "type": "straightRamp",
+      "width": 14,
+      "slope": 0.12,
+      "color": 13213030
+    },
+    {
+      "id": "teams",
+      "type": "haulTeams",
+      "ramp": "ramp",
+      "teams": 7,
+      "pullers": 10,
+      "speed": 0.012
+    },
+    {
+      "id": "crowd",
+      "type": "crowd",
+      "count": 50,
+      "inner": 150,
+      "outer": 200,
+      "avoid": [
+        {
+          "x": 0,
+          "z": 300,
+          "w": 30,
+          "d": 500
+        }
+      ]
+    },
+    {
+      "id": "piles",
+      "type": "blockPiles",
+      "piles": [
+        [
+          22,
+          330
+        ],
+        [
+          -34,
+          360
+        ],
+        [
+          24,
+          470
+        ],
+        [
+          -30,
+          520
+        ]
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "hero",
+      "dur": 8,
+      "progress": [
+        0.8,
+        0.84
+      ],
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          0,
+          38,
+          40
+        ],
+        "radius": 430,
+        "height": 105,
+        "heightEnd": 95,
+        "startDeg": 24,
+        "sweep": 10
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "2,3 triệu khối đá được đưa lên đỉnh Kim Tự Tháp bằng cách nào?",
+          "from": 0.5
+        },
+        {
+          "type": "map",
+          "country": "Ai Cập",
+          "marker": {
+            "name": "Giza",
+            "lon": 31.1342,
+            "lat": 29.9792
+          },
+          "caption": "Đại Kim Tự Tháp Giza",
+          "sub": "Ai Cập · khoảng 2550 TCN",
+          "from": 1
+        }
+      ]
+    },
+    {
+      "id": "ramp",
+      "dur": 8,
+      "progress": [
+        0.64,
+        0.66
+      ],
+      "camera": {
+        "preset": "zoomDetail",
+        "target": "teams:3",
+        "targetOffset": [
+          0,
+          2,
+          6
+        ],
+        "dir": [
+          1,
+          0.42,
+          0.35
+        ],
+        "fromDist": 55,
+        "toDist": 24,
+        "fovFrom": 40,
+        "fovTo": 34
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "teams:3",
+          "offset": [
+            0,
+            3.2,
+            0
+          ],
+          "text": "Một khối đá ~2,5 tấn",
+          "sub": "kéo trên xe trượt gỗ",
+          "from": 1
+        },
+        {
+          "type": "label",
+          "at": "teams:4",
+          "offset": [
+            0,
+            4,
+            0
+          ],
+          "text": "Giả thuyết 1: dốc thẳng",
+          "sub": "mô phỏng minh họa",
+          "from": 2
+        },
+        {
+          "type": "timeline",
+          "start": 0,
+          "end": 20,
+          "valueFrom": 12,
+          "valueTo": 13,
+          "nowFormat": "Năm thứ {v}",
+          "marks": [
+            {
+              "at": 0,
+              "label": "Khởi công"
+            },
+            {
+              "at": 20,
+              "label": "Hoàn thành"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        0.9,
+        0.9
+      ],
+      "camera": {
+        "preset": "sectionCut",
+        "axis": "x",
+        "cutFrom": 120,
+        "cutTo": 0,
+        "center": [
+          0,
+          40,
+          0
+        ],
+        "radius": 330,
+        "height": 80,
+        "startDeg": 58,
+        "sweep": 12
+      },
+      "hide": [
+        "teams",
+        "ramp"
+      ],
+      "overlays": [
+        {
+          "type": "money",
+          "label": "Góc tiền bạc",
+          "value": "20.000–30.000 thợ",
+          "note": "Ai nuôi hàng chục nghìn thợ suốt hai thập kỷ?",
+          "source": "Britannica Kids [S4]",
+          "from": 1
+        }
+      ]
+    }
+  ],
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.85,
+      0.45,
+      -0.15
+    ],
+    "terrain": {
+      "type": "desert",
+      "size": 3000,
+      "segments": 220,
+      "flatRadius": 520,
+      "seed": 4,
+      "river": {
+        "x": -1100,
+        "width": 160,
+        "bank": 90
+      }
+    },
+    "fogNear": 1400,
+    "fogFar": 4200
+  }
+}

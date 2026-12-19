@@ -1,0 +1,66 @@
+// Headless capture: serves the repo, opens engine/page.html in Chromium (SwiftShader, CPU) and screenshots frames.
+// Still:  node engine/render.mjs --ep XTN01 --shot s03 --at 0.5 --out renders/XTN01_s03.png
+// Frames: node engine/render.mjs --ep XTN01 --shot s03 --frames 90 --outdir renders/XTN01/s03
+import { createRequire } from 'node:module';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || '/opt/node-tools/node_modules/playwright');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) =>
+  (x.startsWith('--') ? [...a, [x.slice(2), all[i + 1]?.startsWith('--') || all[i + 1] === undefined ? true : all[i + 1]]] : a), []));
+const W = +(args.w || 1920), H = +(args.h || 1080);
+if (!args.shot || !(args.ep || args.json)) {
+  console.error('Cách dùng: node engine/render.mjs --ep XTN01 --shot <id> [--at 0.5 --out file.png | --frames N --outdir dir]');
+  process.exit(2);
+}
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
+  '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.glb': 'model/gltf-binary', '.png': 'image/png' };
+const server = http.createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+  if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+  fs.readFile(f, (e, d) => {
+    if (e) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+    res.end(d);
+  });
+}).listen(0);
+const port = server.address().port;
+
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: W, height: H } });
+page.on('console', m => m.type() === 'error' && console.error('PAGE', m.text()));
+let failed = null;
+page.on('pageerror', e => { console.error('PAGE ERROR', e.message); failed = e; });
+const qs = new URLSearchParams({ w: W, h: H, ...(args.ep ? { ep: args.ep } : {}), ...(args.json ? { json: args.json } : {}) });
+await page.goto(`http://localhost:${port}/engine/page.html?${qs}`);
+await Promise.race([
+  page.waitForFunction('window.ready === true', null, { timeout: 300000 }).catch(e => { failed ||= e; }),
+  new Promise(r => page.once('pageerror', r)),
+]);
+if (failed) { console.error('[render] Trang không dựng được cảnh, dừng.'); process.exit(1); }
+
+const shot = async (id, u, file) => {
+  await page.evaluate(([i, x]) => window.renderAt(i, x), [id, u]);
+  await page.screenshot({ path: file, type: file.endsWith('.jpg') ? 'jpeg' : 'png', quality: file.endsWith('.jpg') ? 92 : undefined });
+};
+
+const t0 = Date.now();
+if (args.frames) {
+  const n = +args.frames, dir = args.outdir;
+  fs.mkdirSync(dir, { recursive: true });
+  for (let i = 0; i < n; i++) await shot(args.shot, n === 1 ? 0 : i / (n - 1), path.join(dir, `f_${String(i + 1).padStart(5, '0')}.jpg`));
+  console.log(`[render] ${n} frames of ${args.shot} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+} else {
+  const out = args.out || `renders/${args.ep || 'still'}_${args.shot}.png`;
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  await shot(args.shot, +(args.at ?? 0.5), out);
+  console.log(`[render] ${out} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+}
+await browser.close();
+server.close();

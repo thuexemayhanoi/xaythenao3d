@@ -1,0 +1,35 @@
+/* Overlay graphics drawn over the 3D canvas. Designed for 1920x1080. */
+#ov { position: absolute; inset: 0; pointer-events: none; font-family: 'Be Vietnam Pro', sans-serif; color: #fff; }
+#ov .ov { position: absolute; will-change: opacity, transform; }
+.shadow { filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
+
+.title { left: 96px; bottom: 96px; max-width: 1250px; }
+.title .kicker { display: inline-block; background: #ffcf1a; color: #1b1b1b; font-weight: 800; font-size: 26px; letter-spacing: .08em; padding: 6px 16px; border-radius: 6px; text-transform: uppercase; }
+.title h1 { margin: 14px 0 0; font-size: 58px; line-height: 1.12; font-weight: 800; text-shadow: 0 4px 22px rgba(0,0,0,.55); }
+
+.money { right: 80px; top: 96px; width: 470px; background: rgba(12,28,22,.86); border-left: 10px solid #2fd17a; border-radius: 14px; padding: 26px 30px; }
+.money .label { font-size: 24px; font-weight: 700; color: #9ff0c4; text-transform: uppercase; letter-spacing: .05em; }
+.money .value { font-size: 54px; font-weight: 800; margin: 6px 0 4px; color: #ffe066; }
+.money .note { font-size: 22px; color: #d9efe4; line-height: 1.35; }
+.money .src { font-size: 16px; color: #8fb3a2; margin-top: 10px; }
+
+.map { left: 80px; top: 80px; width: 360px; background: rgba(255,255,255,.92); border-radius: 16px; padding: 14px; color: #1d2733; }
+.map svg { display: block; width: 100%; height: auto; }
+.map .cap { font-weight: 800; font-size: 26px; margin: 8px 4px 2px; }
+.map .sub { font-size: 18px; color: #4e5d6c; margin: 0 4px 4px; }
+
+.timeline { left: 50%; bottom: 52px; width: 1100px; margin-left: -550px; }
+.timeline .bar { position: relative; height: 12px; background: rgba(255,255,255,.35); border-radius: 6px; }
+.timeline .fill { position: absolute; left: 0; top: 0; bottom: 0; background: #ffcf1a; border-radius: 6px; }
+.timeline .mark { position: absolute; top: -8px; width: 4px; height: 28px; background: #fff; border-radius: 2px; }
+.timeline .mlabel { position: absolute; top: 26px; transform: translateX(-50%); font-size: 20px; font-weight: 700; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.timeline .now { position: absolute; top: -58px; transform: translateX(-50%); background: #ffcf1a; color: #1b1b1b; font-weight: 800; font-size: 24px; padding: 4px 14px; border-radius: 8px; white-space: nowrap; }
+
+.label3d { transform: translate(-50%, -100%); background: rgba(20,24,30,.82); border-radius: 10px; padding: 8px 16px; font-size: 26px; font-weight: 700; white-space: nowrap; }
+.label3d::after { content: ''; position: absolute; left: 50%; bottom: -12px; margin-left: -8px; border: 8px solid transparent; border-top-color: rgba(20,24,30,.82); }
+.label3d small { display: block; font-size: 18px; font-weight: 400; color: #c9d4de; }
+
+.disclaimer { right: 40px; bottom: 36px; background: rgba(0,0,0,.6); border: 2px solid #ffcf1a; color: #ffcf1a; font-weight: 800; font-size: 22px; padding: 6px 14px; border-radius: 8px; letter-spacing: .04em; }
+.bignum { left: 0; right: 0; top: 38%; text-align: center; }
+.bignum .n { font-size: 150px; font-weight: 800; color: #ffcf1a; text-shadow: 0 8px 30px rgba(0,0,0,.5); line-height: 1; }
+.bignum .t { font-size: 44px; font-weight: 700; margin-top: 12px; text-shadow: 0 4px 16px rgba(0,0,0,.6); }
