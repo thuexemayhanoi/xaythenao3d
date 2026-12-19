@@ -405,11 +405,11 @@ def commit(codes, model):
 
 # ─────────────────────────── dry run ───────────────────────────
 def estimate(client, eps, model):
-    """Cost before sending anything. The sources step is modelled on the measured XTN01 run (10 searches; the
-    server-side search loop re-reads its context from cache: ~60k tokens written, ~350k read, ~28k output);
-    the script step adds a fix round for a third of the episodes."""
+    """Cost before sending anything, modelled on the measured XTN01 run (logs/api_usage.jsonl): sources ~10 searches,
+    ~55k tokens written to cache, ~350k read back by the server-side search loop, ~28k output; script ~46k output
+    (mostly thinking); a fix round (~60k in, ~20k out) for half of the episodes."""
     pin, pout, pread = PRICES.get(model, PRICES[DEFAULT_MODEL])
-    S, CW, CR, OUT_SRC, OUT_SCRIPT, SRC_TOKENS = 10, 60000, 350000, 28000, 18000, 4000
+    S, CW, CR, OUT_SRC, OUT_SCRIPT, SRC_TOKENS, FIX_IN, FIX_OUT = 10, 55000, 350000, 28000, 46000, 10000, 60000, 20000
     full = cached = out = 0
     for e in eps:
         p1 = request(model, "sources", sources_prompt(e), "5m")
@@ -421,9 +421,9 @@ def estimate(client, eps, model):
             log(f"không đếm được token qua API ({type(ex).__name__}), ước theo số ký tự")
             b1 = len(json.dumps(p1, ensure_ascii=False)) // 2.5
             b2 = len(json.dumps(p2, ensure_ascii=False)) // 2.5
-        full += b1 + (b2 + SRC_TOKENS) * 1.33 + OUT_SCRIPT * 0.33
+        full += b1 + b2 + SRC_TOKENS + FIX_IN / 2
         cached += CR
-        out += OUT_SRC + OUT_SCRIPT * 1.33
+        out += OUT_SRC + OUT_SCRIPT + FIX_OUT / 2
     n = len(eps)
     direct = (full * pin + n * CW * pin * 1.25 + cached * pread + out * pout) / 1e6
     batch = (full * pin + n * CW * pin * 2 + cached * pread + out * pout) / 2e6
