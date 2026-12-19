@@ -10,14 +10,15 @@ import argparse, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from script_check import TAG, check_sources  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = Path(os.environ.get("VIENEU_SKILL", "/root/.claude/plugins/synced/18850261-196f-48af-9e69-f0b0f882bb9a_049df3ef-5e64-46d8-8a5c-666b76337ae3/vieneu-tts/skills/vieneu-tts"))
 VPY = Path(os.environ.get("VIENEU_PY", Path.home() / ".vieneu-tts/venv/bin/python"))
 FPS = 30
 CHUNK = 120  # frames per render job
 TAIL = 1.5   # seconds of picture after the last word
-NUM = re.compile(r"\d|\b(mươi|trăm|nghìn|triệu|tỷ|phần trăm|rưỡi)\b", re.I)
-TAG = re.compile(r" ?\[(S\d+)\]")
 
 
 def run(cmd, **kw):
@@ -26,21 +27,6 @@ def run(cmd, **kw):
 
 def log(msg):
     print(f"[make_film] {msg}", flush=True)
-
-
-def check_sources(script, sources):
-    """Every [Sx] must exist in sources.md; every spoken line with a number must carry a tag."""
-    known = set(re.findall(r"^\| (S\d+) \|", sources.read_text(encoding="utf-8"), re.M))
-    errors = []
-    for n, line in enumerate(script.read_text(encoding="utf-8").splitlines(), 1):
-        s = line.strip()
-        if not s or s.startswith(("//", "#", "[voice", "[pause")):
-            continue
-        tags = TAG.findall(s)
-        errors += [f"dòng {n}: [{t}] không có trong sources.md" for t in tags if t not in known]
-        if NUM.search(TAG.sub("", s)) and not tags:
-            errors.append(f"dòng {n}: có con số nhưng không có mã nguồn: {s}")
-    return errors
 
 
 def voice(script, out, voice_name):

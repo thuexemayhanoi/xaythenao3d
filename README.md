@@ -45,6 +45,9 @@ episodes/<Mã>/  episode.json (meta từ Excel + công trình + cảnh), script.
 tools/
   excel_sync.py         Excel → 55 thư mục tập, cập nhật cột Trạng thái
   make_film.py          dây chuyền một lệnh: kịch bản → MP4 (xem dưới)
+  api_write.py          viết sources.md → script.md + seo.md bằng Claude API (xem dưới)
+  script_check.py       kiểm nguồn [Sx], cấu trúc cảnh, độ dài lời đọc (dùng chung)
+logs/api_usage.jsonl  token và chi phí từng lần gọi API
 assets/music/   nhạc nền kèm nguồn và giấy phép (README.md)
 build/          file trung gian của dây chuyền (không commit)
 previews/       ảnh duyệt theo từng bước
@@ -67,6 +70,28 @@ node engine/render.mjs --ep XTN01 --shot ramp --frames 90 --outdir renders/ramp 
 node engine/render.mjs --json /engine/showcase.json --shot kit                    # bộ đồ nghề
 ```
 `--at` là vị trí trong cảnh (0 = đầu, 1 = cuối). Một khung 1080p mất khoảng 1–5 giây trên CPU.
+
+## Viết chữ bằng Claude API
+
+Phần chữ (nguồn, kịch bản, tiêu đề/mô tả SEO, ý tưởng Shorts) do `tools/api_write.py` viết qua Claude API, không viết tay trong phiên Claude Code.
+
+```sh
+pip install anthropic openpyxl
+echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env       # .env đã nằm trong .gitignore, không bao giờ commit
+python3 tools/api_write.py --ep XTN01 --dry-run   # ước tính token và chi phí, không gửi gì
+python3 tools/api_write.py --ep XTN01             # chạy thử 1 tập (gọi trực tiếp)
+python3 tools/api_write.py --priority A           # 10 tập ưu tiên A qua Message Batches (rẻ 50%)
+python3 tools/api_write.py --all                  # cả 55 tập qua Message Batches
+```
+Tùy chọn: `--model` (mặc định `claude-sonnet-5-5`), `--batch` (dùng Batches cả khi 1 tập), `--force` (viết lại tập đã có script.md), `--no-commit`.
+
+Mỗi tập chạy hai bước:
+1. **Nguồn trước:** đọc dòng Excel + `episode.json`, bật web search, viết `sources.md` (mỗi con số một dòng [Sx] kèm link). Nếu đã có bảng nguồn thì giữ mã cũ, chỉ sửa và thêm. Tự kiểm: đủ dòng, dòng nào cũng có link, link phải xuất hiện trong kết quả tìm kiếm của lần chạy đó (không có thì cảnh báo).
+2. **Kịch bản + SEO:** viết `script.md` 12–15 phút theo khung hook (câu hỏi) → các phần thi công (cảnh khớp shot có sẵn, mỗi cảnh có dòng `// Hình:` mô tả hình 3D cần dựng) → `money` (góc tiền bạc) → `outro` (con số), và `seo.md` (3 tiêu đề, mô tả, chương, tag, 3 ý tưởng Shorts).
+
+`script_check.py` kiểm kịch bản: mọi câu có số đều có [Sx] nằm trong sources.md, cấu trúc hook/money/outro, cảnh hook có câu hỏi, độ dài ước tính 12–15 phút. Còn lỗi thì gửi lại cho model sửa một lượt. Tập đạt được ghi vào `episodes/<Mã>/`, cột Trạng thái trong Excel thành "Kịch bản", rồi commit cả lô. Bản nháp thô của mọi lần gọi nằm ở `build/api/` (không commit).
+
+Tiết kiệm: phần hướng dẫn chung nằm trong system prompt có prompt caching; chạy nhiều tập thì dùng Message Batches (giảm 50% tiền token, web search $10/1.000 lượt không giảm). Lỗi bị từ chối khi gọi trực tiếp có fallback phía server (`fallbacks: "default"`); Batches không hỗ trợ fallback nên tập bị từ chối sẽ báo lỗi để chạy lại.
 
 ## Làm phim bằng một lệnh
 
