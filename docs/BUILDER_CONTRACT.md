@@ -51,6 +51,10 @@ Một cảnh có thể chia nhiều đoạn hình: `{ "id": "rise", "parts": [ {
 
 `"world": { "sky": "day|golden|dusk", "sun": [x,y,z], "terrain": { "type": "desert|grass|rock", "flatRadius", "river": {x,width} }, "fogNear", "fogFar" }`.
 
+## Mặt cắt tô màu
+
+`kit/section.js` → `addSectionCaps(group, clip)`: gọi một lần sau khi dựng xong, mặt bị cắt hiện màu cam đặc thay vì rỗng. `clip` là mảng mặt phẳng mà `setCut` cập nhật; nhớ gán `clippingPlanes` cho vật liệu cap trả về. Xem `builders/cruiseship.js`.
+
 ## Quy tắc
 
 - Hình học thủ tục, không tải tệp ngoài, chạy được trên CPU (SwiftShader): dùng `InstancedMesh` khi có hàng nghìn khối; mỗi khung hình 1080p nên dưới 3 giây.

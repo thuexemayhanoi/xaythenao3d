@@ -247,7 +247,8 @@ def main():
             continue
         p = j["e"]["dir"] / "episode.json"
         ep = json.loads(p.read_text(encoding="utf-8"))
-        ep["shots"] = to_episode_shots(shots)
+        new = to_episode_shots(shots)  # old shots with other ids (e.g. the 60-second test) are kept
+        ep["shots"] = new + [o for o in ep.get("shots", []) if o["id"] not in {n["id"] for n in new}]
         p.write_text(json.dumps(ep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         passed.append(code)
         aw.log(f"{code}: ĐẠT, {len(shots)} cảnh, {sum(len(s['parts']) for s in shots)} đoạn hình, ${j.get('usd', 0):.3f}")

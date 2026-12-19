@@ -21,7 +21,82 @@
     "verify": "Kiểm tra tổng chi phí ước tính",
     "illustrative": false
   },
-  "building": null,
+  "building": {
+    "builder": "station",
+    "note": "Mô hình đơn giản hóa của ISS theo thứ tự lắp ghép chính (1998–2011), kích thước xấp xỉ: giàn khoảng 109 m; số liệu kiểm chứng trong sources.md."
+  },
   "props": [],
-  "shots": []
+  "shots": [
+    {
+      "id": "hook",
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "core",
+      "progress": "core",
+      "camera": {
+        "view": "frontier"
+      }
+    },
+    {
+      "id": "truss",
+      "progress": "truss",
+      "camera": {
+        "view": "wide"
+      }
+    },
+    {
+      "id": "wide",
+      "progress": [
+        0.5,
+        0.5
+      ],
+      "camera": {
+        "view": "wide"
+      }
+    },
+    {
+      "id": "power",
+      "progress": "power",
+      "camera": {
+        "view": "low"
+      }
+    },
+    {
+      "id": "cut",
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "outro",
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "top"
+      }
+    }
+  ],
+  "world": {
+    "sky": "space",
+    "sun": [
+      0.6,
+      0.35,
+      0.5
+    ],
+    "fogNear": 20000,
+    "fogFar": 40000
+  }
 }

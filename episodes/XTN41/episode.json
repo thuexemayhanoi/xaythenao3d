@@ -20,7 +20,108 @@
     "verify": "Cập nhật tiến độ mới nhất",
     "illustrative": true
   },
-  "building": null,
+  "building": {
+    "builder": "airport",
+    "scale": 0.25,
+    "runways": [
+      {
+        "z": -1100,
+        "length": 4000,
+        "width": 75
+      },
+      {
+        "z": 1100,
+        "length": 4000,
+        "width": 75
+      }
+    ],
+    "terminal": {
+      "length": 1100,
+      "depth": 260,
+      "floors": 3,
+      "floorH": 9,
+      "roof": "lotus",
+      "petals": 8,
+      "piers": 4,
+      "pierLength": 320
+    },
+    "tower": {
+      "x": -300,
+      "z": 700,
+      "height": 90
+    },
+    "planes": 14,
+    "note": "Mô phỏng minh họa, kích thước xấp xỉ (tỉ lệ 1:4): giai đoạn 1 có 2 đường băng dài khoảng 4 km, nhà ga mái hình hoa sen; số liệu chính thức kiểm chứng trong sources.md."
+  },
   "props": [],
-  "shots": []
+  "shots": [
+    {
+      "id": "hook",
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "site",
+      "progress": "site",
+      "camera": {
+        "view": "wide"
+      }
+    },
+    {
+      "id": "runway",
+      "progress": "runway",
+      "camera": {
+        "view": "runway"
+      }
+    },
+    {
+      "id": "structure",
+      "progress": "structure",
+      "camera": {
+        "view": "frontier"
+      }
+    },
+    {
+      "id": "roof",
+      "progress": "roof",
+      "camera": {
+        "view": "low"
+      }
+    },
+    {
+      "id": "cut",
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "outro",
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "top"
+      }
+    }
+  ],
+  "world": {
+    "sky": "day",
+    "terrain": {
+      "type": "grass",
+      "flatRadius": 900,
+      "size": 2600
+    },
+    "fogNear": 1500,
+    "fogFar": 3400
+  }
 }
