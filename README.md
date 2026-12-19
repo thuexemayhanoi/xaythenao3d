@@ -10,11 +10,11 @@ Mọi thứ chạy trên CPU (three.js r187 headless qua Chromium SwiftShader), 
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
-| 1 | kit/ + builder xếp lớp + camera/ + overlays/, khung mẫu XTN01 | **Xong, chờ duyệt** (`previews/step1/`) |
-| 2 | Bản thử 60 giây XTN01 có giọng đọc (VieNeu-TTS) | Chưa làm |
+| 1 | kit/ + builder xếp lớp + camera/ + overlays/, khung mẫu XTN01 | Xong, đã duyệt (`previews/step1/`) |
+| 2 | Bản thử 60 giây XTN01 có giọng đọc (VieNeu-TTS, giọng Thiện Minh) | **Xong, chờ duyệt** (`previews/step2/`) |
 | 3 | Full tập XTN01 12–15 phút | Chờ duyệt Bước 2 |
 
-Chưa có: builder tầng lặp / nhịp cầu / đường hầm / đập, dây chuyền một lệnh (giọng → căn cảnh → render khúc → mix → .srt → thumbnail → Shorts → QA). Những phần này làm ở Bước 2–3.
+Chưa có: builder tầng lặp / nhịp cầu / đường hầm / đập; cắt Shorts 9:16 (cần bố cục chữ dọc riêng). Làm ở Bước 3.
 
 ## Cấu trúc
 
@@ -44,6 +44,9 @@ engine/
 episodes/<Mã>/  episode.json (meta từ Excel + công trình + cảnh), script.md, sources.md
 tools/
   excel_sync.py         Excel → 55 thư mục tập, cập nhật cột Trạng thái
+  make_film.py          dây chuyền một lệnh: kịch bản → MP4 (xem dưới)
+assets/music/   nhạc nền kèm nguồn và giấy phép (README.md)
+build/          file trung gian của dây chuyền (không commit)
 previews/       ảnh duyệt theo từng bước
 ```
 
@@ -53,16 +56,34 @@ previews/       ảnh duyệt theo từng bước
 npm install                 # three 0.187, font Be Vietnam Pro, bản đồ world-atlas
 pip install openpyxl        # cho tools/excel_sync.py
 ```
+Giọng đọc: cài skill vieneu-tts một lần (`sh <skill>/scripts/install.sh`, venv ở `~/.vieneu-tts`). Nếu skill nằm chỗ khác, đặt `VIENEU_SKILL` và `VIENEU_PY`. Cần FFmpeg.
 Cần Chromium của Playwright (`require('playwright')`). Nếu Playwright nằm chỗ khác, đặt `PLAYWRIGHT_PATH`.
 
 ## Render thử
 
 ```sh
-node engine/render.mjs --ep XTN01 --shot hero --at 0.5 --out renders/hero.png     # 1 khung
+node engine/render.mjs --ep XTN01 --shot map --at 0.5 --out renders/map.png       # 1 khung
 node engine/render.mjs --ep XTN01 --shot ramp --frames 90 --outdir renders/ramp   # chuỗi khung
 node engine/render.mjs --json /engine/showcase.json --shot kit                    # bộ đồ nghề
 ```
 `--at` là vị trí trong cảnh (0 = đầu, 1 = cuối). Một khung 1080p mất khoảng 1–5 giây trên CPU.
+
+## Làm phim bằng một lệnh
+
+```sh
+python3 tools/make_film.py --ep XTN01 --script episodes/XTN01/test60.md --out previews/step2/XTN01_test60.mp4
+```
+Các bước lệnh này chạy:
+1. Kiểm tra nguồn: mọi mã [Sx] phải có trong `sources.md`, mọi câu có con số phải có mã. Thiếu thì QA báo CHƯA ĐẠT.
+2. Bỏ mã [Sx] rồi đọc bằng VieNeu-TTS (mặc định giọng Thiện Minh, `--voice` để đổi). Ra `narration.wav`, `captions.srt`, `timeline.json`.
+3. Căn cảnh theo giọng: `# Cảnh <id>` trong kịch bản là id shot trong `episode.json`. Cảnh kéo dài từ lúc câu đầu của nó bắt đầu tới lúc cảnh sau bắt đầu, cảnh cuối thêm 1,5 giây.
+4. Render 1920×1080, 30 fps, chia khúc 120 khung, chạy song song (`--workers`). Khúc đã render được giữ lại, chạy lại lệnh chỉ làm phần còn thiếu.
+5. Nhạc nền (`assets/music/`) tự nối cho đủ dài, mờ dần ở cuối, thêm tiếng "vút" nhẹ ở mỗi lần chuyển cảnh. Nhạc tự hạ khi có giọng, master −14 LUFS.
+6. Xuất `<tên>.mp4`, `<tên>.srt` (phụ đề lấy từ chính kịch bản, khớp thời gian với giọng), `<tên>_thumb.jpg` (khung có tiêu đề), `<tên>_qa.md`.
+
+QA kiểm tra: 1920×1080, 30 fps, thời lượng khớp giọng, −14 LUFS ±1, true peak, có phụ đề, QA giọng đọc, nguồn số liệu. Mã thoát 0 = đạt, 2 = chưa đạt.
+
+Thời gian trên máy 4 nhân: render khoảng 1 khung/giây, tức 1 phút phim mất khoảng 30 phút (bản thử 65 giây: 33 phút). Tập 13 phút ước chừng 6–7 giờ. Thumbnail hiện là khung tiêu đề cắt từ phim; thumbnail thiết kế riêng làm ở Bước 3.
 
 ## Tạo tập mới
 
@@ -77,7 +98,8 @@ node engine/render.mjs --json /engine/showcase.json --shot kit                  
 5. **Đạo cụ** (`props`): `straightRamp`, `haulTeams`, `crowd`, `blockPiles`, `crane`, `dumpTruck`, `flatbedTruck`, `scaffold`, `worker`, `stone`, `sledge`. Mỗi đạo cụ có `id`, `pos`, `rotY`.
 6. **Cảnh** (`shots`): mỗi cảnh có `id`, `dur` (giây), `progress: [đầu, cuối]` (tiến độ thi công 0→1), `camera` (preset + tham số), `overlays`, `hide` (id đạo cụ cần ẩn). Camera nhận điểm tên như `"teams:3"` (đội kéo số 3) hoặc `"frontier"` (khối đang đặt).
 7. **Render thử** từng cảnh bằng `engine/render.mjs`. Xem ảnh rồi mới render dài.
-8. **Trạng thái:** `python3 tools/excel_sync.py --status <Mã> "Đang dựng"` (Chưa làm / Kịch bản / Đang dựng / Đã đăng).
+8. **Kịch bản đọc:** viết `script.md` theo định dạng VieNeu (`# Cảnh <id>` mở cảnh, `[voice=Thiện Minh]`, `//` ghi chú), con số kèm [Sx]. Ví dụ: `episodes/XTN01/test60.md`. Rồi chạy `tools/make_film.py`.
+9. **Trạng thái:** `python3 tools/excel_sync.py --status <Mã> "Đang dựng"` (Chưa làm / Kịch bản / Đang dựng / Đã đăng).
 
 ## Quy tắc nội dung
 
@@ -86,3 +108,5 @@ node engine/render.mjs --json /engine/showcase.json --shot kit                  
 - Giả thuyết (ví dụ cách dựng đường dốc) phải gắn nhãn "Giả thuyết" hoặc "mô phỏng minh họa".
 - Tập nhóm "Siêu dự án Việt Nam" luôn có nhãn "Mô phỏng minh họa" (engine tự thêm). Bản đồ Việt Nam luôn có Q.đ. Hoàng Sa và Trường Sa.
 - Font Be Vietnam Pro, bản đồ Natural Earth qua world-atlas, three.js đều miễn phí cho mục đích thương mại.
+- Giọng đọc là AI (VieNeu-TTS, nhãn AI có sẵn trong metadata). Theo Luật Trí tuệ nhân tạo 134/2025/QH15, khi đăng phải ghi rõ trong mô tả video hoặc chữ trên hình.
+- Nhạc nền chỉ dùng bản có nguồn và giấy phép ghi trong `assets/music/README.md`.

@@ -1,6 +1,7 @@
 // Headless capture: serves the repo, opens engine/page.html in Chromium (SwiftShader, CPU) and screenshots frames.
 // Still:  node engine/render.mjs --ep XTN01 --shot s03 --at 0.5 --out renders/XTN01_s03.png
-// Frames: node engine/render.mjs --ep XTN01 --shot s03 --frames 90 --outdir renders/XTN01/s03
+// Frames: node engine/render.mjs --ep XTN01 --shot s03 --frames 90 --outdir renders/XTN01/s03 [--range 30:60]
+// Frame i of N is drawn at u = i/N, so shots placed back to back never repeat a moment.
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -53,9 +54,10 @@ const shot = async (id, u, file) => {
 const t0 = Date.now();
 if (args.frames) {
   const n = +args.frames, dir = args.outdir;
+  const [a, b] = args.range ? args.range.split(':').map(Number) : [0, n];
   fs.mkdirSync(dir, { recursive: true });
-  for (let i = 0; i < n; i++) await shot(args.shot, n === 1 ? 0 : i / (n - 1), path.join(dir, `f_${String(i + 1).padStart(5, '0')}.jpg`));
-  console.log(`[render] ${n} frames of ${args.shot} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+  for (let i = a; i < b; i++) await shot(args.shot, i / n, path.join(dir, `f_${String(i + 1).padStart(5, '0')}.jpg`));
+  console.log(`[render] ${args.shot} frames ${a}-${b - 1} of ${n} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 } else {
   const out = args.out || `renders/${args.ep || 'still'}_${args.shot}.png`;
   fs.mkdirSync(path.dirname(out), { recursive: true });

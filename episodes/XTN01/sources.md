@@ -13,6 +13,10 @@ Quy tắc: mỗi con số trong script.md, overlay và episode.json mang mã [Sx
 | S5 | Thời gian xây | khoảng 20 năm | Britannica (dẫn Herodotus); IEEE Spectrum (khớp thời gian trị vì của Khufu) | Thời gian trị vì Khufu ~23 năm theo cheops-pyramide.ch; nói "khoảng 20 năm". |
 | S6 | Niên đại | khoảng 2550 TCN (Khufu, c. 2551–2528 TCN) | Smarthistory "Pyramid of Khufu" https://smarthistory.org/pyramid-of-khufu ; Britannica (hoàn thành đầu thế kỷ 25 TCN) | Niên đại Ai Cập cổ lệch vài chục năm giữa các hệ thống; dùng "khoảng". |
 | S7 | Giả thuyết dốc thẳng, xe trượt, con lăn, đòn bẩy | (không phải con số) | Britannica: giả thuyết khả dĩ nhất là đường dốc gạch-đất-cát, kéo bằng xe trượt | Cảnh 3D gắn nhãn "Giả thuyết" / "mô phỏng minh họa". |
+| S8 | Khi cao 1/3, ~70% khối lượng đá đã xong | 1 − (2/3)³ ≈ 70% | Tính từ hình học kim tự tháp đều (thể tích phần trên tỉ lệ lập phương chiều cao còn lại), tham số S3 | Phép tính, không phải số khảo cổ. Bỏ qua lõi đá gốc và phòng bên trong nên chỉ là xấp xỉ. |
+| S9 | Lõi đá vôi đẽo thô, vỏ đá vôi trắng Tura mài nhẵn, sáng lóa | (không phải con số) | Smarthistory "Pyramid of Khufu" https://smarthistory.org/pyramid-of-khufu ; Britannica (lõi đá vôi vàng) | |
+| S10 | Làng thợ cạnh kim tự tháp | (không phải con số) | BBC History, Joyce Tyldesley "The Private Lives of the Pyramid-builders" https://www.bbc.co.uk/history/ancient/egyptians/pyramid_builders_01.shtml | Khoảng 5.000 thợ thường trực sống ở "pyramid village", tới 20.000 thợ thời vụ ở trại bên cạnh. |
+| S11 | Cứ ~2 phút đặt một khối | ~2 phút/khối | cheops-pyramide.ch "Dimensions of the Cheops pyramid" https://www.cheops-pyramide.ch/khufu-pyramid/khufu-numbers.html | Giả định của trang: 2,5 triệu khối, 20 năm, ngày làm 10 giờ, 290–365 ngày/năm → 34–43 khối/giờ. Nói "theo một ước tính". |
 
 ## Dùng trong khung mẫu Bước 1
 - Tiêu đề "2,3 triệu khối đá" → S1
