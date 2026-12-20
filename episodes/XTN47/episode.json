@@ -20,7 +20,309 @@
     "verify": "Cập nhật số km đã thông xe",
     "illustrative": true
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.4
+    ],
+    "fogNear": 1800,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "linear",
+    "kind": "expressway",
+    "length": 1600,
+    "softSoil": true,
+    "lanes": 4,
+    "sections": [
+      {
+        "kind": "embankment",
+        "len": 700,
+        "height": 3.5
+      },
+      {
+        "kind": "viaduct",
+        "len": 330,
+        "height": 9
+      },
+      {
+        "kind": "embankment",
+        "len": 570,
+        "height": 3.5
+      }
+    ],
+    "note": "Cao tốc Bắc – Nam phía Đông: đoạn điển hình ~1,6 km, mặt cắt 4 làn xe (~17 m) có dải phân cách; nền đắp trên đất yếu xử lý bằng bấc thấm + đệm cát + gia tải trước, cầu vượt dầm chữ T/I. Số km đã thông xe phải cập nhật trong sources.md. Mô phỏng minh họa."
+  },
+  "props": [
+    {
+      "id": "ground",
+      "type": "line_ground",
+      "size": 5000,
+      "depth": 4200,
+      "seg": 380,
+      "fields": "paddy",
+      "houses": 160,
+      "trees": 900,
+      "mountains": {
+        "side": -1,
+        "z": 1200,
+        "height": 300,
+        "width": 900
+      }
+    },
+    {
+      "id": "traffic",
+      "type": "line_traffic",
+      "kind": "cars",
+      "perLane": 9,
+      "lanes": [
+        -6.6,
+        -3.3,
+        3.3,
+        6.6
+      ],
+      "speed": 28,
+      "showFrom": 0.97,
+      "margin": 4
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 200,
+        "sweep": 22
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Vì sao xây cao tốc trên đất yếu phải chờ nền lún?",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "dur": 8,
+      "progress": "survey",
+      "camera": {
+        "view": "fly"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Giải phóng mặt bằng",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "soil",
+      "dur": 10,
+      "progress": [
+        0.05,
+        0.12
+      ],
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.5,
+          0.5,
+          1
+        ],
+        "fromDist": 90,
+        "toDist": 45
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Cắm bấc thấm",
+          "from": 2,
+          "sub": "rút nước khỏi nền đất yếu"
+        }
+      ]
+    },
+    {
+      "id": "piers",
+      "dur": 10,
+      "progress": "piers",
+      "camera": {
+        "view": "low"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Trụ cầu cạn",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "embank",
+      "dur": 10,
+      "progress": "embank",
+      "camera": {
+        "view": "chase"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Đắp từng lớp, lu lèn",
+          "from": 2,
+          "sub": "rồi gia tải cho nền lún trước"
+        }
+      ]
+    },
+    {
+      "id": "girders",
+      "dur": 10,
+      "progress": "girders",
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.6,
+          0.5,
+          1
+        ],
+        "fromDist": 120,
+        "toDist": 60
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Xe lao dầm",
+          "from": 2,
+          "sub": "lắp cả nhịp dầm hộp đúc sẵn"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        0.5,
+        0.5
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -500,
+            -6,
+            6
+          ],
+          "text": "Bấc thấm",
+          "from": 3,
+          "sub": "nước đi lên, nền lún nhanh"
+        },
+        {
+          "type": "label",
+          "at": [
+            -500,
+            -0.3,
+            14
+          ],
+          "text": "Đệm cát",
+          "from": 4
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "dur": 9,
+      "progress": "track",
+      "camera": {
+        "view": "chase"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Thảm bê tông nhựa",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "dur": 8,
+      "progress": "systems",
+      "camera": {
+        "view": "fly"
+      },
+      "hide": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "open",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "chase"
+      }
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 320,
+        "sweep": 25
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }

@@ -21,7 +21,368 @@
     "verify": "Kiểm tra kỷ lục nhịp chính lúc khánh thành",
     "illustrative": true
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.35
+    ],
+    "fogNear": 2600,
+    "fogFar": 7500
+  },
+  "building": {
+    "builder": "bridge",
+    "type": "cablestayed",
+    "spans": [
+      40,
+      150,
+      550,
+      150,
+      40
+    ],
+    "pylons": [
+      2,
+      3
+    ],
+    "pylonShape": "invY",
+    "pylonHeight": 175,
+    "deckY": 41,
+    "width": 26,
+    "depth": 3,
+    "stays": 20,
+    "lanes": 4,
+    "method": "cantilever",
+    "camber": 2,
+    "approach": {
+      "left": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "right": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "endY": 7,
+      "width": 24,
+      "depth": 2.2
+    },
+    "ground": [
+      [
+        -2400,
+        3
+      ],
+      [
+        -800,
+        3
+      ],
+      [
+        -720,
+        0.5
+      ],
+      [
+        -660,
+        -9
+      ],
+      [
+        640,
+        -10
+      ],
+      [
+        720,
+        0.5
+      ],
+      [
+        800,
+        3
+      ],
+      [
+        2400,
+        3
+      ]
+    ],
+    "note": "Cầu Cần Thơ (2010): phần dây văng 40+150+550+150+40 m, tháp ~175 m, tĩnh không ~37,5 m, mặt cầu ~26 m. Cầu dẫn rút gọn còn 10 nhịp 40 m mỗi bên (thực tế tổng chiều dài ~2,75 km). Nguồn tham khảo: Wikipedia \"Cần Thơ Bridge\", Bộ GTVT. Số liệu trên hình phải lấy từ sources.md. Mô phỏng minh họa."
+  },
+  "props": [
+    {
+      "id": "water",
+      "type": "bridge_water",
+      "size": 7000,
+      "depth": 5000,
+      "color": "mekong",
+      "land": "delta",
+      "meander": 140,
+      "rough": 1.2,
+      "trees": 900,
+      "treeColor": 4890680,
+      "houses": 160,
+      "housesNear": [
+        -2200,
+        -760
+      ]
+    },
+    {
+      "id": "traffic",
+      "type": "line_traffic",
+      "kind": "cars",
+      "perLane": 14,
+      "lanes": [
+        -7.5,
+        -3,
+        3,
+        7.5
+      ],
+      "speed": 22,
+      "showFrom": 0.99
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 210,
+        "sweep": 24
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Cầu Cần Thơ được treo lên bằng cách nào?",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "found",
+      "dur": 8,
+      "progress": "found",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          -275,
+          10,
+          0
+        ],
+        "radius": 170,
+        "height": 50,
+        "startDeg": 40,
+        "sweep": 25
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -275,
+            4,
+            0
+          ],
+          "text": "Bệ cọc khoan nhồi",
+          "from": 1.5,
+          "sub": "móng tháp dưới lòng sông"
+        }
+      ]
+    },
+    {
+      "id": "pylon",
+      "dur": 10,
+      "progress": "pylon",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          -275,
+          80,
+          0
+        ],
+        "radius": 330,
+        "height": 20,
+        "heightEnd": 60,
+        "startDeg": 20,
+        "sweep": 35,
+        "lookUp": 10
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Tháp chữ Y ngược",
+          "from": 2,
+          "sub": "ván khuôn leo lên dần"
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "dur": 12,
+      "progress": "deck",
+      "camera": {
+        "view": "hero",
+        "radius": 900,
+        "height": 160,
+        "startDeg": 25,
+        "sweep": 25
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -275,
+            60,
+            0
+          ],
+          "text": "Đúc hẫng cân bằng",
+          "from": 2,
+          "sub": "hai cánh vươn ra cùng lúc"
+        }
+      ]
+    },
+    {
+      "id": "tip",
+      "dur": 8,
+      "progress": [
+        0.6,
+        0.64
+      ],
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.7,
+          0.5,
+          1
+        ],
+        "fromDist": 160,
+        "toDist": 70
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Xe đúc / cẩu lắp đốt dầm",
+          "from": 2,
+          "sub": "mỗi đốt kèm một cặp dây văng"
+        }
+      ]
+    },
+    {
+      "id": "closure",
+      "dur": 8,
+      "progress": "closure",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          0,
+          40,
+          0
+        ],
+        "radius": 260,
+        "height": 70,
+        "startDeg": 60,
+        "sweep": 20
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            44,
+            0
+          ],
+          "text": "Hợp long",
+          "from": 2,
+          "sub": "hai cánh gặp nhau giữa sông"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Dầm hộp rỗng",
+          "from": 3,
+          "sub": "mặt cắt ngang"
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "dur": 8,
+      "progress": "finish",
+      "camera": {
+        "view": "side"
+      },
+      "hide": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 300,
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }

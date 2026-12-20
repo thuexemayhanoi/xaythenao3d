@@ -20,7 +20,311 @@
     "verify": "Dự án theo kế hoạch: ghi rõ là mô phỏng dự kiến",
     "illustrative": true
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.4
+    ],
+    "fogNear": 1800,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "linear",
+    "kind": "hsr",
+    "length": 1600,
+    "softSoil": true,
+    "sections": [
+      {
+        "kind": "embankment",
+        "len": 380,
+        "height": 4
+      },
+      {
+        "kind": "viaduct",
+        "len": 640,
+        "height": 12
+      },
+      {
+        "kind": "embankment",
+        "len": 260,
+        "height": 4
+      },
+      {
+        "kind": "tunnel",
+        "len": 320
+      }
+    ],
+    "hillHeight": 90,
+    "hillColor": 6067276,
+    "note": "Đường sắt tốc độ cao Bắc – Nam: DỰ ÁN THEO KẾ HOẠCH, đây là mô phỏng dự kiến. Dựng một đoạn điển hình ~1,6 km (nền đắp trên đất yếu có bấc thấm, cầu cạn dầm hộp nhịp ~32 m lao bằng xe lao dầm, cửa hầm) đại diện cho cả tuyến ~1.500 km; đường đôi khổ 1.435 mm. Núi và biển gợi đoạn qua đèo Hải Vân. Mọi số liệu trên hình phải lấy từ sources.md."
+  },
+  "props": [
+    {
+      "id": "ground",
+      "type": "line_ground",
+      "size": 5000,
+      "depth": 4200,
+      "seg": 380,
+      "fields": "paddy",
+      "mountains": {
+        "side": -1,
+        "z": 260,
+        "height": 520,
+        "width": 900
+      },
+      "sea": {
+        "side": 1,
+        "z": 520
+      },
+      "houses": 140,
+      "trees": 900
+    },
+    {
+      "id": "traffic",
+      "type": "line_traffic",
+      "kind": "hsr",
+      "cars": 8,
+      "speed": 97,
+      "showFrom": 0.97
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 200,
+        "sweep": 22
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Tàu 350 km/h sẽ chạy trên đường ray nào?",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "dur": 8,
+      "progress": "survey",
+      "camera": {
+        "view": "fly"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Giải phóng mặt bằng",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "soil",
+      "dur": 10,
+      "progress": [
+        0.05,
+        0.085
+      ],
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.5,
+          0.5,
+          1
+        ],
+        "fromDist": 90,
+        "toDist": 45
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Cắm bấc thấm",
+          "from": 2,
+          "sub": "rút nước khỏi nền đất yếu"
+        }
+      ]
+    },
+    {
+      "id": "piers",
+      "dur": 10,
+      "progress": "piers",
+      "camera": {
+        "view": "low"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Trụ cầu cạn",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "embank",
+      "dur": 10,
+      "progress": "embank",
+      "camera": {
+        "view": "chase"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Đắp từng lớp, lu lèn",
+          "from": 2,
+          "sub": "rồi gia tải cho nền lún trước"
+        }
+      ]
+    },
+    {
+      "id": "girders",
+      "dur": 10,
+      "progress": "girders",
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.6,
+          0.5,
+          1
+        ],
+        "fromDist": 120,
+        "toDist": 60
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Xe lao dầm",
+          "from": 2,
+          "sub": "lắp cả nhịp dầm hộp đúc sẵn"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        0.5,
+        0.5
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -500,
+            -6,
+            6
+          ],
+          "text": "Bấc thấm",
+          "from": 3,
+          "sub": "nước đi lên, nền lún nhanh"
+        },
+        {
+          "type": "label",
+          "at": [
+            -500,
+            -0.3,
+            14
+          ],
+          "text": "Đệm cát",
+          "from": 4
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "dur": 9,
+      "progress": "track",
+      "camera": {
+        "view": "chase"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Bản đường ray không đá balát",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "dur": 8,
+      "progress": "systems",
+      "camera": {
+        "view": "fly"
+      },
+      "hide": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "open",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "chase"
+      }
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 320,
+        "sweep": 25
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }

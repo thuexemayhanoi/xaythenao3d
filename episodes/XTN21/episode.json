@@ -21,7 +21,440 @@
     "verify": "Trụ cao nhất 343m (Eiffel 330m)",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.45,
+      0.7,
+      0.55
+    ],
+    "fogNear": 3000,
+    "fogFar": 9000
+  },
+  "building": {
+    "builder": "bridge",
+    "type": "cablestayed",
+    "spans": [
+      204,
+      342,
+      342,
+      342,
+      342,
+      342,
+      342,
+      204
+    ],
+    "pylons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pylonShape": "millau",
+    "method": "launch",
+    "pylonHeight": 87,
+    "deckY": 270,
+    "width": 32,
+    "depth": 4.2,
+    "stays": 11,
+    "stayThick": 0.7,
+    "lanes": 4,
+    "windScreen": true,
+    "deckKind": "steelbox",
+    "yard": 120,
+    "cutX": -500,
+    "ground": [
+      [
+        -1800,
+        276
+      ],
+      [
+        -1260,
+        266
+      ],
+      [
+        -1230,
+        262
+      ],
+      [
+        -1130,
+        228
+      ],
+      [
+        -1026,
+        171
+      ],
+      [
+        -900,
+        80
+      ],
+      [
+        -800,
+        8
+      ],
+      [
+        -772,
+        -3
+      ],
+      [
+        -735,
+        -3
+      ],
+      [
+        -712,
+        6
+      ],
+      [
+        -684,
+        20
+      ],
+      [
+        -500,
+        36
+      ],
+      [
+        -342,
+        44
+      ],
+      [
+        -170,
+        86
+      ],
+      [
+        0,
+        121
+      ],
+      [
+        342,
+        129
+      ],
+      [
+        684,
+        153
+      ],
+      [
+        1026,
+        188
+      ],
+      [
+        1150,
+        236
+      ],
+      [
+        1230,
+        262
+      ],
+      [
+        1300,
+        268
+      ],
+      [
+        1800,
+        276
+      ]
+    ],
+    "note": "Cầu cạn Millau (2004): dài ~2.460 m, nhịp 204 + 6×342 + 204 m, 7 trụ (cao nhất ~245 m), tháp ~87 m trên mặt cầu, mặt cầu hộp thép ~32 m × 4,2 m, mặt đường ~270 m trên sông Tarn, mỗi tháp 11 cặp dây văng một mặt phẳng. Mặt cầu thép được đẩy dần từ hai mố qua trụ chính và trụ tạm; hai tháp được chở sẵn trên mặt cầu khi đẩy. Bỏ qua độ dốc dọc ~3% và đường cong bằng R ~20 km. Nguồn tham khảo: Wikipedia \"Millau Viaduct\", Eiffage. Số liệu trên hình phải lấy từ sources.md."
+  },
+  "props": [
+    {
+      "id": "water",
+      "type": "bridge_water",
+      "size": 7000,
+      "depth": 6000,
+      "color": "river",
+      "land": "grass",
+      "meander": 260,
+      "rough": 14,
+      "trees": 1400,
+      "treeColor": 4886074,
+      "houses": 90,
+      "housesNear": [
+        -760,
+        -300
+      ],
+      "corridor": 60
+    },
+    {
+      "id": "traffic",
+      "type": "line_traffic",
+      "kind": "cars",
+      "perLane": 10,
+      "lanes": [
+        -9,
+        -4.5,
+        4.5,
+        9
+      ],
+      "speed": 30,
+      "showFrom": 0.99
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "center": [
+          -300,
+          220,
+          0
+        ],
+        "radius": 1500,
+        "height": 90,
+        "startDeg": 160,
+        "sweep": 22,
+        "lookUp": 0
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Cầu Millau: cây cầu cao hơn tháp Eiffel",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "piers",
+      "dur": 10,
+      "progress": "piers",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          -684,
+          130,
+          0
+        ],
+        "radius": 520,
+        "height": 20,
+        "heightEnd": 120,
+        "startDeg": 30,
+        "sweep": 40
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Trụ P2",
+          "from": 2,
+          "sub": "ván khuôn leo lên từng đợt"
+        }
+      ]
+    },
+    {
+      "id": "temp",
+      "dur": 8,
+      "progress": "temp",
+      "camera": {
+        "view": "wide",
+        "startDeg": 160,
+        "sweep": 20
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -513,
+            180,
+            0
+          ],
+          "text": "Trụ tạm bằng thép",
+          "from": 2,
+          "sub": "đỡ mặt cầu giữa hai trụ chính"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "dur": 12,
+      "progress": "launch",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          -500,
+          200,
+          0
+        ],
+        "radius": 1500,
+        "height": 160,
+        "startDeg": 25,
+        "sweep": 18
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Đẩy mặt cầu từ hai bờ",
+          "from": 2,
+          "sub": "mũi dẫn hướng đi trước"
+        }
+      ]
+    },
+    {
+      "id": "nose",
+      "dur": 8,
+      "progress": [
+        0.5,
+        0.53
+      ],
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.4,
+          0.25,
+          1
+        ],
+        "fromDist": 260,
+        "toDist": 120
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Mũi dẫn (avant-bec)",
+          "from": 2,
+          "sub": "đón mặt cầu lên đỉnh trụ"
+        }
+      ]
+    },
+    {
+      "id": "pylons",
+      "dur": 9,
+      "progress": "pylons",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          0,
+          300,
+          0
+        ],
+        "radius": 700,
+        "height": 60,
+        "startDeg": 40,
+        "sweep": 25
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            330,
+            0
+          ],
+          "text": "Dựng tháp trên mặt cầu",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "stays",
+      "dur": 9,
+      "progress": "stays",
+      "camera": {
+        "view": "hero",
+        "startDeg": 40,
+        "sweep": 20
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            342,
+            320,
+            0
+          ],
+          "text": "Căng dây văng",
+          "from": 2,
+          "sub": "một mặt phẳng giữa cầu"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut",
+        "radius": 110,
+        "height": -6
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -500,
+            266,
+            0
+          ],
+          "text": "Hộp thép rỗng",
+          "from": 3,
+          "sub": "mặt cắt ngang dầm"
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "dur": 8,
+      "progress": "finish",
+      "camera": {
+        "view": "drive"
+      },
+      "hide": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 320,
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }
