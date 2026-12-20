@@ -21,7 +21,132 @@
     "verify": "Kiểm tra ước tính khối lượng đá đục bỏ",
     "illustrative": false
   },
-  "building": null,
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.55,
+      0.7,
+      0.45
+    ],
+    "terrain": {
+      "type": "rock",
+      "size": 1800,
+      "segments": 140,
+      "flatRadius": 180,
+      "seed": 5
+    },
+    "fogNear": 700,
+    "fogFar": 2400
+  },
+  "building": {
+    "builder": "carved",
+    "kind": "monolith",
+    "note": "Đền Kailasa, hang 16 Ellora (thế kỷ 8): hố ~82 x 46 m, sâu tới ~33 m; đền dài ~50 m, rộng ~33 m, cao ~30 m. Đào 3 rãnh từ đỉnh đồi rồi tạc khối đá từ trên xuống; ước tính ~200.000 tấn đá bazan bị đục bỏ (số liệu tùy nguồn). Nguồn: Britannica 'Ellora Caves'; UNESCO WHC 243; ASI."
+  },
   "props": [],
-  "shots": []
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đền Kailasa: cả ngôi đền đục ra từ một khối núi",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "trench",
+      "dur": 9,
+      "progress": "trench",
+      "camera": {
+        "view": "wide"
+      }
+    },
+    {
+      "id": "shape",
+      "dur": 10,
+      "progress": "shape",
+      "camera": {
+        "view": "hero",
+        "startDeg": 50
+      }
+    },
+    {
+      "id": "halls",
+      "dur": 8,
+      "progress": "halls",
+      "camera": {
+        "view": "cut",
+        "cutFrom": 0,
+        "cutTo": 0
+      }
+    },
+    {
+      "id": "galleries",
+      "dur": 7,
+      "progress": "galleries",
+      "camera": {
+        "view": "top",
+        "radius": 45,
+        "height": 110
+      }
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            12,
+            2
+          ],
+          "text": "Điện mandapa",
+          "sub": "khoét rỗng bên trong khối đá",
+          "from": 4
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            30,
+            -16
+          ],
+          "text": "Tháp vimana ~30 m",
+          "sub": "đục trước tiên, từ đỉnh",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 160
+      }
+    }
+  ]
 }

@@ -21,7 +21,131 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.35,
+      0.75,
+      0.6
+    ],
+    "terrain": {
+      "type": "desert",
+      "size": 1600,
+      "segments": 120,
+      "flatRadius": 160,
+      "seed": 9
+    },
+    "fogNear": 600,
+    "fogFar": 2200
+  },
+  "building": {
+    "builder": "carved",
+    "kind": "facade",
+    "note": "Al-Khazneh, Petra (thế kỷ 1): mặt tiền rộng ~25 m, cao ~39-40 m; 2 tầng (6 cột + trán tường; tholos giữa hai nửa trán tường, bình trên đỉnh); phòng chính ~12 m sau cửa. Đục từ trên xuống, đứng trên đá chưa đục, không giàn giáo. Nguồn: Britannica 'Petra'; UNESCO WHC 326; McKenzie 1990."
+  },
   "props": [],
-  "shots": []
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Petra: tòa nhà không xây mà đục ra từ vách núi?",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "dur": 7,
+      "progress": "top",
+      "camera": {
+        "view": "top"
+      }
+    },
+    {
+      "id": "upper",
+      "dur": 9,
+      "progress": "upper",
+      "camera": {
+        "view": "frontier"
+      }
+    },
+    {
+      "id": "lower",
+      "dur": 9,
+      "progress": "lower",
+      "camera": {
+        "view": "hero",
+        "startDeg": -30
+      }
+    },
+    {
+      "id": "chamber",
+      "dur": 8,
+      "progress": "chamber",
+      "camera": {
+        "view": "cut",
+        "cutFrom": 0,
+        "cutTo": 0,
+        "startDeg": 70
+      }
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            6,
+            -15
+          ],
+          "text": "Phòng chính ~12 m",
+          "sub": "khoét sau khi xong mặt tiền",
+          "from": 4
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            30,
+            -3
+          ],
+          "text": "Mặt tiền ~40 m",
+          "sub": "đục từ trên xuống",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "low",
+        "sweep": 25
+      }
+    }
+  ]
 }

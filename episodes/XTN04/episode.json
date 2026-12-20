@@ -21,7 +21,161 @@
     "verify": "Sức chứa ước tính 50.000–80.000",
     "illustrative": false
   },
-  "building": null,
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.6,
+      0.65,
+      0.4
+    ],
+    "fogNear": 900,
+    "fogFar": 3200
+  },
+  "building": {
+    "builder": "arena",
+    "form": "amphitheatre",
+    "note": "Colosseum: elip ngoài 189 x 156 m, sàn đấu 83 x 48 m, cao 48 m, 80 nhịp, 3 tầng vòm + tầng attic; móng vòng bê tông sâu ~12 m; hầm ngầm thêm thời Domitian. Nguồn: Britannica 'Colosseum'; Parco archeologico del Colosseo; Lancaster 2005."
+  },
   "props": [],
-  "shots": []
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đấu trường La Mã được xây thế nào để chứa 50.000 khán giả?",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "foundation",
+      "dur": 8,
+      "progress": "foundation",
+      "camera": {
+        "view": "hero",
+        "height": 120
+      }
+    },
+    {
+      "id": "piers",
+      "dur": 8,
+      "progress": "piers",
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "arches",
+      "dur": 9,
+      "progress": "arches",
+      "camera": {
+        "preset": "zoomDetail",
+        "target": "frontier",
+        "dir": [
+          1,
+          0.35,
+          1.2
+        ],
+        "fromDist": 110,
+        "toDist": 55
+      }
+    },
+    {
+      "id": "cavea",
+      "dur": 8,
+      "progress": "cavea",
+      "camera": {
+        "view": "inside"
+      }
+    },
+    {
+      "id": "attic",
+      "dur": 8,
+      "progress": "attic",
+      "camera": {
+        "view": "low"
+      }
+    },
+    {
+      "id": "arena",
+      "dur": 8,
+      "progress": "arena",
+      "camera": {
+        "view": "top",
+        "radius": 60,
+        "height": 220
+      }
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -5,
+            8
+          ],
+          "text": "Hầm ngầm (hypogeum)",
+          "sub": "thêm thời Domitian",
+          "from": 4
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            -9,
+            -68
+          ],
+          "text": "Móng vòng bê tông",
+          "sub": "sâu khoảng 12 m",
+          "from": 5
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            22,
+            -60
+          ],
+          "text": "Vòm gạch + tường tuff",
+          "sub": "đỡ các bậc ngồi",
+          "from": 6
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 300,
+        "radiusEnd": 520,
+        "heightEnd": 260
+      }
+    }
+  ]
 }
