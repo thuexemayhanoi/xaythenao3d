@@ -166,9 +166,16 @@ def sources_prompt(e):
     return p
 
 
+SYL_PER_MIN = 187  # đo trên các kịch bản đã đạt (hiện chữ 17 ký tự/giây)
+
+
 def script_prompt(e, sources):
+    lo, hi = e["meta"]["durationMin"] or (12, 15)
+    target = lo + 0.6 * (hi - lo)  # nhắm cao hơn mức tối thiểu: model hay viết ngắn
     return (context(e) + "\n\nBẢNG NGUỒN ĐÃ KIỂM CHỨNG (sources.md):\n\n" + sources +
-            "\n\nViết script.md (kịch bản đọc đầy đủ 12–15 phút) và seo.md cho tập này.")
+            f"\n\nViết script.md (kịch bản đọc đầy đủ {lo}–{hi} phút) và seo.md cho tập này."
+            f" Độ dài cho tập này (thay cho mức chung trong hướng dẫn): khoảng {round(target * SYL_PER_MIN, -1):.0f} âm tiết lời dẫn,"
+            f" không dưới {round((lo + 0.3) * SYL_PER_MIN, -1):.0f} âm tiết.")
 
 
 def request(model, stage, prompt, ttl):

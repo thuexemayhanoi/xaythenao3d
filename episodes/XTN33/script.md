@@ -1,278 +1,262 @@
 // XTN33 · Đường hầm dưới vịnh Tokyo: siêu dự án từng lỗ nặng · lời dẫn
+// Ghi chú dựng hình: mô hình 3D hiện có đặt đáy −140 m, không khớp độ sâu tối đa khoảng 60 m [S39]; cần chỉnh trước khi render.
+// Ghi chú id: cảnh cuối dùng id "outro" theo luật định dạng, thay cho shot "done" (cùng nội dung mời đăng ký kênh).
 
 # Cảnh hook
-// Hình: Mặt cắt ngang vịnh, hầm ở tiến độ ~55%. Máy quay lao thẳng vào mặt cắt của khiên đào, dừng ở đầu cắt. Chữ hiện: "14,14 m" và tiêu đề video.
-Đây là mũi khoan rộng 14,14 m [S32].
-Nó thuộc loại lớn nhất thế giới vào thời điểm đó [S32].
-Mỗi cỗ máy nặng 3.200 tấn [S34].
-Nhật Bản dùng 8 cỗ máy như vậy để chui xuống đáy vịnh Tokyo [S33].
-Kết quả là đường hầm Tokyo Bay Aqua-Line.
-Công trình tốn khoảng 1.440 tỷ yên [S1].
-Vậy mà nhiều năm đầu, xe qua hầm ít đến mức bị chỉ trích là lãng phí [S11].
-Làm sao họ đào được hầm dưới đáy biển? Và vì sao nó từng lỗ?
-Quan trọng hơn, họ đã xoay chuyển ra sao?
-Chúng ta sẽ dựng lại công trình từng bước, từ mặt bằng đến tiền trả nợ.
+// Hình: tiến độ 55–60%. Máy quay bay sát mặt cắt khiên đào bùn đang chui vào đất sét đáy vịnh. Chữ hiện: "Ø 14,14 m", rồi tiêu đề "Đường hầm dưới vịnh Tokyo: siêu dự án từng lỗ nặng". Góc dưới: "Mô phỏng minh họa".
+Một cỗ máy rộng 14,14 m chui xuống đáy vịnh Tokyo [S32].
+Nó đào hai đường hầm dưới biển, đoạn hầm dài khoảng 9,6 km [S28].
+Tuyến Aqua-Line khai trương ngày 18/12/1997 [S30].
+Tổng vốn đầu tư khoảng 1.440 tỷ yên [S1].
+Vậy mà nhiều năm liền, xe chạy ít đến mức bị chê là lãng phí.
+Làm sao một siêu dự án gần cạn xe lại được cứu?
+Câu trả lời nằm ở cả kỹ thuật lẫn tiền bạc.
+Chúng ta sẽ xem nó được xây thế nào.
+Rồi xem vì sao nó lỗ, và xoay chuyển ra sao.
 
 # Cảnh map
-// Hình: Bản đồ vịnh Tokyo, đường chạy từ Kawasaki sang Kisarazu. Đoạn hầm và đoạn cầu đổi màu khác nhau. Chữ: "Kawasaki – Kisarazu".
-Tuyến Aqua-Line nối Kawasaki với Kisarazu bên kia vịnh.
-Hai thành phố nhìn nhau qua mặt nước, nhưng đường bộ lại rất xa.
-Tổng chiều dài tuyến là 15,1 km [S27].
-Phần lớn là hầm ngầm, dài khoảng 9,6 km [S28].
-Phần còn lại là cầu dài khoảng 4,4 km [S29].
-Đi qua vịnh bằng tuyến này mất khoảng 15 phút [S44].
-Trước đó, người ta phải đi phà hoặc vòng quanh vịnh rất xa.
-Công trình mở cửa ngày 18/12/1997 [S30].
-Vì sao lại là hầm, không phải một cây cầu dài duy nhất?
+// Hình: tiến độ 60%. Máy quay bay cao nhìn toàn vịnh, đường đi sáng dần từ Kawasaki sang Kisarazu. Chữ hiện: "Kawasaki – Kisarazu", "15,1 km".
+Aqua-Line nối thành phố Kawasaki với Kisarazu, bên kia vịnh Tokyo.
+Cả tuyến dài 15,1 km [S27].
+Đoạn hầm dưới đáy biển dài khoảng 9,6 km [S28].
+Đoạn cầu trên mặt nước dài 4,4 km [S29].
+Hai đoạn nối nhau tại một đảo nhân tạo giữa vịnh.
+Hầm đi sâu nhất khoảng 60 m dưới mực nước biển [S39].
+Vì sao không làm cầu liền một mạch?
+Tàu bè ra vào vịnh cần lối đi thoáng, không bị trụ cầu chắn.
+Nên phần giữa vịnh phải đi xuống dưới đáy biển.
 
-# Cảnh why
-// Hình: Quay chậm quanh vịnh, hai bờ sáng đèn. Tàu thuyền chạy ngang qua mặt nước, một đường nét đứt nối hai bờ.
-Vịnh Tokyo là tuyến tàu biển rất đông đúc.
-Cầu thấp thì cản tàu, cầu cao thì tốn kém và khó xây.
-Người ta chọn cách kết hợp: cầu ở gần bờ Kisarazu, hầm ở phần còn lại.
-Hầm nằm dưới đáy nên tàu bè đi lại thoải mái trên đầu.
-Hầm cũng không bị gió bão tác động như một cây cầu.
-Nhưng đào hầm dưới biển lại là một bài toán khó khác.
-Nước biển luôn ép từ mọi phía vào lòng hầm.
-Và dưới đáy vịnh không phải lúc nào cũng là đá cứng.
+# Cảnh ferry
+// Hình: tiến độ 0%. Mặt cắt bản đồ vịnh, đường vòng quanh vịnh sáng màu đỏ, phà chạy chậm, đường Aqua-Line sáng màu xanh. Chữ hiện: "Phà ~40 phút → ~15 phút".
+Trước Aqua-Line, qua vịnh phải đi vòng hoặc đi phà.
+Theo một nguồn, đi phà mất khoảng 40 phút [S44].
+Đi tuyến mới trên cao tốc chỉ khoảng 15 phút [S44].
+Phía Chiba nhiều năm bị tách khỏi Tokyo bởi mặt nước.
+Nối được hai bờ nghĩa là đưa việc làm, du lịch và hàng hóa qua lại.
+Đường vòng quanh vịnh thì dài, lại hay đông xe.
+Đó là lời hứa của dự án: rút ngắn khoảng cách giữa hai vùng.
+Nhưng lời hứa đó phải trả bằng nền đất rất khó chơi.
 
-# Cảnh plan
-// Hình: Dòng thời gian chạy ngang trên nền mô hình vịnh. Các mốc sáng lần lượt: khảo sát, khởi công, khai trương.
-Dự án không bắt đầu từ một ngày đẹp trời.
-Người ta khảo sát khoảng 20 năm trước khi động thổ [S31].
+# Cảnh start
+// Hình: tiến độ 0–2%. Dòng thời gian trượt ngang trên mặt nước vịnh trống: "Khảo sát" rồi "1989". Chữ hiện: "Khởi công 1989".
 Công trình khởi công năm 1989 [S31].
-Thi công kéo dài khoảng 8–10 năm tùy cách tính mốc [S31].
-Trong thời gian đó, nhóm nhà thầu phải giải quyết ba việc.
-Làm sao đào hầm dưới nước sâu, qua nền đất yếu?
-Làm sao đưa không khí sạch vào giữa vịnh?
-Và lấy tiền đâu để xây rồi trả nợ?
-Chúng ta đi lần lượt từng việc theo đúng thứ tự thi công.
+Trước đó là khoảng 20 năm khảo sát [S31].
+Từ lúc khởi công đến khi khai trương mất khoảng 8–10 năm [S31].
+Con số lệch nhau tùy cách tính mốc bắt đầu.
+Khảo sát lâu vì đáy vịnh là sét biển rất yếu.
+Đào hầm trong lớp đất mềm dưới áp lực nước là bài toán khó.
+Làm sai một bước là nước và bùn tràn vào hầm.
+Nên người ta phải thử, tính và kiểm tra rất kỹ trước khi đào.
+Mọi thứ bắt đầu từ chỗ đặt điểm xuất phát.
 
 # Cảnh island
-// Hình: Công trường dưới đáy vịnh ở tiến độ ~5–12%. Vòng đảo nhân tạo Kawasaki mọc dần từ đáy lên mặt nước. Chữ: "Đảo nhân tạo Kawasaki".
-Việc đầu tiên là tạo ra một mặt bằng giữa biển.
-Các kỹ sư dựng một hòn đảo nhân tạo ngoài khơi Kawasaki.
-Một vòng tường bao được dựng trước, rồi mới đổ đất cát vào trong.
-Làm vậy để đất không bị sóng cuốn trôi.
-Không có đảo, máy đào sẽ phải xuất phát từ bờ, rất xa điểm giữa vịnh.
-Hòn đảo này có hai vai trò quan trọng.
-Nó là chỗ xuất phát cho máy đào.
-Và nó là nơi đặt trạm thông gió cho cả đường hầm [S42].
+// Hình: tiến độ 3–12%. Máy quay bay vòng quanh đảo nhân tạo Kawasaki đang được đắp thành vòng tròn giữa nước. Chữ hiện: "Đảo nhân tạo Kawasaki".
+Giữa vịnh, chưa có đất để đặt máy móc.
+Vậy nên người ta tự tạo ra một hòn đảo.
+Đảo nhân tạo Kawasaki là điểm nối giữa cầu và hầm.
+Nó cũng là bệ phóng cho các máy đào.
+Đảo xây trước hầm, vì máy cần chỗ đứng vững để lắp ráp.
+Vật liệu và thiết bị nặng cũng cần một bãi tập kết trên mặt nước.
+Phía trên đảo sau này có trạm thông gió cho cả đường hầm [S42].
+Một hòn đảo làm ba việc: điểm nối, bệ phóng và cửa thở.
 
 # Cảnh shaft
-// Hình: Mặt cắt giếng tròn trên đảo, tường vây rồi đào sâu ở tiến độ ~8–16%. Máy quay hạ dần xuống đáy giếng. Chữ: "Giếng xuất phát".
-Từ đảo, đội thi công đào một cái giếng tròn thật sâu.
-Tường vây được dựng trước để nước biển không tràn vào.
-Chỉ khi tường đủ kín, họ mới múc đất bên trong.
-Hình tròn giúp tường chịu áp lực đất và nước đều từ mọi phía.
-Đào xong, đáy giếng được xử lý cho khô và chắc.
-Đây là nơi các cỗ máy khổng lồ được lắp ráp.
-Từng bộ phận được cẩu xuống rồi ghép lại dưới lòng giếng.
-Từ đó, chúng sẽ chui vào lòng đất.
-
-# Cảnh drive
-// Hình: Mặt cắt địa chất: các lớp đất màu khác nhau dưới đáy vịnh, đường hầm uốn nhẹ theo lớp đất. Chữ: "Nền đất yếu".
-Vấn đề lớn nhất nằm ngay dưới chân họ.
-Đáy vịnh là nền đất yếu, lại chịu áp nước cao [S37].
-Đào hở sẽ làm đất sụt và nước tràn vào.
-Vì vậy người ta cần một cỗ máy đào kín, vừa cắt đất vừa giữ vững mặt đào.
-Cỗ máy ấy gọi là khiên đào.
-Nó đi tới đâu, vỏ hầm được lắp đến đó.
-Nhờ vậy, đất phía trên không có cơ hội sập xuống.
-Còn bên trên đầu máy là cả một cột nước biển.
+// Hình: tiến độ 8–16%. Mặt cắt giếng tròn đào sâu trong đảo, tường vây dựng trước, đáy giếng khô. Chữ hiện: "Giếng xuất phát".
+Trên đảo, người ta đào một giếng tròn rất lớn.
+Đây là nơi máy khiên đi xuống để bắt đầu chuyến đào.
+Tường giếng phải dựng trước khi múc đất ở giữa.
+Vì sao? Vì đất quanh đảo là bùn mềm và đầy nước.
+Không có tường chắn, hố sẽ sụp ngay khi đào.
+Hình dạng tròn giúp tường chịu lực đều từ mọi phía.
+Khi múc đất, người ta giữ đáy giếng khô để thợ làm việc an toàn.
+Giếng khô ráo và chắc, công trường mới sẵn sàng đón máy.
 
 # Cảnh tbm
-// Hình: Cận cảnh khiên đào bùn, tiến độ ~50%. Máy quay bay quanh thân máy, hiện thước đo bên cạnh. Chữ: "Khiên đào bùn Ø 14 m".
-Đây là khiên đào bùn, tiếng Anh là slurry shield [S37].
-Đường kính 14,14 m, rộng bằng cả một tòa nhà nhiều tầng [S32].
+// Hình: tiến độ 50%. Cận cảnh khiên đào bùn, đĩa cắt quay, mặt cắt bên trong thân máy. Chữ hiện: "Khiên đào bùn Ø 14 m".
+Máy đào ở đây là khiên đào bùn, tiếng Anh gọi là slurry shield [S37].
+Đường kính 14,14 m, thuộc loại lớn nhất thế giới khi đó [S32].
 Thân máy dài 13,5 m [S35].
-Mỗi cỗ máy nặng 3.200 tấn [S34].
-Mặt trước của máy luôn được giữ kín bằng bùn lỏng.
-Bùn này tạo áp lực cân bằng với đất và nước phía trước.
-Nhờ vậy mặt đào đứng yên, không sụt.
-Bùn còn mang đất đã cắt ra ngoài qua đường ống.
+Mỗi máy nặng 3.200 tấn [S34].
+Cả dự án dùng 8 máy khiên cho hai ống hầm [S33].
+Một tòa nhà nhiều tầng nằm ngang cũng chưa chắc bằng nó.
+Máy được lắp từng bộ phận trong giếng, rồi mới khởi động.
+Nhưng cỗ máy to nhường ấy vẫn phải đi rất chậm.
+
+# Cảnh slurry
+// Hình: tiến độ 50%. Mặt cắt phóng to đầu khiên: bùn bơm vào buồng đào, đất bị cắt trộn bùn rồi bơm ra theo ống. Chữ hiện: "Bùn giữ mặt đào".
+Vì sao chọn khiên đào bùn? Vì nó khoan trong trạng thái kín [S37].
+Bùn được bơm vào buồng phía trước đĩa cắt.
+Áp lực của bùn cân bằng với áp lực nước và đất bên ngoài.
+Nhờ vậy mặt đào không sập, dù nền là đất yếu [S37].
+Đất cắt ra trộn với bùn, rồi được bơm ngược về đảo.
+Ở đó người ta tách đất ra khỏi bùn, và dùng lại bùn.
+Phía sau, thân hầm được lắp kín từng đoạn một.
+Nước biển ngay trên đầu, nên không thể sai một nhịp.
+
+# Cảnh drive
+// Hình: tiến độ theo đoạn "drive". Máy quay chạy theo khiên trong lớp sét, chú thích lớp đất bằng màu. Chữ hiện: "Sét biển rất yếu".
+Các máy đào từ hai phía: từ đảo và từ phía bờ.
+Việc đào hầm kéo dài từ tháng 8/1994 đến tháng 8/1996, khoảng 24 tháng [S38].
+Ở phần do Shimizu thi công, mỗi đoạn dài khoảng 2,8 km [S40].
+Đó chỉ là một phần của toàn tuyến.
+Đất sét yếu nghĩa là máy dễ lún, dễ lệch hướng.
+Kỹ sư phải theo dõi vị trí máy liên tục, từng giờ.
+Họ chỉnh hướng đi bằng cách đẩy từng phía của thân máy khác nhau.
+Chậm mà chắc là cách duy nhất ở đây.
 
 # Cảnh cutter
-// Hình: Mặt cắt đầu cắt quay chậm, các dao cắt sáng lên. Một vòng quay được đếm giờ ở góc màn hình.
-Phía trước là một mặt cắt tròn gắn rất nhiều dao.
-Với máy do Kawasaki chế tạo, có 1.200 dao cắt [S36].
-Mặt cắt quay một vòng khoảng mỗi 2,5 phút [S36].
-Kawasaki chỉ làm 3 trong 8 máy, nên con số này chỉ đúng với máy của họ [S33][S36].
-Quay chậm nhưng cực khỏe, đủ để băm nát đất sét ở đáy biển.
-Dao mòn dần khi cắt đất, nên phải thay dần trong lúc đào.
-Máy hầu như không được phép dừng lâu.
-Dừng lâu thì đất có thể siết chặt lấy thân máy.
+// Hình: tiến độ 50%. Cận cảnh mặt đĩa cắt có hàng nghìn dao, đĩa xoay chậm. Chữ hiện: "1.200 dao cắt (máy Kawasaki)".
+Mặt trước của máy là đĩa cắt khổng lồ.
+Với các máy do Kawasaki chế tạo, đĩa có 1.200 dao cắt [S36].
+Đĩa quay một vòng khoảng mỗi 2,5 phút [S36].
+Kawasaki làm 3 trong 8 máy [S33].
+Quay chậm, nhưng lực rất lớn.
+Dao mòn dần theo đường đào dài.
+Thiết kế phải chịu được quãng đường hàng km mà không hỏng giữa chừng.
+Giữa đáy biển, sửa máy là việc rất khó và tốn kém.
 
 # Cảnh cross
-// Hình: Mặt cắt ngang hai ống hầm song song, tiến độ ~70%. Máy quay đứng giữa nhìn sang từng ống. Chữ: "Ống Bắc; Ống Nam".
-Hầm gồm hai ống chạy song song, mỗi ống cho một chiều xe [S41].
-Mỗi ống dài khoảng 10 km làm tròn [S41].
-Tám khiên đào được chia cho hai ống này [S33].
-Có đoạn do nhà thầu Shimizu thi công, mỗi máy đào khoảng 2,8 km [S40].
-Đào hai ống riêng giúp mỗi ống nhỏ hơn và an toàn hơn một ống khổng lồ.
-Nếu sự cố xảy ra ở ống này, ống kia vẫn là lối thoát.
-Hai ống được đào gần như cùng lúc.
-Như vậy toàn tuyến nhanh xong hơn nhiều.
-
-# Cảnh lining
-// Hình: Mặt cắt đuôi khiên đào: các mảnh vỏ hầm bê tông được cần cẩu lắp thành vòng tròn, kích đẩy bám vào vòng đã xong.
-Phía sau mặt cắt là xưởng lắp ghép chạy theo máy.
-Các mảnh vỏ hầm bằng bê tông được ghép thành từng vòng.
-Vòng sau được ghép sát vòng trước, bịt kín đất và nước.
-Kích thủy lực tựa vào vòng vừa xong để đẩy máy tiến lên.
-Cứ thế, ống hầm dài ra từng đoạn ngắn.
-Máy đào và lắp vỏ như một dây chuyền chạy liên tục.
-Vỏ hầm ấy vừa là tường chắn, vừa là khung chịu lực lâu dài.
-Sau này xe chạy bên trong chính là chạy trong lớp vỏ này.
+// Hình: tiến độ 70%. Mặt cắt ngang hai ống hầm Bắc và Nam đặt song song, đang được lắp vòng bê tông. Chữ hiện: "Ống Bắc; Ống Nam".
+Dưới đáy vịnh có hai ống hầm chạy song song.
+Mỗi ống đảm nhận một chiều xe chạy.
+Ống nào cũng được lắp vòng bê tông kín nước ngay sau khi máy đi qua.
+Hai ống giúp thông gió và cứu hộ dễ hơn một ống lớn duy nhất.
+Nếu sự cố xảy ra ở ống này, người có thể thoát sang ống kia.
+Giữa hai ống luôn có khoảng đất cách nhau.
+Khoảng cách đó giữ cho ống này không ảnh hưởng ống kia.
+Khi lớp vỏ xong, phần việc còn lại là làm mặt đường bên trong.
 
 # Cảnh meet
-// Hình: Hai khiên đào từ hai phía tiến vào nhau trong cùng một ống, tiến độ ~80%. Máy quay đặt giữa hai máy. Chữ: "Hai khiên gặp nhau".
-Các máy đi từ hai hướng: một từ đảo Kawasaki, một từ phía bên kia.
-Công việc đào chính kéo dài từ tháng 8/1994 đến tháng 8/1996 [S38].
-Đó là khoảng 24 tháng, theo các tài liệu tại khu Umihotaru [S38].
-Đến giữa vịnh, hai khiên phải gặp nhau chính xác.
-Sai lệch nhỏ cũng khiến hai ống không khớp.
-Vì thế đường đi của máy được đo đạc liên tục.
-Sau khi gặp, các máy được tháo ra ngay trong lòng đất.
-Ống hầm chính thức thông suốt từ bờ này sang bờ kia.
-
-# Cảnh depth
-// Hình: Mặt cắt dọc toàn hầm: đường cong đi xuống rồi đi lên, thước đo độ sâu hiện bên cạnh. Chữ: "Sâu nhất ~60 m".
-Hầm đi xuống rồi đi lên như một cái võng dài.
-Điểm sâu nhất khoảng 60 m dưới mực nước biển [S39].
-Các nguồn ghi độ sâu hơi khác nhau theo từng đoạn.
-Sau khi vỏ hầm xong, người ta làm sàn đường bên trong.
-Sàn chia hầm thành hai tầng: một tầng chạy xe, một tầng cho thông gió và thoát hiểm.
-Rồi đến phần lắp đèn, biển báo và hệ thống an toàn.
-Cuối cùng là chạy thử trước khi cho xe vào.
-Chỉ khi mọi thứ ổn, cánh cửa hầm mới mở.
-
-# Cảnh tower
-// Hình: Máy quay bay lên đỉnh đảo Kawasaki, dừng ở tòa tháp. Mặt cắt cho thấy gió hút ra từ hầm. Chữ: "Tháp Gió (Kaze no Tō)".
-Hầm dài thì khí thải ô tô sẽ tích tụ rất nhanh.
-Vì vậy trạm thông gió được đặt ngay giữa vịnh, trên đảo nhân tạo [S42].
-Từ đây, không khí được hút ra và đẩy vào hầm.
-Phần nổi trên mặt nước là Tháp Gió, Kaze no Tō [S42].
-Kiến trúc sư Toyo Ito thiết kế nó [S42].
-Chức năng kỹ thuật được khoác lên mình một dáng hình đẹp.
-Nếu không có tháp, hầm gần như không thể vận hành an toàn.
-Đứng giữa biển, nó cũng là điểm nhấn dễ nhận của cả tuyến.
-
-# Cảnh bridge
-// Hình: Máy quay bay từ đảo Umihotaru sang phía Kisarazu, đoạn cầu nổi lên khỏi mặt nước. Xe chạy ra khỏi hầm.
-Ra khỏi hầm, xe chạy lên đoạn cầu.
-Đoạn này dài khoảng 4,4 km [S29].
-Cầu nối phần còn lại của vịnh về phía Kisarazu.
-Tàu thuyền vẫn đi qua phía dưới, vì hầm đã nhường khoảng biển rộng.
-Chuỗi công trình hoàn tất, và tuyến mở cửa ngày 18/12/1997 [S30].
-Về kỹ thuật, đây là thành công lớn.
-Nhưng đến đây, câu chuyện tiền bạc mới thực sự bắt đầu.
+// Hình: tiến độ "meet". Hai khiên từ hai phía tiến đến nhau trong cùng một ống, mặt cắt dọc, gặp nhau giữa vịnh. Chữ hiện: "Hai khiên gặp nhau".
+Điểm khó nhất là lúc hai máy gặp nhau dưới đáy biển.
+Chúng đi từ hai phía, trong lòng đất, không nhìn thấy nhau.
+Chỉ cần lệch vài phân là hai ống không khớp.
+Khi chạm nhau, máy dừng lại và được tháo ra từng phần.
+Hai đoạn hầm được nối thành một đường liền.
+Sau đó mới lát mặt đường, lắp quạt, đèn và hệ thống an toàn.
+Đường hầm xong. Nhưng bài toán tiền mới bắt đầu.
 
 # Cảnh money
-// Hình: Mặt cắt hầm hiện ra cùng dòng chữ lớn "~1.440 tỷ yên", tiến độ ~86%. Các cột tiền phân tách: xây dựng, lãi vay. Máy quay lùi xa dần.
-Ai trả tiền cho tất cả những thứ này? Tổng vốn dự án khoảng 1.440 tỷ yên [S1].
-Theo tỷ giá lúc đó, khoảng 11 tỷ USD [S45].
-Con số này đã tính cả lãi vay trong lúc xây [S4].
-Riêng chi phí xây dựng, kiểm toán nhà nước ghi khoảng 1.232 tỷ yên [S2].
-Tính ra, trung bình mỗi km tốn khoảng 95 tỷ yên [S6].
-Vốn góp chỉ khoảng 90 tỷ yên, còn lại là tiền đi vay [S7].
-Nói cách khác, gần như toàn bộ phải trả bằng phí cầu đường.
-Người dùng hầm, tức các tài xế, là người nuôi khoản nợ này.
-Nếu họ không đến, không ai khác trả thay.
+// Hình: tiến độ 86–87%. Công trình hoàn chỉnh, hiện cột tiền: tổng vốn nổi lên cạnh vỏ hầm. Chữ hiện: "~1.440 tỷ yên".
+Tổng vốn đầu tư khoảng 1.440 tỷ yên [S1].
+Theo tỷ giá thời đó, khoảng 11 tỷ USD [S45].
+Chi phí xây dựng theo kiểm toán nhà nước là khoảng 1.232 tỷ yên [S2].
+Phần chênh là lãi vay trong lúc xây [S4].
+Chia ra, mỗi km tốn khoảng 95 tỷ yên [S6].
+Vốn góp chỉ khoảng 90 tỷ yên, phần còn lại là tiền đi vay [S7].
+Đến cuối năm tài khóa 1999, nợ còn phải trả khoảng 1.444 tỷ yên [S3].
+Theo một phân tích, dự toán ban đầu khoảng 1.150 tỷ yên, thực tế vượt khoảng 25% [S5].
+Nghĩa là toàn bộ khoản nợ phải trả bằng phí cầu đường.
+Khoản vay có lãi, nên càng chậm trả, nợ càng dày thêm.
 
-# Cảnh debt
-// Hình: Cột nợ dựng lên theo thời gian, một đường lãi chạy kèm. Chữ: "Nợ ~1.444 tỷ yên (cuối năm tài khóa 1999)".
-Tiền vay thì có lãi, và lãi chạy cả khi chưa có xe.
-Cuối năm tài khóa 1999, nợ còn phải trả khoảng 1.444 tỷ yên [S3].
-Kế hoạch ban đầu tính trả nợ trong 30 năm [S8].
-Khi đó phí dự kiến hơn 5.000 yên một chiều [S8].
-Sau đó kế hoạch được kéo lên 40 năm, với phí 4.000 yên [S8].
-Theo một phân tích, dự toán ban đầu chỉ khoảng 1.150 tỷ yên [S5].
-Thực tế vượt khoảng 25% [S5].
-Vì vậy, nhiều phần vẫn phải tính lại.
-
-# Cảnh empty
-// Hình: Hầm hai ống gần như vắng xe, chỉ vài chấm sáng. Bảng giá "4.000 yên" hiện bên đường. Chữ: "10.000 so với 25.000 xe/ngày".
-Khi khai trương, xe con phải trả 4.000 yên một chiều [S9].
-Người ta dự kiến khoảng 25.000 xe mỗi ngày [S10].
+# Cảnh plan
+// Hình: tiến độ 88%. Biểu đồ hai cột chồng lên hầm: "Dự kiến" và "Thực tế" lượng xe. Chữ hiện: "25.000 → 10.000 xe/ngày".
+Kế hoạch tính trả nợ trong 30 năm với hơn 5.000 yên một chiều [S8].
+Sau đó được kéo lên 40 năm, với phí 4.000 yên [S8].
+Khi khai trương, xe con trả 4.000 yên một chiều [S9].
+Lượng xe dự kiến khoảng 25.000 xe mỗi ngày [S10].
 Thực tế những năm đầu chỉ khoảng 10.000 xe mỗi ngày [S11].
-Chưa kể, phí cao khiến nhiều tài xế chọn đường vòng.
-Một báo cáo kiểm toán ghi thu khoảng 5,3 tỷ yên, trong khi kế hoạch là 11,8 tỷ yên [S13].
-Hụt 7,3 tỷ yên [S13].
-Hầm kỹ thuật hoàn hảo nhưng đường vắng khiến nó bị coi là lãng phí.
-Đây cũng là con số lỗ duy nhất từ nguồn nhà nước mà chúng tôi tìm được.
+Người dân Chiba hay Kanagawa chưa cần đi qua vịnh nhiều đến vậy.
+Phí 4.000 yên là mức quá cao để đi thường xuyên [S9].
+Vòng xoáy bắt đầu: xe ít, thu ít, nợ vẫn còn nguyên.
+Một dự báo khác cho rằng sau 20 năm sẽ có 64.000 xe mỗi ngày [S12].
+Dự báo đó bị cho là quá lạc quan [S12].
+
+# Cảnh audit
+// Hình: tiến độ 90%. Bảng số thu chi hiện cạnh cổng thu phí, cột thu thấp hơn nhiều so với kế hoạch. Chữ hiện: "Thu 5,3 / kế hoạch 11,8 tỷ yên".
+Một báo cáo kiểm toán ghi lại khoảng cách đó.
+Tiền thu phí chỉ khoảng 5,3 tỷ yên [S13].
+Trong khi kế hoạch là 11,8 tỷ yên [S13].
+Hụt khoảng 7,3 tỷ yên [S13].
+Đây là con số hụt thu duy nhất có nguồn nhà nước mà chúng ta tìm được.
+Chưa có nguồn chính thức cho tổng khoản lỗ cộng dồn.
+Nên chúng ta không nêu một con số lỗ tròn trịa nào.
+Nhưng bức tranh đã rõ: thu không đủ trả nợ.
+Dự án bị chỉ trích là lãng phí.
 
 # Cảnh rescue
-// Hình: Biển giá đổi từ 4.000 sang 3.000, đường cong nợ kéo dài thêm. Mô hình hầm ghép vào mạng lưới đường chung.
-Năm 2000, các bên bắt đầu cứu dự án bằng một gói điều chỉnh [S14].
+// Hình: tiến độ 92%. Bảng giá nhảy từ 4.000 xuống 3.000 yên, rồi dải thời gian trả nợ kéo dài. Chữ hiện: "4.000 → 3.000 yên; 40 → 50 năm".
+Năm 2000, nhà chức trách ra tay cứu dự án [S14].
 Phí giảm từ 4.000 xuống 3.000 yên [S14].
-Kỳ trả nợ kéo dài từ 40 năm lên 50 năm [S15].
-Hầm được đưa vào quỹ chung với các đường liên quan, và nhà nước hỗ trợ lãi [S14].
-Tiền của đường đông có thể bù cho đường vắng.
-Nhưng ngay sau đó, xe vẫn chưa tăng nhiều.
-Tháng 7/2000, chỉ có 11.533 xe mỗi ngày [S16].
-Tháng 8 lên 17.103 xe vì mùa nghỉ hè, tháng 9 lại về 11.597 xe [S16].
-Giảm xuống 3.000 yên vẫn chưa đủ hấp dẫn.
+Kỳ trả nợ kéo dài từ 40 lên 50 năm [S15].
+Tuyến được đưa vào quỹ chung cùng các đường liên quan [S14].
+Nhà nước hỗ trợ lãi suất [S14].
+Ý tưởng là dùng nguồn thu của tuyến khác để đỡ cho tuyến này.
+Nợ không biến mất, nhưng được chia nhỏ theo thời gian.
+Gánh nặng mỗi năm nhờ vậy nhẹ đi.
 
-# Cảnh etc800
-// Hình: Biển giá rơi xuống "800 yên", lượng xe tăng như dòng ánh sáng đổ vào hầm. Chữ: "4.000 → 800 yên".
-Biện pháp mạnh nhất đến vào tháng 8/2009 [S18].
-Xe con có ETC chỉ trả 800 yên [S18].
-So với 4.000 yên lúc khai trương, mức giảm khoảng 80% [S46].
-Ai chịu phần chênh? Nhà nước và tỉnh Chiba bù phần đó [S19].
-Ban đầu, đây chỉ là thử nghiệm xã hội, sau được gia hạn nhiều lần [S18].
-Họ đánh cược rằng xe đông sẽ có lợi hơn thu phí cao.
-Với Chiba, hầm rẻ nghĩa là du khách và hàng hóa đổ về nhiều hơn.
-Còn nhà nước chấp nhận trả một phần để giữ dự án sống.
+# Cảnh slow
+// Hình: tiến độ 93%. Biểu đồ cột lượng xe tháng 7–9/2000, cột tháng 8 nhô lên. Chữ hiện: "Chưa đủ kéo xe".
+Giảm phí xuống 3.000 yên vẫn chưa kéo được xe [S16].
+Tháng 7/2000 có 11.533 xe mỗi ngày [S16].
+Tháng 8 lên 17.103 xe, nhờ mùa nghỉ hè [S16].
+Tháng 9 lại tụt về 11.597 xe [S16].
+Năm 2002, xe có ETC trả 2.320 yên [S17].
+Vẫn là mức cao với người đi làm hằng ngày.
+Chỉ chỉnh vừa phải thì chưa đủ.
+Nhà quản lý cần một cú cắt giảm thật mạnh.
+
+# Cảnh etc
+// Hình: tiến độ 95%. Cổng thu phí ETC, bảng giá sụt mạnh về 800 yên, dòng xe tăng dần. Chữ hiện: "800 yên (ETC, từ 8/2009)".
+Từ tháng 8/2009, xe con có ETC chỉ trả 800 yên [S18].
+So với 4.000 yên ban đầu, phí giảm khoảng 80% [S46].
+Ban đầu đây chỉ là một thử nghiệm xã hội [S18].
+Sau đó chính sách được gia hạn nhiều lần [S18].
+Năm 2008, trước khi giảm, tuyến có 20.772 xe mỗi ngày [S20].
+Sau khi giảm, lượng xe tăng khoảng 2,1 lần so với năm 2008 [S22].
+Phí thấp khiến người dân thấy đi qua vịnh là chuyện bình thường.
+Từ một con đường đắt đỏ, Aqua-Line thành lối đi hằng ngày.
+
+# Cảnh payer
+// Hình: tiến độ 96%. Sơ đồ dòng tiền: người lái xe trả 800 yên, hai mũi tên từ Chiba và nhà nước bù phần còn lại cho đơn vị quản lý. Chữ hiện: "Ai bù phần chênh?".
+Vậy ai trả phần chênh giữa phí thường và 800 yên [S18]?
+Nguyên tắc là nhà nước và tỉnh Chiba chịu [S19].
+Có nguồn nói tỉnh Chiba chịu phần chênh [S19].
+Số tiền bù mỗi năm chưa tìm được nguồn, nên chúng ta không nêu.
+Người lái xe được lợi vì trả ít.
+Đơn vị vận hành vẫn có đủ doanh thu để trả nợ.
+Còn Chiba chấp nhận bù, để đổi lấy người và hàng hóa đổ về.
+Đó là cách chia gánh nặng từ người đi xe sang ngân sách công.
 
 # Cảnh result
-// Hình: Hầm đầy xe, hai cột đo xe và số lần tắc đường tăng lên. Chữ: "20.772 → 51.760 xe/ngày".
-Cú đặt cược đã có kết quả rõ rệt.
-Năm tài khóa 2008, hầm có 20.772 xe mỗi ngày [S20].
-Năm 2022, con số là 51.760 xe mỗi ngày, cao nhất từ trước đến nay [S21].
-So với năm 2008, lượng xe tăng khoảng 2,1 lần sau khi giảm phí [S22].
-So với những năm đầu, tăng khoảng 5 lần [S22].
-Tỉnh Chiba ước tính hiệu quả kinh tế khoảng 115,5 tỷ yên trong 2,5 năm [S24].
-Con số đó chỉ là ước tính của tỉnh, chưa có tài liệu gốc để đối chiếu.
-Dù vậy, xu hướng tăng xe thì rất rõ.
+// Hình: tiến độ 98%. Dòng xe dày lên trên cầu và trong hầm, đồng hồ đếm tắc đường tăng. Chữ hiện: "51.760 xe/ngày (2022)".
+Kết quả là lượng xe tăng mạnh.
+Năm 2022, tuyến có 51.760 xe mỗi ngày, cao nhất từ trước đến nay [S21].
+Các nguồn khác ghi thấp hơn, nên chúng ta nói hơn 5 vạn xe một ngày [S21].
+So với lúc khai trương, xe tăng khoảng 5 lần sau 25 năm [S22].
+Theo ước tính của tỉnh Chiba, hiệu quả kinh tế khoảng 115,5 tỷ yên trong 2,5 năm [S24].
+Con số này độ tin cậy thấp, chưa có tài liệu gốc.
+Mặt trái là tắc đường: từ 93 lần năm 2008 lên 2.073 lần năm 2022 [S23].
+Phí rẻ kéo xe đến, và cũng kéo cả những cơn nghẽn đường.
+Từ năm 2023, phí thử nghiệm theo giờ cuối tuần cũng ra đời để giảm tắc [S25].
 
-# Cảnh trade
-// Hình: Hầm vào giờ cao điểm cuối tuần, hàng xe nối đuôi. Đồng hồ tắc đường nhảy số ở góc màn hình.
-Nhưng rẻ cũng có mặt trái.
-Số lần tắc đường mỗi năm tăng từ 93 lần năm 2008 lên 2.073 lần năm 2022 [S23].
-Hầm hai ống không thể mở rộng thêm làn.
-Từ năm 2023, phí bắt đầu thay đổi theo giờ [S25].
-Chiều cuối tuần, từ 13 đến 20 giờ, xe lên Kawasaki trả 1.200 yên [S25].
-Từ 20 đến 24 giờ, mức này là 600 yên [S25].
-Đây mới chỉ là thử nghiệm, có thể còn thay đổi [S25].
-Xe không có ETC hiện phải trả 3.140 yên [S26].
+# Cảnh tower
+// Hình: tiến độ "tower". Máy quay bay lên Tháp Gió trên đảo, mặt cắt cho thấy ống thông gió thông xuống hầm. Chữ hiện: "Tháp Gió (Kaze no Tō)".
+Đảo Kawasaki còn có một công trình đặc biệt: Tháp Gió, Kaze no Tō.
+Nó chứa trạm thông gió cho đường hầm [S42].
+Kiến trúc sư Toyo Ito thiết kế tháp này [S42].
+Xe chạy trong hầm sinh ra khí thải.
+Quạt hút khí bẩn ra ngoài và đưa khí sạch vào.
+Thiếu thông gió thì hầm dài như vậy không thể vận hành.
+Một giải pháp kỹ thuật được khoác thêm vẻ đẹp kiến trúc.
 
 # Cảnh cut
-// Hình: Toàn bộ công trình hoàn thiện, tiến độ 100%. Máy quay bay dọc tuyến, mặt cắt lướt từ đảo sang bờ. Chú thích các thành phần.
-Nhìn lại toàn bộ công trình, mỗi phần đều có lý do.
-Đảo nhân tạo là bàn đạp và là trạm thông gió.
-Giếng tròn là nơi lắp ráp và đưa máy vào lòng đất.
-Khiên đào bùn giữ nền đất yếu khỏi sụt khi đào.
-Vỏ hầm bê tông chịu áp lực của nước và đất phía trên.
-Hai ống hầm cho hai chiều xe, và là lối thoát cho nhau.
-Cầu nối phần còn lại để tàu thuyền không bị cản.
-Chỉ riêng bài toán tiền là cần nhiều năm để giải.
-
-# Cảnh lesson
-// Hình: Máy quay lùi xa khỏi hầm, hiện ba biểu tượng: nợ, phí, xe. Một mũi tên vòng lặp nối chúng.
-Bài học tài chính ở đây khá đơn giản.
-Một công trình quá tốn kém, nếu đặt phí quá cao, sẽ không có xe.
-Không có xe thì không có tiền trả nợ.
-Muốn thoát, phải giảm phí, kéo dài thời gian trả nợ và có người chia sẻ gánh nặng.
-Aqua-Line làm được cả ba, dù mất nhiều năm.
-Giảm phí cũng kéo theo cái giá là kẹt xe.
-Với siêu dự án, chuyện sau khi xây xong cũng khó không kém.
+// Hình: tiến độ 100%. Mặt cắt dọc toàn tuyến: đảo, hầm, cầu, nước biển, các lớp đất. Chữ hiện: "Hầm khoảng 9,6 km + cầu 4,4 km".
+Nhìn toàn tuyến cắt dọc, chúng ta thấy cả câu chuyện.
+Cầu dài 4,4 km nối với hầm khoảng 9,6 km [S29][S28].
+Hầm xuống sâu nhất khoảng 60 m dưới mực nước biển [S39].
+Nó nằm giữa đảo nhân tạo và hai bờ vịnh.
+Hai ống hầm đi qua lớp sét yếu bằng khiên đào bùn.
+Nó được xếp vào nhóm hầm đường dưới đáy biển dài nhất thế giới [S43].
+Thành tựu kỹ thuật là thật, và bài toán tiền cũng thật.
+Cả hai gắn chặt với nhau trong suốt lịch sử tuyến.
 
 # Cảnh outro
-// Hình: Máy quay bay cao nhìn toàn vịnh lúc hoàng hôn, hầm lấp lánh dưới mặt nước. Chữ: "Đăng ký kênh để xem công trình tiếp theo".
-Tóm lại, Aqua-Line dài 15,1 km cả cầu lẫn hầm [S27].
-Nó tốn khoảng 1.440 tỷ yên [S1].
-Từng bị chê vì xe vắng, rồi được cứu bằng phí rẻ.
-Giờ xe đông đến mức hơn 5 vạn xe một ngày vào năm 2022 [S21].
-Một công trình có thể sai ở phần tiền, nhưng vẫn đúng ở phần kỹ thuật.
-Nếu bạn thích xem công trình mọc lên từ bản vẽ, hãy đăng ký kênh Xây Thế Nào 3D.
+// Hình: tiến độ 100%. Máy quay lùi xa khỏi vịnh vào hoàng hôn, dòng xe sáng đèn qua cầu. Chữ hiện: "Đăng ký kênh để xem công trình tiếp theo".
+Một siêu hầm tốn khoảng 1.440 tỷ yên [S1].
+Nó gần như vắng xe, khi phí còn 4.000 yên [S9].
+Giảm phí còn 800 yên, xe tăng khoảng 5 lần sau 25 năm [S46][S22].
+Công trình giỏi chưa đủ, giá vé cũng là một phần của kỹ thuật.
+Liệu cái giá nào mới là hợp lý cho một con đường dưới biển?
+Nếu thấy hay, hãy đăng ký kênh Xây Thế Nào 3D.
+Tập sau, chúng ta sẽ đến một công trình khác.
