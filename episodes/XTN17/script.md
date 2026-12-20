@@ -1,290 +1,328 @@
 // XTN17 · Đập Tam Hiệp được xây thế nào và tốn bao nhiêu tiền? · lời dẫn
 
 # Cảnh hook
-// Hình: Đập hoàn chỉnh (100%), máy quay bay thấp dọc mặt nước hồ rồi vút lên cao nhìn toàn thân đập. Chữ hiện dần: "chiều dài thân đập", "chiều cao", rồi tiêu đề tập.
+// Hình: Đập hoàn chỉnh 100%, máy quay bay thấp dọc thân đập rồi kéo lên cao nhìn toàn cảnh. Chữ hiện lần lượt: "Chiều dài thân đập ~2,3 km", "Chiều cao 181 m", rồi tiêu đề "Đập Tam Hiệp được xây thế nào và tốn bao nhiêu tiền?"
 Một bức tường bê tông dài khoảng 2,3 km chắn ngang sông Dương Tử [S22].
-Thân đập cao 181 m, cao như một tòa nhà chọc trời nằm ngang dòng sông [S21].
-Phía sau nó là hồ nước dài khoảng 600 km [S32].
-Để dựng nó, khoảng 1,3 triệu người đã phải dời nhà [S1][S2].
-Vậy người ta xây một con đập như thế nào?
-Và nó thật sự tốn bao nhiêu tiền?
-Trong tập này, chúng ta đi từ hố móng đầu tiên đến tổ máy cuối cùng.
-Chúng ta xem từng bước bằng mô hình 3D, theo đúng thứ tự thi công.
-Chúng ta cũng nói về những con số mà các nguồn còn lệch nhau.
+Đỉnh đập ở cao trình 185 m so với mực nước biển [S21].
+Riêng thân đập đã dùng khoảng 16 triệu m³ bê tông [S27].
+Phía sau nó là một hồ nước dài khoảng 600 km [S32].
+Để dựng nên công trình này, khoảng 1,3 triệu người đã phải rời nhà [S2].
+Vậy đập Tam Hiệp được xây thế nào?
+Và nó tốn bao nhiêu tiền?
+Đây không chỉ là chuyện bê tông.
+Đó là chuyện của một dòng sông, của tiền, của con người và của điện.
+Chúng ta sẽ đi từng bước, từ lòng sông trống đến tổ máy cuối cùng.
+Con số về tiền sẽ không đơn giản như bạn nghĩ.
 
 # Cảnh map
-// Hình: Bản đồ 3D Trung Quốc, máy quay hạ xuống khúc sông Dương Tử, đánh dấu vị trí đập. Chữ: "Đập Tam Hiệp".
-Sông Dương Tử là dòng sông lớn nhất Trung Quốc.
-Đập Tam Hiệp nằm trên khúc sông này, nơi dòng nước chảy qua các hẻm núi.
-Chỗ này có hai lợi thế: thung lũng hẹp và nền đá cứng.
-Thung lũng hẹp nghĩa là đập ngắn hơn cho cùng một lượng nước giữ lại.
-Nền đá cứng cho khối bê tông khổng lồ một chỗ tựa vững chắc.
-Phía thượng lưu, các hẻm núi sâu tạo thành lòng chảo tự nhiên để chứa nước.
-Chọn được chỗ mới chỉ là bước đầu.
-Dự án còn phải qua nhiều năm tranh luận trước khi động thổ.
+// Hình: Bản đồ 3D vùng sông Dương Tử, Trung Quốc; máy quay hạ từ trên cao xuống đoạn thung lũng hẹp, đánh dấu vị trí đập. Chữ: "Đập Tam Hiệp". Vùng hồ phía thượng lưu hiện viền xanh mờ, ghi "khoảng 600 km".
+Tam Hiệp nằm trên sông Dương Tử, ở Trung Quốc.
+Con sông chảy qua những hẻm núi rồi mở ra đồng bằng phía hạ lưu.
+Nhìn từ trên cao, dòng sông như bị thắt lại ở đoạn này.
+Đập được đặt ở thung lũng hẹp, nơi chặn sông tốn ít vật liệu hơn.
+Nhưng chỗ hẹp cũng có nghĩa là nước phía trên sẽ bị giữ lại thành hồ dài.
+Hồ chứa dài khoảng 600 km [S32].
+Mặt hồ rộng khoảng 1.080 km² [S32].
+Một số nguồn ghi 660 km vì tính đoạn hồ theo cách khác [S32].
+Nhưng vì sao người ta lại muốn chặn một con sông lớn như vậy?
 
-# Cảnh history
-// Hình: Đường thời gian 3D chạy dọc bờ sông, các cột mốc nổi lên: 1992, 1994, 1997, 2003, 2006, 2012. Công trình hiện dưới dạng khung trống.
-Ngày 3/4/1992, Quốc hội Trung Quốc thông qua dự án [S33].
-Phải đến ngày 14/12/1994, công trường mới khởi công chính thức [S33].
-Có nguồn ghi "bắt đầu năm 1992", đó là năm phê duyệt chứ chưa phải ngày khởi công [S33].
-Ngày 8/11/1997, dòng sông được chặn lại [S33].
-Tháng 6/2003, hồ bắt đầu tích nước [S33].
-Ngày 20/5/2006, khối bê tông cuối cùng được đổ xong [S33].
-Và ngày 4/7/2012, toàn bộ công trình hoàn thành [S33].
-Tính từ ngày khởi công đến ngày hoàn thành là gần 18 năm [S33].
-Trong khoảng thời gian đó, công trình vừa xây vừa phát điện từng phần.
+# Cảnh why_flood
+// Hình: Mặt cắt thung lũng với nước lũ dâng cao ở hạ lưu, rồi hồ chứa hứng bớt nước; vùng Jingjiang tô màu cam. Chữ: "Dung tích phòng lũ 22,15 tỷ m³", "Theo phía Trung Quốc".
+Lý do đầu tiên là lũ.
+Sông Dương Tử nhận nước từ rất nhiều nhánh ở thượng lưu.
+Khi mưa lớn, các nhánh cùng đổ về một lúc.
+Vùng Jingjiang ở hạ lưu có khoảng 15 triệu dân, theo phía Trung Quốc [S31].
+Mỗi mùa mưa, họ sống với nguy cơ nước sông dâng cao.
+Hồ Tam Hiệp giống một chiếc bể đệm: hứng bớt nước thừa rồi xả dần.
+Tổng dung tích hồ là 39,3 tỷ m³ [S30].
+Trong đó dung tích dành cho phòng lũ là 22,15 tỷ m³ [S30].
+Theo phía Trung Quốc, hồ có thể giảm đỉnh lũ 27.000–33.000 m³/s [S31].
+Một số nhà phê bình cho rằng dung tích phòng lũ lẽ ra phải lớn hơn.
+Đó là tranh luận, còn ở đây chúng ta dùng số công bố chính thức [S30].
+Lý do thứ hai là điện, và chúng ta sẽ quay lại sau.
 
-# Cảnh flood
-// Hình: Mặt cắt thung lũng, nước sông dâng cao tràn bãi bồi hạ lưu, rồi đập giữ nước, mực nước hạ lưu hạ xuống. Chữ: "Cắt đỉnh lũ".
-Lý do đầu tiên để xây đập là chống lũ.
-Mùa mưa, nước từ thượng nguồn dồn về hạ lưu rất nhanh.
-Theo phía Trung Quốc, hồ chứa có thể giảm đỉnh lũ 27.000–33.000 m³/s [S31].
-Nhờ vậy, khoảng 15 triệu dân vùng Jingjiang được bảo vệ [S31].
-Hồ dành ra dung tích phòng lũ 22,15 tỷ m³ [S30].
-Đó là khoảng trống để hứng nước khi mưa lớn dồn về.
-Nước dâng thì giữ lại, rồi xả dần khi hạ lưu đã an toàn.
-Lý do thứ hai là điện, và chúng ta sẽ quay lại ở phần sau.
-
-# Cảnh design
-// Hình: Mặt cắt ngang thân đập hình tam giác, mũi tên lực nước đẩy và trọng lượng đập đè xuống. Chữ: "Đập trọng lực".
-Tam Hiệp là đập bê tông trọng lực.
-Nghĩa là nó đứng vững nhờ chính sức nặng của mình.
-Nước đẩy ngang, trọng lượng bê tông đè xuống, hai lực này cân nhau.
-Vì vậy mặt cắt đập rộng ở chân và hẹp dần lên đỉnh.
-Hình dạng ấy dồn lực xuống nền đá, thay vì để đập bị đẩy trượt đi.
-Thân đập cao 181 m tính từ nền, đỉnh ở cao trình 185 m so với mực nước biển [S21].
-Hai con số khác nhau vì cách đo khác nhau.
-Chiều dài đập khoảng 2,3 km [S22].
-Nguồn Trung Quốc ghi trục đập 2.309 m, USGS ghi 2.335 m, lệch nhau do cách đo [S22].
+# Cảnh approval
+// Hình: Dòng thời gian 3D trải dọc thung lũng, hai cột mốc bật sáng. Chữ: "3/4/1992 · Quốc hội thông qua", "14/12/1994 · Khởi công chính thức". Công trường còn là đất trống, có vài con đường và lán trại.
+Ý tưởng lớn thì dễ, quyết định mới khó.
+Dự án này từng gây nhiều tranh cãi trước khi được duyệt.
+Người ủng hộ nhấn mạnh phòng lũ và điện.
+Người phản đối nói về cái giá với môi trường và con người.
+Chúng ta sẽ gặp lại cả hai phía trong tập này.
+Quốc hội Trung Quốc thông qua dự án ngày 3/4/1992 [S33].
+Khởi công chính thức ngày 14/12/1994 [S33].
+Trước khi đổ bê tông, công trường cần đường, điện, nước và chỗ ở cho công nhân.
+Một con đập lớn không bắt đầu bằng bê tông.
+Nó bắt đầu bằng việc đưa dòng sông ra khỏi chỗ cần xây.
+Đó là bài toán dẫn dòng.
 
 # Cảnh diversion
-// Hình: Toàn cảnh khúc sông lúc chưa có đập. Máy xúc đào kênh bên bờ phải, nước sông bắt đầu chảy một phần vào kênh. Chữ: "Kênh dẫn dòng bờ phải".
-Muốn xây móng, trước hết phải có chỗ khô ráo.
-Nhưng sông thì không chịu ngừng chảy.
-Nên kỹ sư đào một kênh dẫn dòng bên bờ phải.
-Một phần sông được rẽ vào đó, phần lòng sông cũ được để trống dần.
-Kênh còn giữ cho tàu bè và dòng nước có đường đi trong thời gian thi công.
-Làm xong kênh, họ có thể bắt đầu bao kín nửa lòng sông.
-Cách chia dòng này giúp công trường không phải chờ mùa khô mới làm được.
+// Hình: Tiến độ "diversion". Máy quay bay dọc bờ phải, thấy kênh dẫn dòng được đào, nước bắt đầu chảy vào kênh. Chữ: "Kênh dẫn dòng bờ phải".
+Hãy hình dung bạn muốn sửa nền nhà mà nước cứ chảy qua phòng.
+Việc đầu tiên là dẫn nước đi đường khác.
+Với sông Dương Tử, đường đó là kênh dẫn dòng ở bờ phải.
+Móng đập phải được đổ trên nền đá khô, mà sông thì đang chảy.
+Nước đi theo kênh, để lòng sông cũ lộ ra cho thợ xây.
+Cách này cho phép làm từng giai đoạn thay vì xây hết một lần.
+Phần lòng sông chính được xây trước, trong lúc nước vẫn có đường đi.
+Trong mô phỏng, kênh nằm lệch về một phía và có đê quây dọc dẫn nước.
+Nhưng kênh chưa đủ, hố móng vẫn cần được giữ khô.
 
 # Cảnh cofferdam
-// Hình: Hai đê quây chắn ngang lòng sông ở thượng lưu và hạ lưu, bơm hút nước ở giữa, hố móng lộ ra khô ráo. Chữ: "Đê quây thượng lưu và hạ lưu".
-Bước tiếp theo là dựng đê quây.
-Đó là hai bờ chắn tạm: một phía thượng lưu, một phía hạ lưu.
-Giữa hai bờ chắn, người ta bơm cạn nước.
-Đáy sông hiện ra, và hố móng của thân đập được tạo thành.
-Đê quây không phải công trình vĩnh viễn.
-Khi đập chính xong, chúng sẽ bị phá bỏ hoặc chìm dưới hồ chứa.
-Vì thế chúng phải đủ chắc để giữ công trường khô suốt nhiều mùa lũ.
-Nếu đê quây thất bại, cả hố móng sẽ ngập và mất nhiều tháng làm lại.
-
-# Cảnh foundation
-// Hình: Mặt cắt hố móng, máy khoan, đá phong hóa được bóc bỏ, lộ lớp đá gốc cứng. Bê tông lót đầu tiên phủ lên.
-Trong hố móng, việc đầu tiên là bóc lớp đá yếu.
-Đập trọng lực có sức nặng rất lớn, nên phải tựa lên đá gốc cứng.
-Máy khoan và máy xúc làm sạch nền cho đến khi gặp lớp đá đủ vững.
-Sau đó, người ta khoan thêm các lỗ và bơm vữa vào các khe nứt.
-Việc này giúp bịt đường cho nước thấm qua nền.
-Nước thấm dưới chân đập có thể đẩy đập từ bên dưới, nên bước này rất quan trọng.
-Nền chắc, kín nước thì bê tông phía trên mới yên tâm đặt lên.
-
-# Cảnh workers
-// Hình: Toàn cảnh công trường có cần cẩu, băng tải, xe tải nhỏ như đàn kiến. Chữ nhân lực hiện trên hình.
-Công trường Tam Hiệp là một thành phố di động.
-Ở cao điểm, khoảng 26.000 công nhân và nhân viên làm việc tại đây [S34].
-Các nguồn khác ghi con số khác, có nguồn nói hơn 40.000 [S34].
-Sự chênh lệch đến từ cách đếm: chỉ tính trên đập hay tính cả vùng công trình.
-Họ làm theo ca, ngày đêm, để dây chuyền bê tông không bị đứt.
-Công việc nặng nhọc, nên có người không về được.
-Theo báo nhà nước Trung Quốc, hơn 100 công nhân thiệt mạng khi thi công [S34].
+// Hình: Tiến độ "cofferdam". Hai đê quây thượng lưu và hạ lưu hiện ra, bơm rút nước ở giữa để lộ hố móng khô. Chữ: "Đê quây thượng lưu và hạ lưu", "Lũ lớn nhất khi thi công: 79.000 m³/s".
+Để giữ hố móng khô, người ta dựng đê quây.
+Đê thượng lưu chắn nước từ phía trên đổ xuống.
+Đê hạ lưu chặn nước dội ngược từ phía dưới.
+Giữa hai đê là hố móng khô, nơi máy móc có thể làm việc.
+Máy bơm phải liên tục rút nước thấm vào hố móng.
+Thân đê được gia cố để chịu áp lực của dòng nước.
+Đây là công trình tạm, chỉ phục vụ thi công.
+Nhưng nếu nó hỏng, cả công trường có thể bị ngập.
+Theo chủ đầu tư, lũ lớn nhất trong thời gian thi công là 79.000 m³/s [S36].
+Vì vậy đê quây phải được tính cho cả những mùa lũ dữ.
 
 # Cảnh closure
-// Hình: Kênh dẫn dòng mở rộng, xe tải đổ đá xuống chặn dòng, nước dồn hết vào kênh. Chữ: "Ngày 8/11/1997".
-Ngày 8/11/1997 là một cột mốc lớn của công trình [S33].
-Hôm đó, dòng chính sông Dương Tử bị chặn lại [S33].
-Xe tải liên tục đổ đá xuống lòng sông để lấp dần chỗ trống.
-Nước không còn chỗ nào khác, buộc phải chảy vào kênh dẫn dòng.
-Từ lúc này, lòng sông cũ trở thành công trường khô.
-Đó là điều kiện để đổ bê tông cho phần đập chính.
-Chặn dòng phải đúng thời điểm, khi lượng nước đủ thấp để thao tác an toàn.
+// Hình: Tiến độ "closure". Máy quay bay cao nhìn sông bị khép dần bởi đá đổ từ hai bờ; nước dồn hết vào kênh. Chữ: "8/11/1997 · Chặn dòng".
+Ngày 8/11/1997, sông Dương Tử chính thức bị chặn dòng [S33].
+Đá và vật liệu được đổ xuống để thu hẹp dòng chảy, rồi khép lại.
+Từ đó nước đi vào kênh dẫn dòng.
+Lòng sông cũ lộ dần ra dưới các đê quây.
+Chặn dòng thường làm lúc dòng chảy yếu để giảm rủi ro.
+Càng thu hẹp, nước càng chảy xiết qua chỗ hở còn lại.
+Một sai sót ở đây có thể làm cả kế hoạch chậm hàng mùa.
+Đây là khoảnh khắc người ta nhớ nhất của công trình.
+Từ đây, công việc nặng nhọc mới thật sự bắt đầu.
 
-# Cảnh mix
-// Hình: Trạm trộn bê tông bên bờ sông, băng tải khổng lồ chạy lên thân đập, cần cẩu nhận thùng bê tông. Chữ: "Từ trạm trộn lên thân đập".
-Bê tông không đổ ra từ xe trộn nhỏ như ở công trình nhà ở.
-Nó được trộn ở trạm lớn gần công trường, rồi chuyển lên thân đập bằng băng tải và cần cẩu.
-Ở cao điểm, kế hoạch đặt ra khoảng 400.000 m³ mỗi tháng [S29].
-Con số đó tính theo đội hơn 25.000 công nhân, và đây là yêu cầu kế hoạch chứ không phải nhịp đo thực tế [S29].
-Muốn giữ nhịp ấy, dây chuyền phải đều đặn từ trộn, vận chuyển đến đầm chặt.
-Bê tông để lâu sẽ đông cứng, nên khâu nào chậm là cả dây chuyền gặp rủi ro.
-Vì thế công trường giống một nhà máy lớn hơn là một khu xây dựng thông thường.
+# Cảnh foundation
+// Hình: Tiến độ "foundation". Mặt cắt hố móng, máy xúc bóc lớp đá yếu, lộ đá gốc; sau đó khoan, phun vữa lấp khe nứt. Chữ hiện: "Cao 181 m tính từ nền".
+Đập Tam Hiệp là đập trọng lực.
+Nó đứng vững nhờ chính sức nặng của khối bê tông.
+Vì thế nền đá bên dưới phải đủ cứng và đủ khô.
+Nền cũng quyết định đập có bị trượt hay lún hay không.
+Công nhân bóc lớp đá yếu cho đến khi lộ ra đá gốc chắc.
+Lớp đá yếu còn sót lại sẽ là điểm yếu ngầm suốt đời đập.
+Họ làm sạch nền, xử lý các khe nứt, rồi mới đổ lớp bê tông đầu tiên.
+Móng sai thì phần trên to đến mấy cũng vô nghĩa.
+Tính từ nền, đập cao khoảng 181 m [S21].
+Toàn bộ chiều cao ấy sẽ được xếp lên nền đá này.
 
 # Cảnh pour
-// Hình: Đập mọc lên từng khối, cần cẩu và băng tải đổ bê tông, tiến độ từ thấp lên cao. Chữ: "Đổ bê tông từng khối".
-Thân đập không được đổ liền một lần.
-Người ta chia nó thành các khối nhỏ và đổ lần lượt.
-Mỗi khối là một cột bê tông, đặt cạnh nhau như những viên gạch khổng lồ.
-Lý do là bê tông tỏa nhiệt khi đông cứng.
-Khối quá lớn sẽ nóng bên trong và dễ nứt.
-Chia nhỏ giúp nhiệt thoát ra đều hơn, và việc kiểm soát chất lượng cũng dễ hơn.
-Các khối ở phần lòng sông lên trước, phần còn lại được nối vào sau khi kênh dẫn dòng đóng lại.
+// Hình: Tiến độ "concrete" đến "concrete:end". Các khối bê tông mọc lên theo từng bậc, cần trục và băng tải chạy quanh, máy quay bay vòng thân đập. Chữ: "Thân đập ~16 triệu m³", "Toàn công trình ~27,47 triệu m³".
+Thân đập dùng khoảng 16 triệu m³ bê tông [S27].
+Các nguồn lệch nhau, có nguồn ghi 14,86 triệu m³ cho mặt cắt đập [S27].
+Toàn công trình, gồm cả nhà máy và âu thuyền, khoảng 27,47 triệu m³ [S28].
+Đừng nhầm hai con số này với nhau.
+Một bên là riêng thân đập, một bên là cả cụm công trình.
+Bê tông không được đổ một lần mà theo từng khối.
+Các khối được đưa lên bằng băng tải và cần trục quanh thân đập.
+Kế hoạch cao điểm là khoảng 400.000 m³ mỗi tháng [S29].
+Đó là yêu cầu kế hoạch, không phải nhịp đo thực tế [S29].
+Việc đổ bê tông kết thúc ngày 20/5/2006 [S33].
 
 # Cảnh pour_detail
-// Hình: Cận cảnh mặt cắt một khối bê tông với các lớp xếp chồng, ống làm lạnh, cần cẩu đổ lớp mới. Chữ: "Mỗi lớp đổ vài mét".
-Mỗi lớp bê tông chỉ dày vài mét.
-Đổ xong lớp này, họ chờ nó đông bớt rồi mới đổ lớp tiếp theo.
-Nhờ vậy nhiệt không dồn lại thành một cục nóng khổng lồ.
-Thân đập dùng khoảng 16 triệu m³ bê tông [S27].
-Con số này lệch giữa các nguồn, từ khoảng 14,86 đến 16,1 triệu m³ [S27].
-Nếu tính cả nhà máy điện, âu thuyền và hạng mục liên quan, tổng là khoảng 27,47 triệu m³ [S28].
-Hai con số này đo hai phạm vi khác nhau, nên đừng cộng hay nhầm lẫn chúng.
+// Hình: Tiến độ 0,42–0,5. Cận cảnh mặt cắt các lớp bê tông xếp chồng, nhiệt độ hiện bằng màu đỏ rồi dịu dần sang xanh. Chữ: "Mỗi lớp đổ vài mét".
+Vì sao không đổ bê tông một mạch cho nhanh?
+Vì bê tông khi đông cứng sẽ tỏa nhiệt.
+Một khối quá lớn sẽ nóng ở bên trong và dễ nứt.
+Nên người ta đổ từng lớp dày vài mét rồi đầm chặt.
+Mỗi lớp được nguội bớt trước khi lớp mới đè lên.
+Trong hình cắt, bạn thấy các lớp xếp chồng như bánh nhiều tầng.
+Màu đỏ là phần còn nóng, màu xanh là phần đã nguội dần.
+Nhờ vậy khối bê tông khổng lồ vẫn giữ được độ bền.
+Chậm một chút ở đây là cách để đập bền lâu.
+Với công trình chặn cả dòng sông, độ bền quan trọng hơn tốc độ.
 
-# Cảnh money
-// Hình: Mặt cắt đập, bên cạnh hiện ba cột tiền cao thấp khác nhau bằng khối 3D. Chữ: "180 · 203 · 254,2 tỷ NDT" kèm ghi chú "ước tính".
-Giờ là góc tiền bạc: đập này tốn bao nhiêu?
-Câu trả lời tùy vào cách tính, và các nguồn lệch nhau khá xa.
-Theo Xinhua năm 2006, tổng vốn dự kiến là 180 tỷ NDT, khoảng 22,5 tỷ USD [S9].
-Đến tháng 4/2006, đã chi 126 tỷ NDT [S10].
-Một ước tính khác cho chi phí xây dựng là khoảng 203 tỷ NDT, tương đương khoảng 31,8 tỷ USD [S8].
-Con số cao nhất là 254,2 tỷ NDT, gồm cả chi phí tái định cư [S7].
-Vì thế chúng ta nói tạm: khoảng 200–250 tỷ NDT, tùy cách tính [S7][S8][S9].
-Guinness còn nhắc ước tính không chính thức lên tới 75 tỷ USD hoặc hơn [S11].
-Khoảng cách lớn như vậy cho thấy đây là ước tính, không phải con số kế toán cuối cùng.
-
-# Cảnh money_fund
-// Hình: Sơ đồ 3D dòng tiền từ người dùng điện và nhà nước chảy về công trường. Chữ: "Ai trả tiền?"
-Vậy ai bỏ tiền ra?
-Theo Probe International, một tổ chức phản đối đập, năm 1993 Trung Quốc lập Quỹ xây dựng Tam Hiệp [S18].
-Cũng theo tổ chức này, Ngân hàng Thế giới và Ex-Im Bank của Mỹ đã từ chối cấp vốn [S18].
-Đây là quan điểm của bên phê bình, nên chúng ta ghi rõ nguồn.
-Điều chắc chắn là nguồn vốn trong nước phải gánh phần lớn dự án.
-Tiền ấy nuôi cả công trường, nhà thầu, thợ máy và nhiều gia đình sống quanh dự án.
-Người được lợi lâu dài là những nơi nhận điện và vùng hạ lưu được giảm lũ.
-
-# Cảnh money_resettle
-// Hình: Mô phỏng mực nước hồ dâng dần, những khu phố và làng mạc ven sông chìm xuống, các khu tái định cư mới hiện lên trên cao. Chữ: "khoảng 1,3 triệu người".
-Phần tốn kém và nhạy cảm nhất là con người.
-Để hồ dâng lên, khoảng 1,3 triệu người phải chuyển chỗ ở [S1][S2].
-Các nguồn đếm khác nhau: có nguồn ghi hơn 1,4 triệu, có nguồn ghi khoảng 1,24 triệu [S6][S5].
-Một nghiên cứu học thuật cho biết 1,3 triệu là số trong kế hoạch lúc đang làm [S1].
-Một trang giáo dục ghi hơn 1,3 triệu người, từ năm 1992 đến 2008 [S4].
-Báo chí đưa tin chính phủ nói việc di dời diễn ra suôn sẻ [S2].
-Nhưng cũng có bài báo ghi những khó khăn mà người dân gặp ở nơi ở mới [S2].
-Chi phí tái định cư vì thế là một phần của hóa đơn, không thể tách khỏi con đập.
-
-# Cảnh money_power
-// Hình: Dòng điện chạy từ nhà máy theo đường dây cao thế về các thành phố, đồng hồ đếm kWh và tiền NDT tăng dần. Chữ: "Điện bán ra".
-Vậy điện bán ra có đủ trả lại không?
-Năm 2006, kế toán trưởng công ty chủ đầu tư dự báo thu khoảng 250 tỷ NDT trong 10 năm [S12].
-Dự báo đó dựa trên 1.000 tỷ kWh điện và giá bình quân 0,25 NDT mỗi kWh [S12][S13].
-Đến tháng 4/2006, đã bán hơn 100 tỷ kWh, thu 25 tỷ NDT [S14].
-Từ tháng 7/2003 đến năm 2023, nhà máy phát hơn 1.600 tỷ kWh [S15].
-Nếu tính thô theo giá 0,25 NDT, đó là khoảng 400 tỷ NDT [S16].
-Con số này chỉ để hình dung, vì giá điện thực tế thay đổi theo thời gian.
-Ngoài ra còn có thuế: có báo cáo nói hơn 5 tỷ NDT mỗi năm [S20].
-Hubei và Chongqing từng tranh nhau phần thu thuế này [S20].
-
-# Cảnh phase3
-// Hình: Kênh dẫn dòng được chặn bằng cổng và bê tông, phần đập còn thiếu ở bờ phải được lấp đầy. Chữ: "Chặn kênh dẫn dòng".
-Quay lại công trường.
-Sau khi phần đập lòng sông lên cao, kênh dẫn dòng phải được chặn lại.
-Nước giờ chảy qua các lỗ xả trong thân đập.
-Khi đã chắc chắn, người ta bịt kênh và đổ nốt phần đập còn thiếu.
-Đây là thao tác khó vì nước vẫn đang đổ về, mà đập chưa kín hoàn toàn.
-Các đợt chặn phải tính trước theo lượng nước từng mùa.
-Sau bước này, thân đập mới thật sự liền một dải từ bờ này sang bờ kia.
+# Cảnh workers
+// Hình: Công trường nhìn từ trên cao với cần trục, xe tải, băng tải; hình người nhỏ đi lại. Chữ: "Cao điểm ~26.000 người", "Hơn 100 công nhân thiệt mạng, theo báo nhà nước".
+Công trường này cần rất nhiều người.
+Ở cao điểm có khoảng 26.000 công nhân và nhân viên [S34].
+Các nguồn lệch nhau, có nguồn ghi hơn 40.000 người [S34].
+Con số khác nhau vì mỗi nguồn đếm một nhóm khác nhau.
+Họ vận hành máy trộn, băng tải, cần trục và nhiều loại xe vận chuyển.
+Bên cạnh đó là kỹ sư, thợ lắp máy, người giám sát chất lượng.
+Theo báo nhà nước, hơn 100 công nhân đã thiệt mạng [S34].
+Con số ấy nhắc rằng siêu công trình có giá cả bằng mạng người.
+Phía sau mỗi khối bê tông là công sức của rất nhiều người làm việc nối tiếp nhau.
 
 # Cảnh spillway
-// Hình: Đoạn đập tràn giữa lòng sông, nước phun qua các cửa xả, mặt cắt cho thấy dòng chảy trượt xuống bể tiêu năng. Chữ: "Xả lũ có kiểm soát".
-Giữa lòng sông là đoạn đập tràn, dài 483 m [S22].
-Khi lũ về, các cửa xả được mở để nước chảy qua có kiểm soát.
-Nước rơi từ cao xuống mang năng lượng rất lớn.
-Nên chân đập có bể tiêu năng để làm nước chậm lại trước khi trở về sông.
-Nếu không, dòng nước sẽ xói sâu chân đập và phá nền.
-Trong thi công, lũ lớn nhất ghi nhận là 79.000 m³/s [S36].
-Lũ thiết kế "nghìn năm một lần" ở mực 175 m tương ứng 70.000 m³/s, theo chuyên gia Trung Quốc [S36].
+// Hình: Máy quay bay thấp dọc đoạn đập tràn giữa lòng sông, các cửa mở nước trắng xóa, mặt cắt thấy dòng nước rơi xuống hạ lưu. Chữ: "Đoạn xả lũ ~483 m".
+Giữa lòng sông là đoạn đập tràn, dài 483 m theo Đại sứ quán Trung Quốc [S22].
+Đây là cửa xả lũ của cả công trình.
+Khi hồ đầy, nước thừa chảy qua các cửa tràn xuống hạ lưu.
+Nước rơi từ cao mang nhiều năng lượng.
+Nên nền phía dưới phải chịu được xói mòn.
+Các cửa có thể mở nhiều hay ít tùy lượng nước cần xả.
+Xả lũ có kiểm soát giúp mực hồ luôn trong giới hạn an toàn.
+Có thể coi đây là van an toàn của cả con đập.
+Nó được đặt ở giữa sông, nơi nước dồn về mạnh nhất.
+
+# Cảnh money
+// Hình: Mô hình đập mờ ở nền, các cột tiền 3D mọc lên với nhãn: "180 tỷ NDT (Xinhua 2006)", "~203 tỷ NDT", "254,2 tỷ NDT gồm tái định cư". Phát sáng thêm một cột mờ "ước tính không chính thức". Chữ lớn "Góc tiền bạc".
+Bây giờ đến góc tiền bạc.
+Tổng vốn của Tam Hiệp không có một con số duy nhất.
+Mỗi con số trả lời một câu hỏi khác nhau.
+Theo Xinhua năm 2006, vốn dự kiến là 180 tỷ NDT, khoảng 22,5 tỷ USD [S9].
+Chưa rõ con số này có tính cả tái định cư hay không [S9].
+Đến tháng 4/2006, đã chi 126 tỷ NDT [S10].
+Một nguồn tổng hợp ghi khoảng 203 tỷ NDT, tương đương khoảng 31,8 tỷ USD [S8].
+Một báo cáo thương mại ước tính 254,2 tỷ NDT, gồm cả tái định cư [S7].
+Vì vậy ta nói khoảng 200–250 tỷ NDT, tùy cách tính [S8][S7].
+Có ước tính không chính thức lên tới 75 tỷ USD hoặc hơn [S11].
+Khác biệt đến từ việc ai tính, và tính những khoản nào.
+
+# Cảnh money_fund
+// Hình: Sơ đồ dòng tiền 3D: người dùng điện, quỹ, đập, tổ máy; chữ: "Quỹ xây dựng Tam Hiệp (1993)", "Dự báo 2006: ~250 tỷ NDT trong 10 năm", "0,25 NDT/kWh". Nhãn "theo Probe International" ở mục quỹ.
+Ai là người trả tiền?
+Theo Probe International, một tổ chức phản đối đập, năm 1993 Trung Quốc lập Quỹ xây dựng Tam Hiệp [S18].
+Cũng theo tổ chức này, Ngân hàng Thế giới và Ex-Im Bank của Mỹ từ chối cấp vốn [S18].
+Đây là quan điểm của nhà phê bình, nên cần đọc cùng các nguồn khác.
+Nguồn hoàn vốn chính là điện bán ra.
+Xinhua năm 2006 dự báo thu khoảng 250 tỷ NDT trong 10 năm đầu vận hành đủ công suất [S12].
+Phép tính dựa trên giá điện bình quân 0,25 NDT mỗi kWh [S13].
+Giá thực tế thay đổi theo thời gian và theo nơi mua điện.
+Đến tháng 4/2006, đập đã thu 25 tỷ NDT từ hơn 100 tỷ kWh [S14].
+Kế toán trưởng chủ đầu tư khi ấy nói vốn sẽ thu hồi trong chưa đầy 10 năm sau khi chạy đủ công suất [S12].
+Báo cáo còn cho biết nhà máy nộp thuế hơn 5 tỷ NDT mỗi năm [S20].
+Và hai địa phương đã tranh nhau chia khoản thu này [S20].
+
+# Cảnh resettle
+// Hình: Mô phỏng vùng thung lũng với các làng nhỏ, nước hồ dâng chạm dần, các điểm sáng di chuyển lên sườn núi. Chữ: "Khoảng 1,3 triệu người tái định cư", "Số liệu các nguồn lệch nhau".
+Cái giá lớn nhất không nằm trên bảng cân đối kế toán.
+Khoảng 1,3 triệu người đã phải tái định cư [S1][S2][S4].
+Kế hoạch năm 1993 nêu con số 1,35 triệu người [S3].
+Quá trình diễn ra từ năm 1992 đến 2008 [S4].
+Một nghiên cứu khảo sát từ 1996 đến 1999 cũng ghi ít nhất 1,3 triệu người [S1].
+Số này là con số kế hoạch lúc dự án còn đang làm, chưa phải con số cuối.
+Các nguồn khác nhau vì mốc thời gian và cách đếm.
+Chính phủ Trung Quốc nói việc di dời diễn ra suôn sẻ [S2].
+Nhưng báo chí vẫn ghi nhận nhiều khó khăn của người dân sau khi chuyển đi [S2].
+Mỗi con số ở đây là một gia đình rời làng và ruộng đất.
+Khi tính tiền cho đập, không nên quên phần này.
+
+# Cảnh phase3
+// Hình: Tiến độ "phase3". Kênh dẫn dòng được chặn, các khối bê tông cuối được đổ lấp khoảng trống, dòng sông trở về lòng cũ chảy qua thân đập. Chữ: "Chặn kênh dẫn dòng".
+Khi phần đập ở lòng sông đủ cao, đến lúc đóng kênh dẫn dòng.
+Kênh từng cứu công trường giờ bị chặn lại.
+Chỗ đó được lấp bằng bê tông, hoàn tất nốt phần còn thiếu.
+Nước giờ đi qua phần đập đã xây xong ở giữa sông.
+Đây là bước rủi ro vì sông mất đường thoát cũ.
+Nên nó chỉ làm khi phần đập chính đã sẵn sàng.
+Hình 3D cho thấy khoảng trống cuối cùng được lấp đầy từng khối.
+Sau bước này, thân đập gần như khép kín từ bờ này sang bờ kia.
 
 # Cảnh equipment
-// Hình: Cần cẩu cỡ lớn hạ từng tổ máy phát vào hố tuabin, mặt cắt nhà máy bờ trái và bờ phải. Chữ: "Tuabin và máy phát".
-Khi thân đập lên cao, nhà máy điện bắt đầu được lắp thiết bị.
-Nước từ hồ chảy qua ống dẫn, làm quay tuabin, rồi kéo máy phát.
-Có 32 tổ máy chính, mỗi tổ 700 MW, và 2 tổ phụ 50 MW [S24].
+// Hình: Tiến độ "equipment". Cần trục hạ tổ máy vào nhà máy bờ trái và bờ phải; cắt ngang thấy tuabin và máy phát. Chữ: "32 tổ máy chính × 700 MW", "Mỗi máy phát ~6.000 tấn". Ghi chú hình: mô hình chưa dựng nhà máy ngầm.
+Giờ là lúc đặt trái tim của đập: các tổ máy.
+Nhà máy có 32 tổ máy chính, mỗi tổ 700 MW [S24].
+Ngoài ra còn 2 tổ phụ, mỗi tổ 50 MW [S24].
 Mỗi máy phát nặng khoảng 6.000 tấn [S24].
-Công ty vận hành CYPC cũng nói có 34 tổ máy [S24].
-Các tổ máy được đặt ở hai bên bờ, nên nước vẫn có đường riêng để xả lũ ở giữa.
-Tổ máy đầu tiên phát điện từ tháng 7/2003, khi công trình còn đang xây [S33].
-
-# Cảnh locks
-// Hình: Mặt cắt âu thuyền bậc thang, một con tàu được nâng qua từng bậc. Chữ: "Âu thuyền 5 bậc".
-Đập chặn sông thì tàu bè đi đâu?
-Câu trả lời là âu thuyền bậc thang đôi, mỗi bên có 5 bậc [S35].
-Tổng độ cao nâng là 113 m [S35].
-Tàu vào một buồng, cửa đóng lại, nước được bơm vào hoặc xả ra.
-Mực nước trong buồng thay đổi, tàu được nâng lên hoặc hạ xuống từng bậc.
-Làm vậy, giao thông trên sông không bị đứt đoạn.
-Một số nguồn gán độ cao 113 m cho thang nâng tàu, nên chúng ta lấy theo báo cáo của chủ đầu tư [S35].
+Trong mô phỏng này, chúng ta chỉ dựng nhà máy ở hai bờ.
+Nước từ hồ đi qua ống dẫn, làm quay tuabin.
+Tuabin quay máy phát, và máy phát tạo ra điện.
+Càng cao áp lực nước, càng nhiều năng lượng để biến thành điện.
+Tổ máy đầu tiên phát điện vào tháng 7/2003 [S33].
+Tổ máy cuối cùng hoàn thành ngày 4/7/2012 [S33].
 
 # Cảnh impound
-// Hình: Hồ chứa dâng dần theo từng mốc, nước lấp các thung lũng hai bên. Chữ: "Mực nước hồ dâng dần".
-Từ tháng 6/2003, hồ bắt đầu tích nước [S33].
-Nước không được dâng một lần mà dâng dần theo từng bậc.
-Mỗi lần nâng mực nước, kỹ sư kiểm tra thân đập và sườn núi hai bên.
-Việc này giúp phát hiện sớm những thay đổi bất thường.
-Khi đầy, hồ chứa tổng cộng 39,3 tỷ m³ nước [S30].
-Con số này là theo nguồn chính thức, còn có tranh luận từ các nhà phê bình [S30].
+// Hình: Tiến độ "impound". Máy quay bay lùi khỏi đập, mực nước hồ dâng dần, thung lũng và làng ven sông chìm bóng. Chữ: "Mực nước hồ dâng dần", "Tháng 6/2003 bắt đầu tích nước".
+Hồ bắt đầu tích nước từ tháng 6/2003 [S33].
+Mực nước dâng dần, nuốt lấy thung lũng.
+Cuối cùng hồ dài khoảng 600 km và rộng khoảng 1.080 km² [S32].
+Nước càng dâng cao, áp lực lên đập càng lớn.
+Đó là lý do đập phải được thiết kế để chịu áp lực ấy.
+Hồ không được dâng một lần mà tăng dần theo từng bước.
+Vùng ven sông ngập dưới nước chính là nơi người dân đã phải rời đi.
+Hồ vừa là kho nước, vừa là kho chứa lũ.
+Khi hồ đủ nước, các tổ máy mới có thể chạy hết sức.
 
-# Cảnh reservoir
-// Hình: Máy quay bay dọc hồ từ thân đập ngược thượng lưu, hiện thước đo chiều dài. Chữ: "khoảng 600 km".
-Hồ Tam Hiệp kéo dài khoảng 600 km [S32].
-Diện tích mặt nước khoảng 1.080 km² [S32].
-Một số nguồn ghi 660 km, vì cách tính đoạn hồ khác nhau [S32].
-Hồ vừa giữ lũ, vừa là con đường thủy cho tàu hàng đi sâu vào nội địa.
-Nó cũng làm thay đổi cảnh quan hai bờ sông.
-Đó là cái giá cho lợi ích mà dự án mang lại.
-
-# Cảnh debate
-// Hình: Hai nửa màn hình: bên trái mô hình hồ theo số chính thức, bên phải dấu hỏi và ghi chú "tranh luận". Không có cảnh đập hỏng.
-Một công trình lớn như vậy luôn có tranh luận.
-Số liệu chính thức nói dung tích phòng lũ là 22,15 tỷ m³ [S30].
-Probe International cho rằng nghiên cứu khả thi từng đề xuất tối thiểu 30 tỷ m³ cho phòng lũ [S30].
-Họ còn nói dung tích hồ sau này được nêu lại là 45 tỷ m³ [S30].
-Chúng ta không thể tự phân xử, nên kể theo nguồn chính thức và nhắc rằng có ý kiến khác.
-Điều này cũng đúng với tổng vốn và số người tái định cư.
-Khi các nguồn lệch nhau, cách trung thực là nói rõ "khoảng" và nói rõ ai là người nói.
-
-# Cảnh power
-// Hình: Toàn cảnh nhà máy hai bờ, bảng đồng hồ công suất lên 22.500 MW, so sánh với Itaipú. Chữ: "công suất lắp đặt".
-Tổng công suất lắp đặt của nhà máy là 22.500 MW [S23].
-Từ năm 2012, đây là nhà máy thủy điện lớn nhất thế giới theo công suất [S23].
-Nó vượt Itaipú, nhà máy 14.000 MW [S23].
-Sản lượng thiết kế mỗi năm là 88,2 tỷ kWh [S25].
-Năm 2020, sản lượng đạt khoảng 111,8 tỷ kWh, cao hơn thiết kế nhờ mưa nhiều [S26].
-Điện từ Tam Hiệp tương đương hơn 480 triệu tấn than tiêu chuẩn trong 20 năm [S17].
-Sản lượng thực tế đổi theo mưa lũ từng năm [S25].
+# Cảnh milestones
+// Hình: Máy quay chạy dọc một dòng thời gian 3D đặt trên đập hoàn chỉnh; từng cột mốc bật sáng theo thứ tự. Chữ: "1992 · 1994 · 1997 · 2003 · 2006 · 2012".
+Hãy nhìn lại cả hành trình.
+Quốc hội thông qua dự án ngày 3/4/1992 [S33].
+Khởi công chính thức ngày 14/12/1994 [S33].
+Chặn dòng ngày 8/11/1997 [S33].
+Hồ bắt đầu tích nước tháng 6/2003 [S33].
+Đổ xong bê tông ngày 20/5/2006 [S33].
+Hoàn thành ngày 4/7/2012 [S33].
+Một số nguồn ghi "bắt đầu năm 1992", đó là năm phê duyệt [S33].
+Còn 1994 mới là ngày khởi công chính thức [S33].
+Các nguồn đồng thuận về năm, chỉ khác nhau cách gọi từng mốc.
 
 # Cảnh cut
-// Hình: Mặt cắt thân đập, các cảm biến sáng nhấp nháy trong hành lang kiểm tra, kỹ sư kiểm tra đo đạc. Chữ: "Kiểm tra an toàn".
-Còn một câu hỏi người xem hay hỏi: đập có an toàn không?
-Trên mạng từng lan tin đập nứt, thậm chí sắp vỡ.
-Theo chủ đập, năm 2019 thân đập chỉ dịch chuyển vài mm theo nhiệt độ và mực nước [S37].
-Họ nói mọi chỉ số đều trong giới hạn thiết kế [S37].
-Một trang kiểm chứng tin giả cũng chưa thấy bằng chứng công khai về hỏng kết cấu [S37].
-Sau lũ 2020, có nguồn nói đập biến dạng nhẹ nhưng vẫn an toàn [S37].
-Năm 2020, mực hồ là 147 m và lưu lượng 26.500 m³/s, vẫn thấp hơn lũ thiết kế [S36].
-Chúng ta chỉ dựa trên thông tin công khai, và không thể tự kiểm tra thay các kỹ sư.
+// Hình: Tiến độ 1,0. Mặt cắt ngang đập trọng lực: nước một bên, nền đá bên dưới, mũi tên áp lực nước đẩy và trọng lượng đập giữ. Chữ: "Cao 181 m từ nền · đỉnh cao trình 185 m".
+Hãy cắt đôi đập để xem nó chống chịu thế nào.
+Mặt cắt có đáy rộng và đỉnh hẹp.
+Nước đẩy từ thượng lưu, còn trọng lượng bê tông giữ đập ở yên.
+Đáy rộng giúp trải lực xuống nền đá.
+Mũi tên đỏ là lực đẩy của nước, mũi tên xanh là sức nặng của đập.
+Hai lực này phải cân bằng thì đập mới đứng vững.
+Đập cao khoảng 181 m tính từ nền [S21].
+Đỉnh đập ở cao trình 185 m so với mực nước biển [S21].
+Hai số khác nhau vì cách đo khác nhau, không phải vì sai [S21].
+
+# Cảnh locks
+// Hình: Máy quay bay dọc âu thuyền bậc thang bên bờ; tàu hàng đi vào buồng, nước dâng, tàu lên bậc kế tiếp. Chữ: "Âu thuyền 5 bậc, nâng tổng 113 m". Ghi chú hình: minh họa, mô hình chưa dựng âu thuyền.
+Sông Dương Tử cũng là đường thủy của tàu bè.
+Đập không được chặn đứng giao thông.
+Vì vậy bên bờ có âu thuyền bậc thang đôi 5 bậc [S35].
+Tổng độ cao nâng của âu thuyền là 113 m [S35].
+Tàu vào buồng, cửa đóng lại, nước dâng lên.
+Tàu được nâng lên bậc kế tiếp, rồi cứ thế lên đến mặt hồ.
+Khi đi xuống thì làm ngược lại, nước được xả dần.
+Âu thuyền nằm tách biệt với nhà máy để hai bên không cản nhau.
+Hình ở đây chỉ là minh họa, vì mô hình chưa dựng âu thuyền.
+
+# Cảnh power
+// Hình: Biểu đồ cột 3D mọc lên cạnh nhà máy: "88,2 tỷ kWh thiết kế", "~111,8 tỷ kWh năm 2020", "hơn 1.600 tỷ kWh từ 2003 đến 2023". Một khối than đen xếp bên cạnh: "hơn 480 triệu tấn than".
+Vậy đập cho ra bao nhiêu điện?
+Sản lượng thiết kế là 88,2 tỷ kWh mỗi năm [S25].
+Sản lượng thực tế đổi theo lượng mưa lũ từng năm [S25].
+Năm 2020 đạt khoảng 111,8 tỷ kWh, theo một tài liệu Stanford [S26].
+Từ tháng 7/2003 đến 2023, đập phát hơn 1.600 tỷ kWh [S15].
+Chủ vận hành nói lượng điện đó tương đương hơn 480 triệu tấn than tiêu chuẩn [S17].
+Nếu tính thô theo giá dự kiến 0,25 NDT/kWh, đó là khoảng 400 tỷ NDT [S16].
+Giá thực tế khác nhau, nên đây chỉ là phép tính thô.
+Con số này cũng chưa trừ chi phí vận hành và lãi vay.
+
+# Cảnh debate
+// Hình: Hai bảng 3D đối diện nhau quanh đập: bên trái "Lợi ích: điện, phòng lũ", bên phải "Cái giá: tái định cư, vốn, tranh luận". Máy quay chạy giữa hai bảng. Chữ: "Mỗi nguồn nói một giọng".
+Những con số ở đây không phải lúc nào cũng khớp nhau.
+Chiều cao đập là 181 m hay 185 m, tùy cách đo [S21].
+Chiều dài là khoảng 2,3 km, lệch khoảng 26 m giữa các nguồn [S22].
+Thân đập khoảng 16 triệu m³, nhưng có nguồn ghi 14,86 triệu m³ [S27].
+Tổng vốn dao động khoảng 200–250 tỷ NDT [S8][S7].
+Số người tái định cư thì khoảng 1,3 triệu [S2].
+Chủ đầu tư nói dung tích phòng lũ là 22,15 tỷ m³ [S30].
+Nhà phê bình cho rằng con số đó chưa đủ.
+Cách an toàn nhất là nói rõ ai đưa ra con số, và đo bằng cách nào.
+
+# Cảnh safety
+// Hình: Máy quay bay chậm quanh thân đập; mặt cắt thấy các điểm đo chuyển vị và cửa xả lũ mở có kiểm soát. Chữ: "Kiểm tra an toàn", "Xả lũ có kiểm soát". Không dựng cảnh vỡ đập.
+Trên mạng thỉnh thoảng lan tin đập sắp vỡ.
+Chúng ta nên xem những gì đã được công bố.
+Theo chủ đập, năm 2019 đập dịch chuyển vài mm do nhiệt độ và mực nước [S37].
+Họ nói mọi chỉ số vẫn trong giới hạn thiết kế [S37].
+Annie Lab kiểm tra ảnh vệ tinh được cho là có vết nứt và không thấy bằng chứng công khai về hỏng kết cấu [S37].
+Asia Times nói đập chỉ biến dạng nhẹ sau lũ 2020 nhưng vẫn an toàn [S37].
+Theo chuyên gia Trung Quốc, đập chịu được lũ nghìn năm một lần, ở mực 175 m, tương ứng 70.000 m³/s [S36].
+Năm 2020 mực hồ là 147 m và lưu lượng 26.500 m³/s, theo Global Times [S36].
+Vì vậy hiện chưa có bằng chứng công khai cho thấy đập sắp vỡ.
+Nhưng điều đó không thay thế cho việc kiểm tra độc lập và liên tục.
 
 # Cảnh final
-// Hình: Toàn cảnh đập vào lúc hoàng hôn, nước xả lũ có kiểm soát, đèn thành phố hạ lưu sáng lên. Chữ: "công suất lắp đặt".
-Nhìn lại, Tam Hiệp là cuộc cân bằng giữa lợi và hại.
-Lợi là điện sạch hơn, kiểm soát lũ, và đường thủy.
-Hại là chi phí lớn, và khoảng 1,3 triệu người phải dời nhà [S1][S2].
-Đập chỉ hoàn thành sau gần 18 năm kể từ khi khởi công [S33].
-Phần việc còn lại là vận hành và giám sát an toàn lâu dài.
+// Hình: Tiến độ 1,0. Toàn cảnh đập hoàn chỉnh lúc hoàng hôn, nước xả qua đập tràn, nhà máy sáng đèn. Chữ: "Công suất lắp đặt 22.500 MW".
+Công suất lắp đặt của đập là 22.500 MW [S23].
+Từ năm 2012, đây là nhà máy thủy điện đứng đầu thế giới về công suất [S23].
+Nó vượt Itaipú, có công suất 14.000 MW [S23].
+Một con sông, một bức tường và những cỗ máy khổng lồ đã làm nên điều đó.
+Nhưng phía sau là hồ nước dài, những làng đã mất và một hóa đơn rất lớn.
+Đó là lý do câu chuyện Tam Hiệp luôn có hai mặt.
 
 # Cảnh outro
-// Hình: Máy quay lùi xa khỏi đập, màn hình hiện con số lớn "1.600 tỷ kWh", rồi logo kênh và nút đăng ký.
-Nếu phải chọn một con số, hãy nhớ con số này.
-Trong 20 năm, Tam Hiệp đã phát hơn 1.600 tỷ kWh điện [S15].
-Từ một khúc sông hẹp, con người dựng nên một công trình thay đổi cả dòng nước.
-Câu hỏi còn lại là: ta sẵn sàng trả bao nhiêu cho điện và an toàn?
-Nếu thấy hay, hãy đăng ký kênh để xem tập mới.
+// Hình: Máy quay kéo lùi từ đập lên cao, thấy cả hồ chứa và dòng sông phía hạ lưu. Chữ lớn: "hơn 1.600 tỷ kWh · khoảng 1,3 triệu người". Cuối cảnh hiện "Đăng ký kênh Xây Thế Nào 3D".
+Hơn 1.600 tỷ kWh điện trong 20 năm [S15].
+Đổi lại là khoảng 1,3 triệu người phải chuyển nơi ở [S2].
+Tổng vốn khoảng 200–250 tỷ NDT, tùy cách tính [S8][S7].
+Một công trình lớn không chỉ được đo bằng bê tông.
+Nó còn được đo bằng những gì người ta chấp nhận đánh đổi.
+Bạn thấy sự đánh đổi này đáng hay chưa?
+Hãy để lại ý kiến, và đăng ký kênh để xem tập tiếp theo.

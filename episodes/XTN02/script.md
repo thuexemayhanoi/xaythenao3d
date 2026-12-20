@@ -1,283 +1,287 @@
 // XTN02 · Vạn Lý Trường Thành được xây bằng gì mà đứng vững hàng trăm năm? · lời dẫn
 
 # Cảnh hook
-// Hình: Đoạn tường kiểu Minh ở 100% tiến độ, bám sườn núi. Máy quay bay thấp dọc mặt tường rồi kéo lên cao. Chữ trên hình: "Vạn Lý Trường Thành: bí quyết vữa gạo nếp của nhà Minh".
-Vạn Lý Trường Thành uốn lượn qua núi, đứng qua mưa nắng bao đời.
-Vậy nó được gắn với nhau bằng gì?
-Một trong những câu trả lời nằm trong chiếc nồi nấu cháo.
-Đúng vậy: gạo nếp.
-Một số đoạn thời Minh dùng vữa vôi trộn gạo nếp [S5].
-Nhưng câu chuyện này hay bị kể quá lên.
-Hôm nay chúng ta dựng lại một đoạn tường theo kiểu nhà Minh.
-Chúng ta đi từ nền đất đến mặt tường, từng lớp một.
-Ở mỗi bước, bạn sẽ thấy vì sao người xưa làm như vậy.
-Và bạn sẽ biết câu "tường xây bằng gạo nếp" đúng đến đâu.
-Giữa tập, chúng ta cũng tính xem ai là người trả giá cho công trình này.
-Bắt đầu thôi.
+// Hình: Công trình 100%. Máy quay bay thấp dọc đoạn tường nhà Minh uốn theo hai sườn núi, rồi lao xuống cận cảnh mạch vữa giữa các viên gạch. Chữ hiện: "Vạn Lý Trường Thành: bí quyết vữa gạo nếp của nhà Minh".
+Có một bức tường dài hơn 21.000 km [S12].
+Nó đã đứng qua mưa, tuyết, gió núi và bao cuộc chiến.
+Không có bê tông, cũng không có máy móc hiện đại.
+Vậy chất kết dính nào giữ cho nó đứng vững?
+Một số đoạn thời Minh dùng thứ nghe rất lạ: cháo gạo nếp [S2].
+Đúng vậy, gạo nếp, thứ chúng ta vẫn dùng để đồ xôi.
+Nhưng chuyện này đúng đến đâu, và đoạn nào mới dùng?
+Hôm nay chúng ta dựng lại bức tường từng lớp một để tìm câu trả lời.
 
 # Cảnh timelapse
-// Hình: Timelapse 0–100%. Tường mọc từ nền lên theo sườn núi, máy quay bay quanh. Hiện mốc thời gian chạy trên màn hình.
-Đây là cả đoạn tường mọc lên trong vài giây.
-Lúc đầu chỉ là nền đất trên sườn núi, rồi tường dày dần.
-Nhưng ngoài đời, Trường Thành không phải một bức tường xây một lần.
-Các đoạn tường riêng bắt đầu xuất hiện từ thế kỷ 7 trước Công nguyên [S24].
-Đó là tường của các nước thời cổ, chưa nối thành một dải liền [S24].
-Về sau nhiều triều đại xây thêm, sửa lại và nối dài.
-Mỗi thời dùng vật liệu và cách làm khác nhau.
-Vì vậy câu hỏi "xây bằng gì" phải hỏi theo từng đoạn, từng thời.
-Đoạn chúng ta dựng hôm nay là kiểu thời Minh.
+// Hình: Timelapse tiến độ 0→100%. Tường mọc lên từng lớp trên hai sườn núi, máy quay bay vòng rộng. Chữ hiện: "Không phải một bức tường, mà là nhiều bức tường".
+Trước hết, phải bỏ một hình dung quen thuộc.
+Vạn Lý Trường Thành không phải một bức tường liền mạch.
+Nó là nhiều đoạn tường, xây bởi nhiều thế hệ ở nhiều nơi.
+Có đoạn làm bằng đất, có đoạn bằng đá, có đoạn bằng gạch.
+Có chỗ không cần xây tường, vì núi đã là tường.
+Mỗi đoạn kể một câu chuyện riêng về thời của nó.
+Vì thế, câu hỏi "xây bằng gì" có nhiều đáp án.
+Chúng ta sẽ đi từ bức tranh lớn đến từng viên gạch.
 
 # Cảnh length
-// Hình: Bản đồ 3D Trung Quốc, đường Trường Thành sáng dần. Chữ trên hình: "21.196,18 km (khảo sát 2007–2012)".
-Trước hết, Trường Thành dài bao nhiêu?
-Theo khảo sát của Cục Di sản Văn hóa Nhà nước Trung Quốc, tổng chiều dài là 21.196,18 km [S12].
-Con số này tính cả tường, hào và địa hình tự nhiên [S12].
-Cuộc khảo sát bắt đầu từ năm 2007 [S13].
-Kết quả được công bố ngày 5/6/2012 [S13].
-Trước đó, khảo sát sơ bộ năm 2008 cho ra khoảng 8.850 km [S14].
-Số cũ nhỏ hơn nhiều vì nó chỉ là phần thời Minh [S14].
-Báo chí từng viết nhầm đó là toàn bộ Trường Thành.
-Vì thế khi đọc một con số về chiều dài, bạn nên hỏi nó tính phần nào.
+// Hình: Bản đồ 3D Trung Quốc, đường Trường Thành sáng dần từ tây sang đông. Chữ hiện: "21.196,18 km".
+Năm 2012, Trung Quốc công bố kết quả một cuộc khảo sát lớn [S13].
+Cuộc khảo sát này đã bắt đầu từ năm 2007 [S13].
+Kết quả: tổng chiều dài Trường Thành qua các triều đại là 21.196,18 km [S12].
+Con số này tính cả tường, hào và địa hình tự nhiên dùng làm chướng ngại [S12].
+Trước đó, báo chí hay nhắc con số khoảng 8.850 km [S14].
+Số cũ ấy chỉ là phần của thời Minh, không phải toàn bộ [S14].
+Vì vậy, số liệu về Trường Thành hay lệch nhau giữa các bài báo.
+Khi đọc, hãy luôn hỏi: con số này tính cho triều đại nào?
 
-# Cảnh minh
-// Hình: Làm nổi bật phần tường thời Minh trên bản đồ, các đoạn khác mờ đi. Hiện đồng hồ 1368–1644.
-Đoạn nổi tiếng nhất, với gạch và tháp canh, phần lớn là của nhà Minh.
-Triều Minh kéo dài từ năm 1368 đến năm 1644 [S23].
-Tức là 276 năm [S28].
-Trong thời gian đó, tường được xây lại và tu bổ rất nhiều [S23].
-Trường Thành thời Minh dài 8.851,8 km [S15].
-Con số này chiếm khoảng 41,8% tổng chiều dài [S29].
-Tức chưa đến một nửa toàn bộ hệ thống.
-Nhưng đây lại là phần có gạch, tháp và vữa mà du khách hay thấy.
-Cũng vì vậy, các nhà khoa học nghiên cứu vữa chủ yếu ở các công trình thời này.
+# Cảnh origin
+// Hình: Mô hình tường đất thô sơ ở tiến độ thấp, mọc rải rác trên đồng bằng, mỗi đoạn một màu. Chữ hiện: "Từ thế kỷ 7 trước Công nguyên".
+Những đoạn tường đầu tiên xuất hiện từ thế kỷ 7 trước Công nguyên [S24].
+Khi ấy, đó là tường riêng của các nước thời cổ [S24].
+Mỗi nước tự dựng tường để phòng thủ trước láng giềng.
+Về sau, các triều đại nối thêm và xây thêm.
+Mỗi triều lại chọn vật liệu theo đất, theo núi và theo ngân sách của mình.
+Đoạn nào ở vùng nhiều đất thì dùng đất, vùng nhiều đá thì dùng đá.
+Phiên bản nổi tiếng nhất với du khách lại là phiên bản muộn nhất.
+Đó là phiên bản của nhà Minh.
 
-# Cảnh makeup
-// Hình: Biểu đồ khối 3D tách ba phần của đoạn Minh: tường, hào, địa hình tự nhiên. Chữ trên hình: "tường 6.259,6 km · hào 359,7 km · địa hình 2.232,5 km".
-Nhưng 8.851,8 km đó không phải toàn là tường [S15].
-Phần tường nhân tạo là 6.259,6 km [S16].
-Hào là 359,7 km [S17].
-Địa hình tự nhiên như vách núi và sông là 2.232,5 km [S18].
-Tính ra, tường thật chiếm khoảng 70,7% đoạn Minh [S30].
-Phần còn lại là hào và thiên nhiên làm sẵn.
-Người xưa tận dụng núi và sông làm chướng ngại, đỡ phải xây.
-Đó là một cách tiết kiệm nhân lực rất thực tế.
-Chỗ nào thiên nhiên đã đủ hiểm, họ để nguyên.
-
-# Cảnh terrain
-// Hình: Mặt bằng đoạn khoảng 660 m qua một cửa ải. Máy quay bay dọc đường tim tường, các cọc mốc hiện ra, đường tim leo lên hai sườn núi.
-Bước đầu tiên khi xây là chọn tuyến.
-Tường không đi thẳng mà bám theo đường sống núi.
-Trong mô hình của chúng ta, tường leo lên hai sườn núi từ cửa ải ở giữa.
-Đỉnh núi cho tầm nhìn xa và khiến kẻ địch khó leo lên.
-Chỗ dốc, tường phải bậc lên bậc xuống để giữ vững chân.
-Mỗi đoạn của đường tim có độ cao riêng, nên phải đo và đóng mốc trước.
-Làm xong bước này mới có chỗ để đặt móng.
-Chọn tuyến sai thì phía sau có xây đẹp đến đâu cũng thành vô ích.
-Đây là lý do mặt bằng luôn đi trước mọi việc khác.
-
-# Cảnh base
-// Hình: Tiến độ "base". Mặt cắt nền: san đất, đặt lớp đá móng thẳng hàng theo cao độ chân tường. Máy quay cận cảnh nền.
-Sau khi chọn tuyến là làm nền.
-Mô hình dựng đoạn tường kiểu Minh với phần móng bằng đá.
-Móng phải phẳng và chắc, nếu không cả khối tường phía trên sẽ nứt.
-Trên sườn dốc, mỗi đoạn móng được đặt ở một cao độ riêng.
-Đó là lý do chân tường nhìn như những bậc thang.
-Đá móng còn có việc khác: chặn nước từ dưới đất thấm lên.
-Nước là kẻ thù của tường đất, nên phải chặn từ gốc.
-Nền chắc thì phần trên mới nặng thêm được.
-Vì thế người xưa làm nền kỹ trước khi nâng tường lên.
-
-# Cảnh core
-// Hình: Tiến độ "body" đầu. Mặt cắt cho thấy lõi đất và đá vụn được đổ, nén từng lớp giữa hai vỏ tường. Chữ trên hình: "Lõi đất".
-Tiếp theo là phần ruột tường.
-Theo mô hình, lõi được đổ bằng đất trộn đá vụn.
-Phần lớn tường có lõi đất, theo American Ceramic Society [S10].
-Đất và đá vụn rẻ, dễ lấy ngay tại chỗ.
-Nhờ vậy không phải chở vật liệu từ xa lên núi.
-Đổ xong, ruột tường được nén chặt từng lớp cho đặc lại.
-Lớp nào cũng được làm cùng lúc với vỏ ngoài để hai phần ăn khớp với nhau.
-Nhưng đất sợ nước, nên lớp vỏ ngoài phải bảo vệ nó.
-Và đây là nhiệm vụ của gạch cùng vữa.
-
-# Cảnh body
-// Hình: Tiến độ "body". Thợ 3D xếp các hàng gạch vỏ ngoài, máy quay cận cảnh mạch vữa giữa các viên gạch.
-Lớp vỏ ngoài là gạch, xếp thành từng hàng.
-Giữa các viên gạch là mạch vữa.
-Vữa không chỉ dán gạch lại mà còn chặn nước chảy vào lõi đất.
-Vữa yếu thì gạch xô lệch và nước ngấm vào trong.
-Khi lõi đất ướt, tường nở ra, yếu đi và có thể sập.
-Vì thế vữa quyết định tường sống được bao lâu.
-Gạch có thể rất cứng, nhưng mạch vữa mới là chỗ yếu nhất.
-Muốn tường bền, phải làm mạch vữa thật tốt.
-Và đây là chỗ gạo nếp xuất hiện.
-
-# Cảnh mortar
-// Hình: Hoạt cảnh 3D: nồi cháo gạo nếp, vôi tôi được trộn thành hồ. Chữ trên hình: "Vôi tôi + cháo gạo nếp".
-Công thức nghe đơn giản: vôi tôi trộn với cháo gạo nếp [S2].
-Gạo nếp được nấu thành cháo rồi trộn vào vôi.
-Hỗn hợp này được dùng ở đền, chùa tháp và lăng mộ thời Minh [S5].
-Theo World Archaeology, nó cũng có mặt ở Vạn Lý Trường Thành thời Minh [S5].
-Nhóm nghiên cứu còn gọi đây là loại vữa composite hữu cơ và vô cơ được dùng rộng rãi nhất trong công trình cổ Trung Quốc [S6].
-Nhưng "rộng rãi nhất" là so với các loại vữa composite khác [S6].
-Nó không có nghĩa là phủ cả Trường Thành.
-Vì vậy ta nên nói "một số đoạn", không nói "chủ yếu".
-Không nguồn nào cho biết gạo nếp được dùng ở bao nhiêu phần của tường.
-
-# Cảnh science
-// Hình: Cận cảnh vi mô: các phân tử amylopectin bám quanh tinh thể canxi cacbonat. Chữ chú thích "kết luận của nhóm nghiên cứu".
-Vì sao cháo gạo nếp làm vữa tốt hơn?
-Nhóm nghiên cứu cho rằng chất quyết định là amylopectin trong gạo nếp [S2].
-Chất này kết hợp với canxi cacbonat, thành phần chính của vữa sau khi cứng [S2].
-Hình dung nó như lớp keo nhỏ bám quanh các tinh thể.
-Các tinh thể nhờ vậy xếp khít hơn và chắc hơn.
-Kết quả thử trong phòng thí nghiệm: vữa này bền hơn vữa vôi thuần [S3].
-Nó cũng chịu nước tốt hơn [S3].
-Nhóm nghiên cứu nói amylopectin "dường như" là nguyên nhân chính [S2].
-Tức là đây là kết luận khoa học, nhưng vẫn thận trọng.
-
-# Cảnh ratio
-// Hình: Biểu đồ ống nghiệm 3D minh họa một phần nhỏ gạo nếp trong vữa. Chữ trên hình: "mẫu Wugang: khoảng 3% (không phải Trường Thành)".
-Vậy gạo nếp chiếm bao nhiêu trong vữa?
-Một mẫu vữa ở tường thành Wugang thời Minh có khoảng 3% gạo nếp theo khối lượng [S4].
-Lưu ý: đó là tường thành khác, không phải Trường Thành [S4].
-Con số này chỉ để chúng ta hình dung quy mô.
-Vữa cổ đã phân hủy, nên tỉ lệ gốc khó đo chính xác [S4].
-Không ai có thể nói đó là công thức chung của Trường Thành.
-Có thể thấy gạo nếp chỉ là phần nhỏ, nhưng tác dụng thì lớn.
-Kỹ thuật này cũng không phải sáng kiến của nhà Minh.
-Nó đã có từ khoảng 1.500 năm trước [S1].
-
-# Cảnh money
-// Hình: Mặt cắt tường mờ dần, hiện các biểu tượng: bát cháo, nồi gạo, hàng người khuân gạch. Chữ trên hình: "Góc tiền bạc: cái giá nhân lực".
-Giờ đến góc tiền bạc: ai gánh cái giá này?
-Theo Britannica, người làm tường là hàng trăm nghìn lao động [S26].
-Không có con số chính xác về lao động hay tổng chi phí [S26].
-Số tử vong "400.000" hay được nhắc trên mạng.
-Chúng tôi không dùng, vì chưa có nguồn đáng tin [S26].
-Gạo cũng là một khoản chi.
-Theo World Archaeology, dân oán trách triều Minh trưng thu gạo để nuôi thợ làm vữa [S11].
-Đây là nguồn đơn lẻ, không có số liệu, nên chúng ta chỉ coi là lời kể.
-Người được nuôi là thợ, lính và dân phu.
-Người trả tiền là triều đình, cùng dân đóng thuế và dân bị trưng thu.
-Cái giá lớn nhất của Trường Thành là sức người, và chính sử không đếm hết được.
-
-# Cảnh gate
-// Hình: Tiến độ [0.6, 0.95]. Máy quay bay vòng quanh cửa ải ở giữa mô hình, tháp canh vuông hai bên mọc lên.
-Trở lại mô hình, đến lúc dựng cửa ải.
-Cửa ải nằm ở chỗ hiểm nhất, nơi tường hai bên leo lên núi.
-Hai bên là tháp canh dạng khối vuông, nhô ra khỏi mặt tường.
-Từ tháp, lính nhìn được dọc hai phía của tường.
-Cửa vừa là lối đi, vừa là chỗ kiểm soát người qua lại.
-Cổng và tháp chịu tải lớn, nên phải xây vững hơn đoạn tường thường.
-Phần này đòi hỏi gạch và vữa chuẩn nhất.
-Mạch vữa ở đây nứt thì cả cửa ải mất chắc chắn.
-Vì vậy đây cũng là chỗ thợ giỏi nhất được giao việc.
-
-# Cảnh top
-// Hình: Tiến độ "top". Mặt tường lát gạch, lan can răng cưa, rãnh thoát nước. Máy quay đi dọc mặt tường.
-Cuối cùng là mặt tường.
-Mặt lát gạch cho lính và ngựa đi lại dọc tuyến.
-Mô hình có tường thu hẹp dần về phía đỉnh.
-Chân rộng hơn mặt nên tường vững hơn khi đứng trên sườn dốc.
-Mặt tường phải thoát nước tốt, vì nước ngấm vào lõi đất là kẻ thù số một.
-Lan can phía ngoài che cho lính khi canh gác.
-Mỗi chi tiết nhỏ ở đây đều gắn với việc phòng thủ hoặc thoát nước.
-Hoàn thiện xong, lớp vữa là hàng rào cuối cùng bảo vệ lõi.
-Từ trên cao, tường trông như một con đường chạy trên sống núi.
+# Cảnh ming
+// Hình: Máy quay bay lên cao, đoạn tường gạch đá nhà Minh sáng màu nổi bật so với các đoạn đất mờ. Chữ hiện: "Nhà Minh: 1368–1644".
+Nhà Minh cai trị từ năm 1368 đến năm 1644 [S23].
+Tính ra là 276 năm [S28].
+Trong khoảng thời gian đó, tường được xây lại và tu bổ rất nhiều [S23].
+Một nghiên cứu đã dựng lại tiến trình này bằng GIS và tư liệu lịch sử.
+Theo nghiên cứu, đoạn Liêu Đông xuất hiện năm 1437, dài 869,45 km [S19].
+Xây dựng quy mô lớn bắt đầu từ năm 1466 [S20].
+Đây là ước tính học thuật, không phải con số ghi trong sử sách.
+Nhưng nó cho ta thấy nhịp độ xây khá rõ.
 
 # Cảnh growth
-// Hình: Biểu đồ cột 3D tăng dần theo năm, tường trên bản đồ dài ra. Chữ trên hình: "1437 · 1466 · 1521 · 1566".
-Thời Minh tường không xây xong trong một lần.
-Theo số liệu dựng từ GIS và tư liệu, tường xuất hiện ở Liêu Đông năm 1437, dài 869,45 km [S19].
-Từ năm 1466, nhà Minh bắt đầu xây quy mô lớn [S20].
-Đến năm 1521, chiều dài đạt khoảng 7.243 km [S21].
-Đến năm 1566, con số này là khoảng 8.582 km [S22].
-Đoạn từ năm 1521 đến năm 1566 tiếp tục dài thêm nhiều [S21][S22].
-Tường lớn dần theo nhu cầu phòng thủ của từng thời kỳ.
-Đây là ước tính học thuật, không phải con số đo thời đó.
-Nó cho thấy Trường Thành là một dự án kéo dài qua nhiều đời vua.
+// Hình: Biểu đồ 3D cột dâng cao theo từng mốc, tường trên bản đồ dài ra theo mỗi mốc. Chữ hiện: "1521 → 1566 → 1644".
+Đến năm 1521, đoạn thời Minh dài khoảng 7.243 km [S21].
+Đến năm 1566, con số lên khoảng 8.582 km [S22].
+Cuối cùng, tổng chiều dài thời Minh là 8.851,8 km [S15].
+Số này dựa trên khảo sát tài nguyên Trường Thành năm 2007 [S15].
+Tức đoạn Minh chiếm khoảng 41,8% tổng chiều dài các triều đại [S29].
+Gần một nửa, nhưng chưa tới một nửa.
+Và chưa phải toàn bộ phần đó đều là tường xây.
+Hãy xem bên trong con số ấy có gì.
+
+# Cảnh makeup
+// Hình: Mặt cắt dải đất nhìn từ trên cao, tách thành ba màu: tường, hào, núi và sông. Chữ hiện: "Khoảng 70,7% là tường nhân tạo".
+Trong 8.851,8 km của nhà Minh, tường nhân tạo dài 6.259,6 km [S16].
+Hào dài 359,7 km [S17].
+Địa hình tự nhiên như vách núi và sông dài 2.232,5 km [S18].
+Tính ra, tường xây chiếm khoảng 70,7% đoạn Minh [S30].
+Phần còn lại là hào và thiên nhiên.
+Người xưa tiết kiệm công sức bằng cách mượn địa hình.
+Vách đá dựng đứng đã là một bức tường sẵn có.
+Điều đó dẫn ta đến bước đầu tiên khi xây: chọn chỗ đặt tường.
+
+# Cảnh site
+// Hình: Công trình 0%. Máy quay bay quanh những sườn núi hình nón, các đường tuyến màu vàng bám theo sống núi. Chữ hiện: "Chọn tuyến".
+Thợ không xây tường ở chỗ dễ nhất, mà ở chỗ có lợi nhất.
+Tường chạy theo sống núi, nơi quân địch khó leo lên.
+Ở mô hình của chúng ta, tường bám theo sườn núi hình nón.
+Vì sao phải làm vậy? Vì đứng trên cao nhìn xa được hơn.
+Quân giữ thành có lợi thế, quân tấn công phải leo dốc.
+Tuyến được chọn trước, rồi đến việc dọn mặt bằng.
+Cây cối, đá tảng và đất xốp đều phải được dọn khỏi đường đi của tường.
+Sau đó mới đến phần quan trọng nhất: cái móng.
+
+# Cảnh base
+// Hình: Tiến độ "base". Mặt cắt dưới đất: lớp đá nền được đặt trên nền đã san phẳng từng bậc. Chữ hiện: "Móng đá".
+Trong mô hình, móng của đoạn thời Minh làm bằng đá.
+Móng phải chịu toàn bộ sức nặng của tường phía trên.
+Trên sườn dốc, nền không bằng phẳng.
+Nên thợ san nền thành từng bậc để tường không bị trượt xuống.
+Đá được xếp trước, để nước mưa không làm lún chân tường.
+Những tảng đá lớn nằm sát đất, những viên nhỏ hơn nêm vào khe.
+Móng chắc thì tường mới đứng được lâu.
+Giờ chúng ta dựng phần thân.
+
+# Cảnh body
+// Hình: Tiến độ "body". Mặt cắt cho thấy lõi đất và đá vụn dâng lên, hai vỏ gạch ốp hai bên. Chữ hiện: "Lõi đất, vỏ gạch".
+Thân tường giống một chiếc bánh kẹp.
+Ở giữa là lõi đất và đá vụn.
+Hai bên là lớp vỏ gạch ốp lại.
+Theo nghiên cứu, phần lớn tường có lõi đất [S10].
+Lõi đất rẻ và sẵn có ngay tại chỗ.
+Thợ không phải chở vật liệu từ xa, nên tiết kiệm được rất nhiều công.
+Nhưng đất sợ nước, nên lớp vỏ phải giữ cho lõi khô.
+Đây chính là chỗ vữa phát huy vai trò.
+
+# Cảnh earth
+// Hình: Cận cảnh đoạn tường đất nén ở vùng khô, vết xói mòn và nứt nẻ. Chữ hiện: "Tường đất nén: rẻ nhưng yếu".
+Không phải đoạn nào cũng có vỏ gạch.
+Ở Cam Túc, có những đoạn làm bằng đất nén [S9].
+Chúng kém bền hơn gạch và đá [S9].
+Gió và mưa bào mòn chúng dần theo năm tháng.
+Có chỗ tường chỉ còn là một gờ đất thấp trên sườn đồi.
+Điều này nhắc ta một điều: Trường Thành không đồng nhất.
+Câu chuyện vữa gạo nếp chỉ đúng với một số đoạn.
+Nhưng trước khi nói về vữa, hãy hiểu vì sao tường cần nó.
+
+# Cảnh whymortar
+// Hình: Cận cảnh hai chồng gạch: một chồng xếp khô, nước len vào khe; một chồng có vữa, nước trượt ra ngoài. Chữ hiện: "Vữa để làm gì?".
+Gạch xếp khô lên nhau thì không bám vào nhau.
+Giữa các viên luôn có khe hở.
+Nước mưa len vào khe và đi thẳng vào lõi đất.
+Vữa làm ba việc: gắn gạch lại, trám kín khe và chia đều sức nặng.
+Một mạch vữa tốt biến cả mặt gạch thành một tấm liền.
+Một mạch vữa yếu thì như một cánh cửa mở cho nước.
+Vậy nên chất lượng vữa quyết định tuổi thọ của tường.
+Và đó là lúc gạo nếp xuất hiện.
+
+# Cảnh mortar
+// Hình: Hoạt cảnh 3D: nồi cháo gạo nếp được khuấy vào vôi tôi, hỗn hợp trắng sánh lại. Chữ hiện: "Vôi + cháo gạo nếp".
+Vữa gạo nếp là vôi tôi trộn với cháo gạo nếp [S2].
+Nhóm nghiên cứu của Zhang Bingjian, Đại học Chiết Giang, đã phân tích nó [S1].
+Họ cho rằng chất quyết định là amylopectin trong gạo nếp [S2].
+Chất này kết hợp với canxi cacbonat của vôi [S2].
+Kết quả dường như là một loại vữa lai giữa hữu cơ và vô cơ.
+Điều bất ngờ: kỹ thuật này đã có khoảng 1.500 năm trước [S1].
+Tức là sớm hơn cả thời Minh.
+Nhà Minh không phát minh ra nó, mà dùng nó rất nhiều.
+
+# Cảnh science
+// Hình: Cảnh vi mô: các tinh thể canxi cacbonat xếp khít, mạng phân tử gạo nếp lấp giữa. Chữ hiện: "Bền hơn, chịu nước tốt hơn".
+Thử nghiệm trong phòng thí nghiệm cho thấy loại vữa này bền hơn vữa vôi thuần [S3].
+Nó cũng chịu nước tốt hơn [S3].
+Hãy hình dung các hạt vôi là gạch nhỏ, còn tinh bột gạo nếp là chất gắn.
+Chúng làm mạch vữa đặc hơn và khít hơn.
+Một mẫu vữa ở tường thành Wugang thời Minh chứa khoảng 3% gạo nếp theo khối lượng [S4].
+Lưu ý: đó là một tường thành khác, không phải Trường Thành.
+Con số ấy chỉ giúp hình dung, không phải công thức của Trường Thành.
+Nhóm Zhang cũng nói tỉ lệ gạo nếp trong vữa cổ không đo chính xác được.
+
+# Cảnh freeze
+// Hình: Mặt cắt lõi đất mùa đông: nước ngấm vào, đóng băng, nứt; rồi cảnh so sánh với lõi có hồ gạo nếp thấm vào, giữ nguyên. Chữ hiện: "Đóng băng – tan băng".
+Phía bắc Trung Quốc có mùa đông khắc nghiệt.
+Nước ngấm vào tường rồi đóng băng.
+Khi đóng băng, nước nở ra và làm nứt vật liệu.
+Khi băng tan, vết nứt rộng thêm và nước lại ngấm sâu hơn.
+Theo American Ceramic Society, hồ gạo nếp còn thấm vào lõi đất [S10].
+Lời giải thích này cho rằng nó giúp tường chịu được vòng đóng băng rồi tan băng [S10].
+Đây là cách giải thích của các nhà nghiên cứu, không phải lời của người xây.
+Nhưng nó nghe hợp lý với những gì ta thấy ở tường.
+
+# Cảnh money
+// Hình: Cảnh tổng hợp: đoàn người vác gạch lên sườn núi, kho gạo mở cửa, đồ họa chuỗi "gạo → thợ → vữa". Chữ hiện: "Ai trả tiền? Dân".
+Đến góc tiền bạc: ai trả cho bức tường này?
+Câu trả lời ngắn gọn là người dân.
+Theo Britannica, công trình cần hàng trăm nghìn lao động [S26].
+Không có con số chính xác, nên chúng ta không đoán.
+Nhà Minh còn xây suốt 276 năm [S28].
+Thợ phải ăn, và gạo phải đến từ đâu đó.
+Theo World Archaeology, dân oán trách triều Minh vì trưng thu gạo nuôi thợ làm vữa [S11].
+Đây chỉ là một nguồn, không có số liệu, nên xem là lời kể.
+Gạo nếp vừa là chất kết dính, vừa là gánh nặng của dân.
+Người được lợi là triều đình, nhờ biên giới được che chắn.
+
+# Cảnh gate
+// Hình: Tiến độ [0.6, 0.95]. Máy quay đi qua cửa ải, cổng vòm bằng gạch đang khép dần, người thợ xếp gạch vòm. Chữ hiện: "Cửa ải: nơi tường mở ra".
+Tường cần có chỗ để người đi qua.
+Đó là cửa ải, điểm yếu nhất và quan trọng nhất.
+Cửa được xây vòm bằng gạch để chịu lực.
+Quân giữ ải đứng trên cao, nhìn xuống đường tiếp cận.
+Ở đây vữa tốt càng cần thiết, vì vòm không có chỗ cho mạch vữa yếu.
+Thợ dựng giàn gỗ làm khuôn, xếp gạch từ hai phía vào giữa.
+Cổng dựng xong thì tường hai bên mới được khép lại.
+Phần còn lại là mặt tường trên cùng.
+
+# Cảnh top
+// Hình: Tiến độ "top". Mặt trên tường được lát gạch, các lỗ thoát nước và lan can răng cưa xuất hiện. Chữ hiện: "Mặt tường: đường đi và thoát nước".
+Mặt trên của tường đủ rộng để người và ngựa đi lại.
+Thợ lát gạch trên cùng, rồi làm lan can răng cưa.
+Lính có thể núp sau răng cưa để quan sát và phòng thủ.
+Mặt tường nghiêng nhẹ để nước chảy ra ngoài.
+Các lỗ thoát nước dẫn mưa xuống chân tường.
+Điều này không phô trương, nhưng rất quan trọng.
+Nước là kẻ thù lớn nhất của tường đất.
+Giữ nước ra khỏi lõi, tường mới sống lâu.
+
+# Cảnh tower
+// Hình: Máy quay dừng ở một tháp canh vuông, mở mặt cắt thấy các tầng và cầu thang trong tháp. Chữ hiện: "Tháp canh".
+Cứ một quãng, trên tường lại có tháp canh.
+Tháp là nơi lính trú, cất lương thực và báo tin.
+Khi có giặc, họ đốt lửa hoặc khói để truyền tin dọc theo tường.
+Tháp mở rộng tầm nhìn hơn cả mặt tường.
+Dưới góc nhìn thi công, tháp là phần phức tạp nhất.
+Nó cần nhiều gạch hơn và nhiều vữa hơn.
+Do đó thợ thường xây tháp cùng lúc với đoạn tường kế bên.
+Như vậy tháp và tường dính vào nhau thành một khối.
 
 # Cảnh cut
-// Hình: Tiến độ [1,1]. Mặt cắt ngang tường, tách lớp: đá móng, vỏ gạch, lõi đất. Chữ trên hình: "Tường cao ~7,8 m" (kích thước mô hình minh họa, không đọc trong lời dẫn).
-Nhìn mặt cắt, chúng ta thấy tường là một "chiếc bánh" nhiều lớp.
-Móng đá ở dưới, vỏ gạch ở hai bên, ruột đất và đá vụn ở giữa.
-Gạch chịu mưa nắng, ruột đất chịu lực nén.
-Vữa ở giữa các lớp giữ cho cả khối không xô.
-Mỗi lớp làm một việc, thiếu lớp nào cũng yếu.
-Kích thước trong hình là của mô hình minh họa.
-Đây là cách đoạn tường trong mô hình của chúng ta được tổ chức.
-Ngoài đời, từng đoạn có thể khác nhau tùy núi và vật liệu có sẵn.
+// Hình: Tiến độ 100%. Mặt cắt dọc qua tường, tô màu các lớp: móng đá, lõi đất, vỏ gạch, mặt lát. Mũi tên chỉ đường nước chảy và vữa. Không hiện số đo chiều cao (chưa có nguồn).
+Hãy nhìn mặt cắt hoàn chỉnh.
+Dưới cùng là móng đá giữ cho tường không lún.
+Ở giữa là lõi đất và đá vụn, nhẹ và rẻ.
+Hai bên là vỏ gạch, được gắn bằng vữa.
+Trên cùng là mặt lát nghiêng để thoát nước.
+Mỗi lớp gánh một việc riêng.
+Và lớp nào cũng phục vụ cho một mục tiêu: chống nước.
+Đó là lý do tường đứng được lâu.
 
-# Cảnh durable
-// Hình: Hoạt cảnh mùa đông: nước thấm vào đất, đóng băng, tan băng. Hồ gạo nếp thấm vào lõi, vết nứt khép lại.
-Với tường ngoài trời, kẻ thù lớn là đóng băng rồi tan băng.
-Nước ngấm vào, đóng băng, nở ra và làm nứt vật liệu.
-Cứ lặp lại như vậy qua nhiều mùa đông, tường sẽ yếu dần.
-Theo American Ceramic Society, hồ gạo nếp thấm vào lõi đất giúp chịu chu kỳ này [S10].
-Đây là cách giải thích của họ, chưa phải chứng minh cho cả Trường Thành.
-Điều chắc hơn là vữa gạo nếp bền hơn vữa vôi thuần khi thử trong phòng thí nghiệm [S3].
-Vữa cũng chịu nước tốt hơn [S3].
-Đó là một lý do hợp lý cho tuổi thọ của nhiều đoạn tường.
-
-# Cảnh variety
-// Hình: Hai đoạn tường đặt cạnh nhau, một đoạn gạch vữa, một đoạn khác màu sắc khác. Chữ trên hình: "Không đoạn nào giống đoạn nào".
-Nhưng không phải đoạn nào cũng giống nhau.
-Đoạn Dazhuangke ở Bắc Kinh có một phân tích cho rằng vữa ở đây là vôi dolomit [S7].
-Nguồn này chưa đủ chắc, nên chúng ta chỉ dùng để nhắc: kết quả khác nhau theo từng đoạn.
-Để tu bổ chính đoạn này, người ta đã nghiên cứu vữa vôi gạo nếp cải tiến [S8].
-Điều đó cho thấy gạo nếp vẫn được dùng để tu bổ.
-Còn vữa gốc ở đó là gì thì cần nghiên cứu thêm.
-Một công trình dài như vậy khó có công thức duy nhất.
-Mỗi vùng dùng thứ có sẵn quanh mình.
-
-# Cảnh rammed
-// Hình: Đoạn tường đất nén màu nâu vàng, xói mòn rõ, đặt cạnh đoạn gạch. Chữ trên hình: "Đất nén (Cam Túc)".
-Có đoạn Trường Thành không có gạch lẫn vữa gạo nếp.
-Ở Cam Túc có đoạn làm bằng đất nén [S9].
-Loại tường này kém bền hơn đoạn gạch và đá [S9].
-Gió và mưa bào mòn chúng nhanh hơn.
-Nhìn hình, bạn thấy bề mặt đất xói mòn rõ so với đoạn gạch bên cạnh.
-Vì vậy "Trường Thành xây bằng gạo nếp" là cách nói quá đơn giản.
-Thực tế là đất, đá, gạch và vữa, mỗi vùng một khác.
-Gạo nếp chỉ là một nhân vật trong câu chuyện dài hơn.
+# Cảnh notall
+// Hình: Chia đôi màn hình: một đoạn tường gạch vôi và một đoạn đất nén, nhãn "mỗi đoạn một kiểu". Chữ hiện: "Không đoạn nào giống đoạn nào".
+Vậy câu "Trường Thành xây bằng gạo nếp" đúng đến đâu?
+Nghiên cứu cho biết vữa gạo nếp được dùng ở đền, chùa tháp, lăng mộ và cả Trường Thành thời Minh [S5].
+Nó là loại vữa lai được dùng rộng rãi nhất trong công trình cổ Trung Quốc [S6].
+Nhưng không nguồn nào cho biết nó chiếm bao nhiêu phần Trường Thành.
+Có đoạn dùng đất nén, như ta đã thấy ở Cam Túc [S9].
+Một nguồn du lịch còn nói vữa ở đoạn Dazhuangke là vôi dolomit [S7].
+Nguồn này yếu, nên chúng ta chỉ lấy ý: các đoạn không giống nhau.
+Cách nói chính xác là: một số đoạn thời Minh dùng vữa vôi trộn gạo nếp.
 
 # Cảnh restore
-// Hình: Giàn giáo 3D quanh đoạn tường cũ, thợ trộn vữa phục hồi. Máy quay cận cảnh mạch vữa mới.
-Ngày nay, tu bổ cũng phải chọn vật liệu cẩn thận.
-Vữa mới cần hợp với vữa cũ, nếu không sẽ làm hại tường.
-Nghiên cứu cho đoạn Dazhuangke thêm cellulose ether, metakaolin và silica fume vào vữa vôi gạo nếp [S8].
-Mục tiêu là vữa phục hồi hợp với tường thời Minh [S8].
-Đó là vữa hiện đại, không chứng minh vữa gốc [S8].
-Dù vậy, nó cho thấy người ta vẫn học từ kinh nghiệm cũ.
-Công thức cổ được hiểu bằng khoa học rồi cải tiến.
-Đó là cách bảo tồn một công trình lớn.
+// Hình: Thợ hiện đại 3D trát vữa lên một đoạn tường cũ nứt, bên cạnh là dụng cụ thí nghiệm. Chữ hiện: "Tu bổ bằng vữa gạo nếp cải tiến".
+Ngày nay, các nhà khoa học vẫn dùng ý tưởng cũ để sửa tường.
+Một nghiên cứu về đoạn Dazhuangke của nhà Minh đã cải tiến vữa này [S8].
+Họ thêm cellulose ether, metakaolin và silica fume [S8].
+Vữa gạo nếp được dùng để tu bổ, chứ đây không phải vữa gốc.
+Nó không chứng minh vữa ngày xưa giống hệt như vậy.
+Nhưng nó cho thấy giá trị của ý tưởng xưa.
+Khi sửa di tích, người ta muốn vật liệu mới hợp với vật liệu cũ.
+Một công thức cũ vẫn còn đáng để thử.
+
+# Cảnh why
+// Hình: Máy quay bay qua các mùa trên đoạn tường: mưa, tuyết, nắng, sương. Tường vẫn đứng. Chữ hiện: "Vì sao tường đứng vững?".
+Vậy vì sao tường đứng vững?
+Không phải nhờ một bí quyết duy nhất.
+Móng đá giữ cho tường khỏi lún.
+Lõi đất rẻ, vỏ gạch che chắn cho lõi.
+Vữa tốt giữ gạch khỏi bung và nước khỏi thấm.
+Mặt tường nghiêng đưa nước ra ngoài.
+Cuối cùng, tường còn đứng được vì có người tu sửa qua nhiều đời.
+Công trình nào không được chăm sóc cũng sẽ xuống cấp.
 
 # Cảnh heritage
-// Hình: Máy quay bay cao, toàn cảnh mô hình lúc hoàng hôn. Chữ trên hình: "Di sản thế giới: 1987".
-Công trình này ngày nay là di sản thế giới.
-Trường Thành được công nhận năm 1987 [S27].
-Điều đó có nghĩa việc giữ gìn không chỉ là chuyện của một nước.
-Mỗi đoạn tường là một tài liệu bằng đất, đá, gạch và vữa.
-Mất đi lớp vữa là mất đi một phần câu chuyện kỹ thuật.
-Vì thế các nhà khoa học vẫn phân tích từng mẫu nhỏ.
-Mẫu càng nhỏ thì càng phải cẩn thận.
-Từ đó chúng ta hiểu người xưa làm gì, và vì sao.
+// Hình: Máy quay lùi xa khỏi đoạn tường, hiện biểu tượng di sản và dải tường uốn lượn trên núi. Chữ hiện: "Di sản thế giới: 1987".
+Ngày nay, Vạn Lý Trường Thành là di sản thế giới.
+Nó được công nhận vào năm 1987 [S27].
+Đó là sự công nhận cho cả công trình lẫn công sức người xây.
+Nhiều đoạn vẫn cần được bảo tồn cẩn thận.
+Mỗi mùa tu bổ là một lần nối tiếp công việc của người đi trước.
+Những nghiên cứu về vữa gạo nếp giúp việc đó đúng hướng hơn.
+Quá khứ vẫn còn dạy chúng ta điều gì đó.
 
-# Cảnh answer
-// Hình: Mặt cắt cuối cùng, nhãn từng lớp hiện lần lượt, nhãn "gạo nếp" nổi bật ở mạch vữa nhưng không phủ cả tường.
-Vậy Trường Thành được xây bằng gì?
-Bằng đá, gạch, đất nén và đá vụn, tùy đoạn và tùy thời.
-Một số đoạn thời Minh dùng vữa vôi trộn gạo nếp [S5].
-Loại vữa này được xem là phổ biến trong công trình cổ Trung Quốc [S6].
-Nó bền hơn vữa vôi thuần khi thử trong phòng thí nghiệm [S3].
-Nhưng "phổ biến" không có nghĩa là toàn bộ tường.
-Gạo nếp chỉ là một phần, dù là phần rất thú vị.
-Phần còn lại là địa hình khéo chọn và sức người rất lớn.
+# Cảnh myth
+// Hình: Chữ lớn "Huyền thoại" và "Điều có thể kiểm chứng" đối nhau, tường nhỏ ở giữa. Chữ hiện: "Điều ta biết và điều ta chưa biết".
+Hãy tóm lại điều ta biết chắc.
+Vữa gạo nếp có thật, và đã có khoảng 1.500 năm trước [S1].
+Nó bền hơn và chịu nước tốt hơn vữa vôi thuần [S3].
+Nó được dùng ở Trường Thành thời Minh [S5].
+Điều ta chưa biết: bao nhiêu phần của tường dùng nó.
+Nên câu "Trường Thành xây bằng gạo nếp" chỉ đúng một phần.
+Khoa học cũng thừa nhận giới hạn như vậy.
+Và đó là câu trả lời trung thực nhất chúng ta có.
 
 # Cảnh outro
-// Hình: Tiến độ [1,1]. Máy quay kéo lùi xa dần, tường uốn lượn qua các dãy núi. Chữ trên hình: "21.196,18 km".
-Tổng chiều dài Trường Thành là 21.196,18 km [S12].
-Nó đứng vững không nhờ một bí quyết, mà nhờ nhiều lớp vật liệu và hàng trăm nghìn người [S26].
-Một nồi cháo gạo nếp nhỏ cũng góp phần giữ được những viên gạch.
-Câu hỏi còn lại: công trình nào quanh ta xứng đáng được giữ lâu như vậy?
-Nếu bạn thích cách chúng tôi dựng công trình, hãy đăng ký kênh nhé.
+// Hình: Tiến độ 100%. Máy quay bay lên cao, toàn đoạn tường uốn quanh núi lúc hoàng hôn. Chữ hiện: "21.196,18 km" rồi "Đăng ký Xây Thế Nào 3D".
+Một con số để nhớ: 21.196,18 km [S12].
+Đó là chiều dài Trường Thành qua mọi triều đại, tính cả tường, hào và địa hình.
+Bên trong, ít nhất một số đoạn có thứ vữa làm từ gạo nếp [S5].
+Công trình ấy nhắc ta rằng sức bền không chỉ nằm ở vật liệu.
+Nó nằm ở cách người xưa hiểu nước, đất và núi.
+Và ở cái giá phải trả của hàng trăm nghìn người [S26].
+Nếu bạn thích xem công trình mọc lên từng lớp, hãy đăng ký kênh Xây Thế Nào 3D.
