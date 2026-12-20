@@ -1,7 +1,7 @@
 // DOM overlays over the 3D canvas. Every overlay is a pure function of time, so frames are repeatable.
 // Spec fields: type, from, to (seconds within the shot), plus type-specific fields.
 import { feature } from '../node_modules/topojson-client/src/index.js';
-import { COUNTRY_IDS, VN_ISLANDS } from './countries.js';
+import { VN_ISLANDS, countryIds } from './countries.js';
 
 const root = () => document.getElementById('ov');
 let world = null;
@@ -13,7 +13,7 @@ const el = (cls, html) => { const d = document.createElement('div'); d.className
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function countryMap({ country, marker, caption, sub }) {
-  const ids = COUNTRY_IDS[country];
+  const ids = countryIds(country);
   if (!ids) throw new Error(`No map id for country "${country}" (add it to overlays/countries.js)`);
   const all = feature(world, world.objects.countries).features;
   const targets = all.filter(f => ids.includes(String(f.id)));
