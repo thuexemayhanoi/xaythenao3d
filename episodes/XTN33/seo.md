@@ -1,50 +1,54 @@
 # SEO · XTN33
 
 ## Tiêu đề (3 phương án, mỗi cái ≤ 70 ký tự, chứa từ khóa chính)
-1. Đường hầm dưới vịnh Tokyo: siêu dự án từng lỗ nặng
-2. Aqua-Line: hầm dưới biển Tokyo xây thế nào mà từng lỗ nặng?
-3. Đường hầm vịnh Tokyo (Aqua-Line): từ vắng xe đến cứu thành công
+1. Đường hầm vịnh Tokyo (Aqua-Line): vì sao từng lỗ nặng?
+2. Aqua Line: hầm dưới biển Tokyo xây thế nào và vì sao lỗ
+3. Hầm dưới biển Tokyo: siêu dự án 1.440 tỷ yên được cứu ra sao
 
-## Mô tả
-Một cỗ máy rộng 14,14 m chui xuống đáy vịnh Tokyo, và dự án trị giá khoảng 1.440 tỷ yên từng bị chê là lãng phí.
-Làm sao đường hầm Aqua-Line được xây dưới biển, và vì sao nó lỗ rồi lại được cứu?
+## Mô tả (2 dòng đầu là hook; 150–300 từ)
+Một cỗ máy rộng 14,14 m chui xuống đáy vịnh Tokyo, nhưng khoản nợ phía sau còn lớn hơn cả cỗ máy.
+Đường hầm Aqua-Line tốn khoảng 1.440 tỷ yên, vậy vì sao nó từng bị xem là gánh nặng, và người ta cứu nó bằng cách nào?
 
-Trong tập này, kênh Xây Thế Nào 3D đi theo trình tự thi công của đường hầm vịnh Tokyo. Từ đảo nhân tạo Kawasaki và giếng xuất phát, đến khiên đào bùn khoan qua lớp sét biển yếu, hai ống hầm song song, lúc hai máy gặp nhau dưới đáy biển, và Tháp Gió thông gió.
+Trong tập này, chúng ta dựng lại đường hầm Aqua-Line bằng mô hình 3D, từ đảo nhân tạo Kawasaki, giếng xuất phát, khiên đào bùn nặng 3.200 tấn, hai ống hầm dưới đáy vịnh, đến Tháp Gió thông gió. Tuyến dài 15,1 km, trong đó hầm khoảng 9,6 km và cầu 4,4 km.
 
-Góc tiền bạc: vì sao dự án gần như cạn xe khi phí 4.000 yên một chiều, những biện pháp xoay chuyển năm 2000, và việc hạ phí xuống 800 yên cho xe có ETC từ năm 2009. Ai bù phần chênh, xe tăng bao nhiêu, và mặt trái là tắc đường.
+Ở góc tiền bạc, chúng ta xem ai trả tiền, vì sao dự án gần như toàn là nợ, lượng xe thực tế chỉ khoảng 10.000 xe mỗi ngày so với dự kiến khoảng 25.000, và các bước cứu: hạ phí từ 4.000 xuống 3.000 yên, kéo kỳ trả nợ lên 50 năm, rồi xuống còn 800 yên cho xe có ETC từ năm 2009. Lượng xe sau đó tăng mạnh, nhưng tắc đường cũng tăng theo.
+
+Lưu ý: không có số liệu chính thức về tổng số lỗ, nên chúng tôi chỉ nêu các số có nguồn.
 
 Lời dẫn được soạn với sự hỗ trợ của AI, mọi con số có nguồn ở cuối mô tả; hình là mô phỏng 3D minh họa.
 
 Nguồn chính:
 - Umihotaru PA (NEXCO East): https://www.umihotaru.com/ait_tanken/about_aqua.html
 - Board of Audit of Japan: https://report.jbaudit.go.jp/org/h11/1999-h11-0595-0.htm
-- Nikkei: https://www.nikkei.com/article/DGXZQOCC1939Z0Z11C22A2000000/
 - Gazoo: https://gazoo.com/column/article/23/11/02/highway/
 - Tokyo Shimbun: https://www.tokyo-np.co.jp/article/257874
 - Response.jp: https://response.jp/article/2017/12/18/303859.html
+- Nikkei: https://www.nikkei.com/article/DGXZQOCC1939Z0Z11C22A2000000/
 - Kawasaki Heavy Industries: https://global.kawasaki.com/en/corp/history/04.html
 - Shimizu Corporation: https://www.shimz.co.jp/en/topics/construction/item09/
+- Built Japan: https://builtjapan.com/en/buildings/tokyo-bay-aqua-line/
 - Atlas Obscura: https://atlasobscura.com/places/tower-of-wind
 
 ## Chương
-[--:--] Mở đầu: cỗ máy 14,14 m dưới vịnh
-[--:--] Bản đồ và lý do làm hầm
-[--:--] Trước Aqua-Line và lời hứa nối hai bờ
-[--:--] Đảo nhân tạo Kawasaki
-[--:--] Giếng xuất phát
-[--:--] Khiên đào bùn và vì sao chọn nó
-[--:--] Đào qua sét biển yếu
-[--:--] Hai ống hầm và lúc hai khiên gặp nhau
-[--:--] Góc tiền bạc: 1.440 tỷ yên đi đâu
-[--:--] Vì sao lỗ: xe ít, phí cao
-[--:--] Cách xoay chuyển: giảm phí, kéo dài nợ
-[--:--] Phí 800 yên và ai bù phần chênh
-[--:--] Kết quả: xe tăng, tắc đường
-[--:--] Tháp Gió và toàn cảnh mặt cắt
-[--:--] Kết luận
+[--:--] Câu hỏi mở đầu: cỗ máy 14,14 m và khoản nợ
+[--:--] Bản đồ tuyến Kawasaki – Kisarazu
+[--:--] Vì sao xây: rút ngắn đường vượt vịnh
+[--:--] Lịch sử và khởi công
+[--:--] Đảo nhân tạo và giếng xuất phát
+[--:--] Nền sét yếu dưới đáy vịnh
+[--:--] Khiên đào bùn: cấu tạo và cách hoạt động
+[--:--] Kỷ lục và liên minh thi công
+[--:--] Hai ống hầm và hai khiên gặp nhau
+[--:--] Tháp Gió và thông gió
+[--:--] Mặt cắt toàn tuyến
+[--:--] Góc tiền bạc: 1.440 tỷ yên, lãi vay và ai trả nợ
+[--:--] Kế hoạch so với thực tế
+[--:--] Cách cứu: hạ phí, kéo dài nợ, 800 yên
+[--:--] Kết quả, ai được lợi và mặt trái tắc đường
+[--:--] Bài học và kết
 
-## Thẻ tag
-đường hầm vịnh tokyo, aqua line, hầm dưới biển, tokyo bay aqua-line, hầm xuyên vịnh tokyo, khiên đào bùn, slurry shield, máy đào hầm, đảo nhân tạo Umihotaru, Kawasaki Kisarazu, Tháp Gió Kaze no Tō, siêu công trình Nhật Bản, xây hầm dưới biển, mô phỏng 3D công trình, siêu dự án lỗ, phí cầu đường, tắc đường Chiba, xây dựng Nhật Bản, công trình thế giới, Xây Thế Nào 3D
+## Thẻ tag (15–25 thẻ, cách nhau dấu phẩy)
+đường hầm vịnh tokyo, aqua line, tokyo bay aqua-line, hầm dưới biển, hầm dưới biển tokyo, đường hầm dưới biển, khiên đào bùn, máy đào hầm, TBM, siêu công trình, siêu công trình nhật bản, kỹ thuật xây dựng, mô phỏng 3D, xây thế nào, đảo nhân tạo Kawasaki, tháp gió Umihotaru, umihotaru, vì sao lỗ, nợ công trình, phí cầu đường, công trình Nhật Bản
 
-## Hashtag
-#đườnghầmvịnhtokyo #AquaLine #hầmdướibiển
+## Hashtag (3 cái)
+#AquaLine #HầmDướiBiển #XâyThếNào3D
