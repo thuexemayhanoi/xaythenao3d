@@ -366,6 +366,10 @@ def write_episodes(client, eps, model, batch, force, script_only=False):
             log(f"{e['code']}: script.md chưa đạt, viết lại kịch bản trên sources.md đã có")
             reuse.append((e, src))
             continue
+        if has_src and not force:  # nguồn đã có (lần chạy trước dừng giữa chừng): chỉ viết kịch bản, không tìm nguồn lại
+            log(f"{e['code']}: dùng sources.md đã có, chỉ viết kịch bản")
+            reuse.append((e, src))
+            continue
         todo.append(e)
 
     def check_src(j, files):
