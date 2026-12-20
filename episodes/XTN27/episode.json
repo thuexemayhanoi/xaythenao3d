@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": null,
     "illustrative": false
   },
@@ -99,256 +99,1089 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 200
-      },
-      "hide": [
-        "sway"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "660 tấn",
-          "text": "quả cầu thép giữ tòa tháp",
-          "from": 0.3,
-          "to": 4.2
+          "weight": 10,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 30
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Quả cầu thép 660 tấn giữ Taipei 101 không đổ",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Quả cầu thép 660 tấn giữ Taipei 101 không đổ",
-          "from": 4.5
+          "weight": 11,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 15
+          },
+          "hide": [
+            "city"
+          ]
+        },
+        {
+          "weight": 11,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 10
+          },
+          "hide": [
+            "city"
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "hide": [
-        "sway"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Đài Loan",
-          "marker": {
-            "name": "Đài Bắc",
-            "lon": 121.565,
-            "lat": 25.034
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
           },
-          "caption": "Taipei 101",
-          "sub": "Đài Bắc, Đài Loan · 2004",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Đài Loan",
+              "marker": {
+                "name": "Taipei 101",
+                "lon": 121.5654,
+                "lat": 25.033
+              },
+              "caption": "Taipei 101",
+              "sub": "Khởi công năm 1999, hoàn thành năm 2004",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "bamboo",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "floors",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "floors:end",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8",
+              "text": "tầng mỗi khối kết cấu",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "piles",
-      "dur": 8,
-      "progress": "foundation",
-      "camera": {
-        "view": "foundation"
-      },
-      "hide": [
-        "sway",
-        "city"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -40,
-            20
+          "weight": 1,
+          "progress": "foundation",
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "380",
+              "text": "cọc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
           ],
-          "text": "Cọc xuyên lớp sét mềm",
-          "from": 1.5,
-          "sub": "tựa vào đá gốc"
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation:end",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "pile-load",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "foundation:end",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.110 đến 1.450",
+              "text": "tấn mỗi cọc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation:end",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          }
         }
       ]
     },
     {
       "id": "core",
-      "dur": 8,
-      "progress": "core",
-      "camera": {
-        "view": "frontier"
-      },
-      "hide": [
-        "sway"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Lõi và 8 cột siêu lớn",
-          "from": 1.5,
-          "offset": [
-            0,
-            12,
-            0
+          "weight": 1,
+          "progress": "core",
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "16",
+              "text": "cột lõi",
+              "from": 2,
+              "to": 7
+            }
           ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "core",
+            "core:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 13
+          }
         }
       ]
     },
     {
-      "id": "floors",
-      "dur": 10,
-      "progress": "floors",
-      "camera": {
-        "view": "mid"
-      },
-      "hide": [
-        "sway"
-      ],
-      "overlays": [
+      "id": "supercolumn",
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "8 khối, mỗi khối 8 tầng",
-          "from": 2,
-          "sub": "như đốt tre",
-          "offset": [
-            0,
-            20,
-            0
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.7
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "69 MPa",
+              "text": "bê tông cường độ cao",
+              "from": 2,
+              "to": 8
+            }
           ]
-        }
-      ]
-    },
-    {
-      "id": "topout",
-      "dur": 8,
-      "progress": [
-        "topout",
-        "spire:end"
-      ],
-      "camera": {
-        "view": "crown"
-      },
-      "hide": [
-        "sway"
-      ],
-      "overlays": [
-        {
-          "type": "label",
-          "at": [
-            0,
-            470,
-            0
-          ],
-          "text": "Chóp 60 m",
-          "from": 3
-        }
-      ]
-    },
-    {
-      "id": "damper",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "damper"
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "at": [
-            0,
-            390,
-            0
-          ],
-          "text": "Quả lắc 660 tấn",
-          "from": 1.5,
-          "sub": "lắc ngược chiều gió"
-        }
-      ]
-    },
-    {
-      "id": "sway",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 260,
-        "sweep": 10
-      },
-      "overlays": [
-        {
-          "type": "bignum",
-          "value": "~1 m",
-          "text": "đỉnh tháp lệch khi bão (phóng đại)",
-          "from": 1,
-          "to": 6
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cutWide"
-      },
-      "hide": [
-        "sway",
-        "city"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            200,
-            0
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
           ],
-          "text": "Lõi + 8 cột siêu lớn",
-          "from": 3
+          "camera": {
+            "view": "cut",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8 đến 10",
+              "text": "tầng giữa các giàn outrigger",
+              "from": 5,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "floors",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "floors",
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "floors",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7 độ",
+              "text": "góc loe",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "floors:end",
+            "topout"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "topout",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "topout",
+            "topout:end"
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "60 m",
+              "text": "chóp trên cùng",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "spire",
+            "spire:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "509,2 m",
+              "text": "tính tới đỉnh chóp",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "58 tỷ TWD",
+              "note": "khoảng 1,7 đến 1,9 tỷ USD",
+              "source": "các nguồn tổng hợp",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "70 năm",
+              "text": "thời hạn nhượng quyền BOT",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "132 triệu TWD",
+              "note": "khoảng 4 triệu USD, độ tin cậy chưa cao",
+              "source": "các nguồn thường dẫn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 13
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "0,2%",
+              "text": "tổng chi phí",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "damper",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "660 tấn",
+              "text": "quả cầu thép",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 10
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5,5 m",
+              "text": "đường kính",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 9
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "41",
+              "text": "lớp thép",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cables",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 12
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "92",
+              "text": "sợi cáp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.000",
+              "text": "sợi thép nhỏ mỗi cáp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "hide": [
+            "city"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 11
+          },
+          "hide": [
+            "city"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "40%",
+              "text": "giảm rung lắc tối đa",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydraulic",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 14
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8",
+              "text": "bộ giảm chấn thủy lực",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "150 cm",
+              "text": "mức đu tối đa theo thiết kế",
+              "from": 6,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sway",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 9
+          },
+          "hide": [
+            "city"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "typhoon",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "70 cm",
+              "text": "bão Soulik năm 2013",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 9
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100 cm",
+              "text": "bão Soudelor",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 9
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20 cm",
+              "text": "quả cầu đu khi động đất M6,1",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 9
+          },
+          "hide": [
+            "city"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2004,
+              "end": 2010,
+              "valueFrom": 2004,
+              "valueTo": 2010,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2004,
+                  "label": "Taipei 101 cao nhất"
+                },
+                {
+                  "at": 2010,
+                  "label": "Burj Khalifa vượt qua"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "828 m",
+              "text": "Burj Khalifa",
+              "from": 2,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 30
-      },
-      "hide": [
-        "sway"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "508 m",
-          "text": "cao nhất thế giới 2004–2010",
-          "from": 1,
-          "to": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "damper",
+            "sweep": 8
+          },
+          "hide": [
+            "city"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "660 tấn",
+              "text": "quả cầu thép",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Quả cầu thép 660 tấn giữ Taipei 101 không đổ",
+              "from": 2
+            }
+          ]
         }
       ]
     }

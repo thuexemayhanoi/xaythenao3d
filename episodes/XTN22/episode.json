@@ -17,7 +17,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Dài khoảng 57km",
     "illustrative": false
   },
@@ -444,306 +444,1543 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        0.5,
-        0.55
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "57 km",
-          "text": "đường hầm đường sắt dài nhất thế giới",
-          "from": 0.4,
-          "to": 3.8
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.300 m",
+              "text": "đá phủ phía trên",
+              "from": 4,
+              "to": 9
+            },
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Gotthard: xuyên dãy Alps bằng đường hầm đường sắt dài nhất thế giới",
+              "from": 9
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Gotthard: xuyên dãy Alps bằng đường hầm đường sắt dài nhất thế giới",
-          "from": 4.2
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "shaft",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "800 m",
+              "text": "giếng sâu",
+              "from": 6,
+              "to": 11
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        0.5,
-        0.5
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Thụy Sĩ",
-          "marker": {
-            "name": "Gotthard",
-            "lon": 8.75,
-            "lat": 46.6
+          "weight": 1.2,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
           },
-          "caption": "Erstfeld – Bodio",
-          "sub": "Thụy Sĩ · 1999–2016",
-          "from": 0.5
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Thụy Sĩ",
+              "marker": {
+                "name": "Erstfeld – Bodio",
+                "lon": 8.65,
+                "lat": 46.82
+              },
+              "caption": "Erstfeld – Bodio",
+              "sub": "Chiều dài chính thức 57,1 km",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "152 km",
+              "text": "tổng chiều dài cả hầm ngang, giếng, hầm phụ",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "old",
+      "parts": [
+        {
+          "weight": 1.2,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1872,
+              "end": 1882,
+              "valueFrom": 1872,
+              "valueTo": 1882,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1872,
+                  "label": "Khởi công"
+                },
+                {
+                  "at": 1882,
+                  "label": "Thông tuyến"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "radius": 1500,
+            "radiusEnd": 2200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200",
+              "text": "công nhân đã chết",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "600 m",
+              "text": "thấp hơn tuyến cũ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "550 m",
+              "text": "độ cao điểm cao nhất",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "rock",
+            "sweep": 12
+          }
         }
       ]
     },
     {
       "id": "portal",
-      "dur": 8,
-      "progress": "portal",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          -900,
-          30,
-          -20
-        ],
-        "radius": 260,
-        "height": 60,
-        "startDeg": 20,
-        "sweep": 18
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -900,
-            20,
-            -20
+          "weight": 1.2,
+          "progress": [
+            "prep",
+            "portal:end"
           ],
-          "text": "Cửa hầm phía Bắc",
-          "from": 1.5
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -900,
+                5,
+                0
+              ],
+              "text": "Cửa hầm phía Bắc",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "portal",
+            "portal:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "portal:end",
+            "drive"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4/2/1999",
+              "text": "tiếng nổ mìn đầu tiên ở Sedrun",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "shaft",
-      "dur": 8,
-      "progress": "portal",
-      "camera": {
-        "view": "shaft"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            230,
-            500,
-            -20
+          "weight": 1.2,
+          "progress": [
+            "portal",
+            "portal:end"
           ],
-          "text": "Giếng Sedrun",
-          "from": 1.5,
-          "sub": "sâu 800 m, đưa máy xuống lòng núi"
+          "camera": {
+            "view": "shaft",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                230,
+                400,
+                -20
+              ],
+              "text": "Giếng Sedrun",
+              "sub": "sâu 800 m",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.14,
+            0.3
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 0.9,
+          "progress": [
+            0.3,
+            0.6
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17 năm",
+              "text": "thời gian xây",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sedrun",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.3
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                230,
+                5,
+                -20
+              ],
+              "text": "Khoan nổ mìn",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                230,
+                5,
+                -20
+              ],
+              "text": "Vòng thép mềm",
+              "sub": "co lại theo áp lực đá",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.78
+          ],
+          "camera": {
+            "view": "rock",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Hai ống đơn",
+              "text": "mỗi ống một đường ray",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "325 m",
+              "text": "khoảng cách giữa các hầm ngang",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.76
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                230,
+                5,
+                -20
+              ],
+              "text": "Hai trạm đa chức năng",
+              "sub": "chia mỗi ống thành 3 đoạn",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "drive",
-      "dur": 8,
-      "progress": "drive",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -200,
-            1000,
-            -20
+          "weight": 1,
+          "progress": [
+            "drive",
+            0.3
           ],
-          "text": "Đá phủ tới 2.300 m",
-          "from": 2,
-          "sub": "(mô hình thu gọn)"
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.300 m",
+              "text": "đá phủ ở chỗ sâu nhất",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.45
+          ],
+          "camera": {
+            "view": "rock",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "46 °C",
+              "text": "nhiệt độ trong núi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.6
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            "drive:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "80%",
+              "text": "đào bằng máy TBM",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tbm",
+      "parts": [
+        {
+          "weight": 1.2,
+          "progress": [
+            0.3,
+            0.35
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "tbmN:1",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 40,
+            "toDist": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3.500 kW",
+              "text": "công suất đầu cắt",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.45
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4 máy TBM",
+              "text": "Herrenknecht",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "441 m",
+              "text": "chiều dài một máy phía Bắc",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "gripper",
-      "dur": 8,
-      "progress": [
-        0.45,
-        0.46
-      ],
-      "camera": {
-        "view": "rock"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "tbmS:0",
-          "text": "TBM tì vách đá cứng",
-          "from": 1,
-          "sub": "guốc tì ép vào vách để đẩy"
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.45
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "tbmS:1",
+            "dir": [
+              0,
+              0.4,
+              1
+            ],
+            "fromDist": 50,
+            "toDist": 20
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "tbmS:1",
+              "text": "TBM tì vách đá cứng",
+              "from": 2
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": "tbmS:1",
-          "text": "Phun bê tông + neo đá",
-          "from": 3.5,
-          "sub": "ngay sau máy"
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "tbmN:1",
+              "text": "Phun bê tông + neo đá",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "56 m",
+              "text": "kỷ lục một ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "cross",
-      "dur": 8,
-      "progress": [
-        0.7,
-        0.7
-      ],
-      "camera": {
-        "view": "cross"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -600,
-            6,
-            -20
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
           ],
-          "text": "Ống Đông",
-          "from": 1.5
+          "camera": {
+            "view": "cross",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                -20
+              ],
+              "text": "Ống Đông",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                20
+              ],
+              "text": "Ống Tây",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            -600,
-            6,
-            20
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.6
           ],
-          "text": "Ống Tây",
-          "from": 2.5,
-          "sub": "cách 40 m"
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.12
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 7
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                200,
+                0
+              ],
+              "text": "Trình tự thi công",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.45
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 7
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.8
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 7
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "muck",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "28,2 triệu tấn",
+              "text": "đá đào ra",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.7
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4 đến 5 lần",
+              "text": "thể tích Đại Kim tự tháp Giza",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.8
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "meet",
-      "dur": 8,
-      "progress": "meet",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          60,
-          5,
-          -20
-        ],
-        "radius": 90,
-        "height": 8,
-        "startDeg": 12,
-        "sweep": 12
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            60,
-            12,
-            -20
+          "weight": 1,
+          "progress": [
+            "meet",
+            "meet:end"
           ],
-          "text": "Thông hầm 2010",
-          "from": 2,
-          "sub": "sai lệch ~8 cm"
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15/10/2010",
+              "text": "hai đầu gặp nhau ở ống Đông",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "meet:end",
+            0.8
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                60,
+                5,
+                20
+              ],
+              "text": "Thông hầm ống Tây",
+              "sub": "23/3/2011",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "money",
-      "dur": 9,
-      "progress": [
-        0.85,
-        0.86
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "money",
-          "label": "Góc tiền bạc",
-          "value": "~12 tỷ CHF",
-          "note": "Thụy Sĩ trả để xe tải xuống tàu, bảo vệ dãy Alps",
-          "source": "AlpTransit, Bộ Giao thông Thụy Sĩ [Sx]",
-          "from": 1.5
+          "weight": 1.2,
+          "progress": [
+            0.85,
+            0.85
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "12,2 tỷ CHF",
+              "note": "Giá thực tế; theo giá năm 1998 là 9,7 tỷ CHF",
+              "source": "AlpTransit Gotthard AG [S1]",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.85
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "214 triệu CHF",
+              "text": "mỗi km",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.85
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22,8 tỷ CHF",
+              "text": "cả dự án đường sắt xuyên Alps",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trucks",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "650.000",
+              "text": "lượt xe tải mỗi năm là mục tiêu",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,1–1,2 triệu",
+              "text": "lượt mỗi năm theo dự báo",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subsidy",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "59 triệu CHF",
+              "text": "mỗi năm, giai đoạn 2027–2030 (đề xuất)",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "486 triệu CHF",
+              "text": "giai đoạn 2027–2035 (đề xuất)",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rola",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Đường cao tốc lăn",
+              "from": 1
+            },
+            {
+              "type": "bignum",
+              "value": "106 triệu CHF",
+              "text": "khung được duyệt từ năm 2024",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "72%",
+              "text": "hàng quá cảnh đi bằng tàu",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money-compare",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4%",
+              "text": "ngân sách trợ cấp so với chi phí hầm",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "120 triệu euro",
+              "text": "tiết kiệm mỗi năm (ước tính)",
+              "from": 4,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.5
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.400 người",
+              "text": "ở thời điểm đông nhất",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.7
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 người",
+              "text": "thiệt mạng 2002–2012",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "lining",
-      "dur": 8,
-      "progress": "lining",
-      "camera": {
-        "preset": "zoomDetail",
-        "target": [
-          -500,
-          5,
-          -20
-        ],
-        "dir": [
-          0.2,
-          0.1,
-          1
-        ],
-        "fromDist": 80,
-        "toDist": 40
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -500,
-            10,
-            -20
+          "weight": 1,
+          "progress": [
+            "lining",
+            "lining:end"
           ],
-          "text": "Vỏ bê tông cuối",
-          "from": 2
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0,
+              0.5,
+              1
+            ],
+            "fromDist": 60,
+            "toDist": 20
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Vỏ bê tông cuối",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "lining:end",
+            "lining:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "fitout",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "rail",
+            "rail:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2010,
+              "end": 2015,
+              "valueFrom": 2010,
+              "valueTo": 2015,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2010,
+                  "label": "Bắt đầu lắp đặt"
+                },
+                {
+                  "at": 2015,
+                  "label": "Hoàn tất"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "rail:end",
+            "rail:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": []
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "shaft",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "opening",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1/6/2016",
+              "text": "lễ khai trương",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11/12/2016",
+              "text": "tàu chạy theo lịch",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "done",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~17 phút",
-          "text": "tàu xuyên núi, tốc độ tới 250 km/h",
-          "from": 1,
-          "to": 5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "250 km/h",
+              "text": "tàu xuyên núi",
+              "from": 1,
+              "to": 6
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "benefit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 giờ",
+              "text": "rút ngắn chuyến Zürich–Milan",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 km",
+              "text": "ngắn đi ở đoạn Altdorf–Bellinzona",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "radius": 900,
+            "radiusEnd": 1500
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "57,1 km",
+              "text": "đường tàu trong bóng tối",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "radius": 1500,
+            "radiusEnd": 2600,
+            "height": 400,
+            "heightEnd": 1200
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 3
+            }
+          ]
         }
       ]
     }

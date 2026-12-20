@@ -17,7 +17,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Số tượng thường được nêu khoảng 8.000",
     "illustrative": false
   },
@@ -150,123 +150,1079 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        0.86,
-        0.86
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "8.000 tượng đất nung được làm ra theo dây chuyền nào?",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Hàng nghìn tượng binh mã đất nung được làm ra như thế nào?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "ranks",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "heightEnd": 120
+          }
         }
       ]
     },
     {
       "id": "timelapse",
-      "dur": 12,
-      "progress": [
-        0,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 40
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.7
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "discovery",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "29 tháng 3 năm 1974",
+              "text": "nông dân đào giếng",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "army:1",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "mausoleum",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "heightEnd": 110
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "76 m",
+              "text": "chiều cao gò mộ",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 km",
+              "text": "từ gò mộ đến hố tượng",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Trung Quốc",
+              "marker": {
+                "name": "Khu lăng Tần Thủy Hoàng",
+                "lon": 109.27,
+                "lat": 34.38
+              },
+              "caption": "Khu lăng Tần Thủy Hoàng",
+              "sub": "Thống nhất Trung Hoa năm 221 trước Công nguyên",
+              "from": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8.000",
+              "text": "tượng, ước tính",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "ranks",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "pit-size",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.15
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14.260 m²",
+              "text": "đáy hố",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.15
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          }
+        }
+      ]
     },
     {
       "id": "dig",
-      "dur": 7,
-      "progress": "dig",
-      "camera": {
-        "view": "hero",
-        "startDeg": 60
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.07
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.07,
+            0.15
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 m",
+              "text": "độ sâu của hố",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.15
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        }
+      ]
     },
     {
       "id": "walls",
-      "dur": 8,
-      "progress": "walls",
-      "camera": {
-        "view": "hero",
-        "radius": 90,
-        "height": 45
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.2
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "ranks",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11",
+              "text": "hành lang",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.3
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          }
+        }
+      ]
     },
     {
       "id": "produce",
-      "dur": 9,
-      "progress": "produce",
-      "camera": {
-        "view": "shop"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "shop",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.5
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "head",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.42
+          ],
+          "camera": {
+            "view": "shop",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.45
+          ],
+          "camera": {
+            "view": "shop",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "firing",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.000 °C",
+              "text": "nhiệt độ nung, tham khảo",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "shop",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.55
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "labor",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "700.000",
+              "text": "người theo Tư Mã Thiên",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.7
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "16.000",
+              "text": "người, ước tính thấp hơn",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Không có số liệu tiền",
+              "note": "Chỉ có nhân công và thời gian",
+              "source": "Sử ký – Tư Mã Thiên",
+              "from": 3
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "38 năm",
+              "text": "xây lăng, từ 246 đến 208 trước Công nguyên",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.85
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "700.000",
+              "text": "người nếu tin Tư Mã Thiên",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "16.000",
+              "text": "người, con số thấp",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-cost",
+      "parts": [
+        {
+          "weight": 1.3,
+          "progress": [
+            0,
+            0.7
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 18
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 246,
+              "end": 208,
+              "valueFrom": 246,
+              "valueTo": 208,
+              "nowFormat": "Năm {v} TCN",
+              "marks": [
+                {
+                  "at": 246,
+                  "label": "Lên ngôi, dựng lăng"
+                },
+                {
+                  "at": 221,
+                  "label": "Thống nhất"
+                },
+                {
+                  "at": 210,
+                  "label": "Qua đời"
+                },
+                {
+                  "at": 208,
+                  "label": "Xây xong"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          }
+        }
+      ]
     },
     {
       "id": "place",
-      "dur": 10,
-      "progress": "place",
-      "camera": {
-        "view": "ranks"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.6
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.75
+          ],
+          "camera": {
+            "view": "ranks",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6.000",
+              "text": "tượng ở Hố 1, ước tính",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.85
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "weapons",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "army:1",
+            "dir": [
+              1,
+              0.4,
+              1
+            ],
+            "fromDist": 60,
+            "toDist": 25
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "40.000",
+              "text": "vũ khí đồng",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "ranks",
+            "sweep": 14
+          }
+        }
+      ]
     },
     {
       "id": "roof",
-      "dur": 8,
-      "progress": "roof",
-      "camera": {
-        "view": "hero",
-        "startDeg": 120
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.92
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.92,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2 đến 3 m",
+              "text": "lớp đất đắp trên mặt",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "heightEnd": 130
+          }
+        }
+      ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            10,
-            0,
-            14
+          "weight": 1.2,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Mái: xà gỗ, chiếu cói, đất",
-          "from": 3.5
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          }
         },
         {
-          "type": "label",
-          "at": [
-            10,
-            -3,
-            -26
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Tường đất nện",
-          "sub": "ngăn các hành lang",
-          "from": 4.5
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "unexcavated",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercury",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13,
+            "heightEnd": 120
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "pit4",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.15
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "radiusEnd": 170
+          }
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 8,
-      "progress": [
-        0.86,
-        0.86
-      ],
-      "camera": {
-        "view": "wide"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8.000",
+              "text": "tượng, ước tính",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "38 năm",
+              "text": "xây dựng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "radiusEnd": 220,
+            "heightEnd": 160
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Hàng nghìn tượng binh mã đất nung được làm ra như thế nào?",
+              "from": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

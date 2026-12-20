@@ -17,7 +17,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": null,
     "illustrative": false
   },
@@ -72,188 +72,1230 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        0.9,
-        0.9
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "82 km",
-          "text": "xuyên eo đất Panama",
-          "from": 0.3,
-          "to": 2.9
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "ship:1",
+              "text": "xuyên eo đất Panama; tàu được nâng lên qua các bậc âu",
+              "from": 2,
+              "to": 9
+            }
+          ]
         },
         {
-          "type": "bignum",
-          "value": "26 m",
-          "text": "tàu được nâng lên bằng 3 bậc âu",
-          "from": 3.2,
-          "to": 5.8
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.95
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26 m",
+              "text": "nước nâng tàu lên",
+              "from": 3,
+              "to": 8
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Kênh đào Panama: công trình từng khiến công ty Pháp phá sản",
-          "from": 6.2
+          "weight": 1,
+          "progress": [
+            0.95,
+            1
+          ],
+          "camera": {
+            "view": "follow",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Kênh đào Panama: công trình từng khiến công ty Pháp phá sản",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Panama",
-          "marker": {
-            "name": "Âu Gatun",
-            "lon": -79.92,
-            "lat": 9.27
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
           },
-          "caption": "Kênh đào Panama",
-          "sub": "Âu Gatun · 1904–1914",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Panama",
+              "marker": {
+                "name": "Kênh đào Panama",
+                "lon": -79.92,
+                "lat": 9.28
+              },
+              "caption": "Kênh đào Panama",
+              "sub": "dài khoảng 80 km",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.1
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 tháng 2 năm 1881",
+              "text": "công ty Pháp khởi công",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.2
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "132 triệu USD",
+              "text": "dự toán lúc đầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "french_fail",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.2
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6 m",
+              "text": "Pháp hạ chưa tới",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22.000",
+              "text": "người chết, ước tính",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us_takeover",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.15
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.25
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4 tháng 5 năm 1904",
+              "text": "Mỹ tiếp quản công trường",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lock_idea",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "ship:1",
+              "text": "lên hồ rồi xuống biển",
+              "from": 2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26 m",
+              "text": "nâng tàu lên hồ Gatun",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lake",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.3
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1907 đến 1913",
+              "text": "xây đập Gatun",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "470 km²",
+              "text": "mặt hồ Gatun",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "excavate",
-      "dur": 8,
-      "progress": "excavate",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Đào hố móng âu",
-          "at": "frontier",
-          "from": 1.0,
-          "sub": "đất đá chở đi bằng tàu hỏa"
+          "weight": 1,
+          "progress": [
+            0,
+            0.1
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.2
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3,4 triệu m³",
+              "text": "đào hố móng Gatun",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "spoil",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100 chuyến",
+              "text": "tàu hỏa chở đá mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "foundation",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.28,
+            0.35
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6 m",
+              "text": "sàn dày tới",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.4
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.45
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "walls",
-      "dur": 10,
-      "progress": "walls",
-      "camera": {
-        "view": "low"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Tường âu đổ theo từng khối",
-          "at": "frontier",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            "walls",
+            "walls:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25 m",
+              "text": "tường bên cao",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.62
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14 đến 15 m",
+              "text": "chân tường dày",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "walls_detail",
-      "dur": 7,
-      "progress": [
-        0.4,
-        0.48
-      ],
-      "camera": {
-        "view": "frontier"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.62
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "pour",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.28,
+            0.4
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "24 tháng 8 năm 1909",
+              "text": "đợt đổ bê tông đầu tiên",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.52
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 triệu m³",
+              "text": "bê tông cho ba cụm âu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.52,
+            0.62
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "375 triệu USD",
+              "note": "gồm 40 triệu mua của Pháp và 10 triệu trả Panama",
+              "source": "Panama Canal Authority [S1]",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 40.000",
+              "text": "lao động lúc cao điểm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money_today",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,99 tỷ USD",
+              "text": "doanh thu năm tài chính 2024",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,47 tỷ USD",
+              "text": "nộp ngân sách",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "247 lần",
+              "text": "so với khoản 10 triệu USD năm 1903",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6,6 lần",
+              "text": "cả chi phí xây dựng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "gates",
-      "dur": 8,
-      "progress": "gates",
-      "camera": {
-        "view": "low",
-        "sweep": 15
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Cửa âu hai cánh",
-          "at": "frontier",
-          "from": 1.0,
-          "sub": "khép thành chữ V, chịu áp lực nước"
+          "weight": 1,
+          "progress": [
+            "gates",
+            "gates:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "46 cửa",
+              "text": "trên toàn kênh",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "gates:end",
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "gates_detail",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "gates:end",
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14 đến 25 m",
+              "text": "chiều cao mỗi cánh cửa",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "gates:end",
+          "camera": {
+            "view": "follow",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20 m",
+              "text": "bề rộng cánh",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "flood",
-      "dur": 7,
-      "progress": "flood",
-      "camera": {
-        "view": "hero"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "flood",
+            "flood:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": "flood:end",
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8,6 m",
+              "text": "mỗi bậc nâng tàu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "transit",
-      "dur": 16,
-      "progress": "transit",
-      "camera": {
-        "view": "low",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Nước dâng, tàu nổi lên",
-          "at": "ship:0",
-          "from": 1.0,
-          "sub": "không cần bơm: nước tự chảy từ hồ xuống",
-          "offset": [
-            0,
-            25,
-            0
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.92
+          ],
+          "camera": {
+            "view": "follow",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26 m",
+              "text": "cao hơn mực biển",
+              "from": 4,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.92,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 1 km",
+              "text": "qua cả ba bậc",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 12,
-      "progress": [
-        0.905,
-        0.94
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "ship2"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.2
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "46 m",
+              "text": "hạ thêm ở Culebra",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 76 triệu m³",
+              "text": "khối lượng đào của Mỹ ở Culebra",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20 tháng 5 năm 1913",
+              "text": "máy xúc thông hẻm Culebra",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut_slide",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 7 triệu yd³",
+              "text": "đất đá phải đào thêm sau một vụ sạt",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "workers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.62
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5.609",
+              "text": "người chết thời Mỹ",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25.000",
+              "text": "người chết cả hai giai đoạn, ước tính",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
       ]
     },
     {
       "id": "final",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 40
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "1914",
-          "text": "năm thông tàu",
-          "from": 3,
-          "to": 9
+          "weight": 1,
+          "progress": [
+            0.9,
+            1
+          ],
+          "camera": {
+            "view": "follow",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26 tháng 9 năm 1913",
+              "text": "tàu thử đầu tiên qua âu Gatun",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14.702",
+              "text": "tàu qua kênh năm 2008",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "80%",
+              "text": "đồng ý mở rộng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5,25 tỷ USD",
+              "text": "chi phí mở rộng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion_locks",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "427 m",
+              "text": "dài, rộng 55 m, sâu 18,3 m",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5,5 triệu m³",
+              "text": "bê tông dự kiến",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,47 tỷ USD",
+              "text": "mỗi năm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Kênh đào Panama: công trình từng khiến công ty Pháp phá sản",
+              "from": 2
+            }
+          ]
         }
       ]
     }

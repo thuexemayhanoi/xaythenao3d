@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": null,
     "illustrative": false
   },
@@ -96,206 +96,1414 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 200,
-        "sweep": 22
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Vì sao tàu Shinkansen có mũi dài như mỏ chim?",
-          "from": 5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Shinkansen chạy 300km/h mà gần như không trễ giờ nhờ đâu?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "traffic:1",
+            "dir": [
+              1,
+              0.3,
+              0.5
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "285 km/h",
+              "text": "Tokaido, tốc độ tối đa",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "300 km/h",
+              "text": "Sanyo, tàu 500 series",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "before",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Nhật Bản",
+              "marker": {
+                "name": "Tokyo",
+                "lon": 139.77,
+                "lat": 35.68
+              },
+              "caption": "Tokyo – Osaka: hơn 6 giờ",
+              "sub": "Đường cũ",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "515,4 km",
+              "text": "Tokyo đến Shin-Osaka",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1958,
+              "end": 1959,
+              "valueFrom": 1958,
+              "valueTo": 1959,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1958,
+                  "label": "Duyệt"
+                },
+                {
+                  "at": 1959,
+                  "label": "Khởi công"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "survey",
+            "survey:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "194,8 tỷ yên",
+              "text": "chi phí dự kiến",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "survey",
-      "dur": 8,
-      "progress": "survey",
-      "camera": {
-        "view": "fly"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Giải phóng mặt bằng",
-          "from": 1.5
-        }
-      ]
-    },
-    {
-      "id": "piers",
-      "dur": 10,
-      "progress": "piers",
-      "camera": {
-        "view": "low"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+          "weight": 1,
+          "progress": [
+            "survey",
+            "survey:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Giải phóng mặt bằng",
+              "from": 1
+            }
+          ]
+        },
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Trụ cầu cạn",
-          "from": 2
-        }
-      ]
-    },
-    {
-      "id": "embank",
-      "dur": 10,
-      "progress": "embank",
-      "camera": {
-        "view": "chase"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
-        {
-          "type": "label",
-          "at": "frontier",
-          "text": "Đắp từng lớp, lu lèn",
-          "from": 2,
-          "sub": "rồi gia tải cho nền lún trước"
-        }
-      ]
-    },
-    {
-      "id": "girders",
-      "dur": 10,
-      "progress": "girders",
-      "camera": {
-        "view": "frontier",
-        "dir": [
-          0.6,
-          0.5,
-          1
-        ],
-        "fromDist": 120,
-        "toDist": 60
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
-        {
-          "type": "label",
-          "at": "frontier",
-          "text": "Xe lao dầm",
-          "from": 2,
-          "sub": "lắp cả nhịp dầm hộp đúc sẵn"
+          "weight": 1,
+          "progress": [
+            "survey",
+            "survey:end"
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 14
+          }
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        0.5,
-        0.5
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -500,
-            -6,
-            6
-          ],
-          "text": "Bấc thấm",
-          "from": 3,
-          "sub": "nước đi lên, nền lún nhanh"
+          "weight": 1,
+          "progress": "embank",
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -2,
+                0
+              ],
+              "text": "Bấc thấm",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                1,
+                0
+              ],
+              "text": "Đệm cát",
+              "from": 4
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            -500,
-            -0.3,
-            14
+          "weight": 1,
+          "progress": "embank",
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "embank",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "embank",
+            "embank:end"
           ],
-          "text": "Đệm cát",
-          "from": 4
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                1,
+                0
+              ],
+              "text": "Đắp từng lớp, lu lèn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "embank",
+            "embank:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "piers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "piers",
+            "piers:end"
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                4,
+                0
+              ],
+              "text": "Trụ cầu cạn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "piers",
+            "piers:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "piers:end",
+            "piers:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "girders",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "girders",
+            "girders:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "girders",
+            "girders:end"
+          ],
+          "camera": {
+            "view": "cutVia",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11,2 tấn",
+              "text": "tải trọng trục tàu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "girders:end",
+            "girders:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                9,
+                0
+              ],
+              "text": "Xe lao dầm",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "track",
-      "dur": 9,
-      "progress": "track",
-      "camera": {
-        "view": "chase"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Bản đường ray không đá balát",
-          "from": 2
+          "weight": 1,
+          "progress": [
+            "track",
+            "track:end"
+          ],
+          "camera": {
+            "view": "cutVia",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                9,
+                0
+              ],
+              "text": "Bản đường ray không đá balát",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "track",
+            "track:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.435 mm",
+              "text": "khổ ray, đường đôi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "systems",
+            "systems:end"
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25 kV, 60 Hz",
+              "text": "điện xoay chiều",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tunnel",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "tunnel",
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Cửa hầm",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "tunnel",
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "tunnel:end",
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuji",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "515,4 km",
+              "text": "toàn tuyến thật, Tokyo – Shin-Osaka",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.96,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 tháng 10 năm 1964",
+              "text": "khai trương tuyến Tokaido",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2 giờ 21 phút",
+              "text": "chuyến nhanh nhất, số liệu năm 2020",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speedup",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "160 km/h",
+              "text": "giới hạn những tháng đầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "210 km/h",
+              "text": "tốc độ thiết kế khi khai trương",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "285 km/h",
+              "text": "tốc độ tối đa hiện nay",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "194,8 → 380 tỷ yên",
+              "note": "Vượt dự toán khoảng 1,95 lần",
+              "source": "Wikipedia \"Shinkansen\"",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 tỷ USD",
+              "text": "theo tỷ giá thời đó",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "80 triệu USD",
+              "text": "khoản vay Ngân hàng Thế giới",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7,6%",
+              "text": "trên tổng chi phí",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "profit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "71%",
+              "text": "thị phần tàu, so với 29% hàng không",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "90%",
+              "text": "doanh thu vận tải của JR Central",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "315 triệu",
+              "text": "hành khách mỗi năm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benefit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "460.000",
+              "text": "hành khách mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "383 chuyến",
+              "text": "mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "systems",
-      "dur": 8,
-      "progress": "systems",
-      "camera": {
-        "view": "fly"
-      },
-      "hide": [
-        "traffic"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "systems",
+            "systems:end"
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "Tín hiệu trong cabin",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "systems:end",
+            "systems:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          }
+        }
       ]
     },
     {
-      "id": "open",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "chase"
-      }
+      "id": "timetable",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17 chuyến",
+              "text": "tối đa mỗi giờ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.319",
+              "text": "hành khách tối đa mỗi đoàn tàu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nose",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "traffic:1",
+            "dir": [
+              1,
+              0.3,
+              0.5
+            ],
+            "fromDist": 60,
+            "toDist": 25
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Mũi dài như mỏ chim bói cá",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15 m",
+              "text": "chiều dài mũi tàu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "nose2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "tunnel:end",
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Tiếng nổ cửa hầm",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10%",
+              "text": "nhanh hơn của 500 series",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "75 dB",
+              "text": "mức ồn",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Nhật Bản",
+              "marker": {
+                "name": "Tohoku",
+                "lon": 140.87,
+                "lat": 38.27
+              },
+              "caption": "11 tháng 3 năm 2011: 27 đoàn tàu dừng khẩn cấp",
+              "sub": "Tohoku Shinkansen",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2 giây",
+              "text": "từ lúc phát hiện đến cắt điện và phanh",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9,2 tỷ",
+              "text": "lượt khách, giai đoạn 1964–2009",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "362.000",
+              "text": "chuyến mỗi năm",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                4,
+                0
+              ],
+              "text": "Không hành khách nào tử vong do va chạm hay trật bánh",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delay",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "130.000",
+              "text": "chuyến năm 2019",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "378",
+              "text": "chuyến mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "dưới 1 phút",
+              "text": "trễ trung bình",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punctual",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "0,6 phút",
+              "text": "năm 2008, tức 36 giây",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 giây",
+              "text": "năm 2019",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,4 phút",
+              "text": "năm tài chính 2024",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 320,
-        "sweep": 25
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "515,4 km",
+              "text": "tốn khoảng 380 tỷ yên",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 giây",
+              "text": "trễ trung bình mỗi chuyến năm 2019",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Shinkansen chạy 300km/h mà gần như không trễ giờ nhờ đâu?",
+              "from": 1
+            }
+          ]
         }
       ]
     }
