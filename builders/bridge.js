@@ -87,7 +87,7 @@ function twinPier(B, it, x, yTop, W, t0, t1, opts = {}) {
   it.beam.push(boxItem(x, yTop - 0.8, 0, cx + 0.6, 1.6, W * 0.82, g1, t1, 'lift', { lift: 3 }));
 }
 
-function deckBatches(B, segs, W, D, kind, color, extra = {}) {
+export function deckBatches(B, segs, W, D, kind, color, extra = {}) {
   const [outer, holes] = deckSection(kind, W, D);
   const mats = sectionMats(color, COL.cut);
   B.sectionMats.push(mats);
@@ -98,7 +98,7 @@ function deckBatches(B, segs, W, D, kind, color, extra = {}) {
 }
 
 // Road surface, lane marks, barriers and lamps on a list of segments, all appearing in [f0, f1].
-function roadFinish(B, segs, W, lanes, f0, f1, opts = {}) {
+export function roadFinish(B, segs, W, lanes, f0, f1, opts = {}) {
   const asph = [], marks = [], bar = [], lamps = [], heads = [];
   const n = segs.length, rw = W - (opts.edge ?? 1.6) * 2;
   const order = s => clamp01((s.xc - opts.x0) / (opts.x1 - opts.x0 || 1));
@@ -132,7 +132,7 @@ function roadFinish(B, segs, W, lanes, f0, f1, opts = {}) {
   return { asph, marks, bar, lamps, heads };
 }
 
-function splitSpans(x0, spans, segLen) {
+export function splitSpans(x0, spans, segLen) {
   const segs = [];
   let x = x0;
   spans.forEach((len, si) => {

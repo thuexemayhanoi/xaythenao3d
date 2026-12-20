@@ -21,7 +21,283 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.45
+    ],
+    "fogNear": 2000,
+    "fogFar": 7000
+  },
+  "building": {
+    "builder": "linear",
+    "kind": "shinkansen",
+    "length": 1600,
+    "softSoil": false,
+    "sections": [
+      {
+        "kind": "embankment",
+        "len": 300,
+        "height": 4
+      },
+      {
+        "kind": "viaduct",
+        "len": 900,
+        "height": 9
+      },
+      {
+        "kind": "tunnel",
+        "len": 400
+      }
+    ],
+    "hillHeight": 80,
+    "hillColor": 5089860,
+    "note": "Shinkansen (Tokaido, 1964): đoạn điển hình ~1,6 km gồm nền đắp, cầu cạn bê tông và cửa hầm; đường đôi khổ 1.435 mm, bản ray không đá balát (kiểu J-slab ở các tuyến sau), cột điện trên cao. Núi Phú Sĩ đặt ở xa để định vị. Tàu có mũi dài (gợi mỏ chim bói cá của đời 500). Nguồn tham khảo: Wikipedia \"Shinkansen\", JR Central. Số liệu trên hình phải lấy từ sources.md."
+  },
+  "props": [
+    {
+      "id": "ground",
+      "type": "line_ground",
+      "size": 5000,
+      "depth": 4200,
+      "seg": 380,
+      "fields": "paddy",
+      "houses": 260,
+      "houseH": 9,
+      "roofs": [
+        4874618,
+        7175562,
+        3355443,
+        9127187
+      ],
+      "trees": 700,
+      "fuji": [
+        -1200,
+        -3000
+      ],
+      "mountains": {
+        "side": -1,
+        "z": 900,
+        "height": 260,
+        "width": 900
+      }
+    },
+    {
+      "id": "traffic",
+      "type": "line_traffic",
+      "kind": "shinkansen",
+      "cars": 8,
+      "speed": 75,
+      "showFrom": 0.97
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 200,
+        "sweep": 22
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Vì sao tàu Shinkansen có mũi dài như mỏ chim?",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "dur": 8,
+      "progress": "survey",
+      "camera": {
+        "view": "fly"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Giải phóng mặt bằng",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "piers",
+      "dur": 10,
+      "progress": "piers",
+      "camera": {
+        "view": "low"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Trụ cầu cạn",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "embank",
+      "dur": 10,
+      "progress": "embank",
+      "camera": {
+        "view": "chase"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Đắp từng lớp, lu lèn",
+          "from": 2,
+          "sub": "rồi gia tải cho nền lún trước"
+        }
+      ]
+    },
+    {
+      "id": "girders",
+      "dur": 10,
+      "progress": "girders",
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.6,
+          0.5,
+          1
+        ],
+        "fromDist": 120,
+        "toDist": 60
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Xe lao dầm",
+          "from": 2,
+          "sub": "lắp cả nhịp dầm hộp đúc sẵn"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        0.5,
+        0.5
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -500,
+            -6,
+            6
+          ],
+          "text": "Bấc thấm",
+          "from": 3,
+          "sub": "nước đi lên, nền lún nhanh"
+        },
+        {
+          "type": "label",
+          "at": [
+            -500,
+            -0.3,
+            14
+          ],
+          "text": "Đệm cát",
+          "from": 4
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "dur": 9,
+      "progress": "track",
+      "camera": {
+        "view": "chase"
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Bản đường ray không đá balát",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "dur": 8,
+      "progress": "systems",
+      "camera": {
+        "view": "fly"
+      },
+      "hide": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "open",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "chase"
+      }
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 320,
+        "sweep": 25
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }
