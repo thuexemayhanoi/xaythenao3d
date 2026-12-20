@@ -21,7 +21,234 @@
     "verify": "Đá xanh có nguồn gốc dãy Preseli (Wales)",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.6,
+      0.55,
+      0.45
+    ],
+    "terrain": {
+      "type": "grass",
+      "size": 2000,
+      "segments": 140,
+      "flatRadius": 120,
+      "seed": 8
+    },
+    "fogNear": 600,
+    "fogFar": 2200
+  },
+  "building": {
+    "builder": "site",
+    "radius": 30,
+    "topY": 8,
+    "henge": {
+      "r": 50,
+      "width": 6,
+      "bank": 1.8
+    },
+    "note": "Stonehenge (giai đoạn sarsen ~2500 TCN): vòng sarsen 30 cột cao ~4,1 m (chôn thêm ~1,2 m), ~25 tấn, đường kính ~33 m, 30 đá ngang ghép mộng; 5 bộ ba đá hình móng ngựa cao tới ~7,3 m; đá xanh từ đồi Preseli (Wales). Hào và bờ đất ~110 m. Nguồn: English Heritage; Parker Pearson 2012; Darvill et al. 2012."
+  },
+  "props": [
+    {
+      "id": "stones",
+      "type": "megaliths"
+    }
+  ],
+  "stages": [
+    {
+      "id": "bluestones",
+      "label": "Dựng đá xanh từ Wales",
+      "from": 0.02,
+      "to": 0.15
+    },
+    {
+      "id": "trilithons",
+      "label": "Dựng 5 bộ ba đá lớn ở giữa",
+      "from": 0.15,
+      "to": 0.4
+    },
+    {
+      "id": "uprights",
+      "label": "Kéo đá trên xe trượt, lật dựng vào hố",
+      "from": 0.4,
+      "to": 0.7
+    },
+    {
+      "id": "lintels",
+      "label": "Nâng đá ngang trên giàn gỗ xếp chồng",
+      "from": 0.7,
+      "to": 0.98
+    }
+  ],
+  "views": {
+    "hero": {
+      "preset": "orbit",
+      "center": [
+        0,
+        3,
+        0
+      ],
+      "radius": 55,
+      "height": 18,
+      "startDeg": 30,
+      "sweep": 25
+    },
+    "wide": {
+      "preset": "orbit",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 150,
+      "height": 75,
+      "startDeg": 120,
+      "sweep": 35
+    },
+    "work": {
+      "preset": "zoomDetail",
+      "target": "stones:0",
+      "dir": [
+        0.35,
+        0.9,
+        0.6
+      ],
+      "fromDist": 34,
+      "toDist": 20
+    },
+    "cut": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 20,
+      "cutTo": 0,
+      "center": [
+        0,
+        3,
+        0
+      ],
+      "radius": 50,
+      "height": 14,
+      "startDeg": 75,
+      "sweep": 12
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Stonehenge: dựng đá 25 tấn không cần máy móc?",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "bluestones",
+      "dur": 7,
+      "progress": "bluestones",
+      "camera": {
+        "view": "wide"
+      }
+    },
+    {
+      "id": "trilithons",
+      "dur": 9,
+      "progress": "trilithons",
+      "camera": {
+        "view": "hero",
+        "radius": 46,
+        "height": 24,
+        "startDeg": 200
+      }
+    },
+    {
+      "id": "uprights",
+      "dur": 9,
+      "progress": [
+        0.5,
+        0.52
+      ],
+      "camera": {
+        "view": "hero",
+        "radius": 46,
+        "height": 24,
+        "startDeg": 20
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "stones:0",
+          "offset": [
+            0,
+            3,
+            0
+          ],
+          "text": "Đá sarsen ~25 tấn",
+          "sub": "kéo trên xe trượt gỗ",
+          "from": 1
+        }
+      ]
+    },
+    {
+      "id": "lintels",
+      "dur": 9,
+      "progress": [
+        0.84,
+        0.86
+      ],
+      "camera": {
+        "view": "hero",
+        "radius": 32,
+        "height": 12,
+        "startDeg": 160
+      }
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -0.5,
+            -16.5
+          ],
+          "text": "Chân đá chôn ~1,2 m",
+          "sub": "chèn phấn và đá",
+          "from": 3
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 250
+      }
+    }
+  ]
 }
