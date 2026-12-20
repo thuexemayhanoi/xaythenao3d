@@ -10,7 +10,8 @@ const TYPES = {
 };
 
 // river: { x, width } runs along z at x (world units); flatRadius keeps the building site level.
-export function makeTerrain({ size = 2000, segments = 200, type = 'desert', flatRadius = 200, seed = 3, river = null } = {}) {
+export function makeTerrain({ size = 2000, segments = 200, type = 'desert', flatRadius = 200, seed = 3, river = null, holes = [] } = {}) {
+  // holes: [{x0, z0, x1, z1, depth}] hạ mặt đất xuống -depth trong vùng chữ nhật (hào, hố, mặt cắt dưới đất)
   const t = TYPES[type];
   const geo = new THREE.PlaneGeometry(size, size, segments, segments);
   geo.rotateX(-Math.PI / 2);
@@ -30,6 +31,7 @@ export function makeTerrain({ size = 2000, segments = 200, type = 'desert', flat
       if (d < river.width / 2) { y = -1.5; c.copy(waterC); }
       else if (d < river.width / 2 + river.bank) { y = Math.min(y, 0.2); c.copy(bankC); }
     }
+    for (const hl of holes) if (x >= hl.x0 && x <= hl.x1 && z >= hl.z0 && z <= hl.z1) y = Math.min(y, -(hl.depth ?? 20));
     pos.setY(i, y);
     colors.set([c.r, c.g, c.b], i * 3);
   }

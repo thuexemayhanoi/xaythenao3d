@@ -22,25 +22,27 @@ function pyramidBlocks({ base = 230.3, height = 146.6, courses = 48 }) {
 }
 
 // path: [[x,z], ...]; wall tapers from thickBottom to thickTop; crenellations on top.
-function wallBlocks({ path = [[-60, 0], [60, 0]], height = 8, thickBottom = 6.5, thickTop = 5, courses = 12, blockLen = 2.4 }) {
+// path: [[x, z, y?], ...] (y = cao độ chân tường, để tường bám sườn núi); paths: nhiều đường gấp khúc (chừa lối cổng).
+function wallBlocks({ path = [[-60, 0], [60, 0]], paths = null, height = 8, thickBottom = 6.5, thickTop = 5, courses = 12, blockLen = 2.4 }) {
   const h = height / courses, out = [];
-  const segs = path.slice(1).map((p, k) => [path[k], p]);
+  const lines = paths || [path];
+  const segs = lines.flatMap(pl => pl.slice(1).map((p, k) => [pl[k], p]));
   for (let i = 0; i <= courses; i++) {
     const crest = i === courses;
     const t = crest ? 0.6 : THREE.MathUtils.lerp(thickBottom, thickTop, i / courses);
-    for (const [[x1, z1], [x2, z2]] of segs) {
+    for (const [[x1, z1, y1 = 0], [x2, z2, y2 = 0]] of segs) {
       const len = Math.hypot(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / blockLen));
       const rot = Math.atan2(x2 - x1, z2 - z1);
       const nx = Math.cos(rot), nz = -Math.sin(rot); // outward normal
       for (let k = 0; k < n; k++) {
         if (crest && k % 2) continue;
         const f = (k + 0.5) / n, off = crest ? thickTop / 2 - 0.3 : 0;
-        out.push({ x: x1 + (x2 - x1) * f + nx * off, y: i * h, z: z1 + (z2 - z1) * f + nz * off,
+        out.push({ x: x1 + (x2 - x1) * f + nx * off, y: i * h + y1 + (y2 - y1) * f, z: z1 + (z2 - z1) * f + nz * off,
           sx: t, sy: crest ? h * 1.4 : h, sz: len / n, rotY: rot, course: i });
       }
     }
   }
-  const r = Math.max(...path.map(([x, z]) => Math.hypot(x, z)));
+  const r = Math.max(...lines.flat().map(([x, z]) => Math.hypot(x, z)));
   return { blocks: out, courseH: h, radius: r + thickBottom };
 }
 
