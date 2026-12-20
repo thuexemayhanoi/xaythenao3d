@@ -20,7 +20,272 @@
     "verify": "Chiều cao chỉ là ước tính",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      -0.5,
+      0.6,
+      0.6
+    ],
+    "fogNear": 1200,
+    "fogFar": 3500
+  },
+  "building": {
+    "builder": "tower",
+    "preset": "alexandria",
+    "note": "Hải đăng Alexandria (Pharos), xây ~280–247 TCN dưới thời Ptolemy, kiến trúc sư Sostratus xứ Cnidus. Chiều cao ước tính 100–137 m (dựng hình ~103 m): tầng vuông ~56 m có dốc xoắn bên trong để kéo vật liệu, tầng bát giác ~27 m, tầng trụ tròn ~7 m, đèn lửa + tượng trên đỉnh — theo mô tả của Ibn al-Shaykh/al-Balawi (thế kỷ 12) và tái dựng của Thiersch (1909). Mọi kích thước là PHỎNG ĐOÁN. Nguồn: Wikipedia 'Lighthouse of Alexandria'."
+  },
+  "props": [
+    {
+      "id": "sea",
+      "type": "tower_sea",
+      "islands": [
+        {
+          "x": 0,
+          "z": 0,
+          "rx": 140,
+          "rz": 90,
+          "h": 3
+        }
+      ],
+      "lands": [
+        {
+          "x": 0,
+          "z": 900,
+          "w": 5000,
+          "d": 900,
+          "h": 3
+        }
+      ],
+      "rocks": 60
+    },
+    {
+      "id": "crowd",
+      "type": "crowd",
+      "count": 40,
+      "inner": 34,
+      "outer": 70,
+      "hat": "cloth"
+    }
+  ],
+  "stages": [
+    {
+      "id": "foundation",
+      "label": "Bệ đá trên đảo Pharos",
+      "from": 0,
+      "to": 0.08
+    },
+    {
+      "id": "base",
+      "label": "Tầng vuông + dốc xoắn bên trong",
+      "from": 0.08,
+      "to": 0.589
+    },
+    {
+      "id": "octagon",
+      "label": "Tầng bát giác",
+      "from": 0.589,
+      "to": 0.843
+    },
+    {
+      "id": "cylinder",
+      "label": "Tầng trụ tròn",
+      "from": 0.843,
+      "to": 0.928
+    },
+    {
+      "id": "lantern",
+      "label": "Đèn lửa và tượng",
+      "from": 0.928,
+      "to": 1
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 200
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~100 m",
+          "text": "kỳ quan cao nhất thế giới cổ đại",
+          "from": 0.3,
+          "to": 4.2
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Hải đăng Alexandria: kỳ quan cao nhất thế giới cổ đại trông ra sao?",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Ai Cập",
+          "marker": {
+            "name": "Alexandria",
+            "lon": 29.885,
+            "lat": 31.214
+          },
+          "caption": "Hải đăng Alexandria",
+          "sub": "Đảo Pharos · ~280 TCN",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "found",
+      "dur": 8,
+      "progress": "foundation",
+      "camera": {
+        "view": "hero",
+        "startDeg": 160
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            3,
+            0
+          ],
+          "text": "Bệ đá lớn",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "dur": 10,
+      "progress": "base",
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Xây từng hàng đá",
+          "from": 1.5,
+          "offset": [
+            0,
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 10,
+      "progress": [
+        0.58,
+        0.58
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            30,
+            0
+          ],
+          "text": "Dốc xoắn bên trong",
+          "from": 2,
+          "sub": "kéo đá lên bằng gia súc (giả thuyết)"
+        }
+      ]
+    },
+    {
+      "id": "octagon",
+      "dur": 8,
+      "progress": "octagon",
+      "camera": {
+        "view": "crown"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Tầng bát giác",
+          "from": 2,
+          "offset": [
+            0,
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "dur": 8,
+      "progress": [
+        "cylinder",
+        "lantern:end"
+      ],
+      "camera": {
+        "view": "crown",
+        "startDeg": 200
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            96,
+            0
+          ],
+          "text": "Ngọn lửa + gương phản chiếu",
+          "from": 2,
+          "sub": "(mô tả cổ)"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 30,
+        "sweep": 50
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~1.600 năm",
+          "text": "đứng vững trước khi đổ vì động đất",
+          "from": 1,
+          "to": 6
+        }
+      ]
+    }
+  ]
 }

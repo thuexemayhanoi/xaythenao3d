@@ -21,7 +21,262 @@
     "verify": "Kiểm tra dân số hiện tại",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.65,
+      0.5
+    ],
+    "terrain": {
+      "type": "grass",
+      "size": 6000,
+      "segments": 200,
+      "flatRadius": 2200
+    },
+    "fogNear": 2200,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "tower",
+    "preset": "slabBlock",
+    "timeline": [
+      [
+        0,
+        0
+      ],
+      [
+        0.45,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "radius": 1100,
+    "note": "Kangbashi (Ordos, Nội Mông): khu đô thị mới xây từ ~2004 cho khoảng 300.000 người (quy hoạch dài hạn tới ~1 triệu), nhiều năm gần như bỏ trống. Công trình chính là một khối căn hộ điển hình ~26 tầng (~78 m); thành phố nền là props/city_blocks (dãy căn hộ 12–34 tầng, mọc theo tiến độ, cửa sổ tối = trống). Dân số hiện tại CẦN KIỂM TRA. Nguồn: Wikipedia 'Kangbashi District'."
+  },
+  "props": [
+    {
+      "id": "city",
+      "type": "city_blocks",
+      "style": "residential",
+      "inner": 130,
+      "outer": 1500,
+      "cell": 150,
+      "road": 30,
+      "density": 0.95,
+      "seed": 53,
+      "grow": [
+        0.12,
+        0.82
+      ],
+      "empty": true
+    },
+    {
+      "id": "soil",
+      "type": "tower_soil",
+      "size": 90,
+      "depth": 30
+    }
+  ],
+  "stages": [
+    {
+      "id": "foundation",
+      "label": "Móng khối nhà",
+      "from": 0,
+      "to": 0.054
+    },
+    {
+      "id": "block",
+      "label": "Một khối căn hộ 26 tầng",
+      "from": 0.054,
+      "to": 0.45
+    },
+    {
+      "id": "boom",
+      "label": "Cả thành phố mọc lên",
+      "from": 0.12,
+      "to": 0.82
+    },
+    {
+      "id": "empty",
+      "label": "Thành phố trống",
+      "from": 0.82,
+      "to": 1
+    }
+  ],
+  "views": {
+    "city": {
+      "preset": "orbit",
+      "center": [
+        0,
+        20,
+        0
+      ],
+      "radius": 1500,
+      "height": 520,
+      "startDeg": 20,
+      "sweep": 35
+    },
+    "street": {
+      "preset": "orbit",
+      "center": [
+        0,
+        30,
+        0
+      ],
+      "radius": 380,
+      "height": 70,
+      "startDeg": 200,
+      "sweep": 25,
+      "lookUp": 10
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "city"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "1 triệu",
+          "text": "người theo quy hoạch dài hạn",
+          "from": 0.3,
+          "to": 4.2
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Kangbashi: thành phố xây cho cả triệu người rồi bỏ trống?",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "city",
+        "startDeg": 120
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Trung Quốc",
+          "marker": {
+            "name": "Ordos",
+            "lon": 109.78,
+            "lat": 39.61
+          },
+          "caption": "Kangbashi",
+          "sub": "Ordos, Nội Mông",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "dur": 8,
+      "progress": "block",
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Khung bê tông lên mỗi tuần vài tầng",
+          "from": 1.5,
+          "offset": [
+            0,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boom",
+      "dur": 10,
+      "progress": "boom",
+      "camera": {
+        "view": "city",
+        "startDeg": 60
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~5 năm",
+          "text": "dựng xong cả một thành phố",
+          "from": 2,
+          "to": 7
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            40,
+            0
+          ],
+          "text": "Căn hộ chưa ai ở",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "dur": 10,
+      "progress": "empty",
+      "camera": {
+        "view": "street"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "city:5",
+          "text": "Đèn không sáng",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "city",
+        "startDeg": 200,
+        "sweep": 50
+      }
+    }
+  ]
 }

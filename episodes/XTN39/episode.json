@@ -20,7 +20,287 @@
     "verify": "Cao 461,2m; kiểm tra số liệu móng",
     "illustrative": true
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.45,
+      0.75,
+      0.45
+    ],
+    "terrain": {
+      "type": "grass",
+      "size": 6000,
+      "segments": 240,
+      "flatRadius": 1600,
+      "river": {
+        "x": 300,
+        "width": 260,
+        "bank": 18
+      }
+    },
+    "fogNear": 2000,
+    "fogFar": 6500
+  },
+  "building": {
+    "builder": "tower",
+    "preset": "landmark",
+    "note": "Landmark 81 (TP.HCM): cao 461,2 m, 81 tầng; hình khối bó 9 ống vuông cao thấp khác nhau (ý tưởng bó tre). Móng: cọc barrette + bè dày trên nền đất yếu ven sông Sài Gòn — SỐ LIỆU MÓNG (chiều sâu cọc ~75 m, bè ~6 m, số cọc) LÀ ƯỚC LƯỢNG, cần kiểm tra. Chiều cao từng ống là phỏng theo ảnh, không phải số thiết kế. Nguồn: Atkins; Vingroup; CTBUH."
+  },
+  "props": [
+    {
+      "id": "soil",
+      "type": "tower_soil",
+      "size": 200,
+      "depth": 100,
+      "top": 11903617,
+      "layers": [
+        {
+          "h": 30,
+          "color": 9273202
+        },
+        {
+          "h": 25,
+          "color": 13146747
+        },
+        {
+          "h": 45,
+          "color": 10456182
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "type": "city_blocks",
+      "style": "modern",
+      "inner": 200,
+      "outer": 1700,
+      "cell": 100,
+      "density": 0.8,
+      "seed": 39,
+      "avoid": [
+        {
+          "x": 300,
+          "z": 0,
+          "w": 330,
+          "d": 6000
+        }
+      ]
+    }
+  ],
+  "views": {
+    "mid": {
+      "preset": "orbit",
+      "center": [
+        0,
+        130,
+        0
+      ],
+      "radius": 600,
+      "height": 60,
+      "startDeg": 220,
+      "sweep": 35
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 240
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "461 m",
+          "text": "trên nền đất yếu Sài Gòn",
+          "from": 0.3,
+          "to": 4.2
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Landmark 81: dựng tòa tháp 461m trên nền đất yếu Sài Gòn",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 250
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Việt Nam",
+          "marker": {
+            "name": "TP.HCM",
+            "lon": 106.722,
+            "lat": 10.795
+          },
+          "caption": "Landmark 81",
+          "sub": "TP. Hồ Chí Minh · 2018",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "piles",
+      "dur": 8,
+      "progress": "foundation",
+      "camera": {
+        "view": "foundation"
+      },
+      "hide": [
+        "city"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -40,
+            20
+          ],
+          "text": "Cọc barrette",
+          "from": 1.5,
+          "sub": "xuyên lớp sét yếu (ước lượng)"
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            0,
+            35
+          ],
+          "text": "Bè móng dày",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "dur": 8,
+      "progress": "core",
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Lõi bê tông leo trước",
+          "from": 1.5,
+          "offset": [
+            0,
+            12,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "floors",
+      "dur": 10,
+      "progress": "floors",
+      "camera": {
+        "view": "mid"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "9 ống ghép thành một bó",
+          "from": 2,
+          "offset": [
+            0,
+            20,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topout",
+      "dur": 8,
+      "progress": [
+        "topout",
+        "spire:end"
+      ],
+      "camera": {
+        "view": "crown"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            430,
+            0
+          ],
+          "text": "Chóp đỉnh",
+          "from": 3
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "city"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            80,
+            0
+          ],
+          "text": "Lõi bê tông",
+          "from": 3
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 160,
+        "sweep": 45
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "81",
+          "text": "tầng",
+          "from": 1,
+          "to": 5
+        }
+      ]
+    }
+  ]
 }

@@ -21,7 +21,532 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.55,
+      0.7,
+      0.45
+    ],
+    "terrain": {
+      "type": "grass",
+      "size": 3000,
+      "segments": 160,
+      "flatRadius": 600
+    },
+    "fogNear": 900,
+    "fogFar": 2800
+  },
+  "building": {
+    "builder": "tower",
+    "preset": "pisa",
+    "timeline": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        0.08
+      ],
+      [
+        0.25,
+        0.41375
+      ],
+      [
+        0.35,
+        0.41375
+      ],
+      [
+        0.55,
+        0.85875
+      ],
+      [
+        0.6,
+        0.85875
+      ],
+      [
+        0.7,
+        0.97
+      ],
+      [
+        0.72,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "tilt": {
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.35,
+          0.6
+        ],
+        [
+          0.55,
+          1.6
+        ],
+        [
+          0.6,
+          1.9
+        ],
+        [
+          0.7,
+          2.6
+        ],
+        [
+          0.8,
+          5.5
+        ],
+        [
+          0.83,
+          5.5
+        ],
+        [
+          0.9,
+          5.2
+        ],
+        [
+          1,
+          3.97
+        ]
+      ],
+      "correct": 0.7
+    },
+    "extras": [
+      "pisaRescue"
+    ],
+    "rescue": {
+      "counterweight": 0.82,
+      "cables": 0.86,
+      "drill": 0.9,
+      "removeAt": 0.985
+    },
+    "note": "Tháp Pisa: cao ~56 m, Ø ngoài ~15,5 m, 8 tầng (trệt + 6 hành lang + tầng chuông), 207 cột; móng vành nông ~3 m trên sét mềm. Xây 1173–1178 (tới tầng 3) – dừng ~100 năm – 1272–1278 (tới tầng 7, xây lệch để sửa nghiêng) – tầng chuông 1360–1372. Nghiêng tối đa ~5,5° (1990); 1993 đặt ~600 t chì phía bắc; 1999–2001 khoan rút đất dưới móng phía bắc → ~3,97°. +z là hướng nam. Nguồn: Burland et al. (2003); Wikipedia 'Leaning Tower of Pisa'. Đường cong nghiêng theo thời gian là xấp xỉ."
+  },
+  "props": [
+    {
+      "id": "soil",
+      "type": "tower_soil",
+      "size": 110,
+      "depth": 22,
+      "top": 9420122,
+      "layers": [
+        {
+          "h": 10,
+          "color": 13215864
+        },
+        {
+          "h": 25,
+          "color": 9406074
+        },
+        {
+          "h": 5,
+          "color": 14205066
+        }
+      ]
+    },
+    {
+      "id": "town",
+      "type": "city_blocks",
+      "style": "low",
+      "inner": 230,
+      "outer": 800,
+      "cell": 70,
+      "road": 14,
+      "density": 0.75,
+      "seed": 50,
+      "trees": true
+    }
+  ],
+  "stages": [
+    {
+      "id": "foundation",
+      "label": "Móng vành nông",
+      "from": 0,
+      "to": 0.05
+    },
+    {
+      "id": "phase1",
+      "label": "1173–1178: lên tầng 3",
+      "from": 0.05,
+      "to": 0.25
+    },
+    {
+      "id": "pause1",
+      "label": "Dừng gần 100 năm",
+      "from": 0.25,
+      "to": 0.35
+    },
+    {
+      "id": "phase2",
+      "label": "1272–1278: tầng 4–7, xây lệch sửa nghiêng",
+      "from": 0.35,
+      "to": 0.55
+    },
+    {
+      "id": "bell",
+      "label": "1360–1372: tầng chuông",
+      "from": 0.6,
+      "to": 0.72
+    },
+    {
+      "id": "lean",
+      "label": "Nghiêng dần tới 5,5° (1990)",
+      "from": 0.72,
+      "to": 0.8
+    },
+    {
+      "id": "rescue",
+      "label": "1990–2001: cứu tháp",
+      "from": 0.8,
+      "to": 0.98
+    }
+  ],
+  "views": {
+    "close": {
+      "preset": "orbit",
+      "center": [
+        0,
+        26,
+        0
+      ],
+      "radius": 95,
+      "height": 4,
+      "startDeg": 90,
+      "sweep": 30
+    },
+    "side": {
+      "preset": "orbit",
+      "center": [
+        0,
+        25,
+        0
+      ],
+      "radius": 110,
+      "height": 2,
+      "startDeg": 90,
+      "sweep": 0
+    },
+    "north": {
+      "preset": "orbit",
+      "center": [
+        0,
+        3,
+        -12
+      ],
+      "radius": 58,
+      "height": 12,
+      "startDeg": 195,
+      "sweep": 25
+    },
+    "foundation": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 0.01,
+      "cutTo": 0,
+      "center": [
+        0,
+        -3,
+        0
+      ],
+      "radius": 55,
+      "height": 14,
+      "startDeg": 70,
+      "sweep": 14
+    },
+    "cut": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 12,
+      "cutTo": 0,
+      "center": [
+        0,
+        18,
+        0
+      ],
+      "radius": 130,
+      "height": 6,
+      "startDeg": 90,
+      "sweep": 0
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "close",
+        "startDeg": 120
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "3,97°",
+          "text": "độ nghiêng hôm nay",
+          "from": 0.3,
+          "to": 4.2
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Tháp nghiêng Pisa: sai từ móng, cứu thế nào để không đổ?",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Ý",
+          "marker": {
+            "name": "Pisa",
+            "lon": 10.396,
+            "lat": 43.723
+          },
+          "caption": "Tháp nghiêng Pisa",
+          "sub": "Pisa, Ý · khởi công 1173",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "found",
+      "dur": 8,
+      "progress": "foundation",
+      "camera": {
+        "view": "foundation"
+      },
+      "hide": [
+        "town"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -2,
+            0
+          ],
+          "text": "Móng vành sâu ~3 m",
+          "from": 1.5
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            -15,
+            8
+          ],
+          "text": "Sét mềm",
+          "from": 3.5,
+          "sub": "lún không đều"
+        }
+      ]
+    },
+    {
+      "id": "phase1",
+      "dur": 8,
+      "progress": "phase1",
+      "camera": {
+        "view": "close"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Xây từng tầng đá cẩm thạch",
+          "from": 1.5,
+          "offset": [
+            0,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pause1",
+      "dur": 8,
+      "progress": "pause1",
+      "camera": {
+        "view": "side"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~100 năm",
+          "text": "công trường bỏ dở",
+          "from": 1,
+          "to": 6
+        }
+      ]
+    },
+    {
+      "id": "phase2",
+      "dur": 10,
+      "progress": "phase2",
+      "camera": {
+        "view": "side"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Tầng trên xây cao hơn ở phía lún",
+          "from": 2,
+          "sub": "tháp cong như quả chuối",
+          "offset": [
+            0,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bell",
+      "dur": 8,
+      "progress": "bell",
+      "camera": {
+        "view": "close",
+        "startDeg": 60
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Tầng chuông",
+          "from": 2,
+          "offset": [
+            0,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lean",
+      "dur": 8,
+      "progress": "lean",
+      "camera": {
+        "view": "side"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "5,5°",
+          "text": "năm 1990 – đóng cửa tháp",
+          "from": 2,
+          "to": 7
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        0.8,
+        0.8
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "town"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -8,
+            4
+          ],
+          "text": "Lớp sét mềm phía nam",
+          "from": 2,
+          "sub": "lún nhiều hơn"
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "dur": 12,
+      "progress": "rescue",
+      "camera": {
+        "view": "north"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            3,
+            -12
+          ],
+          "text": "600 tấn chì",
+          "from": 1,
+          "sub": "đối trọng phía bắc (1993)"
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            -2,
+            -24
+          ],
+          "text": "Khoan rút đất dưới móng bắc",
+          "from": 6,
+          "sub": "1999–2001"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 100,
+        "sweep": 40
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~4°",
+          "text": "đứng vững thêm ít nhất 200 năm (ước tính)",
+          "from": 1,
+          "to": 7
+        }
+      ]
+    }
+  ]
 }

@@ -21,7 +21,336 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.6,
+      0.7,
+      0.3
+    ],
+    "terrain": {
+      "type": "grass",
+      "size": 6000,
+      "segments": 220,
+      "flatRadius": 2000
+    },
+    "fogNear": 2000,
+    "fogFar": 6500
+  },
+  "building": {
+    "builder": "tower",
+    "preset": "taipei",
+    "note": "Taipei 101: 508 m, 101 tầng; chân 25 tầng thuôn + 8 khối x 8 tầng loe ra (hình đốt tre); quả lắc thép 660 t Ø5,5 m treo giữa tầng 87–92 bằng 8 cáp, 8 pít-tông giảm chấn. Móng ~380 cọc tới đá gốc dưới lớp sét mềm lòng chảo Đài Bắc. Nguồn: Thornton Tomasetti; Wikipedia 'Taipei 101'. Bề rộng khối là ước lượng dựng hình."
+  },
+  "props": [
+    {
+      "id": "soil",
+      "type": "tower_soil",
+      "size": 200,
+      "depth": 100,
+      "layers": [
+        {
+          "h": 45,
+          "color": 10194804
+        },
+        {
+          "h": 25,
+          "color": 12034174
+        },
+        {
+          "h": 30,
+          "color": 7631216
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "type": "city_blocks",
+      "style": "modern",
+      "inner": 230,
+      "outer": 1700,
+      "cell": 110,
+      "density": 0.85,
+      "seed": 27,
+      "lit": 0.05
+    },
+    {
+      "id": "sway",
+      "type": "tower_sway",
+      "amp": 5,
+      "damp": 1.4,
+      "period": 3.5
+    }
+  ],
+  "views": {
+    "mid": {
+      "preset": "orbit",
+      "center": [
+        0,
+        140,
+        0
+      ],
+      "radius": 650,
+      "height": 80,
+      "startDeg": 20,
+      "sweep": 35
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 200
+      },
+      "hide": [
+        "sway"
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "660 tấn",
+          "text": "quả cầu thép giữ tòa tháp",
+          "from": 0.3,
+          "to": 4.2
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Quả cầu thép 660 tấn giữ Taipei 101 không đổ",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "hide": [
+        "sway"
+      ],
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Đài Loan",
+          "marker": {
+            "name": "Đài Bắc",
+            "lon": 121.565,
+            "lat": 25.034
+          },
+          "caption": "Taipei 101",
+          "sub": "Đài Bắc, Đài Loan · 2004",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "piles",
+      "dur": 8,
+      "progress": "foundation",
+      "camera": {
+        "view": "foundation"
+      },
+      "hide": [
+        "sway",
+        "city"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -40,
+            20
+          ],
+          "text": "Cọc xuyên lớp sét mềm",
+          "from": 1.5,
+          "sub": "tựa vào đá gốc"
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "dur": 8,
+      "progress": "core",
+      "camera": {
+        "view": "frontier"
+      },
+      "hide": [
+        "sway"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Lõi và 8 cột siêu lớn",
+          "from": 1.5,
+          "offset": [
+            0,
+            12,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "floors",
+      "dur": 10,
+      "progress": "floors",
+      "camera": {
+        "view": "mid"
+      },
+      "hide": [
+        "sway"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "8 khối, mỗi khối 8 tầng",
+          "from": 2,
+          "sub": "như đốt tre",
+          "offset": [
+            0,
+            20,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topout",
+      "dur": 8,
+      "progress": [
+        "topout",
+        "spire:end"
+      ],
+      "camera": {
+        "view": "crown"
+      },
+      "hide": [
+        "sway"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            470,
+            0
+          ],
+          "text": "Chóp 60 m",
+          "from": 3
+        }
+      ]
+    },
+    {
+      "id": "damper",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "damper"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            390,
+            0
+          ],
+          "text": "Quả lắc 660 tấn",
+          "from": 1.5,
+          "sub": "lắc ngược chiều gió"
+        }
+      ]
+    },
+    {
+      "id": "sway",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 260,
+        "sweep": 10
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~1 m",
+          "text": "đỉnh tháp lệch khi bão (phóng đại)",
+          "from": 1,
+          "to": 6
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cutWide"
+      },
+      "hide": [
+        "sway",
+        "city"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            200,
+            0
+          ],
+          "text": "Lõi + 8 cột siêu lớn",
+          "from": 3
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 30
+      },
+      "hide": [
+        "sway"
+      ],
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "508 m",
+          "text": "cao nhất thế giới 2004–2010",
+          "from": 1,
+          "to": 6
+        }
+      ]
+    }
+  ]
 }
