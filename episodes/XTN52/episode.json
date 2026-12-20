@@ -21,7 +21,501 @@
     "verify": "Kiểm tra số liệu vốn ban đầu và quyết toán",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.6,
+      0.55,
+      0.55
+    ],
+    "fogNear": 2000,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "tunnel",
+    "L": 700,
+    "D": 260,
+    "bottom": -60,
+    "surface": 0,
+    "cut": {
+      "axis": "z",
+      "offset": 0
+    },
+    "note": "Mô hình thu gọn một đoạn 700 m (Central Artery/Tunnel thật ~5,6 km đoạn ngầm I-93). Hộp hầm đào hở giữa hai tường vây bê tông (slurry wall) ngay dưới đường cao tốc trên cao đang chạy; trụ cầu được chống đỡ tạm (underpinning); xong hầm thì dỡ cao tốc trên cao, làm công viên Rose Kennedy Greenway. Dự toán ~2,8 tỷ USD (1982) → ~14,6 tỷ USD. Nguồn: Massachusetts DOT, FHWA.",
+    "layers": [
+      {
+        "color": 14203276,
+        "bottom": {
+          "below": 6
+        }
+      },
+      {
+        "color": 14267004,
+        "bottom": -14
+      },
+      {
+        "color": 10259054,
+        "bottom": -30
+      },
+      {
+        "color": 13087385,
+        "bottom": -42
+      },
+      {
+        "color": 9345704
+      }
+    ],
+    "bores": [
+      {
+        "id": "box",
+        "method": "cutcover",
+        "shape": "box",
+        "w": 36,
+        "h": 11,
+        "z": 0,
+        "y": -12.5,
+        "cells": 2,
+        "lining": {
+          "t": 1.2
+        },
+        "x0": -330,
+        "x1": 330,
+        "drives": [
+          {
+            "from": -330,
+            "to": 330,
+            "start": 0.5,
+            "end": 0.72
+          }
+        ]
+      }
+    ],
+    "pits": [
+      {
+        "id": "dig",
+        "x0": -330,
+        "x1": 330,
+        "z0": -20,
+        "z1": 20,
+        "bottom": -19,
+        "dig": [
+          [
+            0.2,
+            0.26,
+            -4
+          ],
+          [
+            0.3,
+            0.52,
+            -19
+          ]
+        ],
+        "walls": {
+          "build": [
+            0.05,
+            0.2
+          ],
+          "below": 12,
+          "t": 1.0
+        },
+        "fill": [
+          0.72,
+          0.78
+        ]
+      }
+    ],
+    "gridX": 240,
+    "gridZ": 50
+  },
+  "props": [
+    {
+      "id": "city",
+      "type": "tunnel_city",
+      "x0": -350,
+      "x1": 350,
+      "seed": 21,
+      "rows": [
+        {
+          "z0": -125,
+          "z1": -48,
+          "minH": 25,
+          "maxH": 140
+        }
+      ],
+      "road": {
+        "z0": -26,
+        "z1": -21
+      },
+      "viaduct": {
+        "x0": -350,
+        "x1": 350,
+        "z": 0,
+        "y": 15,
+        "width": 26,
+        "span": 25,
+        "demolish": [
+          0.78,
+          0.88
+        ],
+        "color": 5212763,
+        "underpin": true,
+        "trafficOff": 0.75
+      },
+      "park": {
+        "x0": -350,
+        "x1": 350,
+        "z0": -20,
+        "z1": 20,
+        "at": [
+          0.88,
+          0.98
+        ]
+      }
+    },
+    {
+      "id": "cars",
+      "type": "tunnel_traffic",
+      "bore": "box",
+      "kind": "cars",
+      "at": 0.75,
+      "cars": 40,
+      "lanes": [
+        -3.5,
+        -7,
+        -10.5,
+        -14
+      ],
+      "speed": 18
+    }
+  ],
+  "stages": [
+    {
+      "id": "elevated",
+      "label": "Cao tốc trên cao kẹt cứng",
+      "from": 0,
+      "to": 0.05
+    },
+    {
+      "id": "slurry",
+      "label": "Tường vây vữa sét hai bên",
+      "from": 0.05,
+      "to": 0.2
+    },
+    {
+      "id": "dig",
+      "label": "Đào dưới cao tốc đang chạy",
+      "from": 0.2,
+      "to": 0.52
+    },
+    {
+      "id": "box",
+      "label": "Đổ hộp hầm",
+      "from": 0.5,
+      "to": 0.72
+    },
+    {
+      "id": "switch",
+      "label": "Xe chuyển xuống hầm, lấp đất",
+      "from": 0.72,
+      "to": 0.78
+    },
+    {
+      "id": "demolish",
+      "label": "Dỡ cao tốc trên cao",
+      "from": 0.78,
+      "to": 0.88
+    },
+    {
+      "id": "greenway",
+      "label": "Công viên Greenway",
+      "from": 0.88,
+      "to": 1
+    }
+  ],
+  "views": {
+    "hero": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -2,
+        0
+      ],
+      "radius": 520,
+      "height": 140,
+      "startDeg": 22,
+      "sweep": 16
+    },
+    "under": {
+      "preset": "orbit",
+      "center": [
+        -60,
+        -8,
+        0
+      ],
+      "radius": 130,
+      "height": 6,
+      "startDeg": 14,
+      "sweep": 14
+    },
+    "cross": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 20,
+      "cutTo": 0,
+      "center": [
+        0,
+        -2,
+        0
+      ],
+      "radius": 120,
+      "height": 18,
+      "startDeg": 70,
+      "sweep": 12
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        0.4,
+        0.42
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "x5",
+          "text": "đội vốn: ~2,8 → ~14,6 tỷ USD",
+          "from": 0.4,
+          "to": 3.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Big Dig: dự án đường hầm đội vốn gấp 5 lần",
+          "from": 4.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        0,
+        0
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Mỹ",
+          "marker": {
+            "name": "Boston",
+            "lon": -71.06,
+            "lat": 42.36
+          },
+          "caption": "Central Artery / Tunnel",
+          "sub": "Boston · 1991–2007",
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "id": "elevated",
+      "dur": 8,
+      "progress": "elevated",
+      "camera": {
+        "view": "under"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            18,
+            0
+          ],
+          "text": "\"Quái vật xanh\" trên cao",
+          "from": 1.5,
+          "sub": "6 làn, kẹt xe 10 giờ/ngày"
+        }
+      ]
+    },
+    {
+      "id": "slurry",
+      "dur": 8,
+      "progress": "slurry",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            1,
+            -21
+          ],
+          "text": "Tường vây vữa sét",
+          "from": 1.5,
+          "sub": "đào rãnh, đổ bê tông"
+        }
+      ]
+    },
+    {
+      "id": "dig",
+      "dur": 9,
+      "progress": "dig",
+      "camera": {
+        "view": "under"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -60,
+            -10,
+            0
+          ],
+          "text": "Đào dưới cao tốc đang chạy",
+          "from": 1.5,
+          "sub": "trụ cầu được chống đỡ tạm"
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "dur": 8,
+      "progress": "box",
+      "camera": {
+        "view": "hero",
+        "startDeg": 10
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Đổ hộp hầm 8–10 làn",
+          "from": 1.5,
+          "offset": [
+            0,
+            8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "dur": 8,
+      "progress": [
+        0.74,
+        0.74
+      ],
+      "camera": {
+        "view": "cross"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -12,
+            -9
+          ],
+          "text": "Hộp hầm hai chiều",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "dur": 9,
+      "progress": [
+        0.6,
+        0.62
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "money",
+          "label": "Góc tiền bạc",
+          "value": "~14,6 tỷ USD",
+          "note": "Dự toán 1982 chỉ ~2,8 tỷ USD",
+          "source": "Massachusetts DOT, Boston Globe [Sx]",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "demolish",
+      "dur": 8,
+      "progress": "demolish",
+      "camera": {
+        "view": "hero",
+        "startDeg": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            200,
+            18,
+            0
+          ],
+          "text": "Dỡ cao tốc trên cao",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": []
+    },
+    {
+      "id": "done",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            6,
+            0
+          ],
+          "text": "Rose Kennedy Greenway",
+          "from": 1
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }

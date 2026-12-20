@@ -21,7 +21,603 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.55
+    ],
+    "fogNear": 2000,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "tunnel",
+    "L": 760,
+    "D": 220,
+    "bottom": -100,
+    "surface": 0,
+    "cut": {
+      "axis": "z",
+      "offset": 0
+    },
+    "note": "Mô hình thu gọn một đoạn (kênh xả thật dài 6,3 km, 5 giếng). Bể điều áp 177 × 78 × 25,4 m với 59 cột (2 × 7 × 18 m, ~500 tấn mỗi cột); giếng Ø 32 m sâu ~70 m; hầm khiên Ø ~10,6 m sâu ~50 m. Bể đào hở có tường vây rồi lấp lại (trên là sân bóng). Nguồn: Bộ Đất đai, Hạ tầng, Giao thông Nhật (MLIT) – Văn phòng sông Edo.",
+    "layers": [
+      {
+        "color": 8176474,
+        "bottom": {
+          "below": 2
+        }
+      },
+      {
+        "color": 15253872,
+        "bottom": -15
+      },
+      {
+        "color": 13208139,
+        "bottom": -32
+      },
+      {
+        "color": 13087385,
+        "bottom": -60
+      },
+      {
+        "color": 10259054
+      }
+    ],
+    "bores": [
+      {
+        "id": "tunnel",
+        "R": 5.6,
+        "z": 0,
+        "y": -56,
+        "method": "tbm",
+        "x0": -116,
+        "x1": 380,
+        "drives": [
+          {
+            "from": 250,
+            "to": -116,
+            "start": 0.32,
+            "end": 0.66
+          },
+          {
+            "from": 266,
+            "to": 380,
+            "start": 0.34,
+            "end": 0.48
+          }
+        ]
+      }
+    ],
+    "pits": [
+      {
+        "id": "tank",
+        "x0": -352,
+        "x1": -171,
+        "z0": -41,
+        "z1": 41,
+        "bottom": -28.6,
+        "dig": [
+          0.05,
+          0.18
+        ],
+        "walls": {
+          "build": [
+            0.0,
+            0.05
+          ],
+          "below": 8
+        },
+        "fill": [
+          0.6,
+          0.66
+        ],
+        "fillBottom": -2
+      },
+      {
+        "id": "s1",
+        "cx": -100,
+        "cz": 0,
+        "r": 16,
+        "bottom": -70,
+        "dig": [
+          0.06,
+          0.22
+        ]
+      },
+      {
+        "id": "s2",
+        "cx": 258,
+        "cz": 0,
+        "r": 16,
+        "bottom": -70,
+        "dig": [
+          0.1,
+          0.26
+        ]
+      }
+    ],
+    "structures": [
+      {
+        "id": "tank",
+        "type": "box",
+        "x0": -350,
+        "x1": -173,
+        "z0": -39,
+        "z1": 39,
+        "y0": -28.4,
+        "y1": -2,
+        "t": 1.5,
+        "base": [
+          0.18,
+          0.22
+        ],
+        "walls": [
+          0.22,
+          0.3
+        ],
+        "roof": [
+          0.34,
+          0.4
+        ],
+        "pillars": {
+          "nx": 15,
+          "nz": 4,
+          "w": 2,
+          "d": 7,
+          "at": [
+            0.24,
+            0.34
+          ]
+        },
+        "flood": [
+          0.88,
+          0.96
+        ],
+        "floodTop": -8
+      },
+      {
+        "id": "link",
+        "type": "box",
+        "x0": -173,
+        "x1": -115,
+        "z0": -7,
+        "z1": 7,
+        "y0": -26,
+        "y1": -12,
+        "t": 1.2,
+        "base": [
+          0.4,
+          0.42
+        ],
+        "walls": [
+          0.42,
+          0.46
+        ],
+        "roof": [
+          0.46,
+          0.5
+        ],
+        "endWalls": false
+      },
+      {
+        "id": "s1w",
+        "type": "ring",
+        "cx": -100,
+        "cz": 0,
+        "rIn": 16,
+        "rOut": 17.5,
+        "y0": -71,
+        "y1": 1,
+        "build": [
+          0.06,
+          0.22
+        ],
+        "dir": "down",
+        "flood": [
+          0.86,
+          0.94
+        ],
+        "floodTop": -22
+      },
+      {
+        "id": "s2w",
+        "type": "ring",
+        "cx": 258,
+        "cz": 0,
+        "rIn": 16,
+        "rOut": 17.5,
+        "y0": -71,
+        "y1": 1,
+        "build": [
+          0.1,
+          0.26
+        ],
+        "dir": "down",
+        "flood": [
+          0.84,
+          0.92
+        ],
+        "floodTop": -18
+      }
+    ],
+    "gridX": 240,
+    "gridZ": 50
+  },
+  "props": [
+    {
+      "id": "tbm",
+      "type": "tbm",
+      "bore": "tunnel",
+      "drive": 0,
+      "hideAfter": 0.7
+    },
+    {
+      "id": "town",
+      "type": "tunnel_city",
+      "x0": -380,
+      "x1": 380,
+      "seed": 9,
+      "rows": [
+        {
+          "z0": -105,
+          "z1": -60,
+          "minH": 6,
+          "maxH": 18
+        }
+      ],
+      "gaps": [
+        [
+          -130,
+          -60
+        ],
+        [
+          220,
+          300
+        ]
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "dig",
+      "label": "Tường vây, đào hố bể, giếng đứng",
+      "from": 0,
+      "to": 0.22
+    },
+    {
+      "id": "tank",
+      "label": "Đổ đáy, tường, 59 cột, mái",
+      "from": 0.18,
+      "to": 0.42
+    },
+    {
+      "id": "tunnel",
+      "label": "Khiên đào nối các giếng",
+      "from": 0.32,
+      "to": 0.66
+    },
+    {
+      "id": "cover",
+      "label": "Lấp đất, sân bóng phía trên",
+      "from": 0.6,
+      "to": 0.7
+    },
+    {
+      "id": "flood",
+      "label": "Mùa lũ: nước dồn về bể",
+      "from": 0.82,
+      "to": 1
+    }
+  ],
+  "views": {
+    "hall": {
+      "preset": "orbit",
+      "center": [
+        -262,
+        -16,
+        -10
+      ],
+      "radius": 120,
+      "height": 4,
+      "startDeg": 10,
+      "sweep": 18
+    },
+    "inside": {
+      "preset": "dolly",
+      "from": [
+        -180,
+        -22,
+        -1
+      ],
+      "to": [
+        -230,
+        -22,
+        -3
+      ],
+      "target": [
+        -320,
+        -14,
+        -20
+      ]
+    },
+    "shaft": {
+      "preset": "orbit",
+      "center": [
+        -100,
+        -35,
+        0
+      ],
+      "radius": 150,
+      "height": 20,
+      "startDeg": 20,
+      "sweep": 16
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        0.8,
+        0.8
+      ],
+      "camera": {
+        "view": "hall"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "59",
+          "text": "cột khổng lồ, mỗi cột ~500 tấn",
+          "from": 0.4,
+          "to": 3.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "\"Thánh đường ngầm\" chống lũ dưới lòng Tokyo",
+          "from": 4.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        0.8,
+        0.8
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Nhật Bản",
+          "marker": {
+            "name": "Kasukabe",
+            "lon": 139.8,
+            "lat": 35.98
+          },
+          "caption": "Kênh xả ngầm vùng thủ đô",
+          "sub": "Saitama · 1992–2006",
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "id": "dig",
+      "dur": 8,
+      "progress": "dig",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -262,
+            2,
+            -41
+          ],
+          "text": "Tường vây",
+          "from": 1.5,
+          "sub": "giữ vách hố sâu ~29 m"
+        },
+        {
+          "type": "label",
+          "at": [
+            -100,
+            2,
+            0
+          ],
+          "text": "Giếng đứng Ø 32 m",
+          "from": 3,
+          "sub": "sâu ~70 m"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "dur": 8,
+      "progress": "tank",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          -262,
+          -14,
+          0
+        ],
+        "radius": 230,
+        "height": 70,
+        "startDeg": 20,
+        "sweep": 16
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -262,
+            -10,
+            -20
+          ],
+          "text": "Bể điều áp 177 × 78 m",
+          "from": 2,
+          "sub": "cao 25,4 m"
+        }
+      ]
+    },
+    {
+      "id": "tunnel",
+      "dur": 8,
+      "progress": "tunnel",
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Khiên đào ở độ sâu ~50 m",
+          "from": 1.5,
+          "offset": [
+            0,
+            7,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cover",
+      "dur": 8,
+      "progress": "cover",
+      "camera": {
+        "view": "hero",
+        "startDeg": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -262,
+            1,
+            0
+          ],
+          "text": "Trên mái bể: sân bóng",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "dur": 8,
+      "progress": [
+        0.8,
+        0.8
+      ],
+      "camera": {
+        "view": "inside"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -280,
+            -12,
+            -9.6
+          ],
+          "text": "Cột 2 × 7 × 18 m",
+          "from": 2,
+          "sub": "chống mái, chống đẩy nổi"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "dur": 9,
+      "progress": [
+        0.8,
+        0.8
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "money",
+          "label": "Góc tiền bạc",
+          "value": "~230 tỷ yên",
+          "note": "Tiền chống lũ so với thiệt hại lũ tránh được",
+          "source": "MLIT [Sx]",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "flood",
+      "dur": 9,
+      "progress": "flood",
+      "camera": {
+        "view": "shaft"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -100,
+            -20,
+            0
+          ],
+          "text": "Nước lũ đổ vào giếng",
+          "from": 1
+        },
+        {
+          "type": "label",
+          "at": [
+            -262,
+            -10,
+            -20
+          ],
+          "text": "Bể điều áp làm dịu dòng chảy",
+          "from": 4,
+          "sub": "bơm ra sông Edo ~200 m³/s"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": []
+    },
+    {
+      "id": "done",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }

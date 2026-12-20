@@ -21,7 +21,547 @@
     "verify": "Kiểm tra số liệu lỗ và chi phí",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.55
+    ],
+    "fogNear": 2500,
+    "fogFar": 7000
+  },
+  "building": {
+    "builder": "tunnel",
+    "L": 1400,
+    "D": 260,
+    "bottom": -140,
+    "surface": -28,
+    "water": {
+      "level": 0
+    },
+    "cut": {
+      "axis": "z",
+      "offset": 15
+    },
+    "note": "Đoạn điển hình 1,4 km (hầm thật 9,6 km, cầu 4,4 km). Hai ống, khiên đào bùn (slurry shield) Ø 14,14 m – lớn nhất thế giới khi đó; 8 máy khiên. Đảo nhân tạo Kawasaki: giếng tròn Ø ~98 m làm giếng xuất phát, trên có Tháp Gió (Kaze no Tō) thông gió. Nước sâu ~28 m, đáy là sét biển rất yếu. Nguồn: Tokyo-wan Aqua-Line (NEXCO East), JSCE.",
+    "layers": [
+      {
+        "color": 10259054,
+        "bottom": -48
+      },
+      {
+        "color": 15253872,
+        "bottom": -80
+      },
+      {
+        "color": 13208139,
+        "bottom": -110
+      },
+      {
+        "color": 13087385
+      }
+    ],
+    "bores": [
+      {
+        "id": "north",
+        "z": -15,
+        "R": 7.07,
+        "axis": [
+          [
+            -560,
+            -58
+          ],
+          [
+            -300,
+            -55
+          ],
+          [
+            300,
+            -50
+          ],
+          [
+            700,
+            -42
+          ]
+        ],
+        "method": "tbm",
+        "ringWidth": 1.5,
+        "drives": [
+          {
+            "from": -548,
+            "to": 300,
+            "start": 0.2,
+            "end": 0.8
+          },
+          {
+            "from": 700,
+            "to": 300,
+            "start": 0.22,
+            "end": 0.8
+          }
+        ],
+        "deck": {
+          "build": [
+            0.88,
+            0.96
+          ]
+        }
+      },
+      {
+        "id": "south",
+        "z": 15,
+        "R": 7.07,
+        "axis": [
+          [
+            -560,
+            -58
+          ],
+          [
+            -300,
+            -55
+          ],
+          [
+            300,
+            -50
+          ],
+          [
+            700,
+            -42
+          ]
+        ],
+        "method": "tbm",
+        "ringWidth": 1.5,
+        "drives": [
+          {
+            "from": -548,
+            "to": 300,
+            "start": 0.2,
+            "end": 0.8
+          },
+          {
+            "from": 700,
+            "to": 300,
+            "start": 0.22,
+            "end": 0.8
+          }
+        ],
+        "deck": {
+          "build": [
+            0.88,
+            0.96
+          ]
+        }
+      }
+    ],
+    "pits": [
+      {
+        "id": "shaft",
+        "cx": -600,
+        "cz": 0,
+        "r": 49,
+        "bottom": -72,
+        "dig": [
+          0.08,
+          0.16
+        ],
+        "dry": true
+      }
+    ],
+    "structures": [
+      {
+        "id": "shaftWall",
+        "type": "ring",
+        "cx": -600,
+        "cz": 0,
+        "rIn": 49,
+        "rOut": 52,
+        "y0": -80,
+        "y1": 6,
+        "build": [
+          0.02,
+          0.1
+        ]
+      },
+      {
+        "id": "island",
+        "type": "ring",
+        "cx": -600,
+        "cz": 0,
+        "rIn": 52,
+        "rOut": 96,
+        "y0": -28,
+        "y1": 3,
+        "build": [
+          0.03,
+          0.12
+        ],
+        "color": 14205066
+      }
+    ],
+    "gridX": 240,
+    "gridZ": 60
+  },
+  "props": [
+    {
+      "id": "tbmA",
+      "type": "tbm",
+      "bore": "south",
+      "drive": 0
+    },
+    {
+      "id": "tbmB",
+      "type": "tbm",
+      "bore": "south",
+      "drive": 1
+    },
+    {
+      "id": "tower",
+      "type": "tunnel_vent",
+      "pos": [
+        -600,
+        6,
+        -10
+      ],
+      "towers": [
+        [
+          -14,
+          0,
+          10,
+          90
+        ],
+        [
+          16,
+          0,
+          8,
+          75
+        ]
+      ],
+      "at": 0.84,
+      "rise": [
+        0.84,
+        0.94
+      ]
+    },
+    {
+      "id": "cars",
+      "type": "tunnel_traffic",
+      "bore": "south",
+      "kind": "cars",
+      "at": 0.96,
+      "cars": 30,
+      "lanes": [
+        -1.8,
+        -5.2
+      ],
+      "dy": -3.2
+    }
+  ],
+  "stages": [
+    {
+      "id": "island",
+      "label": "Đắp đảo nhân tạo, giếng tròn",
+      "from": 0,
+      "to": 0.18
+    },
+    {
+      "id": "drive",
+      "label": "Khiên đào khổng lồ dưới đáy vịnh",
+      "from": 0.18,
+      "to": 0.78
+    },
+    {
+      "id": "meet",
+      "label": "Đông lạnh đất, nối hai khiên",
+      "from": 0.76,
+      "to": 0.82
+    },
+    {
+      "id": "tower",
+      "label": "Tháp Gió, hoàn thiện",
+      "from": 0.82,
+      "to": 1
+    }
+  ],
+  "views": {
+    "island": {
+      "preset": "orbit",
+      "center": [
+        -600,
+        -20,
+        0
+      ],
+      "radius": 420,
+      "height": 120,
+      "startDeg": 25,
+      "sweep": 20
+    },
+    "meet": {
+      "preset": "orbit",
+      "center": [
+        300,
+        -50,
+        15
+      ],
+      "radius": 110,
+      "height": 14,
+      "startDeg": 14,
+      "sweep": 12
+    },
+    "cross": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 30,
+      "cutTo": 0,
+      "center": [
+        0,
+        -50,
+        0
+      ],
+      "radius": 140,
+      "height": 15,
+      "startDeg": 70,
+      "sweep": 12
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        0.55,
+        0.6
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "14,14 m",
+          "text": "đường kính khiên đào",
+          "from": 0.4,
+          "to": 3.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đường hầm dưới vịnh Tokyo: siêu dự án từng lỗ nặng",
+          "from": 4.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        0.6,
+        0.6
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Nhật Bản",
+          "marker": {
+            "name": "Vịnh Tokyo",
+            "lon": 139.85,
+            "lat": 35.5
+          },
+          "caption": "Kawasaki – Kisarazu",
+          "sub": "Nhật Bản · 1989–1997",
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "id": "island",
+      "dur": 8,
+      "progress": "island",
+      "camera": {
+        "view": "island"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -600,
+            8,
+            0
+          ],
+          "text": "Đảo nhân tạo Kawasaki",
+          "from": 1.5,
+          "sub": "giếng tròn Ø ~98 m"
+        }
+      ]
+    },
+    {
+      "id": "drive",
+      "dur": 8,
+      "progress": "drive",
+      "camera": {
+        "view": "hero",
+        "startDeg": 6
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -200,
+            -10,
+            15
+          ],
+          "text": "Sét biển rất yếu",
+          "from": 1.5,
+          "sub": "khiên giữ áp lực bùn ở gương"
+        }
+      ]
+    },
+    {
+      "id": "tbm",
+      "dur": 8,
+      "progress": [
+        0.5,
+        0.51
+      ],
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "tbmA:0",
+          "text": "Khiên đào bùn Ø 14 m",
+          "from": 1
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "dur": 8,
+      "progress": [
+        0.7,
+        0.7
+      ],
+      "camera": {
+        "view": "cross"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -48,
+            -15
+          ],
+          "text": "Ống Bắc",
+          "from": 1.5
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            -48,
+            15
+          ],
+          "text": "Ống Nam",
+          "from": 2.5
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "dur": 8,
+      "progress": "meet",
+      "camera": {
+        "view": "meet"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            300,
+            -42,
+            15
+          ],
+          "text": "Hai khiên gặp nhau",
+          "from": 2,
+          "sub": "đất được đông lạnh để nối an toàn"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "dur": 9,
+      "progress": [
+        0.86,
+        0.87
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "money",
+          "label": "Góc tiền bạc",
+          "value": "~1.440 tỷ yên",
+          "note": "Phí qua hầm cao, lượng xe thấp: lỗ nặng nhiều năm",
+          "source": "NEXCO East, báo chí Nhật [Sx]",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "dur": 8,
+      "progress": "tower",
+      "camera": {
+        "view": "island",
+        "startDeg": 40
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "tower:0",
+          "text": "Tháp Gió (Kaze no Tō)",
+          "from": 3,
+          "sub": "thông gió cho hầm"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": []
+    },
+    {
+      "id": "done",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }
