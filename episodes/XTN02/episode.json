@@ -21,7 +21,429 @@
     "verify": "Vữa gạo nếp chủ yếu ở các đoạn thời Minh",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.55,
+      0.7,
+      0.45
+    ],
+    "terrain": {
+      "type": "grass",
+      "size": 3000,
+      "segments": 200,
+      "flatRadius": 420,
+      "seed": 2
+    },
+    "fogNear": 1000,
+    "fogFar": 3600
+  },
+  "building": {
+    "builder": "layered",
+    "shape": "wall",
+    "path": [
+      [
+        12,
+        0
+      ],
+      [
+        90,
+        -30
+      ],
+      [
+        170,
+        10
+      ],
+      [
+        250,
+        -40
+      ],
+      [
+        330,
+        0
+      ]
+    ],
+    "height": 7.8,
+    "thickBottom": 6.5,
+    "thickTop": 5.8,
+    "courses": 12,
+    "blockLen": 2.4,
+    "color": 9407108,
+    "note": "Vạn Lý Trường Thành, đoạn nhà Minh kiểu Bát Đạt Lĩnh: cao ~7,8 m, rộng chân ~6,5 m, mặt ~5,8 m; tháp canh ~10-12 m vuông; móng đá, vỏ gạch, lõi đất và đá vụn; vữa vôi trộn gạo nếp ở các đoạn thời Minh. Mô hình: đoạn ~660 m qua một cửa ải (nửa đông là building, nửa tây là prop ancient_wall để chừa lối cổng), tường đặt trên nền phẳng (builder layered chưa bám địa hình, xem docs/requests). Nguồn: Britannica 'Great Wall of China'; Yang et al., Acc. Chem. Res. 2010 (vữa gạo nếp); Lovell 2006."
+  },
+  "props": [
+    {
+      "id": "westWall",
+      "type": "ancient_wall",
+      "path": [
+        [
+          -330,
+          0
+        ],
+        [
+          -250,
+          40
+        ],
+        [
+          -170,
+          -10
+        ],
+        [
+          -90,
+          30
+        ],
+        [
+          -12,
+          0
+        ]
+      ],
+      "height": 7.8,
+      "thickBottom": 6.5,
+      "thickTop": 5.8,
+      "courses": 12,
+      "blockLen": 2.4,
+      "color": 9407108
+    },
+    {
+      "id": "gate",
+      "type": "ancient_gate",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rotY": 0,
+      "width": 24,
+      "height": 9.5,
+      "depth": 12,
+      "arches": [
+        [
+          0,
+          4.6,
+          7
+        ]
+      ],
+      "course": 0.5,
+      "blockLen": 1.2,
+      "skin": 1.2,
+      "color": 9407108,
+      "core": 10518090,
+      "lou": true,
+      "build": [
+        0,
+        0.95
+      ]
+    },
+    {
+      "id": "t0",
+      "type": "ancient_watchtower",
+      "pos": [
+        -250,
+        0,
+        40
+      ],
+      "size": 11,
+      "height": 12,
+      "roof": true,
+      "build": [
+        0.1,
+        0.5
+      ]
+    },
+    {
+      "id": "t1",
+      "type": "ancient_watchtower",
+      "pos": [
+        -170,
+        0,
+        -10
+      ],
+      "size": 11,
+      "height": 12,
+      "roof": false,
+      "build": [
+        0.2,
+        0.58
+      ]
+    },
+    {
+      "id": "t2",
+      "type": "ancient_watchtower",
+      "pos": [
+        -90,
+        0,
+        30
+      ],
+      "size": 11,
+      "height": 12,
+      "roof": true,
+      "build": [
+        0.30000000000000004,
+        0.66
+      ]
+    },
+    {
+      "id": "t3",
+      "type": "ancient_watchtower",
+      "pos": [
+        90,
+        0,
+        -30
+      ],
+      "size": 11,
+      "height": 12,
+      "roof": false,
+      "build": [
+        0.4,
+        0.74
+      ]
+    },
+    {
+      "id": "t4",
+      "type": "ancient_watchtower",
+      "pos": [
+        170,
+        0,
+        10
+      ],
+      "size": 11,
+      "height": 12,
+      "roof": true,
+      "build": [
+        0.5,
+        0.8200000000000001
+      ]
+    },
+    {
+      "id": "t5",
+      "type": "ancient_watchtower",
+      "pos": [
+        250,
+        0,
+        -40
+      ],
+      "size": 11,
+      "height": 12,
+      "roof": false,
+      "build": [
+        0.6,
+        0.9
+      ]
+    },
+    {
+      "id": "hills",
+      "type": "ancient_hills",
+      "seed": 2,
+      "peaks": [
+        [
+          -200,
+          -420,
+          220,
+          170,
+          1.4
+        ],
+        [
+          150,
+          -480,
+          260,
+          210,
+          1.5
+        ],
+        [
+          420,
+          -250,
+          200,
+          150,
+          1.4
+        ],
+        [
+          -450,
+          300,
+          240,
+          160,
+          1.4
+        ],
+        [
+          300,
+          420,
+          230,
+          180,
+          1.5
+        ],
+        [
+          -80,
+          520,
+          200,
+          140,
+          1.4
+        ]
+      ]
+    }
+  ],
+  "views": {
+    "hero": {
+      "preset": "orbit",
+      "center": [
+        0,
+        5,
+        0
+      ],
+      "radius": 160,
+      "height": 45,
+      "startDeg": 20,
+      "sweep": 30
+    },
+    "wide": {
+      "preset": "orbit",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 620,
+      "height": 260,
+      "startDeg": 30,
+      "sweep": 30
+    },
+    "gate": {
+      "preset": "orbit",
+      "center": [
+        0,
+        5,
+        0
+      ],
+      "radius": 42,
+      "height": 10,
+      "startDeg": 10,
+      "sweep": 30
+    },
+    "tower": {
+      "preset": "zoomDetail",
+      "target": "t3:0",
+      "dir": [
+        0.3,
+        0.55,
+        -1
+      ],
+      "fromDist": 60,
+      "toDist": 32
+    },
+    "cut": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 70,
+      "cutTo": 40,
+      "center": [
+        40,
+        4,
+        -11
+      ],
+      "radius": 60,
+      "height": 18,
+      "startDeg": 70,
+      "sweep": 12
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Vạn Lý Trường Thành: bí quyết vữa gạo nếp của nhà Minh",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "dur": 8,
+      "progress": "base",
+      "camera": {
+        "view": "hero",
+        "startDeg": 50
+      }
+    },
+    {
+      "id": "body",
+      "dur": 10,
+      "progress": "body",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          90,
+          5,
+          -30
+        ],
+        "radius": 60,
+        "height": 25,
+        "startDeg": 200,
+        "sweep": 30
+      }
+    },
+    {
+      "id": "gate",
+      "dur": 8,
+      "progress": [
+        0.6,
+        0.95
+      ],
+      "camera": {
+        "view": "gate"
+      }
+    },
+    {
+      "id": "top",
+      "dur": 8,
+      "progress": "top",
+      "camera": {
+        "view": "hero",
+        "startDeg": -30
+      }
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            40,
+            8,
+            -11
+          ],
+          "text": "Tường cao ~7,8 m",
+          "sub": "móng đá, vỏ gạch, lõi đất",
+          "from": 4
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      }
+    }
+  ]
 }
