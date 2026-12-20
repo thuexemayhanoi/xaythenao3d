@@ -21,7 +21,429 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.6,
+      0.5
+    ],
+    "fogNear": 1600,
+    "fogFar": 5500
+  },
+  "building": {
+    "builder": "bridge",
+    "type": "suspension",
+    "mainSpan": 853,
+    "sideSpans": [
+      335,
+      335
+    ],
+    "towerHeight": 129,
+    "deckY": 62,
+    "sag": 70.7,
+    "width": 11.9,
+    "cableZ": 5.95,
+    "deckKind": "girder",
+    "depth": 2.44,
+    "suspSpacing": 15.2,
+    "color": 7310970,
+    "towerStyle": "plain",
+    "legX": 6,
+    "legZ": 4.5,
+    "deckOrder": "midOut",
+    "lanes": 2,
+    "cableThick": 1.2,
+    "suspThick": 0.35,
+    "cutX": -213,
+    "ground": [
+      [
+        -1600,
+        95
+      ],
+      [
+        -850,
+        62
+      ],
+      [
+        -700,
+        30
+      ],
+      [
+        -620,
+        3
+      ],
+      [
+        -580,
+        -25
+      ],
+      [
+        -450,
+        -40
+      ],
+      [
+        450,
+        -40
+      ],
+      [
+        560,
+        -25
+      ],
+      [
+        600,
+        3
+      ],
+      [
+        680,
+        30
+      ],
+      [
+        820,
+        62
+      ],
+      [
+        1600,
+        100
+      ]
+    ],
+    "note": "Cầu Tacoma Narrows (1940): nhịp chính ~853 m, nhịp biên ~335 m, tháp ~129 m, mặt cầu chỉ ~11,9 m rộng, dầm bản thép đặc cao ~2,4 m (rất mảnh), tĩnh không ~59 m. Dao động xoắn quan sát được: ~0,2 Hz, nghiêng tới ~28°, một nút ở giữa nhịp. Mô phỏng chuyển động là minh họa, không phải tính toán khí động. Nguồn tham khảo: Wikipedia \"Tacoma Narrows Bridge (1940)\", WSDOT. Số liệu trên hình phải lấy từ sources.md."
+  },
+  "props": [
+    {
+      "id": "water",
+      "type": "bridge_water",
+      "size": 6000,
+      "depth": 5000,
+      "color": "sea",
+      "land": "grass",
+      "rough": 16,
+      "trees": 1500,
+      "treeColor": 3164202,
+      "corridor": 40
+    },
+    {
+      "id": "traffic",
+      "type": "line_traffic",
+      "kind": "cars",
+      "perLane": 3,
+      "lanes": [
+        -2.6,
+        2.6
+      ],
+      "speed": 12,
+      "showFrom": 0.99
+    },
+    {
+      "id": "wave",
+      "type": "bridge_motion",
+      "vertical": 1.5,
+      "vNodes": 4,
+      "vFreq": 0.5,
+      "ramp": [
+        0,
+        0.3
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "bridge_motion",
+      "torsionDeg": 28,
+      "nodes": 1,
+      "freq": 0.2,
+      "ramp": [
+        0,
+        0.4
+      ]
+    },
+    {
+      "id": "fall",
+      "type": "bridge_motion",
+      "torsionDeg": 28,
+      "nodes": 1,
+      "freq": 0.2,
+      "collapse": [
+        0.15,
+        1
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 210,
+        "sweep": 20
+      },
+      "hide": [
+        "wave",
+        "fall",
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Vì sao cây cầu này tự xoắn rồi sập?",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "towers",
+      "dur": 9,
+      "progress": "towers",
+      "camera": {
+        "view": "hero",
+        "startDeg": 30,
+        "sweep": 20
+      },
+      "hide": [
+        "wave",
+        "twist",
+        "fall",
+        "traffic"
+      ]
+    },
+    {
+      "id": "spin",
+      "dur": 9,
+      "progress": "spin",
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.3,
+          0.3,
+          1
+        ],
+        "fromDist": 110,
+        "toDist": 70
+      },
+      "hide": [
+        "wave",
+        "twist",
+        "fall",
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Kéo sợi cáp chủ",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "hang",
+      "dur": 10,
+      "progress": "hang",
+      "camera": {
+        "view": "hero",
+        "startDeg": 25,
+        "sweep": 20
+      },
+      "hide": [
+        "wave",
+        "twist",
+        "fall",
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Treo dầm từ giữa nhịp ra",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut",
+        "radius": 45,
+        "height": -3
+      },
+      "hide": [
+        "wave",
+        "twist",
+        "fall",
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -213,
+            61,
+            5
+          ],
+          "text": "Dầm bản đặc, rất mảnh",
+          "from": 3,
+          "sub": "gió không lọt qua được"
+        }
+      ]
+    },
+    {
+      "id": "gallop",
+      "dur": 12,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          0,
+          50,
+          0
+        ],
+        "radius": 650,
+        "height": 30,
+        "startDeg": 30,
+        "sweep": 15
+      },
+      "hide": [
+        "twist",
+        "fall"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            66,
+            0
+          ],
+          "text": "Mặt cầu nhấp nhô",
+          "from": 2,
+          "sub": "biệt danh \"Galloping Gertie\""
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "dur": 14,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "dolly",
+        "from": [
+          -700,
+          75,
+          120
+        ],
+        "to": [
+          -650,
+          80,
+          90
+        ],
+        "target": [
+          -200,
+          60,
+          0
+        ],
+        "targetEnd": [
+          -150,
+          60,
+          0
+        ],
+        "fov": 34
+      },
+      "hide": [
+        "wave",
+        "fall",
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -213,
+            66,
+            0
+          ],
+          "text": "Xoắn quanh trục cầu",
+          "from": 3,
+          "sub": "một nút đứng yên ở giữa nhịp"
+        }
+      ]
+    },
+    {
+      "id": "collapse",
+      "dur": 14,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          0,
+          40,
+          0
+        ],
+        "radius": 700,
+        "height": 40,
+        "startDeg": 35,
+        "sweep": 12
+      },
+      "hide": [
+        "wave",
+        "twist",
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            30,
+            0
+          ],
+          "text": "Nhịp giữa rơi xuống eo biển",
+          "from": 6
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 320,
+        "sweep": 25
+      },
+      "hide": [
+        "wave",
+        "twist",
+        "fall"
+      ],
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }

@@ -21,7 +21,367 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      -0.4,
+      0.65,
+      0.6
+    ],
+    "fogNear": 1800,
+    "fogFar": 6500
+  },
+  "building": {
+    "builder": "bridge",
+    "type": "suspension",
+    "mainSpan": 1280,
+    "sideSpans": [
+      343,
+      343
+    ],
+    "towerHeight": 227,
+    "deckY": 67,
+    "sag": 144,
+    "width": 27.4,
+    "cableZ": 13.7,
+    "deckKind": "truss",
+    "trussDepth": 7.6,
+    "suspSpacing": 15.24,
+    "color": 12596780,
+    "towerStyle": "deco",
+    "deckOrder": "towersOut",
+    "lanes": 6,
+    "cableThick": 1.8,
+    "approach": {
+      "left": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "right": [
+        50,
+        50,
+        50
+      ],
+      "leftEndY": 40,
+      "rightEndY": 72,
+      "width": 27.4,
+      "depth": 3
+    },
+    "ground": [
+      [
+        -2000,
+        60
+      ],
+      [
+        -1200,
+        38
+      ],
+      [
+        -1000,
+        22
+      ],
+      [
+        -900,
+        9
+      ],
+      [
+        -850,
+        1
+      ],
+      [
+        -820,
+        -15
+      ],
+      [
+        -700,
+        -35
+      ],
+      [
+        600,
+        -30
+      ],
+      [
+        690,
+        1
+      ],
+      [
+        760,
+        25
+      ],
+      [
+        900,
+        55
+      ],
+      [
+        1100,
+        70
+      ],
+      [
+        1300,
+        92
+      ],
+      [
+        2000,
+        180
+      ]
+    ],
+    "note": "Cầu Cổng Vàng (1937): nhịp chính 1.280 m, nhịp biên 343 m, tháp ~227 m trên mặt nước, tĩnh không ~67 m, mặt cầu ~27,4 m với dàn tăng cứng ~7,6 m, cáp chủ ~0,92 m (vẽ dày hơn để dễ nhìn), dây treo cách ~15,2 m, độ võng ~144 m. Lắp dầm từ hai tháp ra hai phía để cân tải lên cáp. Cầu dẫn rút gọn. Nguồn tham khảo: Wikipedia \"Golden Gate Bridge\", goldengate.org. Số liệu trên hình phải lấy từ sources.md."
+  },
+  "props": [
+    {
+      "id": "water",
+      "type": "bridge_water",
+      "size": 7000,
+      "depth": 6000,
+      "color": "sea",
+      "land": "rock",
+      "meander": 0,
+      "rough": 22,
+      "trees": 700,
+      "treeColor": 4219450,
+      "houses": 140,
+      "housesNear": [
+        -2300,
+        -1050
+      ],
+      "houseH": 18,
+      "corridor": 50
+    },
+    {
+      "id": "traffic",
+      "type": "line_traffic",
+      "kind": "cars",
+      "perLane": 14,
+      "lanes": [
+        -9.5,
+        -6,
+        -2.2,
+        2.2,
+        6,
+        9.5
+      ],
+      "speed": 22,
+      "showFrom": 0.99
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 215,
+        "sweep": 25
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Cầu Cổng Vàng được treo lên bằng cách nào?",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "found",
+      "dur": 8,
+      "progress": "found",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          -640,
+          10,
+          0
+        ],
+        "radius": 260,
+        "height": 70,
+        "startDeg": 30,
+        "sweep": 25
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -640,
+            8,
+            0
+          ],
+          "text": "Móng tháp Nam giữa biển",
+          "from": 2,
+          "sub": "đê quây chắn sóng"
+        }
+      ]
+    },
+    {
+      "id": "towers",
+      "dur": 10,
+      "progress": "towers",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          -640,
+          110,
+          0
+        ],
+        "radius": 520,
+        "height": 20,
+        "heightEnd": 60,
+        "startDeg": 20,
+        "sweep": 30
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Tháp thép ghép từng khoang",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "catwalk",
+      "dur": 8,
+      "progress": "catwalk",
+      "camera": {
+        "view": "hero",
+        "startDeg": 30,
+        "sweep": 15
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -300,
+            200,
+            14
+          ],
+          "text": "Cầu tạm cho thợ",
+          "from": 2,
+          "sub": "dọc theo đường cáp"
+        }
+      ]
+    },
+    {
+      "id": "spin",
+      "dur": 12,
+      "progress": "spin",
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.3,
+          0.3,
+          1
+        ],
+        "fromDist": 140,
+        "toDist": 90
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Bánh xe kéo sợi",
+          "from": 2,
+          "sub": "chạy qua lại hàng nghìn lượt"
+        }
+      ]
+    },
+    {
+      "id": "hang",
+      "dur": 12,
+      "progress": "hang",
+      "camera": {
+        "view": "hero",
+        "startDeg": 25,
+        "sweep": 25
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Lắp dầm từ tháp ra",
+          "from": 2,
+          "sub": "cân tải hai bên tháp"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut",
+        "radius": 90,
+        "height": -8
+      },
+      "hide": [
+        "traffic"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -320,
+            58,
+            13
+          ],
+          "text": "Dàn tăng cứng",
+          "from": 3,
+          "sub": "giữ mặt cầu không xoắn"
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "dur": 8,
+      "progress": "finish",
+      "camera": {
+        "view": "side"
+      }
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 330,
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }
