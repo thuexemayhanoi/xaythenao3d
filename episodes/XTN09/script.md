@@ -1,214 +1,215 @@
 // XTN09 · Petra: thành phố tạc thẳng vào vách núi đá hồng · lời dẫn
 
 # Cảnh hook
-// Hình: Mặt tiền Al-Khazneh hoàn chỉnh (tiến độ 100%), máy quay bay chậm từ chân lên đỉnh vách đá hồng, kéo xa dần để thấy cả vách núi. Chữ hiện: "Petra: tòa nhà không xây mà đục ra từ vách núi?" rồi "~40 m".
-Một mặt tiền cao khoảng 40 m [S3].
-Không viên gạch nào được xếp lên nhau.
-Cả công trình được đục thẳng ra từ một vách đá.
+// Hình: Máy quay bay lướt sát mặt tiền Al-Khazneh đã hoàn chỉnh (100%), ánh nắng làm đá sa thạch hồng rực lên. Chữ hiện trên hình: "Petra: tòa nhà không xây mà đục ra từ vách núi?"
+Một tòa nhà cao khoảng 40 m [S3].
+Nhưng không có viên gạch nào được xếp lên nhau.
+Không vữa, không giàn giáo, không móng xây.
+Người ta chỉ lấy bớt đá đi, và tòa nhà hiện ra.
 Đây là Al-Khazneh, ở thành phố cổ Petra, Jordan.
-Làm sao người xưa tạc ra nó mà không có giàn giáo?
-Và ai đã trả tiền cho một công trình như thế giữa sa mạc?
-Chúng ta sẽ đi từ khe núi dẫn vào Petra, đến tận phòng chính bên trong.
-Câu trả lời nằm ở đá, ở nước, và ở con đường hương liệu.
-
-# Cảnh where
-// Hình: Bản đồ 3D vùng Jordan, máy quay hạ từ trên cao xuống thung lũng đá sa thạch hồng. Vòng sáng khoanh vùng di sản. Chữ hiện: "UNESCO 1985", "~264 km²".
-Petra nằm giữa vùng núi đá của Jordan.
-Thành phố này là của người Nabataean.
-UNESCO ghi danh Petra là di sản thế giới năm 1985 [S15].
-UNESCO mô tả nơi đây nửa xây, nửa đục vào đá.
-Vùng di sản rộng khoảng 264 km² theo báo cáo của Jordan gửi UNESCO [S16].
-Năm 2007, Petra còn lọt vào danh sách "Bảy kỳ quan thế giới mới" [S18].
-Đó là cuộc bình chọn của một tổ chức tư nhân, không phải danh hiệu chính thức.
-Nhưng một câu hỏi vẫn còn nguyên: vì sao lại xây thành phố ở đây?
-
-# Cảnh water
-// Hình: Mặt cắt địa hình sa mạc khô, rồi các kênh dẫn nước, bể chứa, đài phun phát sáng chạy dọc vách đá. Chữ hiện: "~150 mm mưa/năm".
-Petra nằm giữa vùng khô hạn.
-Lượng mưa chỉ khoảng 150 mm mỗi năm, theo một blog địa lý [S30].
-Vậy mà thành phố vẫn có nước để sống.
-Người Nabataean nối kênh, bể chứa, suối và đài phun thành một hệ thống [S29].
-UNESCO còn ghi nhận tàn tích kênh, đường hầm và đập chuyển dòng.
-Nước được giữ lại từng giọt từ những cơn mưa hiếm hoi.
-Ai kiểm soát được nước ở sa mạc thì kiểm soát được cả đường đi.
-Và đường đi chính là chìa khóa của thành phố này.
+Mặt tiền rộng khoảng 25 m, nằm gọn trong vách sa thạch hồng [S3].
+Nó có hai tầng, đục thẳng vào đá [S5].
+Làm sao đục ra cả một mặt tiền từ vách núi nguyên khối?
+Ai trả tiền cho công trình giữa sa mạc này?
+Và vì sao một thành phố giữa nơi khô cằn lại giàu đến vậy?
+Hãy cùng đi từ đỉnh vách đá xuống tận nền đất.
 
 # Cảnh siq
-// Hình: Máy quay bay vào khe núi Siq, vách đá uốn lượn hai bên, mặt cắt ngang cho thấy khe hẹp dần. Chữ hiện: "Siq ~1,2 km", "vách tới ~80 m", "chỗ hẹp nhất ~3 m".
-Lối vào Petra là một khe núi tên Siq.
-Khe dài khoảng 1,2 km [S12].
-Vách đá hai bên cao tới khoảng 80 m [S13].
+// Hình: Mặt cắt địa hình 3D. Máy quay bay chậm dọc khe núi Siq giữa hai vách đá hồng cao dần, rồi mở ra trước mặt tiền. Chữ: "Siq ~1,2 km", "Vách cao tới ~80 m", "Chỗ hẹp nhất ~3 m".
+Muốn tới Al-Khazneh, bạn phải đi qua một khe núi tên là Siq.
+Khe này dài khoảng 1,2 km [S12].
+Hai bên là vách đá cao tới khoảng 80 m [S13].
 Có chỗ khe hẹp nhất chỉ khoảng 3 m [S13].
-Theo một số nguồn, Siq là một đứt gãy địa chất, nước chỉ làm nhẵn vách đá [S14].
-Các nguồn khác cho rằng nước tạo ra khe, rồi người Nabataean tạo hình thêm.
-Với kẻ lạ, đây là một lối đi dễ phòng thủ.
-Đi hết khe, cả vách núi bỗng mở ra.
+Bạn đi trong bóng râm, giữa những vách đá uốn lượn.
+Theo một số nguồn, khe này vốn là một đứt gãy trong lớp đá [S14].
+Nước chỉ làm nhẵn vách đá qua thời gian [S14].
+Một số nguồn khác lại nói nước tạo ra khe, rồi người Nabataean tạo hình thêm.
+Vì vậy chuyện này còn tranh luận, và chúng ta chỉ nên coi là mô tả tham khảo.
+Điều chắc chắn là lối vào này rất hẹp, rất dài và rất dễ phòng thủ.
+Rồi đột ngột, khe núi mở ra, và mặt tiền hồng hiện ngay trước mắt.
 
-# Cảnh reveal
-// Hình: Góc nhìn từ cuối Siq: khe hẹp mở ra, mặt tiền Al-Khazneh hiện dần trong ánh sáng hồng. Không có chữ.
-Cuối khe, ánh sáng đổ xuống một mảng đá hồng.
-Mặt tiền hiện ra, cao khoảng 40 m [S3].
-Chiều rộng khoảng 25 m, tùy cách đo [S4].
-Các nguồn đo lệch nhau vài mét, nên chúng ta dùng số làm tròn.
-Tên "Al-Khazneh" nghĩa là Kho Báu.
-Nhưng kho báu chỉ là truyền thuyết của người Bedouin [S10].
-Họ tin rằng kho báu của pharaoh nằm trong chiếc bình trên đỉnh.
-Còn sự thật về công trình này thì thú vị hơn nhiều.
+# Cảnh nabataeans
+// Hình: Bản đồ 3D vùng sa mạc từ Nam Ả Rập lên Petra, rồi ra Gaza. Đoàn lạc đà chạy thành dòng trên bản đồ. Chữ: "Nhũ hương · Một dược".
+Người làm ra Petra là người Nabataean.
+Họ sống giữa sa mạc, và biết cách kiếm sống từ chính sa mạc.
+Nghề của họ là làm trung gian cho buôn bán đường dài.
+Họ chở nhũ hương và một dược từ Nam Ả Rập bằng lạc đà [S19].
+Hàng đi tiếp ra các cảng Gaza và Alexandria [S19].
+Nhũ hương và một dược dùng để đốt, làm thuốc và làm hương thơm.
+Ai kiểm soát đường đi, người đó thu được lợi.
+Năm 312 trước Công nguyên, quân Hy Lạp tấn công Petra [S25].
+Người Nabataean đẩy lui được họ [S25].
+Điều đó cho thấy Petra đã đáng để người ta thèm muốn từ rất sớm.
+Thành phố này có chỗ đứng, có của cải, và cần được bảo vệ.
 
-# Cảnh timelapse
-// Hình: Timelapse tiến độ 0→100%. Vách đá nguyên khối, các lớp đá bị lấy đi dần từ trên xuống, mặt tiền mọc ra từ trong đá. Chữ hiện: "Không xây, mà đục".
-Hãy xem công trình này "mọc lên" theo đúng cách của nó.
-Nó không bắt đầu bằng móng.
-Nó bắt đầu bằng một vách đá còn nguyên.
-Thợ không thêm vật liệu vào, họ lấy bớt đá đi.
-Phần đá còn lại chính là cột, trán tường và cửa.
-Đây là điều lạ nhất của Petra: kiến trúc là phần đá không bị bỏ đi.
-Sai một nhát đục là không thể dán lại.
-Vì thế mọi thứ phải được tính trước.
+# Cảnh water
+// Hình: Mặt cắt 3D sườn núi quanh Petra: kênh dẫn nước dọc vách đá, bể chứa, đài phun. Giọt nước chạy theo kênh. Chữ: "Mưa ~150 mm/năm".
+Nhưng sống giữa sa mạc thì phải có nước.
+Một blog địa lý ghi lượng mưa ở Petra chỉ khoảng 150 mm mỗi năm [S30].
+Đó là con số chưa có nguồn khí tượng, nên chỉ để hình dung.
+Người Nabataean giải bài toán này bằng một hệ thống thủy lực.
+Họ nối các kênh, bể chứa, suối và đài phun với nhau [S29].
+UNESCO cũng nêu tàn tích kênh, đường hầm và đập chuyển dòng [S29].
+Nước được giữ lại và dẫn đi, thay vì để chảy mất.
+Nhờ vậy một thành phố có thể tồn tại ở nơi gần như không có sông.
+Ước tính Petra từng có 20.000 đến 30.000 người sống ở đó [S24].
+Có nước, có buôn bán, họ mới đủ sức làm nên những công trình lớn.
 
 # Cảnh rock
-// Hình: Mặt cắt vách sa thạch hồng với các vân màu. Một dải đá được tô sáng, chữ hiện: "Sa thạch hồng", "khoảng thế kỷ 1".
-Vật liệu ở đây là đá sa thạch hồng [S5].
-Màu hồng đến từ chính vách núi, không phải lớp sơn.
-Các nguồn xếp thời điểm làm Al-Khazneh vào khoảng thế kỷ 1 [S8].
-Niên đại chính xác vẫn còn tranh luận.
-Có khả năng đây là công trình của thời vua Aretas IV [S9].
-Chúng ta quay lại chuyện đó ở phần sau.
+// Hình: Mặt cắt vách sa thạch hồng với các lớp đá chồng nhau, đánh dấu vị trí sẽ đục Al-Khazneh. Chữ: "Sa thạch hồng". Công trình ở 0%.
+Bước đầu tiên của một công trình xây thường là chuẩn bị mặt bằng.
+Ở Petra, mặt bằng chính là vách núi.
+Vật liệu là sa thạch hồng, và nó có sẵn ngay tại chỗ [S5].
+Đá này đủ cứng để đứng vững, nhưng vẫn đục được bằng dụng cụ thủ công.
+Nó cũng cho màu hồng đặc trưng, nên Petra có biệt danh thành phố hồng.
+Người ta chọn một vách đá đối diện cửa ra của khe Siq.
+Mặt tiền được đặt đúng nơi khách vừa bước ra khỏi lối hẹp.
+Đó là một cách gây ấn tượng rất khéo.
+Vì thế khi tìm hiểu, hãy nhớ rằng nơi chọn đục cũng là một lời tuyên bố.
+UNESCO mô tả Petra là thành phố nửa xây, nửa đục vào đá [S15].
+
+# Cảnh timelapse
+// Hình: Timelapse 0 → 100%: mặt tiền hiện dần từ vách đá, lớp đá thừa tách ra và rơi xuống chân vách. Máy quay bay vòng quanh.
+Giờ hãy xem toàn bộ quá trình trong vài giây.
+Vách đá chưa có gì, chỉ là một mặt đá thô.
+Dần dần các đường nét hiện ra, từ trên xuống dưới.
+Đá thừa được lấy đi, khối chính được giữ lại.
+Đây là nguyên tắc của điêu khắc: bỏ đi những gì không cần.
+Khác với xây nhà, bạn không thể thêm đá vào chỗ đã lỡ đục mất.
+Sai một nhát là sai mãi.
+Mặt tiền hoàn chỉnh cao khoảng 40 m và rộng khoảng 25 m [S3].
+Số đo này lệch nhau chút ít giữa các nguồn, từ 39 m đến 40 m về chiều cao [S1][S3].
+Chiều rộng có nguồn ghi khoảng 28 m, nên chúng ta nói "khoảng" [S4].
+Giờ hãy quay lại, đi từng bước một.
 
 # Cảnh top
-// Hình: Tiến độ phần đỉnh. Máy quay đứng trên đỉnh vách, nhìn xuống các thợ đục tạc phần đỉnh trên đá chưa đục. Mũi tên chỉ hướng đục từ trên xuống. Chữ hiện: "Giả thuyết: đục từ trên xuống".
+// Hình: Công trình ở giai đoạn đầu: chỉ phần đỉnh vách bị đục, thợ đá đứng trên bậc đá chưa đục. Mũi tên chỉ chiều từ trên xuống. Không giàn giáo.
 Nhiều nhà nghiên cứu cho rằng mặt tiền được đục từ trên xuống [S7].
-Đây là giả thuyết, chưa phải điều chắc chắn.
-Vách đá được chọn cao khoảng 40 m [S7].
-Nếu làm từ trên xuống, thợ luôn đứng trên mặt đá chưa bị đục.
-Họ không cần dựng giàn giáo cao từ dưới đất lên.
-Làm từ đỉnh xuống cũng giúp giữ đúng đường nét.
-Chi tiết trên cùng phải đúng ngay từ đầu.
+Đây là giả thuyết, nhưng nó có lý.
+Nếu đục từ dưới lên, bạn cần giàn giáo cao đến khoảng 40 m [S7].
+Nếu đục từ trên xuống, thợ luôn đứng trên phần đá chưa đục.
+Mỗi lớp đá lấy đi tạo ra chỗ đứng mới ngay bên dưới.
+Họ không cần dựng khung gỗ, vốn rất khó kiếm ở sa mạc.
+Cách làm này cũng có lợi về an toàn.
+Đá vụn rơi xuống chân vách, không rơi lên đầu ai.
+Phần đỉnh được tạo hình trước.
+Khi đã xong, người ta mới mở thêm đường xuống phần thấp hơn.
+Mỗi bước đều phải tính trước, vì đá không thể gắn lại.
 
 # Cảnh upper
-// Hình: Tiến độ tầng trên. Cận cảnh phần tholos tròn ở giữa, các trán tường hai bên, bình đá trên đỉnh. Chữ hiện: "Tầng trên: tholos + bình đá".
-Mặt tiền có 2 tầng [S5].
-Tầng trên có một đền tròn nhỏ ở giữa, gọi là tholos.
-Hai bên là những nửa trán tường bị tách ra, tạo nhịp cho cả mặt tiền.
-Trên đỉnh có một chiếc bình đá [S4].
-Chính chiếc bình này khơi ra truyền thuyết kho báu [S10].
-Truyền thuyết ấy đặt tên cho cả công trình.
-
-# Cảnh lower
-// Hình: Tiến độ tầng dưới. Máy quay hạ xuống hàng cột Corinth, cận cảnh đầu cột, trán tường lớn và cửa vào. Chữ hiện: "Tầng dưới: sáu cột Corinth".
-Xuống tầng dưới là hàng cột lớn.
-Tầng này có sáu cột kiểu Corinth và một trán tường [S4][S5].
-Đầu cột mang hoa lá, kiểu trang trí của kiến trúc Hy Lạp.
-Người Nabataean mượn ngôn ngữ ấy để làm nên công trình của riêng mình.
-Đây là những cột đá liền khối, vẫn dính với vách núi phía sau.
-Qua cửa giữa, chúng ta đi vào bên trong.
-
-# Cảnh chamber
-// Hình: Tiến độ phòng chính. Máy quay xuyên cửa vào phòng đục vuông trong lòng núi, các ngách bên. Chữ hiện: "Phòng chính ~12 m".
-Sau cửa là một căn phòng vuông, đục sâu vào núi.
-Phòng chính dài khoảng 12 m [S6].
-Chiều rộng cũng khoảng 12 m, theo một nguồn du lịch [S6].
-Bên trong hầu như trống và không trang trí rực rỡ như bên ngoài.
-Mọi vẻ lộng lẫy dành cho người đứng ngoài nhìn vào.
-Trần, tường và sàn đều là đá nguyên khối.
-Không có gạch hay vữa, chỉ có đá được tạc theo một ý đồ.
-
-# Cảnh cut
-// Hình: Mặt cắt dọc qua Al-Khazneh: mặt tiền bên ngoài và phòng chính bên trong trong lòng vách đá. Đường kích thước sáng lên. Chữ hiện: "Phòng chính ~12 m", "Mặt tiền ~40 m".
-Hãy nhìn mặt cắt này.
-Mặt tiền cao khoảng 40 m [S3].
-Phòng chính chỉ sâu khoảng 12 m [S6].
-Phần "tòa nhà" thật ra rất nhỏ so với bộ mặt phô ra ngoài.
-Phần lớn công sức dành cho mặt tiền.
-Điều ấy cho thấy mặt tiền là một lời tuyên bố.
-Vậy ai muốn nói điều đó, và bằng tiền của ai?
+// Hình: Công trình ở phần tầng trên: trán tường chia đôi, tholos tròn ở giữa, bình đá trên đỉnh nổi lên. Mặt cắt tầng trên. Chữ: "Tầng trên · Tholos · Bình đá".
+Tầng trên là phần phức tạp nhất.
+Ở giữa là một công trình tròn gọi là tholos.
+Hai bên là các nửa trán tường, tách nhau để chừa chỗ cho nó.
+Trên đỉnh có một chiếc bình đá.
+Từ chiếc bình này, nhà thám hiểm và người Bedouin sinh ra truyền thuyết.
+Họ tin rằng kho báu của pharaoh được giấu trong chiếc bình đó [S10].
+Vì vậy công trình mang tên Al-Khazneh, nghĩa là "kho báu" [S10].
+Nhưng bình đá là đá đặc, không phải đồ đựng vàng.
+Tất cả các chi tiết này vẫn là một khối với vách núi.
+Dù xa tầm tay, những đường vòm và cột vẫn rất cân đối.
+Điều đó đòi hỏi thợ đá phải có bản vẽ rõ ràng ngay từ đầu.
 
 # Cảnh money
-// Hình: Bản đồ 3D tuyến thương mại: đoàn lạc đà băng sa mạc từ Nam Ả Rập đến Petra, rồi ra cảng Gaza và Alexandria. Biểu tượng bao hương liệu phát sáng. Chữ hiện: "Góc tiền bạc".
-Đây là góc tiền bạc.
-Petra giàu lên nhờ con đường hương liệu.
-Người Nabataean làm trung gian đưa nhũ hương và một dược từ Nam Ả Rập [S19].
-Hàng đi bằng lạc đà, ra các cảng Gaza và Alexandria.
-Petra nằm đúng trên những tuyến đường ấy.
-Đoàn buôn đi qua phải dừng, nghỉ và uống nước.
-
-# Cảnh trade
-// Hình: Mặt cắt sa mạc với tuyến đường dài chạy qua các trạm. Con số hiện dần trên đường. Chữ hiện: "hơn 2.000 km", "khoảng 400 TCN – 200".
-Tuyến hương liệu là cả một mạng lưới dài.
-Theo Wikipedia, nó trải dài hơn 2.000 km [S21].
-Tuyến Petra–Gaza hoạt động từ khoảng năm 400 trước Công nguyên đến khoảng năm 200 [S22].
-Một báo cáo của Arab News nêu khoảng 3.000 tấn hương liệu mỗi năm lúc cao điểm [S23].
-Con số này độ tin cậy thấp, vì không rõ nguồn gốc.
-Dù thế, quy mô thương mại rõ ràng rất lớn.
-Chúng ta không có số tiền cụ thể, nên không thể quy ra USD.
-
-# Cảnh who
-// Hình: Máy quay bay trên thành phố Petra 3D: chợ, bể nước, nhà trọ cho đoàn lạc đà, thợ đục đá. Dòng tiền chạy từ đoàn buôn vào cung điện. Chữ hiện: "Ai được nuôi?".
-Lợi nhuận thương mại nuôi cả nhà nước Nabataean, gồm cả thủ đô Petra [S20].
+// Hình: Hoạt cảnh 3D: đoàn lạc đà đi vào Petra, thương nhân đưa hàng, những đồng xu bay lên thành dòng chảy vào thành phố; thợ đá làm việc bên dưới. Chữ: "Ai trả tiền?"
+Giờ là góc tiền bạc: ai trả tiền cho tất cả những việc này?
+Câu trả lời nằm ở con đường hương liệu.
+Người Nabataean đi trung gian cho nhũ hương và một dược [S19].
+Theo Wikipedia, mạng lưới tuyến hương liệu dài hơn 2.000 km [S21].
+Con số này chỉ để định hướng, chưa tìm được nguồn gốc.
+Tuyến từ Petra đến Gaza hoạt động từ khoảng năm 400 trước Công nguyên đến khoảng năm 200 [S22].
+Theo một báo cáo, lúc cao điểm có khoảng 3.000 tấn hương liệu qua tuyến mỗi năm [S23].
+Số này độ tin cậy thấp, nên chúng ta chỉ coi là gợi ý.
+Lợi nhuận thương mại góp phần nuôi nhà nước Nabataean, gồm cả thủ đô Petra [S20].
 Nguồn thu còn có thuế quan, nước và chỗ nghỉ đêm cho đoàn buôn.
-Dân số Petra ước tính từ 20.000 đến 30.000 người lúc đỉnh cao [S24].
-Năm 312 trước Công nguyên, người Nabataean đã đẩy lui quân Hy Lạp [S25].
-Điều đó cho thấy Petra đã giàu và đáng để tranh giành từ rất sớm.
-Một mặt tiền khổng lồ là cách thể hiện sự giàu có và quyền lực.
+Tiền đó nuôi thương nhân, thợ đá, người giữ nước và cả quân đội.
+Chưa ai tìm được con số cụ thể cho chi phí của Al-Khazneh.
+Nên chúng ta chỉ biết nguồn tiền, chứ chưa biết con số chính xác.
+
+# Cảnh lower
+// Hình: Công trình ở phần tầng dưới: sáu cột Corinth, trán tường, cửa vào ở giữa; mặt cắt chi tiết đầu cột. Chữ: "Tầng dưới · 6 cột".
+Khi tầng trên xong, thợ đá xuống tầng dưới.
+Tầng dưới có sáu cột kiểu Corinth [S4].
+Chúng đứng phía trước, đỡ một trán tường lớn.
+Đây là hình ảnh quen thuộc của kiến trúc Hy Lạp và La Mã.
+Nhưng những cột này không đỡ gì cả, vì chúng là một phần của vách đá.
+Chúng giống như điêu khắc hơn là kết cấu.
+Chính vì thế, cách vẽ cột ở Petra chủ yếu để trang trí và gây ấn tượng.
+Ở giữa là cửa vào dẫn vào bên trong.
+Khi đục tới đây, người ta đã đi sâu vào lòng núi.
+Mặt tiền đã hiện ra, nhưng phần nội thất mới bắt đầu.
+
+# Cảnh chamber
+// Hình: Máy quay chui qua cửa vào phòng chính. Phòng vuông được đục vào lòng đá, bề mặt tường nhẵn. Chữ: "Phòng chính ~12 m".
+Sau cửa là phòng chính, và nó đơn giản đến bất ngờ.
+Phòng có kích thước khoảng 12 m x 12 m [S6].
+Chỉ một nguồn du lịch ghi số đo này, nên chúng ta nói "khoảng".
+Không có cột hay tượng bên trong, chỉ là những bức tường nhẵn.
+Tất cả đều được đục ra từ cùng một khối đá.
+Sự tương phản này rất rõ.
+Bên ngoài là mặt tiền rực rỡ, bên trong lại tối giản.
+Điều đó gợi ý rằng mặt tiền là phần để người ngoài nhìn.
+Căn phòng thì phục vụ nghi lễ, hoặc để chôn cất.
+Vì thế, thiết kế nhấn mạnh sự uy nghi nhìn từ xa.
+
+# Cảnh cut
+// Hình: Mặt cắt dọc toàn bộ Al-Khazneh: vách đá, mặt tiền, cửa, phòng chính sâu vào trong. Công trình 100%. Chữ: "Phòng chính ~12 m; Mặt tiền ~40 m".
+Hãy nhìn mặt cắt để hiểu tỉ lệ.
+Mặt tiền cao khoảng 40 m [S3].
+Phòng chính sâu khoảng 12 m sau cửa [S6].
+Nghĩa là phần nhìn thấy lớn hơn nhiều so với phần bên trong.
+Phần lớn công sức dồn vào bề mặt.
+Một cuộc khai quật năm 2003 được ghi nhận phát hiện mộ ngay dưới nền [S11].
+Theo Kuran Ansiklopedisi, đó là 3 ngôi mộ hoàng gia, sâu khoảng 6 m dưới mặt đất [S11].
+Đây là một nguồn bách khoa trực tuyến, chưa đối chiếu được báo cáo gốc.
+Dù vậy, chi tiết này khớp với ý kiến cho rằng đây là khu mộ.
 
 # Cảnh tomb
-// Hình: Máy quay lùi về, mặt cắt nền trước Al-Khazneh, các hầm mộ nằm sâu dưới đất. Chữ hiện: "Lăng mộ hoàng gia?".
-Vậy Al-Khazneh dùng để làm gì?
-Nó được cho là một lăng mộ hoàng gia, không phải kho báu [S10].
-Có khả năng nó thuộc về vua Aretas IV, trị vì từ năm 9 trước Công nguyên đến năm 40 [S9].
-Chưa có tên chủ nhân nào được xác nhận chắc chắn.
-Theo Kuran Ansiklopedisi, cuộc khai quật năm 2003 tìm thấy 3 ngôi mộ hoàng gia [S11].
-Các mộ nằm sâu khoảng 6 m dưới mặt đất [S11].
-Chúng ta chưa đối chiếu được báo cáo gốc, nên chỉ nêu theo nguồn đó.
-Một mặt tiền vĩ đại để tưởng nhớ một người đã khuất.
+// Hình: Cảnh 3D mô phỏng lễ tang trước mặt tiền, hình bóng một vị vua; chữ: "Aretas IV · 9 TCN – 40".
+Vậy công trình này dành cho ai?
+Nhiều nguồn cho rằng đó là lăng mộ hoàng gia, chứ không phải kho báu [S10].
+Chủ nhân có khả năng là vua Aretas IV [S9].
+Ông trị vì từ năm 9 trước Công nguyên đến năm 40 [S9].
+Đây chỉ là giả thuyết, vì chưa có tên chủ nhân chắc chắn.
+Thời điểm xây được cho là khoảng thế kỷ 1 [S8].
+Các nguồn còn tranh luận về niên đại chính xác.
+Một ý kiến lẻ cho rằng nó có thể muộn hơn và từng là đền.
+Chúng ta không dùng ý kiến đó vì thiếu đồng thuận.
+Điều chắc chắn là công trình thể hiện quyền lực và sự giàu có của vương quốc.
 
 # Cảnh rome
-// Hình: Bản đồ 3D: quân La Mã tiến vào từ phía bắc, đường lát đá phủ lên khu vực Petra. Chữ hiện: "Năm 106: tỉnh Arabia".
-Quyền lực của Petra không kéo dài mãi.
+// Hình: Máy quay bay lên cao nhìn toàn bộ thung lũng Petra; quân La Mã tiến vào; sau đó cảnh rung chuyển, một số công trình nứt gãy. Chữ: "106", "363".
+Petra không mãi độc lập.
 Năm 106, hoàng đế Trajan sáp nhập vương quốc Nabataean và lập tỉnh Arabia [S26].
-Petra trở thành một thành phố trong đế quốc La Mã.
-Vương quốc Nabataean không còn là một nhà nước độc lập.
-Nhưng một cú sốc khác còn lớn hơn.
+Từ đó, thành phố nằm dưới quyền La Mã.
+Rồi thiên tai ập đến.
+Năm 363, một trận động đất gây hư hại nặng cho Petra [S27].
+Nó phá nhiều công trình và cả hệ thống nước [S27].
+Mất nước, một thành phố sa mạc rất khó phục hồi.
+Dần dần Petra thưa người, và rồi bị lãng quên.
+Al-Khazneh sống sót nhờ chính cách nó được làm ra.
+Nó là một khối đá liền với núi, không có mối nối để nứt.
 
-# Cảnh quake
-// Hình: Petra rung chuyển, cột đổ, ống dẫn nước gãy, bụi đá che phủ vách núi. Chữ hiện: "Năm 363: động đất".
-Năm 363, một trận động đất làm hư hại nặng Petra [S27].
-Nhiều công trình bị phá, cả hệ thống nước cũng hỏng.
-Với một thành phố sống nhờ từng giọt nước, đó là đòn rất nặng.
-Thành phố dần vắng bóng người.
-
-# Cảnh rediscover
-// Hình: Một nhà thám hiểm 3D mặc áo choàng đi qua Siq, nhìn lên mặt tiền hiện ra. Chữ hiện: "Khoảng 1812".
-Nhiều thế kỷ, thế giới bên ngoài gần như quên Petra.
-Theo Wikipedia, nhà thám hiểm Thụy Sĩ Burckhardt đến đây khoảng năm 1812 [S32].
-Với người dân địa phương, nơi này chưa bao giờ biến mất.
-Nhưng với phương Tây, đó là một cuộc tái phát hiện.
-Burckhardt đã đi vào qua chính khe Siq.
-Ông thấy một thành phố hồng trong vách núi.
-
-# Cảnh dig
-// Hình: Bản đồ Petra 3D, phần nhỏ sáng lên, phần còn lại phủ màu xám bị chôn. Chữ hiện: "~5% đã khai quật".
-Petra vẫn còn nhiều bí ẩn.
-Theo bảo tàng AMNH, mới khoảng 5% thành phố bị chôn đã được khai quật [S28].
-Số này không ghi năm cập nhật, nên chỉ mang tính tham khảo.
-Phần còn lại vẫn nằm dưới cát và đá.
-Mỗi cuộc khai quật mới sửa lại một chút câu chuyện cũ.
-Và cũng khiến chúng ta thận trọng hơn với những điều chưa chắc chắn.
-
-# Cảnh visitors
-// Hình: Khe Siq 3D đầy dòng người nhỏ đi bộ về phía Al-Khazneh. Chữ hiện: "918.000 lượt khách, năm 2010".
-Ngày nay, Petra thu hút rất nhiều du khách.
+# Cảnh rediscovery
+// Hình: Máy quay lùi ra từ mặt tiền, hiện khung bản đồ khu di sản. Chữ: "UNESCO 1985", "~264 km²", "New 7 Wonders 2007".
+Khoảng năm 1812, nhà thám hiểm Thụy Sĩ Burckhardt đến Petra, theo Wikipedia [S32].
+Ông được coi là người phương Tây tái phát hiện thành phố.
+Còn với người địa phương, nơi này chưa bao giờ biến mất.
+Năm 1985, UNESCO ghi danh Petra là di sản thế giới [S15].
+Khu di sản rộng khoảng 264 km² [S16].
+Năm 2007, Petra được bình chọn là một trong Bảy kỳ quan thế giới mới [S18].
+Đây là cuộc bình chọn của tổ chức tư nhân, không phải danh hiệu chính thức.
+Theo AMNH, mới khoảng 5% thành phố bị chôn được khai quật [S28].
+Nghĩa là phần lớn Petra vẫn đang nằm dưới lòng đất.
 Năm 2010, Petra đón 918.000 lượt khách [S33].
-Đó là số liệu cũ, từ một nguồn thứ cấp.
-Nó là điểm tham quan được ghé nhiều nhất Jordan.
-Chúng ta chưa có số liệu doanh thu cụ thể.
-Họ vẫn đi qua Siq, và vẫn dừng chân trước mặt tiền.
+Số liệu này đã cũ, nhưng cho thấy sức hút của nơi này.
 
 # Cảnh outro
-// Hình: Al-Khazneh hoàn chỉnh (100%), máy quay kéo thật xa khỏi vách đá cho đến khi chỉ còn một khung hồng nhỏ giữa núi. Chữ hiện: "~40 m, đục từ một vách đá".
-Một mặt tiền cao khoảng 40 m, đục ra từ một vách đá [S3].
-Không xây lên, mà lấy bớt đi.
-Đằng sau nó là nước giữ từng giọt, khe núi dẫn lối, và con đường hương liệu.
-Petra cho thấy tiền bạc có thể đổi thành đá, và đá giữ ký ức lâu hơn tiền.
-Nếu bạn muốn xem thêm các siêu công trình được dựng lại bằng 3D, hãy đăng ký kênh Xây Thế Nào 3D.
-Hẹn gặp lại ở tập sau.
+// Hình: Máy quay bay lùi chậm khỏi mặt tiền Al-Khazneh lúc hoàng hôn, công trình 100%. Chữ cuối: "~40 m đá, 0 viên gạch".
+Khoảng 40 m chiều cao, và không một viên gạch [S3].
+Al-Khazneh là bài học về cách làm ngược: bỏ đi để tạo ra.
+Nó được nuôi bằng nhũ hương, một dược và những đoàn lạc đà [S19].
+Và dù chưa biết chắc ai là chủ nhân, chúng ta vẫn thấy rõ quyền lực của họ.
+Qua nhiều thế kỷ, mặt tiền vẫn đứng đó.
+Nếu một thành phố có thể được khắc ra từ núi, còn gì không thể?
+Nếu bạn thích cách chúng ta mổ xẻ các siêu công trình, hãy đăng ký kênh Xây Thế Nào 3D.

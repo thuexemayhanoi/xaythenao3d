@@ -1,252 +1,246 @@
 // XTN51 · Cầu Tacoma Narrows: cây cầu "nhảy múa" rồi sập năm 1940 · lời dẫn
 
 # Cảnh hook
-// Hình: Cầu hoàn chỉnh, tiến độ 100%. Máy quay bay thấp dọc mặt cầu, mặt cầu bắt đầu lượn sóng rồi xoắn nghiêng. Chữ lớn hiện: "Vì sao cây cầu này tự xoắn rồi sập?"
-Ngày 7 tháng 11 năm 1940, một cây cầu thép dài hơn 1,8 km bắt đầu uốn éo [S1][S9].
-Mặt cầu nghiêng bên này, vồng bên kia, biên độ tới khoảng 8,5 m [S41].
-Rồi nhịp giữa gãy và rơi xuống eo biển, vào khoảng 11 giờ sáng [S42].
-Cây cầu mới khánh thành chưa đầy 5 tháng [S5].
-Vì sao một cây cầu thép khổng lồ lại tự xoắn đến sập?
-Gió hôm đó chỉ khoảng 68 km/h, không phải bão cực mạnh [S38].
-Câu trả lời nằm ở một quyết định thiết kế, và chúng ta sẽ đi từng bước để thấy nó.
+// Hình: Cầu hoàn chỉnh, tiến độ 100%. Máy quay bay thấp dọc mặt cầu rồi kéo lên cao; nhịp giữa bắt đầu xoắn (mô phỏng minh họa). Chữ hiện: "Vì sao cây cầu này tự xoắn rồi sập?"
+Chỉ 129 ngày sau lễ khánh thành, cây cầu này đã nằm dưới đáy eo biển [S5].
+Nhịp chính của nó dài khoảng 853 m [S6].
+Vậy mà nó sập khi gió chỉ khoảng 68 km/h [S38].
+Không có động đất. Không có bom. Chỉ là một cơn gió vừa.
+Cây cầu oằn mình như dải ruy băng trước ống kính máy quay.
+Vì sao một khối thép khổng lồ lại tự xoắn đến chết?
+Câu trả lời nằm ở một quyết định thiết kế, và ở chuyện tiền.
+Chúng ta sẽ đi từ lúc dựng tháp đến phút nhịp giữa rơi xuống.
+Rồi xem vì sao thất bại này lại được kể lại trong mọi lớp học kỹ thuật cầu.
 
-# Cảnh intro
-// Hình: Toàn cảnh cầu ở eo biển Tacoma Narrows, máy quay bay cao rồi hạ dần. Chữ hiện: "Nhịp chính 853 m", "Cao khoảng 59 m trên mặt nước".
-Đây là cầu Tacoma Narrows, ở bang Washington, nước Mỹ.
-Nhịp chính của cầu dài 853 m [S6].
-Nhịp giữa treo cao khoảng 59 m so với mặt nước [S14].
-Khi khánh thành ngày 1 tháng 7 năm 1940, đây là cầu treo dài thứ 3 thế giới [S2][S26].
-Nó đẹp, nhẹ và thanh mảnh.
-Nhưng chính sự mảnh mai ấy là điều chúng ta cần soi kỹ.
-Chúng ta sẽ xây lại cầu từng lớp, rồi xem lớp nào gài sẵn mầm họa.
+# Cảnh third
+// Hình: Mô hình cầu toàn cảnh, máy quay orbit chậm. Hiện nhãn "Nhịp chính ~853 m", "Cầu treo dài thứ 3 thế giới".
+Cầu Tacoma Narrows nối hai bờ một eo biển ở bang Washington.
+Khi khánh thành, nó là cầu treo dài thứ 3 thế giới [S26].
+Nhịp chính dài khoảng 853 m, mỗi nhịp biên khoảng 335–338 m [S6], [S7], [S8].
+Phần treo dài khoảng 1.524 m, tổng chiều dài khoảng 1.810 m [S9].
+Mặt cầu cách mặt nước khoảng 59 m ở giữa nhịp [S14].
+Một kỷ lục như thế lẽ ra phải là niềm tự hào lâu dài.
+Nhưng cây cầu này lại mang trong mình một điểm yếu mà chưa ai nhìn thấy.
 
-# Cảnh site
-// Hình: Mô hình đất trống ven eo biển, hai bờ dốc. Cột mốc ngày hiện lần lượt, công nhân mô phỏng nhỏ xuất hiện. Chữ hiện: "Khởi công 23/11/1938".
-Công trường khởi công ngày 23 tháng 11 năm 1938 [S3].
-Thường xuyên có hơn 200 công nhân làm việc trên công trường [S27].
-Toàn bộ cầu mất 19 tháng để hoàn thành [S4].
-Tổng chiều dài cầu khoảng 1.810 m, trong đó phần treo khoảng 1.524 m [S9].
-Phần treo là phần chỉ được đỡ bằng cáp, không có chân chống bên dưới.
-Hai nhịp biên hai bên neo cáp, còn nhịp giữa vắt ngang eo biển.
-Phần treo ở giữa sẽ là nơi mọi chuyện xảy ra.
-
-# Cảnh plan
-// Hình: Hai bản thiết kế đặt cạnh nhau, một dầm giàn cao, một dầm bản mảnh. Chữ hiện: "Giàn cao khoảng 7,6 m" và "Bản đặc cao khoảng 2,4 m".
-Thiết kế đầu tiên là của kỹ sư Eldridge, dùng dầm giàn cao khoảng 7,6 m [S12].
-Ông cũng thiết kế nhịp biên dài hơn bản được xây sau này [S16].
-Sau đó kỹ sư Moisseiff đề xuất phương án khác.
-Dầm của ông là bản thép đặc, cao chỉ khoảng 2,4 m [S11].
-Ông hứa giảm chi phí từ khoảng 11 triệu xuống khoảng 7 triệu USD, tức giảm khoảng 36% [S29].
-Đó là con số dự toán, không phải chi phí thật.
-Với một dự án thiếu tiền, lời hứa ấy rất hấp dẫn.
+# Cảnh origin
+// Hình: Hai bản vẽ mặt cắt đặt cạnh nhau: dầm giàn cao (thiết kế gốc) và dầm bản đặc mảnh (thiết kế cuối). Chữ: "Dầm giàn ~7,6 m".
+Thiết kế đầu tiên là của kỹ sư Eldridge.
+Ông dùng dầm giàn thép cao khoảng 7,6 m [S12].
+Giàn là khung thép thưa, gió có thể lùa qua.
+Nhưng bản thiết kế ấy rất tốn kém.
+Theo Eldridge, tiền liên bang bị siết nên ông phải tìm cách rẻ hơn [S53].
+Và một kỹ sư nổi tiếng khác đã đưa ra cách rẻ hơn.
+Cách đó đổi dầm giàn cao thành một dải thép đặc thấp và mảnh.
 
 # Cảnh idea
-// Hình: Mặt cắt cầu, mũi tên gió ngang đẩy vào cáp và dầm. Hiển thị tỉ lệ "rộng/nhịp 1:72", "dầm cao/nhịp 1:350".
-Vì sao Moisseiff dám làm dầm mảnh như vậy?
-Theo lý thuyết thời đó, cáp chủ gánh khoảng 50% lực gió ngang tĩnh [S45].
-Nên người ta cho rằng không cần dầm cứng lớn.
-Kết quả là cầu rất thon: rộng chỉ bằng 1/72 nhịp, dầm cao bằng 1/350 nhịp [S13].
-Mặt cầu rộng khoảng 11,9 m, đủ cho 2 làn xe [S10][S17].
-Lý thuyết ấy chỉ tính lực gió đứng yên, chưa tính gió làm cầu rung.
-Chữ "tĩnh" trong lý thuyết này là chi tiết cần nhớ.
+// Hình: Mặt cắt cầu, mũi tên gió ngang tác động vào cáp chủ và dầm; cáp sáng lên. Chữ: "Cáp gánh ~50% lực gió".
+Kỹ sư Moisseiff dựa trên lý thuyết võng của cầu treo.
+Ý chính: cáp chủ gánh khoảng 50% lực gió ngang tĩnh [S45].
+Vậy dầm không cần quá cứng, nên có thể làm rất mảnh.
+Moisseiff còn hứa cắt chi phí từ khoảng 11 triệu xuống khoảng 7 triệu USD [S29].
+Đó là mức giảm khoảng 36% [S29].
+Cả hai con số này chỉ là ước tính trước khi xây, không phải chi phí thật [S29].
+Với chủ đầu tư đang thiếu tiền, lời hứa này quá hấp dẫn.
 
-# Cảnh piers
-// Hình: Mặt cắt đáy eo biển, hai trụ móng mọc từ đáy lên khỏi mặt nước. Chữ hiện: "2 trụ ≈ 38% chi phí".
-Việc đầu tiên là dựng hai trụ móng giữa eo biển.
-Trụ phải đứng vững, vì toàn bộ lực kéo của cáp sẽ dồn xuống đây.
-Hai trụ tốn khoảng 2,4 triệu USD [S33].
-Con số đó chiếm khoảng 38% tổng chi phí của cả cây cầu [S33][S28].
-Móng là phần đắt nhất của cầu treo, nhưng khán giả gần như không bao giờ thấy nó.
-Có móng xong, tháp mới dựng lên được.
+# Cảnh compare
+// Hình: Hai đường cáp chồng lên nhau: thiết kế Eldridge và thiết kế Moisseiff; chỉ rõ độ võng. Chữ: "Độ võng cáp ~70,7 m".
+Hai bản thiết kế khác nhau ở nhiều chỗ.
+Bản gốc của Eldridge có nhịp chính 2.600 ft, nhịp biên 1.300 ft [S16].
+Độ võng cáp trong bản đó là 260 ft [S16].
+Bản của Moisseiff có độ võng cáp khoảng 70,7 m [S15].
+Nhịp chính của bản này dài khoảng 853 m [S6].
+Điều quan trọng nhất không nằm ở cáp, mà ở phần dầm treo bên dưới.
+Dầm càng mảnh thì càng khó chống lại gió.
 
 # Cảnh towers
-// Hình: Hai tháp thép mọc từ trụ, tiến độ tháp 0→100%. Máy quay bay vòng quanh đỉnh tháp. Chữ hiện: "Tháp xong cuối năm 1939".
-Hai tháp thép được hoàn thành từ tháng 8 đến tháng 11 năm 1939 [S25].
-Mỗi tháp cao khoảng 130–137 m, tùy cách đo [S24].
-Tháp là điểm tựa: cáp chủ vắt qua đỉnh tháp rồi truyền lực xuống móng.
-Phải dựng tháp trước, vì không có tháp thì không có chỗ để căng cáp.
-Tháp làm bằng thép, nên dựng nhanh hơn xây bằng đá.
-Đến lúc này, cầu vẫn chưa có mặt đường.
+// Hình: Mặt bằng eo biển, hai trụ móng mọc từ đáy, rồi hai tháp thép dựng lên. Tiến độ: towers. Chữ: "Hai trụ cách nhau ~823 m".
+Việc đầu tiên là dựng hai trụ móng giữa dòng nước xiết.
+Hai trụ cách nhau khoảng 823 m [S33].
+Trên trụ là hai tháp thép, cao khoảng 130–137 m tùy cách đo [S24].
+Tháp xong trong khoảng từ tháng 8 đến tháng 11 năm 1939 [S25].
+Tháp phải vững nhất, vì toàn bộ sức nặng cầu dồn lên đó qua cáp.
+Cáp chủ sẽ vắt qua đỉnh tháp rồi neo chặt vào hai đầu cầu.
+Nếu tháp lệch, mọi bước sau đều sai.
 
 # Cảnh spin
-// Hình: Máy kéo sợi chạy qua lại giữa hai tháp, cáp chủ dày dần. Chữ hiện: "Kéo sợi cáp chủ".
-Tháng 1 năm 1940, việc kéo cáp chủ bắt đầu và kéo trong khoảng 1 tháng [S25].
-Cáp được kéo thành bó từ nhiều sợi thép nhỏ, vì một sợi to rất khó đưa lên cao.
-Khi hoàn thành, mỗi cáp chủ có đường kính khoảng 44 cm [S18].
-Độ võng của cáp theo thiết kế là khoảng 70,7 m [S15].
-Võng sâu như vậy giúp cáp chịu lực kéo hiệu quả.
-Cáp chủ là bộ xương thật sự của cầu treo.
+// Hình: Máy quay chạy dọc cáp; sợi thép được kéo qua đỉnh tháp, gom thành bó tròn. Tiến độ: spin. Chữ: "Kéo sợi cáp chủ".
+Kế đến là cáp chủ, xương sống của mọi cầu treo.
+Cáp được kéo sợi tại chỗ, vắt qua đỉnh tháp [S25].
+Công việc diễn ra từ tháng 1 năm 1940, kéo trong khoảng 1 tháng [S25].
+Mỗi cáp thành bó tròn đường kính khoảng 44 cm [S18].
+Hai cáp này kéo toàn bộ mặt cầu bằng các sợi cáp treo thẳng đứng.
+Cáp treo đặt cách nhau khoảng 15,2 m [S19].
+Cáp phải xong trước, vì nó là chỗ để treo mọi thứ còn lại.
 
 # Cảnh hang
-// Hình: Các đoạn dầm treo vào cáp từ giữa nhịp ra hai phía, dây treo hiện dần. Chữ hiện: "Treo dầm từ giữa nhịp ra".
-Sau cáp chủ là đến dầm mặt cầu.
-Các dây treo đặt cách nhau khoảng 15,2 m [S19].
-Dầm được treo từ giữa nhịp ra hai phía, để cáp chịu tải dần dần và cân bằng.
-Làm như vậy, tháp không bị kéo lệch về một bên.
-Toàn cầu dùng khoảng 9.370 tấn thép kết cấu [S21].
-Lúc này, khung cầu đã nối liền hai bờ.
-
-# Cảnh deck
-// Hình: Cận cảnh bản bê tông đổ lên dầm, cốt thép hiện trong mặt cắt. Chữ hiện: "Bản bê tông dày khoảng 13 cm".
-Cuối cùng là đổ bản mặt cầu bằng bê tông cốt thép.
-Bản bê tông chỉ dày khoảng 13 cm [S20].
-Cốt thép bên trong nặng khoảng 1.660 tấn [S22].
-Lòng đường rộng khoảng 7,9 m, hai vỉa hè mỗi bên khoảng 1,5 m [S17].
-Mọi thứ đều được tính để cầu nhẹ nhất có thể.
-Nhẹ thì rẻ, nhưng nhẹ cũng dễ bị gió lay.
+// Hình: Các đoạn dầm được nâng lên và treo vào cáp, bắt đầu từ giữa nhịp mở ra hai phía. Tiến độ: hang. Chữ: "Treo dầm từ giữa nhịp ra".
+Cáp xong, người ta treo dầm mặt cầu vào cáp.
+Việc treo bắt đầu từ giữa nhịp rồi lan dần ra hai phía.
+Làm vậy để sức nặng tăng đều, cáp và tháp không bị kéo lệch.
+Sau đó là bản mặt cầu bê tông cốt thép, dày khoảng 13 cm [S20].
+Cả cầu dùng khoảng 9.370 tấn thép kết cấu [S21].
+Cộng thêm khoảng 1.660 tấn thép thanh cốt bê tông [S22].
+Trình tự là tháp, rồi cáp chủ, rồi mặt cầu [S25].
 
 # Cảnh cut
-// Hình: Mặt cắt ngang dầm bản đặc, so sánh với dầm giàn có lỗ cho gió xuyên qua. Chữ hiện: "Dầm bản đặc, rất mảnh".
-Hãy nhìn mặt cắt dầm.
-Đây là bản thép đặc cao khoảng 2,4 m, rất thấp so với nhịp 853 m [S11][S6].
-Tỉ lệ dầm cao trên nhịp chỉ 1:350 [S13].
-Dầm giàn của thiết kế gốc cao khoảng 7,6 m và có lỗ cho gió đi qua [S12].
-Dầm đặc thì gió không xuyên qua được, mà phải tách dòng ở hai mép.
-Chi tiết nhỏ này sẽ quyết định số phận cây cầu.
+// Hình: Mặt cắt ngang cầu tại giữa nhịp, thước đo hiện chiều cao dầm và bề rộng. Tiến độ [1,1]. Chữ: "Dầm bản đặc, rất mảnh".
+Giờ hãy nhìn thẳng vào mặt cắt này.
+Dầm bản thép đặc chỉ cao khoảng 2,4 m [S11].
+Mặt cầu rộng khoảng 11,9 m, giữa hai cáp chủ [S10].
+So với nhịp chính, dầm cao chỉ bằng 1:350 [S13].
+Còn bề rộng bằng 1:72 nhịp [S13].
+Nghĩa là một dải thép rất dài, rất hẹp và rất mỏng.
+Lòng đường chỉ đủ cho 2 làn xe, kèm hai vỉa hè nhỏ khoảng 1,5 m [S17].
 
 # Cảnh weight
-// Hình: Mặt cắt nhịp giữa, mũi tên lực kéo trên cáp và lực nén xuống tháp. Chữ hiện: "8,5 tấn mỗi mét".
-Thử xem cáp phải gánh bao nhiêu.
+// Hình: Mặt cắt dầm với biểu đồ cột so sánh trọng lượng nhịp giữa cầu 1940 và cầu 1950. Chữ: "8,5 tấn/m".
+Cây cầu này cũng nhẹ hơn cầu sau nó.
 Mỗi mét nhịp giữa nặng khoảng 8,5 tấn [S23].
-Cầu thay thế năm 1950 nặng hơn, khoảng 10,8 tấn mỗi mét [S23].
-Phần treo dài khoảng 1.524 m, nên tổng lực dồn lên cáp rất lớn [S9].
-Cáp và tháp chịu được sức nặng ấy.
-Vấn đề không nằm ở sức nặng, mà ở độ cứng chống xoắn.
-Một cầu nhẹ và mảnh có thể đủ bền mà vẫn dễ bị lay động.
+Cầu xây thay thế năm 1950 nặng khoảng 10,8 tấn mỗi mét [S23].
+Nhẹ nghĩa là rẻ, nhưng cũng là dễ bị gió lay.
+Cầu càng nhẹ và càng mềm thì càng khó giữ yên khi gió thổi.
 
-# Cảnh opening
-// Hình: Cầu hoàn thiện, xe ô tô mô phỏng chạy qua, băng khánh thành. Chữ hiện: "1/7/1940 khánh thành".
-Cầu khánh thành ngày 1 tháng 7 năm 1940 [S2].
-Thi công 19 tháng, nhanh hơn nhiều so với cầu thay thế sau này [S4].
-Người dân Tacoma đón nó như niềm tự hào.
-Nhưng các thợ xây đã thấy điều lạ từ trước khi cầu mở.
-Chúng ta sẽ quay lại điều đó ngay sau góc tiền bạc.
+# Cảnh stiff
+// Hình: Hoạt cảnh so sánh: thước kẻ thép mỏng bị xoắn nhẹ ở một đầu, bên cạnh một thanh hộp cao khó xoắn. Chữ: "Mảnh thì dễ xoắn".
+Hãy tưởng tượng một thước kẻ dài và mỏng.
+Bạn xoắn nó rất dễ, chỉ bằng hai ngón tay.
+Nay đặt thước đó giữa dòng gió mạnh.
+Mặt cầu Tacoma cũng giống vậy, chỉ là to hơn rất nhiều.
+Tính ra, nhịp dài khoảng 71,8 lần bề rộng mặt cầu [S10], [S6], [S13].
+Dầm bản đặc cao 2,4 m không đủ sức chống xoắn [S11], [S43].
+Đó là cái giá của việc làm cầu mảnh để tiết kiệm.
 
 # Cảnh money
-// Hình: Biểu đồ khối nổi, cầu ở giữa, các mũi tên tiền chảy vào từ bên trái (liên bang, trái phiếu) và vé thu phí. Chữ hiện: "Chi phí 6,4 triệu USD".
-Cây cầu tốn 6,4 triệu USD để xây [S28].
-Trước đó, RFC, một cơ quan cho vay của liên bang, từ chối khoản vay 3 triệu USD, vì cho rằng phí cầu không đủ trả nợ [S32].
-Sau đó quỹ PWA tài trợ gần một nửa chi phí [S30].
-Theo HAER, khoản PWA khoảng 3 triệu USD, phần còn lại là khoản vay RFC [S31].
-Vì vậy cầu phải tự trả nợ bằng phí qua cầu.
-Vé lúc khai trương là 55 cent, hạ còn 50 cent sau 2 tháng [S34].
-Hơn 200 công nhân có việc làm nhờ công trình này [S27].
-Theo Eldridge, áp lực tiền bạc từ phía liên bang đã khiến thiết kế bị làm rẻ đi [S53].
-Đó là lời của một bên, không phải kết luận điều tra.
+// Hình: Biểu đồ khối: tổng 6,4 triệu USD, tách phần hai trụ (~38%), phần PWA (gần một nửa), phần vay. Chữ: "6,4 triệu USD".
+Đến góc tiền bạc. Tổng chi phí xây cầu là 6,4 triệu USD [S28].
+Riêng hai trụ móng đã ngốn khoảng 2,4 triệu USD, tức khoảng 38% [S33], [S28].
+Trước khi có tiền liên bang, RFC từ chối cho vay 3 triệu USD [S32].
+Lý do: họ cho rằng phí cầu không đủ trả nợ [S32].
+Rồi quỹ PWA vào cuộc, tài trợ gần một nửa chi phí [S30].
+HAER ghi khoản này khoảng 3 triệu USD, phần còn lại là vay RFC [S31].
+Các nguồn khác nhau về con số chi tiết, nên ta tin theo tài liệu chính phủ [S31].
+Bài toán rất rõ: cầu phải đủ rẻ để phí qua cầu trả được nợ.
+
+# Cảnh money2
+// Hình: Bảng giá vé hiện "55 cent" rồi "50 cent"; dòng xe chạy qua cầu. Chữ: "Cầu tự trả nợ bằng phí".
+Cầu được xây để thu phí và trả nợ dần.
+Giá vé lúc khai trương là 55 cent [S34].
+Sau 2 tháng, khi tái cấp trái phiếu, giá hạ còn 50 cent [S34].
+Nghĩa là tiền của người lái xe sẽ trả cho chủ nợ.
+Mỗi đồng tiết kiệm được lúc xây là một đồng bớt gánh cho khoản vay.
+Đó là lý do thiết kế mảnh, nhẹ và rẻ được ưu tiên.
+
+# Cảnh money3
+// Hình: Máy quay bay qua công trường; chữ hiện số công nhân và các mốc ngày khởi công, hoàn thành. Chữ: "Hơn 200 công nhân".
+Ai được nuôi bởi dự án này? Trước hết là các thợ trên công trường.
+Hơn 200 người thường xuyên làm việc ở đây [S27].
+Khởi công ngày 23 tháng 11 năm 1938 [S3].
+Cầu xong sau 19 tháng, rất nhanh so với cầu thay thế [S4].
+Ai được lợi? Chủ nợ, nhờ phí cầu, và người dân hai bờ, nhờ đường đi tắt.
+Nhưng cái giá thật của sự nhanh và rẻ sẽ đến muộn hơn.
+
+# Cảnh open
+// Hình: Cầu hoàn thiện, xe cộ chạy qua, ngày khánh thành. Chữ: "Ngày 1 tháng 7 năm 1940".
+Cầu khánh thành ngày 1 tháng 7 năm 1940 [S2].
+Khi ấy cầu được xếp hạng dài thứ 3 thế giới [S26].
+Nhưng các thợ đã thấy điều lạ từ trước đó.
+Từ tháng 5 năm 1940, khi đổ bê tông mặt cầu, cầu đã lượn sóng [S35].
+Công nhân đặt cho nó tên "Galloping Gertie", nghĩa là "Gertie phi nước đại" [S35].
+Theo ghi chép, biệt danh này có lẽ do một công nhân đặt [S35].
 
 # Cảnh gallop
-// Hình: Máy quay orbit quanh nhịp giữa, mặt cầu nhấp nhô như sóng, mũi tên chỉ lên xuống. Chữ hiện: "Mặt cầu nhấp nhô".
-Tháng 5 năm 1940, thợ đổ bê tông mặt cầu đã thấy cầu lượn sóng [S35].
-Công nhân gọi nó là "Galloping Gertie", có lẽ do một công nhân đặt tên [S35].
-Nghĩa là cô Gertie phi nước đại.
-Người đi qua cầu có cảm giác như đi tàu lượn.
-Nhiều người còn thấy thích thú vì điều đó.
-Còn các kỹ sư thì bắt đầu lo.
+// Hình: Máy quay orbit quanh nhịp giữa, mặt cầu nhấp nhô như sóng (mô phỏng minh họa, phóng đại). Chữ: "Mặt cầu nhấp nhô".
+Mặt cầu nhấp nhô lên xuống như sóng chạy dọc theo nhịp.
+Chuyển động này lộ ra ngay khi cầu còn đang xây [S35].
+Với kỹ sư, đó là tín hiệu báo động.
+Cầu mềm đến mức gió thường cũng khiến nó nảy lên xuống.
+Mọi người cần một cách để dập tắt chuyển động đó.
+Họ đã thử vài cách, nhưng chưa ai biết gốc rễ nằm ở đâu.
 
 # Cảnh fix
-// Hình: Mặt cắt hai đầu nhịp giữa, giảm chấn thủy lực và cáp chéo nối dầm với cáp được tô sáng. Một giảm chấn đổi màu đỏ.
-Họ thử nhiều cách để giảm độ nảy.
+// Hình: Cận cảnh giảm chấn thủy lực ở hai đầu nhịp giữa và cáp chéo nối dầm với cáp chủ. Chữ: "Chữa cháy khi cầu còn đang xây".
+Các kỹ sư thử sửa ngay khi cầu chưa xong, vào tháng 5 năm 1940 [S36].
 Họ lắp giảm chấn thủy lực ở hai đầu nhịp giữa [S36].
-Họ cũng căng thêm cáp chéo nối dầm với cáp chủ [S36].
-Nhưng các giảm chấn nhanh hỏng [S36].
-Khi đó cầu đã quá gần ngày khánh thành, nên không còn nhiều thời gian sửa.
-Cái nảy nhẹ vẫn còn, và nó chỉ chờ một ngày gió đủ mạnh.
+Họ cũng căng cáp chéo nối dầm với cáp chủ [S36].
+Các giảm chấn nhanh chóng hỏng [S36].
+WSDOT ghi nhận cố gắng sửa độ nảy, nhưng đã quá muộn [S36].
+Cầu vẫn mở, và cơn gió quyết định đang đến gần.
 
 # Cảnh morning
-// Hình: Cảnh sáng sớm, mũi tên gió thổi ngang cầu, mặt cầu lượn sóng. Chữ hiện: "Gió ≈ 68 km/h", "Sóng 0,6–1,5 m".
-Sáng 7 tháng 11 năm 1940, gió thổi khoảng 68 km/h [S38].
-Đó là gió mạnh, nhưng không phải bão cực mạnh.
-Mặt cầu bắt đầu lên xuống với sóng cao khoảng 0,6 đến 1,5 m [S37].
-Xoắn bắt đầu ngay sau 10 giờ sáng [S42].
-Chuyển động đổi từ lên xuống sang vặn xoắn.
-Đây là bước ngoặt.
+// Hình: Bình minh trên eo biển, mũi tên gió thổi ngang cầu; sóng mặt cầu dâng lên. Chữ: "Ngày 7 tháng 11 năm 1940".
+Sáng ngày 7 tháng 11 năm 1940, gió thổi qua eo biển [S1].
+Tốc độ gió khoảng 68 km/h, bão vừa chứ không phải bão cực mạnh [S38], [S39].
+Mặt cầu nhấp nhô với sóng cao khoảng 0,6 đến 1,5 m [S37].
+Đó vẫn là kiểu nhún quen thuộc của Gertie.
+Rồi chuyển động đổi dạng.
 
 # Cảnh twist
-// Hình: Máy quay dolly dọc cầu, hai cáp đối lập: một bên nâng, một bên hạ. Chữ hiện: "Xoắn quanh trục cầu".
-Lúc này, hai mép cầu một lên một xuống, xoắn quanh trục dọc cầu.
-Cầu xoắn với tần số khoảng 0,2 Hz, tức khoảng 12 chu kỳ mỗi phút [S40].
-Biên độ tăng dần, có lúc tới khoảng 8,5 m [S41].
-Khoảng 10 giờ 15, cầu bị đóng [S42].
-Xe cộ phải bỏ lại, người phải bò hoặc chạy trên mặt cầu đang nghiêng.
-Cầu cứ xoắn mạnh hơn, dù gió không tăng thêm.
-
-# Cảnh last
-// Hình: Hình bóng nhỏ của một người đi bộ trên mặt cầu đang nghiêng, một chiếc xe bỏ lại. Chữ hiện: "Không ai thiệt mạng".
-Elbert Swinney là tài xế cuối cùng qua cầu [S47].
+// Hình: Camera dolly dọc cầu; hai bên mặt cầu nghiêng ngược nhau quanh trục giữa, vạch trục hiện lên (mô phỏng minh họa). Chữ: "Xoắn quanh trục cầu".
+Ngay sau 10 giờ sáng, cầu bắt đầu xoắn [S42].
+Một bên mặt cầu nâng lên, bên kia hạ xuống, rồi đổi chiều.
+Tần số khoảng 0,2 Hz, tức khoảng 12 chu kỳ mỗi phút [S40].
+Biên độ dao động tới khoảng 8,5 m [S41].
+Khoảng 10:15, cầu được đóng [S42].
 Giáo sư Farquharson là người cuối cùng còn ở trên cầu [S47].
-Chỉ có chú chó Tubby bị kẹt lại trong xe và không thoát được [S46].
-Không có người nào thiệt mạng [S46].
-Đó là điều may mắn trong một ngày thất bại.
-
-# Cảnh film
-// Hình: Khung phim 16 mm cũ, hạt nhiễu, mặt cầu xoắn nhìn từ bờ. Chữ hiện: "Phim 16 mm của Barney Elliott".
-Barney Elliott đã quay lại cảnh này bằng phim 16 mm [S48].
-Năm 1998, cuộn phim được đưa vào kho lưu trữ phim quốc gia Mỹ [S48].
-Thông tin này hiện chủ yếu dựa vào Wikipedia.
-Nhờ cuộn phim, các kỹ sư thế hệ sau có thể xem tận mắt cầu chuyển động ra sao.
-Một sự cố được ghi hình lại sẽ thành bài giảng.
+Tài xế Elbert Swinney là người lái xe cuối cùng qua cầu [S47].
 
 # Cảnh collapse
-// Hình: Máy quay orbit quanh nhịp giữa, bản dầm gãy, mảng mặt cầu rơi xuống nước, tia nước bắn lên. Chữ hiện: "Nhịp giữa rơi xuống eo biển".
-Vào khoảng 11 giờ, nhịp giữa gãy [S42].
-Các đoạn dầm xé khỏi dây treo rồi rơi xuống eo biển.
-Cầu chỉ đứng được 129 ngày kể từ khi khánh thành [S5].
-Hai tháp vẫn đứng đó, mà phần treo ở giữa đã biến mất.
-Vậy chính xác thì điều gì đã phá cây cầu?
+// Hình: Camera orbit; nhịp giữa gãy, từng đoạn dầm rơi xuống eo biển (mô phỏng minh họa). Chữ: "Nhịp giữa rơi xuống eo biển".
+Khoảng 11 giờ, nhịp giữa gãy rời khỏi cáp [S42].
+Từng đoạn mặt cầu rơi xuống eo biển.
+Cầu đứng được 129 ngày kể từ lễ khánh thành [S5].
+May mắn là không có người nào thiệt mạng [S46].
+Nạn nhân duy nhất là chú chó Tubby [S46].
+Dù vậy, thiệt hại về công trình và niềm tin là rất lớn.
 
-# Cảnh why
-// Hình: Mặt cắt dầm bản đặc, gió tách dòng ở mép, xoáy khí tô màu, dầm xoắn mạnh dần theo từng chu kỳ.
-Nguyên nhân là rung xoắn tự kích, tiếng Anh gọi là flutter [S43].
-Dầm bản đặc, mảnh, chịu xoắn kém.
-Gió tách dòng ở mép dầm, làm cầu xoắn, và cầu xoắn lại làm gió đẩy mạnh hơn [S43].
-Sách giáo khoa hay nói đó là "cộng hưởng", nhưng cách nói này chưa đúng [S43].
-Tần số xoáy tính được khoảng 0,84 Hz, khác xa 0,2 Hz của cầu [S43][S40].
-Nghĩa là cầu tự nuôi dao động của chính nó.
+# Cảnh film
+// Hình: Khung phim cũ 16 mm chiếu lại cảnh cầu xoắn, viền phim, nhãn lưu trữ. Chữ: "Phim của Barney Elliott".
+Chúng ta còn thấy cảnh này nhờ một cuộn phim.
+Barney Elliott quay phim 16 mm [S48].
+Năm 1998, cuộn phim được đưa vào kho lưu trữ phim quốc gia Mỹ [S48].
+Nhờ nó, các kỹ sư sau này có thể xem lại từng chuyển động của cầu.
+Một thất bại được ghi hình đã thành tài liệu học tập quý giá.
+
+# Cảnh cause
+// Hình: Mặt cắt dầm; luồng gió tách dòng ở mép dầm, tạo xoáy làm dầm xoay thêm; mũi tên lực lớn dần. Chữ: "Rung xoắn tự kích (flutter)".
+Vậy điều gì đã xảy ra? Đó là rung xoắn tự kích, tiếng Anh gọi là flutter [S43].
+Dầm bản đặc mảnh, chịu xoắn kém [S43].
+Gió tách dòng ở mép dầm, đẩy dầm xoay thêm mỗi chu kỳ [S43].
+Cầu xoắn càng mạnh thì gió càng tiếp sức, nên dao động lớn dần.
+Sách giáo khoa hay nói đây là cộng hưởng, nhưng điều đó chưa chính xác [S43].
+Tần số xoáy tính được khoảng 0,84 Hz, khác xa 0,2 Hz của cầu [S43], [S40].
 
 # Cảnh solid
-// Hình: So sánh hai mặt cắt: gió xuyên qua giàn thép, gió bị chặn bởi bản đặc. Chữ hiện: "Gió đi qua giàn, bị chặn bởi bản đặc".
-Giàn thép để gió đi xuyên qua [S44].
-Bản đặc thì chặn gió, nên gió phải tách dòng ở mép [S44].
+// Hình: Hai mặt cắt cạnh nhau: gió xuyên qua giàn thép, và gió bị chặn lại bởi dầm đặc. Chữ: "Giàn cho gió đi qua".
+Còn dầm đặc có vai trò gì?
+Giàn thép để gió đi qua, dầm đặc thì chặn gió lại [S44].
+Gió bị chặn sẽ tạo lực nâng và lực xoay lên mặt cầu.
 Farquharson kết luận dầm đặc là nguyên nhân có khả năng nhất [S44].
-Ý tưởng "cáp gánh gần hết lực gió" đã lộ ra giới hạn [S45].
-Bài học này không nằm trong tính toán, mà phải trả giá bằng một cây cầu.
-
-# Cảnh lesson
-// Hình: Bảng so sánh ba cột: "Lực gió tĩnh", "Gió làm cầu rung", "Dầm giàn". Mũi tên chuyển từ cột đầu sang cột hai.
-Hãy gom lại bài học.
-Trước 1940, kỹ sư tính gió như một lực đẩy đứng yên, và cáp gánh khoảng 50% lực đó [S45].
-Sau 1940, họ phải tính gió như thứ làm cầu rung.
-Cầu quá mảnh, tỉ lệ rộng trên nhịp chỉ 1:72, và dầm cao trên nhịp chỉ 1:350 [S13].
-Dầm bản đặc cao 2,4 m làm gió tách dòng ở mép [S11][S44].
-Tiết kiệm trên giấy hóa ra đắt hơn khi cầu sập.
+Lý thuyết của Moisseiff từng được tin tưởng.
+Vụ sập phơi bày giới hạn của lý thuyết đó [S45].
 
 # Cảnh blame
-// Hình: Tờ báo cũ và hồ sơ điều tra hiện lên, các nhân vật được đánh dấu bằng khung tên. Chữ hiện: "Ai chịu trách nhiệm?".
-Ngày 28 tháng 3 năm 1941, Ammann, von Kármán và Woodruff nộp báo cáo điều tra [S49].
-Báo cáo gửi tới Federal Works Agency, cơ quan công trình liên bang Mỹ [S49].
-Eldridge công khai đổ lỗi cho Moisseiff [S53].
-Báo Tacoma Times ngày 9 tháng 11 năm 1940 thì đưa tin kỹ sư đổ lỗi cho chủ nợ liên bang [S53].
-Đây là lời qua lại của các bên, không phải kết luận cuối cùng [S53].
+// Hình: Tờ báo cũ và hồ sơ điều tra hiện lên trên nền mô hình cầu. Chữ: "Ai chịu trách nhiệm?".
+Sau vụ sập, người ta bắt đầu tìm ai có lỗi.
+Theo Eldridge, lỗi thuộc về Moisseiff [S53].
+Ngày 9 tháng 11 năm 1940, một tờ báo đưa tít kỹ sư đổ lỗi cho chủ nợ liên bang [S53].
+Đó là lời qua lại giữa các bên, không phải kết luận điều tra [S53].
+Ammann, von Kármán và Woodruff nộp báo cáo ngày 28 tháng 3 năm 1941 [S49].
+Từ đó, giới kỹ sư phải tính đến tác động động của gió lên cầu treo.
 
-# Cảnh wreck
-// Hình: Mặt cắt đáy eo biển, xác cầu nằm dưới nước, cá bơi quanh. Chữ hiện: "Xác cầu thành rạn nhân tạo".
-Việc cứu hộ phế liệu kéo dài đến tháng 5 năm 1943, vì thép khan hiếm do chiến tranh [S50].
+# Cảnh aftermath
+// Hình: Mặt cắt đáy biển với xác cầu thành rạn nhân tạo; sau đó cầu 1950 mọc lên với dầm giàn. Chữ: "Cầu 1950: dầm giàn cao 25 ft".
+Thép vụn được cứu hộ từ sau vụ sập đến tháng 5 năm 1943, vì thép khan hiếm do chiến tranh [S50].
 Phần còn lại dưới đáy được đưa vào Danh sách Di tích Quốc gia năm 1992 [S50].
-WSDOT còn gọi nó là một trong những rạn nhân tạo lớn nhất thế giới [S50].
-Một thất bại tốn kém đã thành nơi cho sinh vật biển trú ngụ.
-
-# Cảnh replace
-// Hình: Cầu mới 1950 dựng lên cạnh dấu vết cầu cũ, mặt cắt dầm giàn Warren. Chữ hiện: "Cầu 1950: dầm giàn cao khoảng 7,6 m".
 Cầu thay thế khai trương ngày 14 tháng 10 năm 1950 [S51].
-Lần này thi công mất 29 tháng, lâu hơn cầu cũ [S4].
-Dầm giàn Warren cao 25 ft, tức khoảng 7,6 m, để gió xuyên qua [S51][S12].
-Mặt cầu rộng khoảng 18 m giữa hai cáp, rộng hơn nhiều so với 11,9 m [S51][S10].
-Theo Wikipedia, cầu 1950 tốn khoảng 8,5 triệu USD, nhưng con số này chưa có nguồn gốc rõ ràng [S52].
-Chúng ta có bài học bằng tiền thật.
+Lần này họ dùng hai dầm giàn cao khoảng 7,6 m, rộng khoảng 18 m giữa hai cáp [S51].
+Cầu mất 29 tháng để xây, lâu hơn 19 tháng của cầu cũ [S4], [S51].
+Thời gian dài hơn, nhưng cầu vững hơn nhiều.
 
 # Cảnh outro
-// Hình: Máy quay bay lùi xa khỏi eo biển, hai cầu cũ và mới hiện cạnh nhau, đồng hồ đếm ngược 129 ngày. Chữ hiện: "Đăng ký kênh để xem công trình tiếp theo".
-129 ngày, đó là tuổi thọ của cây cầu "nhảy múa" này [S5].
-Chỉ hơn 4 tháng [S5], nhưng nó dạy kỹ sư nhìn gió như một lực cần tính toán.
-Cầu đẹp chưa chắc cầu bền, và tiết kiệm sai chỗ có thể rất đắt.
-Nếu thấy hay, hãy đăng ký kênh Xây Thế Nào 3D để xem công trình tiếp theo.
+// Hình: Cầu 1950 hoàn chỉnh lúc hoàng hôn, máy quay kéo lên cao. Chữ: "Đăng ký kênh để xem công trình tiếp theo".
+Cây cầu đẹp ấy chỉ đứng được 129 ngày [S5].
+Cái giá của một bản thiết kế mảnh và rẻ là cả nhịp giữa rơi xuống biển.
+Nhưng bài học đó đã đổi cách thế giới xây cầu.
+Đôi khi kỹ thuật chỉ tiến lên sau một vết sẹo như vậy.
+Nếu bạn thích xem công trình được dựng lên từng lớp, hãy đăng ký kênh Xây Thế Nào 3D.
