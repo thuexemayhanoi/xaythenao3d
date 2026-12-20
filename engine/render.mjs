@@ -48,7 +48,7 @@ if (failed) { console.error('[render] Trang không dựng được cảnh, dừn
 
 const shot = async (id, u, file) => {
   await page.evaluate(([i, x]) => window.renderAt(i, x), [id, u]);
-  await page.screenshot({ path: file, type: file.endsWith('.jpg') ? 'jpeg' : 'png', quality: file.endsWith('.jpg') ? 92 : undefined });
+  await page.screenshot({ path: file, type: file.endsWith('.jpg') ? 'jpeg' : 'png', quality: file.endsWith('.jpg') ? 92 : undefined, timeout: 300000 });
 };
 
 const t0 = Date.now();
@@ -58,7 +58,10 @@ if (args.info) {  // what the shot planner may use: named stages, camera views, 
   const n = +args.frames, dir = args.outdir;
   const [a, b] = args.range ? args.range.split(':').map(Number) : [0, n];
   fs.mkdirSync(dir, { recursive: true });
-  for (let i = a; i < b; i++) await shot(args.shot, i / n, path.join(dir, `f_${String(i + 1).padStart(5, '0')}.jpg`));
+  for (let i = a; i < b; i++) {
+    const f = path.join(dir, `f_${String(i + 1).padStart(5, '0')}.jpg`);
+    if (!fs.existsSync(f)) await shot(args.shot, i / n, f); // khung đã có (lần chạy trước bị ngắt) thì giữ
+  }
   console.log(`[render] ${args.shot} frames ${a}-${b - 1} of ${n} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 } else {
   const out = args.out || `renders/${args.ep || 'still'}_${args.shot}.png`;

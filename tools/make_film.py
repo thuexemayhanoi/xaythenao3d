@@ -125,8 +125,15 @@ def render(timed, shots, out, workers, shard=None):
         if mp4.exists():
             return mp4
         tmp = chunks / f"{k:02d}_{sid}_{a:05d}"
-        run(["node", ROOT / "engine/render.mjs", "--json", rel, "--shot", sid, "--frames", n, "--range", f"{a}:{b}",
-             "--outdir", tmp], cwd=ROOT, stdout=subprocess.DEVNULL)
+        for attempt in (1, 2):  # máy CI chậm có lúc quá giờ: thử lại một lần, khung đã render được giữ
+            try:
+                run(["node", ROOT / "engine/render.mjs", "--json", rel, "--shot", sid, "--frames", n, "--range", f"{a}:{b}",
+                     "--outdir", tmp], cwd=ROOT, stdout=subprocess.DEVNULL)
+                break
+            except subprocess.CalledProcessError:
+                if attempt == 2:
+                    raise
+                log(f"khúc {sid} {a}:{b} lỗi, thử lại")
         run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", FPS, "-start_number", a + 1, "-i", tmp / "f_%05d.jpg",
              "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", FPS, mp4.with_suffix(".part.mp4")])
         mp4.with_suffix(".part.mp4").rename(mp4)
