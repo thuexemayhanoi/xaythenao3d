@@ -21,7 +21,250 @@
     "verify": "Giả thuyết \"tượng đi bộ\" là giả thuyết khoa học, chưa phải kết luận",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      -0.55,
+      0.7,
+      0.45
+    ],
+    "terrain": {
+      "type": "grass",
+      "size": 2400,
+      "segments": 160,
+      "flatRadius": 260,
+      "seed": 12
+    },
+    "fogNear": 700,
+    "fogFar": 2600
+  },
+  "building": {
+    "builder": "site",
+    "radius": 80,
+    "topY": 18,
+    "pad": null,
+    "note": "Moai Rapa Nui: tượng điển hình ~4 m, ~12,5 tấn; ~1.000 tượng, ~95% đục từ đá tuff mỏ Rano Raraku; mũ pukao bằng đá đỏ Puna Pau. Giả thuyết 'tượng đi bộ' (Lipo & Hunt 2013: bản sao 4,35 m, ~4,35 tấn, 18 người) là giả thuyết khoa học, chưa phải kết luận. Bố cục rút gọn: mỏ và bệ ahu cách nhau ~140 m (thật là nhiều km). Nguồn: Lipo, Hunt & Rapu Haoa 2013; Britannica."
+  },
+  "props": [
+    {
+      "id": "moai",
+      "type": "moai",
+      "placed": 4
+    }
+  ],
+  "stages": [
+    {
+      "id": "carve",
+      "label": "Đục tượng nằm ngửa trong vách mỏ",
+      "from": 0,
+      "to": 0.3
+    },
+    {
+      "id": "lower",
+      "label": "Trượt xuống dốc, dựng đứng",
+      "from": 0.3,
+      "to": 0.42
+    },
+    {
+      "id": "walk",
+      "label": "Ba nhóm dây đung đưa cho tượng 'đi bộ'",
+      "from": 0.42,
+      "to": 0.75
+    },
+    {
+      "id": "erect",
+      "label": "Kê đá, bẩy tượng lên bệ ahu",
+      "from": 0.75,
+      "to": 0.9
+    },
+    {
+      "id": "pukao",
+      "label": "Đặt mũ đá đỏ pukao",
+      "from": 0.9,
+      "to": 1
+    }
+  ],
+  "views": {
+    "hero": {
+      "preset": "orbit",
+      "center": [
+        0,
+        4,
+        0
+      ],
+      "radius": 130,
+      "height": 45,
+      "startDeg": 160,
+      "sweep": 25
+    },
+    "wide": {
+      "preset": "orbit",
+      "center": [
+        0,
+        4,
+        0
+      ],
+      "radius": 200,
+      "height": 90,
+      "startDeg": 200,
+      "sweep": 35
+    },
+    "quarry": {
+      "preset": "orbit",
+      "center": [
+        -80,
+        6,
+        0
+      ],
+      "radius": 28,
+      "height": 12,
+      "startDeg": 90,
+      "sweep": 25
+    },
+    "follow": {
+      "preset": "zoomDetail",
+      "target": "moai:0",
+      "dir": [
+        0.3,
+        0.45,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 18
+    },
+    "ahu": {
+      "preset": "orbit",
+      "center": [
+        70,
+        3,
+        0
+      ],
+      "radius": 40,
+      "height": 8,
+      "startDeg": 250,
+      "sweep": 30
+    },
+    "cut": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 74,
+      "cutTo": 70,
+      "center": [
+        70,
+        3,
+        0
+      ],
+      "radius": 36,
+      "height": 10,
+      "startDeg": 75,
+      "sweep": 12
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "ahu"
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Tượng Moai nặng hàng chục tấn đã 'đi bộ' ra bờ biển?",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "carve",
+      "dur": 9,
+      "progress": "carve",
+      "camera": {
+        "view": "quarry"
+      }
+    },
+    {
+      "id": "lower",
+      "dur": 7,
+      "progress": "lower",
+      "camera": {
+        "view": "quarry",
+        "startDeg": 120
+      }
+    },
+    {
+      "id": "walk",
+      "dur": 10,
+      "progress": [
+        0.55,
+        0.6
+      ],
+      "camera": {
+        "view": "follow"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "moai:0",
+          "offset": [
+            0,
+            3,
+            0
+          ],
+          "text": "Tượng 'đi bộ'",
+          "sub": "giả thuyết, đã thử nghiệm 2012",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "erect",
+      "dur": 8,
+      "progress": "erect",
+      "camera": {
+        "view": "ahu",
+        "startDeg": 220
+      }
+    },
+    {
+      "id": "pukao",
+      "dur": 7,
+      "progress": "pukao",
+      "camera": {
+        "view": "follow",
+        "dir": [
+          -1,
+          0.4,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "outro",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      }
+    }
+  ]
 }
