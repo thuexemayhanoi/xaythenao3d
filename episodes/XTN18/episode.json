@@ -21,7 +21,658 @@
     "verify": "Kiểm tra mức đội vốn",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.45,
+      0.75,
+      0.55
+    ],
+    "fogNear": 2500,
+    "fogFar": 7000
+  },
+  "building": {
+    "builder": "tunnel",
+    "L": 1000,
+    "D": 140,
+    "bottom": -170,
+    "cut": {
+      "axis": "z",
+      "offset": 0
+    },
+    "surface": [
+      [
+        -500,
+        -44
+      ],
+      [
+        -300,
+        -50
+      ],
+      [
+        -100,
+        -57
+      ],
+      [
+        100,
+        -55
+      ],
+      [
+        300,
+        -49
+      ],
+      [
+        500,
+        -45
+      ]
+    ],
+    "water": {
+      "level": 0
+    },
+    "note": "Đoạn điển hình 1 km giữa eo biển (thu gọn; hầm thật dài 50,45 km, 37,9 km dưới biển). Ba ống: 2 hầm đường sắt Ø trong 7,6 m (TBM ~8,7 m) cách nhau 30 m, hầm dịch vụ Ø trong 4,8 m ở giữa; sâu trung bình ~40 m dưới đáy biển, đi trong lớp sét vôi (chalk marl). Hầm dịch vụ đào trước, hai mũi Anh–Pháp gặp nhau 1/12/1990. Nguồn: Eurotunnel/Getlink, ICE.",
+    "layers": [
+      {
+        "color": 13218954,
+        "bottom": {
+          "below": 3
+        }
+      },
+      {
+        "color": 15327944,
+        "bottom": [
+          [
+            -500,
+            -78
+          ],
+          [
+            0,
+            -85
+          ],
+          [
+            500,
+            -78
+          ]
+        ]
+      },
+      {
+        "color": 8369878,
+        "bottom": [
+          [
+            -500,
+            -110
+          ],
+          [
+            0,
+            -116
+          ],
+          [
+            500,
+            -110
+          ]
+        ]
+      },
+      {
+        "color": 6122112,
+        "bottom": -140
+      },
+      {
+        "color": 8287632
+      }
+    ],
+    "bores": [
+      {
+        "id": "service",
+        "z": 0,
+        "R": 2.7,
+        "axis": [
+          [
+            -500,
+            -88
+          ],
+          [
+            -250,
+            -96
+          ],
+          [
+            0,
+            -100
+          ],
+          [
+            250,
+            -96
+          ],
+          [
+            500,
+            -88
+          ]
+        ],
+        "method": "tbm",
+        "ringWidth": 1.6,
+        "drives": [
+          {
+            "from": -500,
+            "to": 30,
+            "start": 0.08,
+            "end": 0.6
+          },
+          {
+            "from": 500,
+            "to": 30,
+            "start": 0.1,
+            "end": 0.6
+          }
+        ],
+        "deck": {
+          "build": [
+            0.88,
+            0.96
+          ]
+        }
+      },
+      {
+        "id": "north",
+        "z": -15,
+        "R": 4.36,
+        "axis": [
+          [
+            -500,
+            -88
+          ],
+          [
+            -250,
+            -96
+          ],
+          [
+            0,
+            -100
+          ],
+          [
+            250,
+            -96
+          ],
+          [
+            500,
+            -88
+          ]
+        ],
+        "method": "tbm",
+        "ringWidth": 1.6,
+        "drives": [
+          {
+            "from": -500,
+            "to": 0,
+            "start": 0.22,
+            "end": 0.84
+          },
+          {
+            "from": 500,
+            "to": 0,
+            "start": 0.24,
+            "end": 0.84
+          }
+        ],
+        "deck": {
+          "build": [
+            0.88,
+            0.96
+          ]
+        }
+      },
+      {
+        "id": "south",
+        "z": 15,
+        "R": 4.36,
+        "axis": [
+          [
+            -500,
+            -88
+          ],
+          [
+            -250,
+            -96
+          ],
+          [
+            0,
+            -100
+          ],
+          [
+            250,
+            -96
+          ],
+          [
+            500,
+            -88
+          ]
+        ],
+        "method": "tbm",
+        "ringWidth": 1.6,
+        "drives": [
+          {
+            "from": -500,
+            "to": -20,
+            "start": 0.24,
+            "end": 0.86
+          },
+          {
+            "from": 500,
+            "to": -20,
+            "start": 0.26,
+            "end": 0.86
+          }
+        ],
+        "deck": {
+          "build": [
+            0.88,
+            0.96
+          ]
+        }
+      }
+    ],
+    "gridX": 260
+  },
+  "props": [
+    {
+      "id": "tbmUK",
+      "type": "tbm",
+      "bore": "service",
+      "drive": 0
+    },
+    {
+      "id": "tbmFR",
+      "type": "tbm",
+      "bore": "service",
+      "drive": 1
+    },
+    {
+      "id": "tbmN",
+      "type": "tbm",
+      "bore": "north",
+      "drive": 0
+    },
+    {
+      "id": "tbmS",
+      "type": "tbm",
+      "bore": "south",
+      "drive": 1
+    },
+    {
+      "id": "train",
+      "type": "tunnel_traffic",
+      "bore": "south",
+      "kind": "train",
+      "at": 0.95,
+      "cars": 10,
+      "carLen": 26,
+      "carH": 5.0,
+      "carW": 3.6,
+      "dy": -3.1,
+      "lanes": [
+        -0.4
+      ],
+      "speed": 40
+    }
+  ],
+  "stages": [
+    {
+      "id": "prep",
+      "label": "Chuẩn bị, hạ TBM ở hai bờ",
+      "from": 0,
+      "to": 0.08
+    },
+    {
+      "id": "service",
+      "label": "Hầm dịch vụ đi trước",
+      "from": 0.08,
+      "to": 0.58
+    },
+    {
+      "id": "meet",
+      "label": "Hai mũi đào gặp nhau",
+      "from": 0.56,
+      "to": 0.62
+    },
+    {
+      "id": "rail",
+      "label": "Hai hầm đường sắt",
+      "from": 0.22,
+      "to": 0.86
+    },
+    {
+      "id": "fitout",
+      "label": "Ray, điện, tàu chạy",
+      "from": 0.86,
+      "to": 1
+    }
+  ],
+  "views": {
+    "meet": {
+      "preset": "orbit",
+      "center": [
+        30,
+        -100,
+        0
+      ],
+      "radius": 70,
+      "height": 10,
+      "startDeg": 12,
+      "sweep": 14
+    },
+    "cross3": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 60,
+      "cutTo": 40,
+      "center": [
+        40,
+        -98,
+        0
+      ],
+      "radius": 62,
+      "height": 12,
+      "startDeg": 70,
+      "sweep": 12
+    },
+    "rail": {
+      "preset": "sectionCut",
+      "axis": "z",
+      "cutFrom": 70,
+      "cutTo": 15,
+      "center": [
+        0,
+        -95,
+        15
+      ],
+      "radius": 260,
+      "height": 30,
+      "startDeg": 15,
+      "sweep": 12
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        0.45,
+        0.5
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "50 km",
+          "text": "hầm, 38 km dưới đáy biển",
+          "from": 0.4,
+          "to": 3.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đào 50km dưới đáy biển: đường hầm eo biển Manche",
+          "from": 4.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        0.45,
+        0.46
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Anh – Pháp",
+          "marker": {
+            "name": "Eo biển Manche",
+            "lon": 1.5,
+            "lat": 51.0
+          },
+          "caption": "Folkestone – Coquelles",
+          "sub": "Anh – Pháp · 1988–1994",
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "id": "layer",
+      "dur": 8,
+      "progress": [
+        0.3,
+        0.32
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 5
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -300,
+            -98,
+            0
+          ],
+          "text": "Lớp sét vôi (chalk marl)",
+          "from": 1,
+          "sub": "đủ mềm để đào, đủ kín nước"
+        },
+        {
+          "type": "label",
+          "at": [
+            -300,
+            -30,
+            0
+          ],
+          "text": "Nước biển ~50 m",
+          "from": 2.5
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "dur": 8,
+      "progress": "service",
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Hầm dịch vụ đào trước",
+          "from": 1.5,
+          "sub": "dò địa chất cho hai hầm lớn",
+          "offset": [
+            0,
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tbm",
+      "dur": 8,
+      "progress": [
+        0.4,
+        0.41
+      ],
+      "camera": {
+        "preset": "zoomDetail",
+        "target": "tbmUK:0",
+        "dir": [
+          0.3,
+          0.12,
+          1
+        ],
+        "fromDist": 40,
+        "toDist": 18
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "tbmUK:0",
+          "text": "TBM phía Anh",
+          "from": 1
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "dur": 9,
+      "progress": "meet",
+      "camera": {
+        "view": "meet"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            30,
+            -94,
+            0
+          ],
+          "text": "Gặp nhau giữa đáy biển",
+          "from": 2.5,
+          "sub": "1/12/1990 – lệch chỉ vài chục cm"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "dur": 8,
+      "progress": [
+        0.9,
+        0.9
+      ],
+      "camera": {
+        "view": "cross3"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            40,
+            -94,
+            -15
+          ],
+          "text": "Hầm đường sắt",
+          "from": 1.5,
+          "offset": [
+            0,
+            6,
+            0
+          ]
+        },
+        {
+          "type": "label",
+          "at": [
+            40,
+            -96,
+            0
+          ],
+          "text": "Hầm dịch vụ",
+          "from": 2.5,
+          "offset": [
+            0,
+            -6,
+            0
+          ]
+        },
+        {
+          "type": "label",
+          "at": [
+            40,
+            -94,
+            15
+          ],
+          "text": "Hầm đường sắt",
+          "from": 3.5,
+          "offset": [
+            0,
+            6,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "dur": 9,
+      "progress": [
+        0.75,
+        0.76
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "money",
+          "label": "Góc tiền bạc",
+          "value": "~£4,65 tỷ (đội vốn ~80%)",
+          "note": "Dự án tư nhân, Eurotunnel gánh nợ nhiều năm",
+          "source": "Eurotunnel, NAO [Sx]",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "rail"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -95,
+            15
+          ],
+          "text": "Hầm đường sắt hoàn thành",
+          "from": 4
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "rail",
+        "cutFrom": 15
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~35 phút",
+          "text": "qua eo biển bằng tàu con thoi",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }

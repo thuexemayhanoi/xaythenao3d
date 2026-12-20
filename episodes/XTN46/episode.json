@@ -20,7 +20,580 @@
     "verify": "Kiểm tra chiều dài và vốn",
     "illustrative": true
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.72,
+      0.6
+    ],
+    "fogNear": 3000,
+    "fogFar": 8000
+  },
+  "building": {
+    "builder": "tunnel",
+    "L": 1500,
+    "D": 160,
+    "bottom": -80,
+    "surface": [
+      [
+        -750,
+        0
+      ],
+      [
+        -690,
+        3
+      ],
+      [
+        -650,
+        26
+      ],
+      [
+        -500,
+        180
+      ],
+      [
+        -300,
+        360
+      ],
+      [
+        -80,
+        430
+      ],
+      [
+        150,
+        380
+      ],
+      [
+        380,
+        260
+      ],
+      [
+        560,
+        120
+      ],
+      [
+        660,
+        24
+      ],
+      [
+        700,
+        4
+      ],
+      [
+        750,
+        0
+      ]
+    ],
+    "cut": {
+      "axis": "z",
+      "offset": 0
+    },
+    "note": "Mô phỏng minh họa, thu gọn: dài 1,3 km, núi ~430 m (hầm Đèo Cả thật ~4,1 km). NATM trong đá granit phong hoá mạnh, nhiều đới đứt gãy: vòng khoan ngắn (~1,5–2 m), ô dù ống thép (pipe roof) chống trước vòm, phun bê tông + neo, bậc dưới bám sát; vỏ bê tông đổ sau. Nguồn: Công ty CP Đầu tư Đèo Cả, Bộ GTVT.",
+    "layers": [
+      {
+        "color": 6269002,
+        "bottom": {
+          "below": 6
+        }
+      },
+      {
+        "color": 13671010,
+        "bottom": {
+          "below": 60
+        }
+      },
+      {
+        "color": 13214330,
+        "bottom": {
+          "below": 120
+        }
+      },
+      {
+        "color": 12160397,
+        "bottom": [
+          [
+            -750,
+            -40
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            750,
+            -40
+          ]
+        ]
+      },
+      {
+        "color": 10260390
+      }
+    ],
+    "bores": [
+      {
+        "id": "main",
+        "z": 0,
+        "R": 5.4,
+        "hInv": 2.4,
+        "shape": "horseshoe",
+        "y": 5,
+        "method": "natm",
+        "x0": -660,
+        "x1": 660,
+        "natm": {
+          "round": 2,
+          "bench": 18,
+          "umbrella": true,
+          "umbrellaLen": 12
+        },
+        "lining": {
+          "final": [
+            0.82,
+            0.92
+          ]
+        },
+        "drives": [
+          {
+            "from": -660,
+            "to": 40,
+            "start": 0.12,
+            "end": 0.8
+          },
+          {
+            "from": 660,
+            "to": 40,
+            "start": 0.14,
+            "end": 0.8
+          }
+        ],
+        "deck": {
+          "build": [
+            0.92,
+            0.97
+          ],
+          "dy": -2.3
+        },
+        "portals": [
+          {
+            "x": -660,
+            "dir": -1,
+            "at": 0.1
+          },
+          {
+            "x": 660,
+            "dir": 1,
+            "at": 0.1
+          }
+        ]
+      },
+      {
+        "id": "rescue",
+        "z": -28,
+        "R": 2.6,
+        "hInv": 1.3,
+        "shape": "horseshoe",
+        "y": 3,
+        "method": "natm",
+        "x0": -660,
+        "x1": 660,
+        "natm": {
+          "round": 2,
+          "bench": 10
+        },
+        "drives": [
+          {
+            "from": -660,
+            "to": 40,
+            "start": 0.08,
+            "end": 0.66
+          },
+          {
+            "from": 660,
+            "to": 40,
+            "start": 0.09,
+            "end": 0.66
+          }
+        ]
+      }
+    ],
+    "gridX": 260
+  },
+  "props": [
+    {
+      "id": "crewN",
+      "type": "tunnel_natm",
+      "bore": "main",
+      "drive": 0
+    },
+    {
+      "id": "crewS",
+      "type": "tunnel_natm",
+      "bore": "main",
+      "drive": 1
+    },
+    {
+      "id": "cars",
+      "type": "tunnel_traffic",
+      "bore": "main",
+      "kind": "cars",
+      "at": 0.96,
+      "cars": 20,
+      "lanes": [
+        -2
+      ],
+      "dy": -2.1,
+      "speed": 16
+    }
+  ],
+  "stages": [
+    {
+      "id": "portal",
+      "label": "Mở cửa hầm, gia cố mái dốc",
+      "from": 0,
+      "to": 0.12
+    },
+    {
+      "id": "drill",
+      "label": "Khoan nổ qua đá phong hoá",
+      "from": 0.12,
+      "to": 0.8
+    },
+    {
+      "id": "meet",
+      "label": "Thông hầm",
+      "from": 0.78,
+      "to": 0.82
+    },
+    {
+      "id": "lining",
+      "label": "Đổ vỏ bê tông",
+      "from": 0.82,
+      "to": 0.92
+    },
+    {
+      "id": "finish",
+      "label": "Hoàn thiện, thu phí BOT",
+      "from": 0.92,
+      "to": 1
+    }
+  ],
+  "views": {
+    "hero": {
+      "preset": "orbit",
+      "center": [
+        0,
+        150,
+        0
+      ],
+      "radius": 1400,
+      "height": 250,
+      "startDeg": 15,
+      "sweep": 14
+    },
+    "wide": {
+      "preset": "orbit",
+      "center": [
+        0,
+        150,
+        0
+      ],
+      "radius": 1800,
+      "height": 700,
+      "startDeg": -20,
+      "sweep": 20
+    },
+    "face": {
+      "preset": "orbit",
+      "center": "frontier",
+      "radius": 40,
+      "height": 6,
+      "startDeg": -35,
+      "sweep": 14
+    },
+    "cut": {
+      "preset": "sectionCut",
+      "axis": "z",
+      "cutFrom": 80,
+      "cutTo": 0,
+      "center": [
+        0,
+        150,
+        0
+      ],
+      "radius": 1050,
+      "height": 120,
+      "startDeg": 18,
+      "sweep": 10
+    },
+    "cross": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": -380,
+      "cutTo": -400,
+      "center": [
+        -400,
+        4,
+        -14
+      ],
+      "radius": 90,
+      "height": 10,
+      "startDeg": 70,
+      "sweep": 12
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        0.5,
+        0.55
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~4,1 km",
+          "text": "hầm xuyên đèo Cả",
+          "from": 0.4,
+          "to": 3.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Hầm Đèo Cả: xuyên núi nối Phú Yên và Khánh Hòa",
+          "from": 4.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        0.5,
+        0.5
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Việt Nam",
+          "marker": {
+            "name": "Đèo Cả",
+            "lon": 109.4,
+            "lat": 12.9
+          },
+          "caption": "Phú Yên – Khánh Hòa",
+          "sub": "Thông xe 2017",
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "id": "rock",
+      "dur": 8,
+      "progress": [
+        0.3,
+        0.32
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 5
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -450,
+            230,
+            0
+          ],
+          "text": "Đá phong hoá mạnh",
+          "from": 1.5,
+          "sub": "yếu, dễ sụt"
+        }
+      ]
+    },
+    {
+      "id": "umbrella",
+      "dur": 8,
+      "progress": [
+        0.3,
+        0.30064114285714283
+      ],
+      "camera": {
+        "view": "face"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "crewN:0",
+          "text": "Ô dù ống thép",
+          "from": 1,
+          "sub": "chống vòm trước khi đào"
+        }
+      ]
+    },
+    {
+      "id": "blast",
+      "dur": 8,
+      "progress": [
+        0.30058285714285715,
+        0.30139885714285714
+      ],
+      "camera": {
+        "view": "face"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "crewN:0",
+          "text": "Nổ mìn nhẹ, vòng ngắn ~2 m",
+          "from": 0.8
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "dur": 8,
+      "progress": [
+        0.30135999999999996,
+        0.3019428571428571
+      ],
+      "camera": {
+        "view": "face"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "crewN:0",
+          "text": "Phun bê tông + neo ngay",
+          "from": 1
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "dur": 8,
+      "progress": [
+        0.7,
+        0.7
+      ],
+      "camera": {
+        "view": "cross"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -400,
+            9,
+            0
+          ],
+          "text": "Hầm chính",
+          "from": 1.5
+        },
+        {
+          "type": "label",
+          "at": [
+            -400,
+            5,
+            -28
+          ],
+          "text": "Hầm lánh nạn",
+          "from": 2.5
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "dur": 9,
+      "progress": [
+        0.85,
+        0.86
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "money",
+          "label": "Góc tiền bạc",
+          "value": "Mô hình BOT",
+          "note": "Nhà đầu tư bỏ vốn, thu phí để hoàn vốn",
+          "source": "Đèo Cả Group, Bộ GTVT [Sx]",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "lining",
+      "dur": 8,
+      "progress": "lining",
+      "camera": {
+        "preset": "zoomDetail",
+        "target": [
+          -300,
+          5,
+          0
+        ],
+        "dir": [
+          0.2,
+          0.1,
+          1
+        ],
+        "fromDist": 90,
+        "toDist": 45
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            -300,
+            10,
+            0
+          ],
+          "text": "Vỏ bê tông cuối",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": []
+    },
+    {
+      "id": "done",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }

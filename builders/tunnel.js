@@ -718,6 +718,7 @@ export default function buildTunnel(P = {}) {
     top: { preset: 'orbit', center: [0, topY, zc], radius: R * 0.4, height: R * 2.2, startDeg: 10, sweep: 20 },
     cut: { preset: 'sectionCut', axis: 'z', cutFrom: Z1, cutTo: zc, center: [0, cy, zc], radius: R * 1.6, height: R * 0.3, startDeg: 24, sweep: 14 },
     cross: { preset: 'sectionCut', axis: 'x', cutFrom: 30, cutTo: 0, center: [0, mainY, zc], radius: Math.max(D * 0.55, (main?.R ?? 5) * 12), height: (main?.R ?? 5) * 2, startDeg: 68, sweep: 14 },
+    mid: { preset: 'orbit', center: 'frontier', radius: Math.max(70, (main?.R ?? 5) * 22), height: (main?.R ?? 5) * 3, startDeg: 12, sweep: 10 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.25, 0.18, 1], fromDist: Math.max(60, (main?.R ?? 5) * 14), toDist: Math.max(18, (main?.R ?? 5) * 5) },
     ...(P.views || {}),
   };

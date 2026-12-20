@@ -21,7 +21,811 @@
     "verify": "Đối chiếu số liệu chủ đầu tư; ghi \"mô phỏng minh họa\"",
     "illustrative": true
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.6,
+      0.5,
+      0.5
+    ],
+    "fogNear": 2000,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "tunnel",
+    "L": 760,
+    "D": 660,
+    "bottom": -80,
+    "cut": {
+      "axis": "z",
+      "offset": 0
+    },
+    "surface": [
+      [
+        -380,
+        2
+      ],
+      [
+        -235,
+        2
+      ],
+      [
+        -200,
+        -10
+      ],
+      [
+        -180,
+        -14
+      ],
+      [
+        180,
+        -14
+      ],
+      [
+        200,
+        -10
+      ],
+      [
+        235,
+        2
+      ],
+      [
+        380,
+        2
+      ]
+    ],
+    "water": {
+      "level": 0
+    },
+    "note": "Mô phỏng minh họa, kích thước xấp xỉ. Hầm Thủ Thiêm dài ~1,49 km; đoạn dìm ~370 m gồm 4 đốt bê tông (mỗi đốt ~92 m × 33 m × 9 m, ~27.000 tấn), đúc trong ụ khô, kéo nổi trên sông rồi dìm xuống rãnh nạo vét dưới đáy sông Sài Gòn, sau đó lấp phủ; hai đầu là đoạn đào hở. Nguồn: Ban QLDA Đại lộ Đông–Tây, JICA (cần đối chiếu số liệu chủ đầu tư).",
+    "layers": [
+      {
+        "color": 14267004,
+        "bottom": {
+          "below": 3
+        }
+      },
+      {
+        "color": 10259054,
+        "bottom": -32
+      },
+      {
+        "color": 15253872,
+        "bottom": -48
+      },
+      {
+        "color": 13208139
+      }
+    ],
+    "bores": [
+      {
+        "id": "tube",
+        "method": "immersed",
+        "shape": "box",
+        "w": 33.3,
+        "h": 8.9,
+        "z": 0,
+        "axis": [
+          [
+            -380,
+            -1.5
+          ],
+          [
+            -300,
+            -6
+          ],
+          [
+            -200,
+            -14
+          ],
+          [
+            -185,
+            -19
+          ],
+          [
+            185,
+            -19
+          ],
+          [
+            200,
+            -14
+          ],
+          [
+            300,
+            -6
+          ],
+          [
+            380,
+            -1.5
+          ]
+        ],
+        "cells": 2,
+        "elements": [
+          {
+            "x0": -185,
+            "x1": -92.5,
+            "dock": [
+              306,
+              -290,
+              -11
+            ],
+            "cast": [
+              0.04,
+              0.16
+            ],
+            "tow": [
+              0.36,
+              0.44
+            ],
+            "sink": [
+              0.44,
+              0.48
+            ]
+          },
+          {
+            "x0": -92.5,
+            "x1": 0,
+            "dock": [
+              306,
+              -252,
+              -11
+            ],
+            "cast": [
+              0.065,
+              0.185
+            ],
+            "tow": [
+              0.48,
+              0.55
+            ],
+            "sink": [
+              0.55,
+              0.59
+            ]
+          },
+          {
+            "x0": 0,
+            "x1": 92.5,
+            "dock": [
+              306,
+              -214,
+              -11
+            ],
+            "cast": [
+              0.09,
+              0.21000000000000002
+            ],
+            "tow": [
+              0.59,
+              0.66
+            ],
+            "sink": [
+              0.66,
+              0.7
+            ]
+          },
+          {
+            "x0": 92.5,
+            "x1": 185,
+            "dock": [
+              306,
+              -176,
+              -11
+            ],
+            "cast": [
+              0.11500000000000002,
+              0.23500000000000001
+            ],
+            "tow": [
+              0.7,
+              0.77
+            ],
+            "sink": [
+              0.77,
+              0.81
+            ]
+          }
+        ],
+        "bulkheadsOff": 0.86,
+        "lining": {
+          "t": 1.2
+        }
+      },
+      {
+        "id": "west",
+        "method": "cutcover",
+        "shape": "box",
+        "w": 33.3,
+        "h": 8.9,
+        "z": 0,
+        "axis": [
+          [
+            -380,
+            -1.5
+          ],
+          [
+            -300,
+            -6
+          ],
+          [
+            -200,
+            -14
+          ],
+          [
+            -185,
+            -19
+          ],
+          [
+            185,
+            -19
+          ],
+          [
+            200,
+            -14
+          ],
+          [
+            300,
+            -6
+          ],
+          [
+            380,
+            -1.5
+          ]
+        ],
+        "cells": 2,
+        "lining": {
+          "t": 1.2
+        },
+        "x0": -380,
+        "x1": -185,
+        "drives": [
+          {
+            "from": -380,
+            "to": -185,
+            "start": 0.14,
+            "end": 0.32
+          }
+        ]
+      },
+      {
+        "id": "east",
+        "method": "cutcover",
+        "shape": "box",
+        "w": 33.3,
+        "h": 8.9,
+        "z": 0,
+        "axis": [
+          [
+            -380,
+            -1.5
+          ],
+          [
+            -300,
+            -6
+          ],
+          [
+            -200,
+            -14
+          ],
+          [
+            -185,
+            -19
+          ],
+          [
+            185,
+            -19
+          ],
+          [
+            200,
+            -14
+          ],
+          [
+            300,
+            -6
+          ],
+          [
+            380,
+            -1.5
+          ]
+        ],
+        "cells": 2,
+        "lining": {
+          "t": 1.2
+        },
+        "x0": 185,
+        "x1": 380,
+        "drives": [
+          {
+            "from": 380,
+            "to": 185,
+            "start": 0.16,
+            "end": 0.34
+          }
+        ]
+      }
+    ],
+    "pits": [
+      {
+        "id": "dock",
+        "x0": 180,
+        "x1": 370,
+        "z0": -320,
+        "z1": -140,
+        "bottom": -11,
+        "dig": [
+          0.0,
+          0.04
+        ],
+        "dry": true,
+        "flood": 0.32
+      },
+      {
+        "id": "trench",
+        "x0": -190,
+        "x1": 190,
+        "z0": -18,
+        "z1": 18,
+        "bottom": -24.5,
+        "slope": 0.45,
+        "dig": [
+          0.18,
+          0.36
+        ],
+        "sweep": "x+",
+        "fill": [
+          0.81,
+          0.88
+        ],
+        "fillTop": -14
+      },
+      {
+        "id": "wpit",
+        "x0": -380,
+        "x1": -186,
+        "z0": -19,
+        "z1": 19,
+        "bottom": [
+          [
+            -380,
+            -6.5
+          ],
+          [
+            -300,
+            -11
+          ],
+          [
+            -200,
+            -24.5
+          ]
+        ],
+        "dig": [
+          0.02,
+          0.14
+        ],
+        "dry": true,
+        "walls": {
+          "build": [
+            0.0,
+            0.05
+          ],
+          "below": 6
+        },
+        "fill": [
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "id": "epit",
+        "x0": 186,
+        "x1": 380,
+        "z0": -19,
+        "z1": 19,
+        "bottom": [
+          [
+            200,
+            -24.5
+          ],
+          [
+            300,
+            -11
+          ],
+          [
+            380,
+            -6.5
+          ]
+        ],
+        "dig": [
+          0.04,
+          0.16
+        ],
+        "dry": true,
+        "walls": {
+          "build": [
+            0.0,
+            0.05
+          ],
+          "below": 6
+        },
+        "fill": [
+          0.88,
+          0.94
+        ]
+      }
+    ],
+    "gridX": 230,
+    "gridZ": 90
+  },
+  "props": [
+    {
+      "id": "cars",
+      "type": "tunnel_traffic",
+      "bore": "tube",
+      "kind": "cars",
+      "at": 0.96,
+      "cars": 26,
+      "x0": -380,
+      "x1": 380,
+      "lanes": [
+        -4,
+        -8,
+        -12
+      ],
+      "speed": 14
+    }
+  ],
+  "stages": [
+    {
+      "id": "dock",
+      "label": "Đúc 4 đốt hầm trong ụ khô",
+      "from": 0,
+      "to": 0.3
+    },
+    {
+      "id": "dredge",
+      "label": "Nạo vét rãnh đáy sông",
+      "from": 0.18,
+      "to": 0.36
+    },
+    {
+      "id": "float",
+      "label": "Ngập ụ, kéo nổi đốt hầm",
+      "from": 0.3,
+      "to": 0.48
+    },
+    {
+      "id": "sink",
+      "label": "Dìm từng đốt xuống rãnh",
+      "from": 0.44,
+      "to": 0.81
+    },
+    {
+      "id": "cover",
+      "label": "Lấp phủ, nối hầm, hoàn thiện",
+      "from": 0.81,
+      "to": 1
+    }
+  ],
+  "views": {
+    "hero": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -10,
+        -60
+      ],
+      "radius": 620,
+      "height": 220,
+      "startDeg": 20,
+      "sweep": 18
+    },
+    "wide": {
+      "preset": "orbit",
+      "center": [
+        60,
+        -10,
+        -120
+      ],
+      "radius": 800,
+      "height": 420,
+      "startDeg": -15,
+      "sweep": 25
+    },
+    "dock": {
+      "preset": "orbit",
+      "center": [
+        300,
+        -5,
+        -220
+      ],
+      "radius": 260,
+      "height": 110,
+      "startDeg": 40,
+      "sweep": 20
+    },
+    "tow": {
+      "preset": "orbit",
+      "center": [
+        0,
+        0,
+        -120
+      ],
+      "radius": 420,
+      "height": 160,
+      "startDeg": 30,
+      "sweep": 14
+    },
+    "sink": {
+      "preset": "orbit",
+      "center": [
+        -46,
+        -14,
+        0
+      ],
+      "radius": 200,
+      "height": 25,
+      "startDeg": 12,
+      "sweep": 12
+    },
+    "cut": {
+      "preset": "sectionCut",
+      "axis": "z",
+      "cutFrom": 120,
+      "cutTo": 0,
+      "center": [
+        0,
+        -14,
+        0
+      ],
+      "radius": 520,
+      "height": 70,
+      "startDeg": 16,
+      "sweep": 10
+    },
+    "cross": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 40,
+      "cutTo": 0,
+      "center": [
+        0,
+        -18,
+        0
+      ],
+      "radius": 120,
+      "height": 10,
+      "startDeg": 72,
+      "sweep": 12
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        0.55,
+        0.58
+      ],
+      "camera": {
+        "view": "tow"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~27.000 tấn",
+          "text": "mỗi đốt hầm bê tông",
+          "from": 0.4,
+          "to": 3.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Hầm Thủ Thiêm: đặt hầm bê tông khổng lồ xuống đáy sông Sài Gòn",
+          "from": 4.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        0.6,
+        0.6
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Việt Nam",
+          "marker": {
+            "name": "TP.HCM",
+            "lon": 106.71,
+            "lat": 10.77
+          },
+          "caption": "Hầm Thủ Thiêm",
+          "sub": "Sông Sài Gòn · khánh thành 2011",
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "id": "dock",
+      "dur": 8,
+      "progress": "dock",
+      "camera": {
+        "view": "dock"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            306,
+            -5,
+            -230
+          ],
+          "text": "Ụ khô: đúc 4 đốt hầm",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "dredge",
+      "dur": 8,
+      "progress": "dredge",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -14,
+            0
+          ],
+          "text": "Nạo vét rãnh dưới đáy sông",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "float",
+      "dur": 9,
+      "progress": [
+        0.3,
+        0.44
+      ],
+      "camera": {
+        "view": "tow"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Ngập ụ – đốt hầm tự nổi",
+          "from": 1.5,
+          "sub": "kéo bằng tàu lai dắt",
+          "offset": [
+            0,
+            8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sink",
+      "dur": 9,
+      "progress": [
+        0.55,
+        0.6
+      ],
+      "camera": {
+        "view": "sink"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Bơm nước dằn, hạ từ từ",
+          "from": 1.5,
+          "sub": "phao nâng giữ cân bằng",
+          "offset": [
+            0,
+            10,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "dur": 8,
+      "progress": [
+        0.84,
+        0.84
+      ],
+      "camera": {
+        "view": "cross"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -14,
+            0
+          ],
+          "text": "Lớp lấp phủ bảo vệ",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "dur": 9,
+      "progress": [
+        0.7,
+        0.72
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "money",
+          "label": "Góc tiền bạc",
+          "value": "Vốn ODA Nhật Bản",
+          "note": "Đổi lại: Thủ Thiêm được nối thẳng vào trung tâm",
+          "source": "JICA, Ban QLDA [Sx]",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -19,
+            0
+          ],
+          "text": "Hai ống, mỗi chiều 3 làn xe",
+          "from": 4
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }
