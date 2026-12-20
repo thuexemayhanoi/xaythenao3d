@@ -2,6 +2,7 @@
 import re
 from pathlib import Path
 
+NOT_NUM = re.compile(r"\b[23]D\b")  # "mô hình 3D" không phải số liệu
 NUM = re.compile(r"\d|\b(mươi|trăm|nghìn|triệu|tỷ|phần trăm|rưỡi)\b", re.I)
 TAG = re.compile(r" ?\[(S\d+)\]")
 SCENE = re.compile(r"^# Cảnh (\S+)\s*$")
@@ -29,7 +30,7 @@ def check_sources(script, sources):
             continue
         tags = TAG.findall(s)
         errors += [f"dòng {n}: [{t}] không có trong sources.md" for t in tags if t not in known]
-        if NUM.search(TAG.sub("", s)) and not tags:
+        if NUM.search(NOT_NUM.sub("", TAG.sub("", s))) and not tags:
             errors.append(f"dòng {n}: có con số nhưng không có mã nguồn: {s}")
     return errors
 

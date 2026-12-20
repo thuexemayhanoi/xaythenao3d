@@ -332,12 +332,18 @@ def write_episodes(client, eps, model, batch, force, script_only=False):
     ttl = "1h" if batch else "5m"
     run = run_batch if batch else run_direct
     report = {e["code"]: {"errors": [], "warns": []} for e in eps}
-    todo = []
+    todo, reuse = [], []
     for e in eps:
         script = (e["dir"] / "script.md").read_text(encoding="utf-8")
+        src = (e["dir"] / "sources.md").read_text(encoding="utf-8")
+        has_src = len(re.findall(r"^\| S\d+", src, re.M)) >= 5
         if "(chưa viết)" not in script and not force:
-            log(f"{e['code']}: script.md đã có nội dung, bỏ qua (dùng --force để viết lại)")
-            report.pop(e["code"])
+            if not has_src or not check_script(script, src, tuple(e["meta"]["durationMin"] or (12, 15)))[0]:
+                log(f"{e['code']}: script.md đã đạt, bỏ qua (dùng --force để viết lại)")
+                report.pop(e["code"])
+                continue
+            log(f"{e['code']}: script.md chưa đạt, viết lại kịch bản trên sources.md đã có")
+            reuse.append((e, src))
             continue
         todo.append(e)
 
@@ -361,7 +367,7 @@ def write_episodes(client, eps, model, batch, force, script_only=False):
     if jobs:
         with_fix(client, jobs, run, ttl, check_src, ["sources.md"])
     if not script_only:
-        ok = []
+        ok = list(reuse)
     for j in jobs:
         rep = report[j["e"]["code"]]
         rep["usd"] = j.get("usd", 0)
