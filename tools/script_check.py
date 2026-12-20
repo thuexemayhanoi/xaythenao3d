@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-NOT_NUM = re.compile(r"\b[23]D\b")  # "mô hình 3D" không phải số liệu
+NOT_NUM = re.compile(r"\b[23]D\b|\btỷ (giá|lệ|trọng)\b|\b(Quốc lộ|QL|Đường|Cao tốc) \d+\b", re.I)  # không phải số liệu
 NUM = re.compile(r"\d|\b(mươi|trăm|nghìn|triệu|tỷ|phần trăm|rưỡi)\b", re.I)
 TAG = re.compile(r" ?\[(S\d+)\]")
 SCENE = re.compile(r"^# Cảnh (\S+)\s*$")
