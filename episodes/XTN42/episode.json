@@ -16,7 +16,7 @@
       15,
       20
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Dự án theo kế hoạch: ghi rõ là mô phỏng dự kiến",
     "illustrative": true
   },
@@ -93,236 +93,1322 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 200,
-        "sweep": 22
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Tàu 350 km/h sẽ chạy trên đường ray nào?",
-          "from": 5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 200,
+            "height": 4,
+            "heightEnd": 14
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đường sắt cao tốc Bắc – Nam sẽ được xây thế nào?",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 13,
+            "startDeg": 240
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "350 km/h",
+              "text": "tốc độ thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13,
+            "startDeg": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Ga Ngọc Hồi, Hà Nội",
+                "lon": 105.85,
+                "lat": 20.95
+              },
+              "caption": "Ga Ngọc Hồi → Ga Thủ Thiêm",
+              "sub": "khoảng 1.541 km",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15",
+              "text": "tỉnh, thành sau sáp nhập",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "bignum",
+              "value": "22,5 tấn",
+              "text": "mỗi trục",
+              "from": 8,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13,
+            "startDeg": 150
+          }
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                8,
+                0
+              ],
+              "text": "DỰ ÁN THEO KẾ HOẠCH · MÔ PHỎNG DỰ KIẾN",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.07
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2024,
+              "end": 2035,
+              "valueFrom": 2024,
+              "valueTo": 2035,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2024,
+                  "label": "30/11/2024 Quốc hội thông qua"
+                },
+                {
+                  "at": 2028,
+                  "label": "Khởi công: kế hoạch có thể thay đổi"
+                },
+                {
+                  "at": 2035,
+                  "label": "Từ 2035"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.07
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 15,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                8,
+                0
+              ],
+              "text": "DỰ ÁN THEO KẾ HOẠCH · MÔ PHỎNG DỰ KIẾN",
+              "from": 1,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 30 giờ",
+              "text": "đường sắt hiện hữu dài 1.726 km",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 giờ 20 phút",
+              "text": "tàu cao tốc, ước tính theo tiền khả thi",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "350 km/h",
+              "text": "tốc độ thiết kế của đường",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why-viaduct",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 60%",
+              "text": "là cầu, ước tính, chưa có thiết kế khả thi",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cutVia",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,8 lần",
+              "text": "cầu đắt hơn nền đất",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 14,
+            "startDeg": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17",
+              "text": "dự án thành phần",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14,
+            "startDeg": 70
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 190
+          }
         }
       ]
     },
     {
       "id": "survey",
-      "dur": 8,
-      "progress": "survey",
-      "camera": {
-        "view": "fly"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Giải phóng mặt bằng",
-          "from": 1.5
+          "weight": 1,
+          "progress": [
+            "survey",
+            "survey:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "survey",
+            "survey:end"
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 14,
+            "startDeg": 120
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "survey",
+            "survey:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14,
+            "startDeg": 250
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 tháng",
+              "text": "khảo sát và lập báo cáo khả thi",
+              "from": 2,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "soil",
-      "dur": 10,
-      "progress": [
-        0.05,
-        0.085
-      ],
-      "camera": {
-        "view": "frontier",
-        "dir": [
-          0.5,
-          0.5,
-          1
-        ],
-        "fromDist": 90,
-        "toDist": 45
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Cắm bấc thấm",
-          "from": 2,
-          "sub": "rút nước khỏi nền đất yếu"
-        }
-      ]
-    },
-    {
-      "id": "piers",
-      "dur": 10,
-      "progress": "piers",
-      "camera": {
-        "view": "low"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+          "weight": 1,
+          "progress": [
+            "soil",
+            "soil:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          }
+        },
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Trụ cầu cạn",
-          "from": 2
-        }
-      ]
-    },
-    {
-      "id": "embank",
-      "dur": 10,
-      "progress": "embank",
-      "camera": {
-        "view": "chase"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+          "weight": 1,
+          "progress": [
+            "soil",
+            "soil:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.6,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          }
+        },
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Đắp từng lớp, lu lèn",
-          "from": 2,
-          "sub": "rồi gia tải cho nền lún trước"
-        }
-      ]
-    },
-    {
-      "id": "girders",
-      "dur": 10,
-      "progress": "girders",
-      "camera": {
-        "view": "frontier",
-        "dir": [
-          0.6,
-          0.5,
-          1
-        ],
-        "fromDist": 120,
-        "toDist": 60
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
-        {
-          "type": "label",
-          "at": "frontier",
-          "text": "Xe lao dầm",
-          "from": 2,
-          "sub": "lắp cả nhịp dầm hộp đúc sẵn"
+          "weight": 1,
+          "progress": [
+            "soil",
+            "soil:end"
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 14,
+            "startDeg": 160
+          }
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        0.5,
-        0.5
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -500,
-            -6,
-            6
+          "weight": 1,
+          "progress": [
+            "soil",
+            "soil:end"
           ],
-          "text": "Bấc thấm",
-          "from": 3,
-          "sub": "nước đi lên, nền lún nhanh"
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
         },
         {
-          "type": "label",
-          "at": [
-            -500,
-            -0.3,
-            14
+          "weight": 1,
+          "progress": [
+            "soil",
+            "soil:end"
           ],
-          "text": "Đệm cát",
-          "from": 4
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "soil",
+            "embank"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13,
+            "startDeg": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "embank",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "embank",
+            "embank:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "embank",
+            "embank:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "embank",
+            "embank:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "piers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "piers",
+            "piers:end"
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "piers",
+            "piers:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13,
+            "startDeg": 80
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "piers",
+            "piers:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 210
+          }
+        }
+      ]
+    },
+    {
+      "id": "girders",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "girders",
+            "girders:end"
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "32,6 m",
+              "text": "nhịp dầm tuyến Bến Thành – Cần Giờ, chỉ để tham chiếu",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "girders",
+            "girders:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 90,
+            "toDist": 35
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "900 tấn",
+              "text": "thiết bị lao lắp ở tuyến tham chiếu",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "girders",
+            "girders:end"
+          ],
+          "camera": {
+            "view": "cutVia",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.300 dầm",
+              "text": "dự kiến, 5 dây chuyền lao",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "girders",
+            "girders:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": 150
+          }
+        }
+      ]
+    },
+    {
+      "id": "tunnel",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "tunnel",
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 13,
+            "startDeg": 60
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "tunnel",
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 10%",
+              "text": "chiều dài tuyến là hầm, ước tính",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "tunnel",
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13,
+            "startDeg": 240
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "khoảng 67 tỷ USD",
+              "note": "khoảng 1,7 triệu tỷ đồng · sơ bộ, kế hoạch",
+              "source": "Bộ GTVT, tiền khả thi",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14,
+            "startDeg": 160
+          }
+        }
+      ]
+    },
+    {
+      "id": "money-cost",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 5,6 tỷ USD",
+              "text": "mỗi năm, trong khoảng 12 năm",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 43,7 triệu USD",
+              "text": "mỗi km, theo Asia Times",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 14,
+            "startDeg": 130
+          }
+        }
+      ]
+    },
+    {
+      "id": "money-payback",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17,7 năm",
+              "text": "hoàn vốn theo Bộ GTVT, FIRR 4,8%",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "33,61 năm",
+              "text": "phần doanh nghiệp khai thác, khoảng 20% vốn",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14,
+            "startDeg": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "money-risk",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "41,8 năm",
+              "text": "nếu doanh thu giảm 5%",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9/10",
+              "text": "dự án vượt ngân sách, theo Asia Times",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "fare",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7,34 triệu đồng",
+              "text": "hạng nhất Hà Nội – TP.HCM, giá dự kiến",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,83 triệu đồng",
+              "text": "hạng 3, giá dự kiến",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 180
+          }
         }
       ]
     },
     {
       "id": "track",
-      "dur": 9,
-      "progress": "track",
-      "camera": {
-        "view": "chase"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Bản đường ray không đá balát",
-          "from": 2
+          "weight": 1,
+          "progress": [
+            "track",
+            "track:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 70,
+            "toDist": 25
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "track",
+            "track:end"
+          ],
+          "camera": {
+            "view": "cutVia",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.435 mm",
+              "text": "khổ ray chuẩn",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "track",
+            "track:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 140
+          }
         }
       ]
     },
     {
       "id": "systems",
-      "dur": 8,
-      "progress": "systems",
-      "camera": {
-        "view": "fly"
-      },
-      "hide": [
-        "traffic"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "systems",
+            "systems:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "systems",
+            "systems:end"
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "systems",
+            "systems:end"
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 12,
+            "startDeg": 180
+          }
+        }
+      ]
+    },
+    {
+      "id": "stations",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 17
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "23 ga khách",
+              "text": "và 5 ga hàng hóa",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 17,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 67 km",
+              "text": "khoảng cách trung bình giữa các ga",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benefit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "0,97%",
+              "text": "GDP bình quân tăng mỗi năm, theo dự báo",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 50
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "133,5 triệu",
+              "text": "lượt khách mỗi năm với tàu suốt, theo dự báo",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 220
+          }
+        }
       ]
     },
     {
       "id": "open",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "chase"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 10,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "năm 2035",
+              "text": "mục tiêu cơ bản hoàn thành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 220
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 giờ 20 phút",
+              "text": "thay cho khoảng 30 giờ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 320,
-        "sweep": 25
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "radiusEnd": 1.6
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 1.541 km",
+              "text": "chiều dài tuyến",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 40,
+            "radiusEnd": 2.2,
+            "heightEnd": 120
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đường sắt cao tốc Bắc – Nam sẽ được xây thế nào?",
+              "from": 1
+            }
+          ]
         }
       ]
     }

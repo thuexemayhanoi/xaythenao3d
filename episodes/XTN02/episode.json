@@ -17,7 +17,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Vữa gạo nếp chủ yếu ở các đoạn thời Minh",
     "illustrative": false
   },
@@ -481,107 +481,1549 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Vạn Lý Trường Thành: bí quyết vữa gạo nếp của nhà Minh",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Vạn Lý Trường Thành được xây bằng gì mà đứng vững hàng trăm năm?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "21.000 km",
+              "text": "chiều dài bức tường",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "gate:0",
+            "dir": [
+              0,
+              0.3,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 20
+          }
         }
       ]
     },
     {
       "id": "timelapse",
-      "dur": 12,
-      "progress": [
-        0,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 30,
-        "sweep": 40
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.35
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Không phải một bức tường, mà là nhiều bức tường",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.7
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 60
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "length",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Trung Quốc",
+              "marker": {
+                "name": "Vạn Lý Trường Thành",
+                "lon": 116.02,
+                "lat": 40.36
+              },
+              "caption": "21.196,18 km",
+              "sub": "Khảo sát công bố năm 2012",
+              "from": 0.5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11,
+            "startDeg": 50
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "21.196,18 km",
+              "text": "tổng chiều dài qua các triều đại",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": 100
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8.850 km",
+              "text": "con số cũ, chỉ tính thời Minh",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.12
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Thế kỷ 7",
+              "text": "trước Công nguyên",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.22
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11,
+            "startDeg": 110
+          }
+        }
+      ]
+    },
+    {
+      "id": "ming",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 0,
+            "height": 60,
+            "heightEnd": 140
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1368,
+              "end": 1644,
+              "valueFrom": 1368,
+              "valueTo": 1644,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1437,
+                  "label": "Liêu Đông"
+                },
+                {
+                  "at": 1466,
+                  "label": "Xây quy mô lớn"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 100
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "276 năm",
+              "text": "nhà Minh cai trị",
+              "from": 0.5,
+              "to": 5.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 7,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7.243 km",
+              "text": "năm 1521",
+              "from": 0.5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 7,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8.582 km",
+              "text": "năm 1566",
+              "from": 0.5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 7,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8.851,8 km",
+              "text": "tổng chiều dài thời Minh",
+              "from": 0.5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 7,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "41,8%",
+              "text": "tổng chiều dài các triều đại",
+              "from": 0.5,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "makeup",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 7,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6.259,6 km",
+              "text": "tường nhân tạo",
+              "from": 0.5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 7,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "359,7 km",
+              "text": "hào",
+              "from": 0.5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 7,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.232,5 km",
+              "text": "vách núi và sông",
+              "from": 0.5,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 7,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "70,7%",
+              "text": "là tường nhân tạo",
+              "from": 0.5,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -250,
+                60,
+                54
+              ],
+              "text": "Chọn tuyến",
+              "sub": "Tường chạy theo sống núi",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11,
+            "startDeg": 100
+          }
+        }
+      ]
     },
     {
       "id": "base",
-      "dur": 8,
-      "progress": "base",
-      "camera": {
-        "view": "hero",
-        "startDeg": 50
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.15
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Móng đá",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "base:end",
+            "base:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 40
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "base",
+            "base:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9,
+            "startDeg": 80
+          }
+        }
+      ]
     },
     {
       "id": "body",
-      "dur": 10,
-      "progress": "body",
-      "camera": {
-        "view": "tower"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.55
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                4,
+                0
+              ],
+              "text": "Lõi đất, vỏ gạch",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "body",
+            "body:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9,
+            "startDeg": 40
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "body:end",
+            "body:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8,
+            "startDeg": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "earth",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -200,
+                10,
+                30
+              ],
+              "text": "Tường đất nén: rẻ nhưng yếu",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "whymortar",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Vữa để làm gì?",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14,
+            "startDeg": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "mortar",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Vôi + cháo gạo nếp",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "tower",
+            "sweep": 10,
+            "startDeg": 100
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.500 năm",
+              "text": "kỹ thuật đã có trước đây",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Bền hơn, chịu nước tốt hơn",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 40
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "tower",
+            "sweep": 9,
+            "startDeg": 80
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3%",
+              "text": "gạo nếp theo khối lượng (tường thành Wugang)",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9,
+            "startDeg": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "freeze",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Đóng băng – tan băng",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11,
+            "startDeg": 100,
+            "radiusEnd": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "body",
+            "body:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "body:end",
+            "top"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 50
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "276 năm",
+              "text": "nhà Minh xây suốt",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            1
+          ],
+          "camera": {
+            "view": "gate",
+            "sweep": 9,
+            "startDeg": 100
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 150
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Người dân trả",
+              "note": "Hàng trăm nghìn lao động; trưng thu gạo nuôi thợ là lời kể, không có số liệu",
+              "source": "Britannica, World Archaeology",
+              "from": 0.5
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "gate",
-      "dur": 8,
-      "progress": [
-        0.6,
-        0.95
-      ],
-      "camera": {
-        "view": "gate"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.75
+          ],
+          "camera": {
+            "view": "gate",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "gate:0",
+              "text": "Cửa ải: nơi tường mở ra",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.9
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "gate:0",
+            "dir": [
+              0,
+              0.3,
+              1
+            ],
+            "fromDist": 70,
+            "toDist": 30
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.95
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 60
+          }
+        }
+      ]
     },
     {
       "id": "top",
-      "dur": 8,
-      "progress": "top",
-      "camera": {
-        "view": "hero",
-        "startDeg": -30
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.92
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                8,
+                0
+              ],
+              "text": "Mặt tường: đường đi và thoát nước",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "top",
+            "top:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 40
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "top:end",
+            "top:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9,
+            "startDeg": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "tower",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "t2:0",
+              "text": "Tháp canh",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 100
+          }
+        }
+      ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            40,
-            8,
-            -11
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Tường cao ~7,8 m",
-          "sub": "móng đá, vỏ gạch, lõi đất",
-          "from": 4
+          "camera": {
+            "view": "cut",
+            "sweep": 12,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                1,
+                0
+              ],
+              "text": "Móng đá",
+              "sub": "Lõi đất, vỏ gạch, mặt lát nghiêng",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12,
+            "startDeg": 30,
+            "radiusEnd": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "notall",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Mỗi đoạn một kiểu",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 100
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 150
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Không đoạn nào giống đoạn nào",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                8,
+                0
+              ],
+              "text": "Tu bổ bằng vữa gạo nếp cải tiến",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Vì sao tường đứng vững?",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8,
+            "startDeg": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "heritage",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13,
+            "startDeg": 0,
+            "radiusEnd": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1987",
+              "text": "Di sản thế giới",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "myth",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.500 năm",
+              "text": "tuổi của vữa gạo nếp",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14,
+            "startDeg": 70
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Điều ta biết và điều ta chưa biết",
+              "from": 1,
+              "to": 12
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "21.196,18 km",
+              "text": "chiều dài qua mọi triều đại",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 60
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 120,
+            "height": 120,
+            "heightEnd": 260,
+            "radiusEnd": 500
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Vạn Lý Trường Thành được xây bằng gì mà đứng vững hàng trăm năm?",
+              "from": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

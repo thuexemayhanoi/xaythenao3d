@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Sức chứa ước tính 50.000–80.000",
     "illustrative": false
   },
@@ -40,154 +40,1126 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đấu trường La Mã được xây thế nào để chứa 50.000 khán giả?",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đấu trường La Mã được xây thế nào để chứa 50.000 khán giả?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 10,
+            "startDeg": 60
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 120
+          }
         }
       ]
     },
     {
       "id": "timelapse",
-      "dur": 12,
-      "progress": [
-        0,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 40
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.65
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "189 m",
+              "text": "chiều dài",
+              "from": 0.5,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.65,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": 180
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "80 vòm",
+              "text": "mỗi tầng vòm",
+              "from": 2,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Ý",
+              "marker": {
+                "name": "Rome",
+                "lon": 12.4924,
+                "lat": 41.8902
+              },
+              "caption": "Rome sau trận cháy lớn",
+              "sub": "Khu đất của hồ nhân tạo",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 40
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 100,
+            "height": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 72,
+              "end": 80,
+              "valueFrom": 72,
+              "valueTo": 80,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 72,
+                  "label": "Khởi công"
+                },
+                {
+                  "at": 80,
+                  "label": "Khánh thành"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 100
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "80 nhịp",
+              "text": "quanh vòng elip",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100.000 m³",
+              "text": "travertine",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.15
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10,
+            "startDeg": 60
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.2
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 120
+          }
+        }
+      ]
     },
     {
       "id": "foundation",
-      "dur": 8,
-      "progress": "foundation",
-      "camera": {
-        "view": "hero",
-        "height": 120
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13 m",
+              "text": "vòng móng dày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation:end",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 90
+          }
+        }
+      ]
+    },
+    {
+      "id": "concrete",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "piers",
+            0.2
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 8,
+            "startDeg": 60
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8,
+            "startDeg": 120
+          }
+        }
+      ]
     },
     {
       "id": "piers",
-      "dur": 8,
-      "progress": "piers",
-      "camera": {
-        "view": "hero"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "piers",
+            0.22
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.22,
+            "piers:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 40
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "piers:end",
+            "piers:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 100
+          }
+        }
+      ]
     },
     {
       "id": "arches",
-      "dur": 9,
-      "progress": "arches",
-      "camera": {
-        "preset": "zoomDetail",
-        "target": "frontier",
-        "dir": [
-          1,
-          0.35,
-          1.2
-        ],
-        "fromDist": 110,
-        "toDist": 55
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "arches",
+            0.4
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.55
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "80 vòm",
+              "text": "mỗi tầng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "arches:end",
+            "arches:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "clamps",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.45
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "300 tấn",
+              "text": "sắt làm thanh kẹp",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "arches:end",
+            "arches:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 70,
+            "height": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "arches:end",
+            "arches:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "workers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.5
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 110
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "arches:end",
+            "arches:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "arches:end",
+            "arches:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 50
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Chưa có số chi phí được ghi lại",
+              "note": "Chiến lợi phẩm Jerusalem: giả thuyết còn tranh luận",
+              "source": "Alföldy 1995; Đại học Warwick",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "arches:end",
+            "arches:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 100
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "arches:end",
+            "arches:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 150
+          }
+        }
+      ]
     },
     {
       "id": "cavea",
-      "dur": 8,
-      "progress": "cavea",
-      "camera": {
-        "view": "inside"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "cavea",
+            0.65
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.65,
+            0.75
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 10,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50.000",
+              "text": "người, mốc thấp của ước tính",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            "cavea:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "seating",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "cavea:end",
+            "cavea:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "cavea:end",
+            "cavea:end"
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 10,
+            "startDeg": 80
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "cavea:end",
+            "cavea:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8,
+            "startDeg": 150
+          }
+        }
+      ]
+    },
+    {
+      "id": "entrances",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "cavea:end",
+            "cavea:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "80 lối vào",
+              "text": "4 + 76",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "cavea:end",
+            "cavea:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 60,
+            "height": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "660 người",
+              "text": "mỗi lối, phép tính minh họa",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "cavea:end",
+            "cavea:end"
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 8,
+            "startDeg": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "velarium",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "attic",
+            "attic:end"
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "attic:end",
+            "attic:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 70
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "attic:end",
+            "attic:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9,
+            "startDeg": 130
+          }
+        }
+      ]
     },
     {
       "id": "attic",
-      "dur": 8,
-      "progress": "attic",
-      "camera": {
-        "view": "low"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "attic",
+            0.85
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "40 cửa sổ",
+              "text": "theo một nguồn",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            "attic:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9,
+            "startDeg": 60
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "attic:end",
+            "attic:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "48 m",
+              "text": "chiều cao tường ngoài",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "arena",
-      "dur": 8,
-      "progress": "arena",
-      "camera": {
-        "view": "top",
-        "radius": 60,
-        "height": 220
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "arena",
+            0.95
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "87 m",
+              "text": "chiều dài sàn đấu, ước tính",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.95,
+            "arena:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "arena:end",
+            "arena:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 110
+          }
+        }
+      ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -5,
-            8
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Hầm ngầm (hypogeum)",
-          "sub": "thêm thời Domitian",
-          "from": 4
+          "camera": {
+            "view": "cut",
+            "sweep": 9,
+            "startDeg": 0
+          }
         },
         {
-          "type": "label",
-          "at": [
-            0,
-            -9,
-            -68
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Móng vòng bê tông",
-          "sub": "sâu khoảng 12 m",
-          "from": 5
+          "camera": {
+            "view": "inside",
+            "sweep": 9,
+            "startDeg": 70
+          }
         },
         {
-          "type": "label",
-          "at": [
-            0,
-            22,
-            -60
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Vòm gạch + tường tuff",
-          "sub": "đỡ các bậc ngồi",
-          "from": 6
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "opening",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100 ngày",
+              "text": "thi đấu khánh thành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 10,
+            "startDeg": 70
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9.000",
+              "text": "con thú, theo Dio Cassius",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 140
+          }
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 10,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50.000 đến 80.000",
+              "text": "ước tính hiện đại",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 120
+          }
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 300,
-        "radiusEnd": 520,
-        "heightEnd": 260
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": 60,
+            "radiusEnd": 1.4
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đấu trường La Mã được xây thế nào để chứa 50.000 khán giả?",
+              "from": 2
+            }
+          ]
+        }
+      ]
     }
   ]
 }

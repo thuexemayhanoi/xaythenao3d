@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": null,
     "illustrative": false
   },
@@ -136,115 +136,1384 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "193 km",
-          "text": "nối Địa Trung Hải với Biển Đỏ",
-          "from": 0.3,
-          "to": 2.9
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Kênh đào Suez: cắt đôi sa mạc nối Địa Trung Hải với Biển Đỏ",
+              "from": 2
+            }
+          ]
         },
         {
-          "type": "bignum",
-          "value": "0",
-          "text": "âu thuyền: mặt nước hai biển ngang nhau",
-          "from": 3.2,
-          "to": 5.8
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "follow",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "193 km",
+              "text": "kênh ngang mực biển, không âu thuyền",
+              "from": 1,
+              "to": 6
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Kênh đào Suez: cắt đôi sa mạc nối Địa Trung Hải với Biển Đỏ",
-          "from": 6.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6 ngày",
+              "text": "kênh bị chặn đứng",
+              "from": 2,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Ai Cập",
-          "marker": {
-            "name": "Ismailia",
-            "lon": 32.27,
-            "lat": 30.6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
           },
-          "caption": "Kênh đào Suez",
-          "sub": "Port Said – Suez · 1859–1869",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Ai Cập",
+              "marker": {
+                "name": "Port Said",
+                "lon": 32.3,
+                "lat": 31.26
+              },
+              "caption": "Kênh đào Suez",
+              "sub": "eo đất khoảng 125 km",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "193 km",
+              "text": "chiều dài kênh",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sealevel",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Ngang mực biển = không cần âu",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "dig",
+            "dig:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancient",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.03
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Giả thuyết",
+              "sub": "Không phải kênh Suez hiện đại",
+              "from": 3
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200 triệu franc",
+              "text": "vốn công ty Suez",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.01
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "400.000",
+              "text": "cổ phiếu, mỗi cổ phiếu 500 franc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.01,
+            0.02
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25 tháng 4 năm 1859",
+              "text": "lễ khởi công gần Port Said",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.04
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "150 phu",
+              "text": "ngày đầu ở Port Said",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "survey",
-      "dur": 7,
-      "progress": "survey",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Rãnh dẫn đầu tiên",
-          "at": "frontier",
-          "from": 1.0,
-          "sub": "đào bằng sức người"
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.09
+          ],
+          "camera": {
+            "view": "follow",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.09,
+            0.12
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.12
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1864",
+              "text": "năm chấm dứt lao động cưỡng bức corvée",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "labor",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "survey",
+            "survey:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "120.000 người",
+              "text": "con số thường được nhắc, chưa kiểm chứng",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.2
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 triệu",
+              "text": "lao động, theo ông Nasser",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.25
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "dig",
-      "dur": 10,
-      "progress": "dig",
-      "camera": {
-        "view": "follow"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Tàu cuốc nạo vét",
-          "at": "dredger:0",
-          "from": 1.0,
-          "sub": "đất đổ lên bờ, nước biển theo vào"
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.38
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "dredger:1",
+            "dir": [
+              1,
+              0.6,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 40
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "dredger:1",
+              "text": "Tàu cuốc nạo vét",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.38,
+            0.45
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "75%",
+              "text": "khối lượng do máy móc xử lý",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "earth",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "74 triệu m³",
+              "text": "đất đào lên (ước tính)",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "radius": 500,
+            "radiusEnd": 1200,
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "lake",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.45
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Great Bitter Lake",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Tháng 11 năm 1869",
+              "text": "kênh khánh thành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "transit",
+            "transit:end"
+          ],
+          "camera": {
+            "view": "follow",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.85
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "24 m",
+              "text": "nước sâu tối đa",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "line",
+            "line:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200–210 m",
+              "text": "luồng tàu chạy",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.9
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "313 m",
+              "text": "mặt nước",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "transit",
+            "transit:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "ship:1",
+              "text": "Đoàn tàu một chiều",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "transit",
+            "transit:end"
+          ],
+          "camera": {
+            "view": "follow",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "ship2:1",
+              "text": "Đoàn ngược chiều chờ ở chỗ tránh",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.8
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.88
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "gấp khoảng 2,2 lần",
+              "note": "dự toán 200 triệu franc, thực chi khoảng 433 triệu franc",
+              "source": "Suez Canal Authority [S1]",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.9
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "money_fee",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "transit",
+            "transit:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "khoảng 9,4 tỷ USD",
+              "note": "khoảng 26 triệu USD mỗi ngày (phép chia thô)",
+              "source": "Suez Canal Authority [S2]",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "follow",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26.434",
+              "text": "lượt tàu qua kênh năm 2023",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "386.000 USD",
+              "text": "mỗi lượt, tính thô",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1875,
+              "end": 1975,
+              "valueFrom": 1875,
+              "valueTo": 1975,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1875,
+                  "label": "Anh mua 44% cổ phần"
+                },
+                {
+                  "at": 1956,
+                  "label": "Quốc hữu hóa"
+                },
+                {
+                  "at": 1975,
+                  "label": "Mở lại kênh"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
         }
       ]
     },
     {
       "id": "widen",
-      "dur": 9,
-      "progress": "widen",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Mở rộng, đào sâu",
-          "at": [
-            0,
-            10,
-            0
+          "weight": 1,
+          "progress": [
+            "widen",
+            "widen:end"
           ],
-          "from": 1.0,
-          "sub": "từ 8 m lên 24 m"
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "72 km",
+              "text": "đào và nạo vét",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.65,
+            0.75
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "dredger2:1",
+            "dir": [
+              1,
+              0.6,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "35 km",
+              "text": "kênh mới, 37 km mở rộng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.8
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11 giờ",
+              "text": "thời gian vượt kênh, trước đây 18 giờ",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "widen2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 8 tỷ USD",
+              "text": "chi phí mở rộng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.95
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "44.000 người",
+              "text": "huy động trên công trường",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "transit",
+            "transit:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "72 tàu",
+              "text": "mỗi ngày năm 2023, thấp hơn dự báo",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evergiven",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "transit",
+            "transit:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "ship:1",
+            "dir": [
+              1,
+              0.8,
+              1
+            ],
+            "fromDist": 120,
+            "toDist": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "400 m",
+              "text": "chiều dài Ever Given",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200–210 m",
+              "text": "bề rộng luồng tàu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "blocked",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "radius": 500,
+            "radiusEnd": 1300,
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 12%",
+              "text": "thương mại toàn cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "400 triệu USD mỗi giờ",
+              "text": "hàng bị chậm, không mất",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 350 tàu",
+              "text": "kẹt ở hai đầu kênh",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "transit",
+            "transit:end"
+          ],
+          "camera": {
+            "view": "follow",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "80 đến 90 tàu",
+              "text": "mỗi ngày khi xả hàng đợi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "redsea",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 61%",
+              "text": "doanh thu năm 2024 giảm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26.434 → 13.213",
+              "text": "lượt tàu, giảm 50%",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "detour",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10.528 hải lý",
+              "text": "Thượng Hải – Rotterdam qua Suez",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3.300 hải lý",
+              "text": "quãng đường thêm khi đi vòng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8.900 km",
+              "text": "tuyến đường ngắn đi, theo ước tính",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "193 km",
+              "text": "và khoảng 26 triệu USD mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "radius": 600,
+            "radiusEnd": 1800,
+            "height": 300,
+            "heightEnd": 1000,
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Kênh đào Suez: cắt đôi sa mạc nối Địa Trung Hải với Biển Đỏ",
+              "from": 2
+            }
+          ]
         }
       ]
     },
@@ -255,61 +1524,6 @@
       "camera": {
         "view": "low"
       }
-    },
-    {
-      "id": "cut",
-      "dur": 10,
-      "progress": [
-        0.85,
-        0.85
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "ship",
-        "ship2",
-        "dredger",
-        "dredger2"
-      ]
-    },
-    {
-      "id": "transit",
-      "dur": 12,
-      "progress": "transit",
-      "camera": {
-        "view": "low",
-        "sweep": 30
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "text": "Đoàn tàu một chiều",
-          "at": "ship:0",
-          "from": 1.0
-        }
-      ]
-    },
-    {
-      "id": "final",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 40
-      },
-      "overlays": [
-        {
-          "type": "bignum",
-          "value": "~7.000 km",
-          "text": "rút ngắn đường biển châu Âu – châu Á",
-          "from": 3,
-          "to": 9
-        }
-      ]
     }
   ]
 }

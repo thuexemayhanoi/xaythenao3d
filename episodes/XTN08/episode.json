@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Đá xanh có nguồn gốc dãy Preseli (Wales)",
     "illustrative": false
   },
@@ -136,133 +136,1098 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Stonehenge: dựng đá 25 tấn không cần máy móc?",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "heightEnd": 20
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Stonehenge: những tảng đá nhiều tấn được kéo từ xứ Wales bằng cách nào?",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
         }
       ]
     },
     {
-      "id": "timelapse",
-      "dur": 12,
-      "progress": [
-        0,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "radius": 48,
-        "height": 22,
-        "sweep": 40
-      }
+      "id": "hai-da",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                16,
+                6,
+                0
+              ],
+              "text": "Sarsen",
+              "sub": "cột và lanh tô khổng lồ",
+              "from": 2,
+              "to": 13
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                4
+              ],
+              "text": "Đá xanh (bluestone)",
+              "sub": "đá nhỏ hơn",
+              "from": 5,
+              "to": 15
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                16,
+                6,
+                0
+              ],
+              "text": "Sarsen",
+              "sub": "20–25 tấn",
+              "from": 1,
+              "to": 8
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                4
+              ],
+              "text": "Đá xanh",
+              "sub": "2–5 tấn",
+              "from": 4,
+              "to": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuoi",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.4
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 3100,
+              "end": 1600,
+              "valueFrom": 3100,
+              "valueTo": 1600,
+              "nowFormat": "Năm {v} TCN",
+              "marks": [
+                {
+                  "at": 2500,
+                  "label": "Vòng sarsen"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.8
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "preseli",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.15
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Anh",
+              "marker": {
+                "name": "Đồi Preseli",
+                "lon": -4.75,
+                "lat": 51.95
+              },
+              "caption": "Đồi Preseli, Wales",
+              "sub": "Ít nhất 42 viên đá xanh",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.15
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "quarry",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "bluestones",
+          "camera": {
+            "view": "cut",
+            "sweep": 16
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "Carn Goedog · Craig Rhos-y-felin",
+              "sub": "hai mỏ đá đã xác định",
+              "from": 2,
+              "to": 14
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "bluestones",
+            "bluestones:end"
+          ],
+          "camera": {
+            "view": "work",
+            "sweep": 16
+          }
+        }
+      ]
     },
     {
       "id": "bluestones",
-      "dur": 7,
-      "progress": "bluestones",
-      "camera": {
-        "view": "wide"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "bluestones:end",
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                2,
+                4
+              ],
+              "text": "Đá xanh",
+              "sub": "~2–5 tấn",
+              "from": 1,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "bluestones:end",
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "bang-ha",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.02
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                4,
+                0
+              ],
+              "text": "Giả thuyết băng hà",
+              "from": 1,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "bluestones",
+            "bluestones:end"
+          ],
+          "camera": {
+            "view": "work",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "keo-da",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "bluestones",
+            "bluestones:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "240 km",
+              "text": "từ Preseli đến Stonehenge",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "bluestones:end",
+          "camera": {
+            "view": "work",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "Mô phỏng giả thuyết",
+              "sub": "xe trượt, dây kéo, đường lăn",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "bluestones:end",
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "waun-mawn",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.02
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "Waun Mawn",
+              "sub": "Giả thuyết, đang tranh luận",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.15
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "henge",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.03
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "radius": 75
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                50,
+                2,
+                0
+              ],
+              "text": "Hào và bờ đất",
+              "from": 1,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.03,
+            0.03
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 10.000 m²",
+              "text": "hào và bờ đất",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "west-woods",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.4
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Anh",
+              "marker": {
+                "name": "West Woods",
+                "lon": -1.77,
+                "lat": 51.4
+              },
+              "caption": "West Woods → Stonehenge: ~25 km",
+              "sub": "hạt Wiltshire",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "trilithons",
+            "trilithons:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                16,
+                4,
+                0
+              ],
+              "text": "Stone 58",
+              "sub": "lõi khoan khớp với West Woods",
+              "from": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarsen-size",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "uprights:end",
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gần 7 m",
+              "text": "chiều cao tảng sarsen",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "uprights:end",
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                16,
+                4,
+                0
+              ],
+              "text": "Sarsen",
+              "sub": "20–25 tấn",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "trilithons",
-      "dur": 9,
-      "progress": "trilithons",
-      "camera": {
-        "view": "hero",
-        "radius": 46,
-        "height": 24,
-        "startDeg": 200
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "trilithons",
+            "trilithons:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Trilithon",
+              "sub": "hai cột + một lanh tô",
+              "from": 2,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "trilithons",
+            "trilithons:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15 viên",
+              "text": "sarsen hình móng ngựa",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "uprights",
+            "uprights:end"
+          ],
+          "camera": {
+            "view": "work",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "uprights",
+            "uprights:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Ít nhất 1.000 người",
+              "note": "để kéo một tảng sarsen, không có tiền tệ",
+              "source": "Bảo tàng Anh [S1]",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "uprights",
+            "uprights:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "nuoi-nguoi",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.7
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 16
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                60,
+                3,
+                40
+              ],
+              "text": "Durrington Walls",
+              "sub": "giả thuyết",
+              "from": 2,
+              "to": 14
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 16
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2580–2470",
+              "text": "trước Công nguyên, làng có người ở",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "uprights",
-      "dur": 9,
-      "progress": [
-        0.5,
-        0.52
-      ],
-      "camera": {
-        "view": "hero",
-        "radius": 46,
-        "height": 24,
-        "startDeg": 20
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "stones:0",
-          "offset": [
-            0,
-            3,
-            0
+          "weight": 1,
+          "progress": [
+            "uprights",
+            "uprights:end"
           ],
-          "text": "Đá sarsen ~25 tấn",
-          "sub": "kéo trên xe trượt gỗ",
-          "from": 1
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                16,
+                4,
+                0
+              ],
+              "text": "Đá sarsen",
+              "sub": "khoảng 25 tấn",
+              "from": 2,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "uprights:end",
+            "uprights:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 cột",
+              "text": "đứng ở vòng ngoài",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "uprights:end",
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": "uprights:end",
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "lintels",
-      "dur": 9,
-      "progress": [
-        0.84,
-        0.86
-      ],
-      "camera": {
-        "view": "hero",
-        "radius": 32,
-        "height": 12,
-        "startDeg": 160
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.88
+          ],
+          "camera": {
+            "view": "work",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                8,
+                0
+              ],
+              "text": "Lanh tô",
+              "sub": "~7 tấn (ước tính)",
+              "from": 1,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.98
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          }
+        }
+      ]
     },
     {
-      "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "id": "altar",
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -0.5,
-            -16.5
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Chân đá chôn ~1,2 m",
-          "sub": "chèn phấn và đá",
-          "from": 3
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Scotland",
+              "marker": {
+                "name": "Orcadian Basin",
+                "lon": -3.0,
+                "lat": 58.9
+              },
+              "caption": "Altar Stone → Scotland",
+              "sub": "Orcadian Basin, năm 2024",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                2,
+                0
+              ],
+              "text": "Altar Stone",
+              "sub": "không đến từ Wales",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "altar-duong",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 700 km",
+              "text": "từ bắc Scotland tới Stonehenge",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                4,
+                0
+              ],
+              "text": "Đường bộ? Đường biển?",
+              "sub": "chưa rõ",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timelapse",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.15
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.7
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 3100,
+              "end": 1600,
+              "valueFrom": 3100,
+              "valueTo": 1600,
+              "nowFormat": "Năm {v} TCN",
+              "marks": [],
+              "from": 0
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "ty-le",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5–12 lần",
+              "text": "sarsen nặng hơn đá xanh",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          }
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 250
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "radius": 70,
+            "radiusEnd": 100
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.000 người",
+              "text": "cho mỗi tảng sarsen",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "radius": 100,
+            "radiusEnd": 130,
+            "height": 45,
+            "heightEnd": 70
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Stonehenge: những tảng đá nhiều tấn được kéo từ xứ Wales bằng cách nào?",
+              "from": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

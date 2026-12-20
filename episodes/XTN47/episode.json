@@ -16,7 +16,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Cập nhật số km đã thông xe",
     "illustrative": true
   },
@@ -91,236 +91,1249 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 200,
-        "sweep": 22
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Vì sao xây cao tốc trên đất yếu phải chờ nền lún?",
-          "from": 5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Cao tốc Bắc – Nam: làm đường qua đất yếu và đồi núi ra sao?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.04,
+            0.24
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Cửa khẩu Hữu Nghị",
+                "lon": 106.72,
+                "lat": 22.0
+              },
+              "caption": "Quy hoạch khoảng 2.063 km",
+              "sub": "Từ cửa khẩu Hữu Nghị đến Cà Mau",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17 m",
+              "text": "nền đường rộng, dải phân cách ở giữa",
+              "from": 4,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.12
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "phases",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2024,
+              "end": 2026,
+              "valueFrom": 1078,
+              "valueTo": 1914,
+              "nowFormat": "{v} km",
+              "marks": [
+                {
+                  "at": 2024,
+                  "label": "1.078 km"
+                },
+                {
+                  "at": 2026,
+                  "label": "1.914 km"
+                }
+              ],
+              "from": 0
+            },
+            {
+              "type": "bignum",
+              "value": "729 km",
+              "text": "12 dự án thành phần",
+              "from": 6,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 năm",
+              "text": "từ duyệt chủ trương đến khởi công",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.75
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "36 trên 39",
+              "text": "đoạn tuyến đã khai thác, gồm cả khai thác tạm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.914 km",
+              "text": "chưa phải toàn tuyến",
+              "from": 2,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "survey",
-      "dur": 8,
-      "progress": "survey",
-      "camera": {
-        "view": "fly"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Giải phóng mặt bằng",
-          "from": 1.5
+          "weight": 1,
+          "progress": [
+            0,
+            0.04
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Giải phóng mặt bằng",
+              "sub": "Cọc mốc, khoan lấy mẫu đất",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.04,
+            0.07
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.07,
+            0.1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Lớp đất yếu",
+              "sub": "Chứa nhiều nước, lún chậm",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.5
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
         }
       ]
     },
     {
       "id": "soil",
-      "dur": 10,
-      "progress": [
-        0.05,
-        0.12
-      ],
-      "camera": {
-        "view": "frontier",
-        "dir": [
-          0.5,
-          0.5,
-          1
-        ],
-        "fromDist": 90,
-        "toDist": 45
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Cắm bấc thấm",
-          "from": 2,
-          "sub": "rút nước khỏi nền đất yếu"
-        }
-      ]
-    },
-    {
-      "id": "piers",
-      "dur": 10,
-      "progress": "piers",
-      "camera": {
-        "view": "low"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.08
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Cắm bấc thấm",
+              "sub": "Dải nhựa thoát nước",
+              "from": 1
+            }
+          ]
+        },
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Trụ cầu cạn",
-          "from": 2
-        }
-      ]
-    },
-    {
-      "id": "embank",
-      "dur": 10,
-      "progress": "embank",
-      "camera": {
-        "view": "chase"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.11
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 14
+          }
+        },
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Đắp từng lớp, lu lèn",
-          "from": 2,
-          "sub": "rồi gia tải cho nền lún trước"
-        }
-      ]
-    },
-    {
-      "id": "girders",
-      "dur": 10,
-      "progress": "girders",
-      "camera": {
-        "view": "frontier",
-        "dir": [
-          0.6,
-          0.5,
-          1
-        ],
-        "fromDist": 120,
-        "toDist": 60
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
-        {
-          "type": "label",
-          "at": "frontier",
-          "text": "Xe lao dầm",
-          "from": 2,
-          "sub": "lắp cả nhịp dầm hộp đúc sẵn"
+          "weight": 1,
+          "progress": [
+            0.11,
+            0.12
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        0.5,
-        0.5
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -500,
-            -6,
-            6
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.24
           ],
-          "text": "Bấc thấm",
-          "from": 3,
-          "sub": "nước đi lên, nền lún nhanh"
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Bấc thấm, đệm cát",
+              "sub": "Nước thoát lên và ra hai bên",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            -500,
-            -0.3,
-            14
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.24
           ],
-          "text": "Đệm cát",
-          "from": 4
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "400.000 m³",
+              "text": "cát cho đoạn Vũng Áng – Bùng",
+              "from": 5,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.24,
+            0.34
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.34,
+            0.42
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8 đến 10 tháng",
+              "text": "thời gian gia tải thường gặp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.48
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.48,
+            0.5
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "vacuum",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 tháng",
+              "text": "hút chân không thì tắt lún",
+              "from": 8,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,2 đến 1,3 lần",
+              "text": "chi phí so với gia tải thông thường",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cement",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Cọc xi măng đất",
+              "sub": "Đất đông cứng thành cột chịu lực",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "40 tỷ đồng",
+              "text": "chi phí thêm",
+              "from": 0,
+              "to": 4
+            },
+            {
+              "type": "bignum",
+              "value": "9 tháng",
+              "text": "rút ngắn cho 1,5 km nền đất yếu",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.28
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                65,
+                9,
+                0
+              ],
+              "text": "Trụ cầu cạn",
+              "sub": "Cọc khoan nhồi, bệ, thân trụ, xà mũ",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.28,
+            0.42
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "hide": [
+            "traffic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embank",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Đắp từng lớp, lu lèn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17 m",
+              "text": "nền hoàn chỉnh cho 4 làn xe",
+              "from": 5,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hill",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Đào đồi, đắp chỗ trũng",
+              "sub": "Mái dốc bậc thang, rãnh thoát nước",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.45
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "146.990 tỷ đồng",
+              "text": "tổng mức đầu tư sơ bộ, 12 dự án",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "202 tỷ đồng mỗi km",
+              "note": "Ước lượng thô, gồm cả giải phóng mặt bằng",
+              "source": "Tờ trình của Chính phủ [S1]",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8 trên 11",
+              "text": "dự án thành phần làm theo hình thức PPP",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "154.527 tỷ đồng",
+              "text": "đề xuất PPP năm 2021, không được chọn",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "girders",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.52
+          ],
+          "camera": {
+            "view": "cutVia",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                65,
+                10,
+                0
+              ],
+              "text": "Xe lao dầm",
+              "sub": "Dầm chữ T/I đúc sẵn",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.52,
+            0.62
+          ],
+          "camera": {
+            "view": "fly",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.68
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
         }
       ]
     },
     {
       "id": "track",
-      "dur": 9,
-      "progress": "track",
-      "camera": {
-        "view": "chase"
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Thảm bê tông nhựa",
-          "from": 2
+          "weight": 1,
+          "progress": [
+            0.66,
+            0.76
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -200,
+                3,
+                0
+              ],
+              "text": "Thảm bê tông nhựa",
+              "sub": "Lớp đá dăm bên dưới",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.76,
+            0.86
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 12
+          }
         }
       ]
     },
     {
       "id": "systems",
-      "dur": 8,
-      "progress": "systems",
-      "camera": {
-        "view": "fly"
-      },
-      "hide": [
-        "traffic"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.84,
+            0.9
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.96
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "120 km/h",
+              "text": "tốc độ thiết kế tối đa",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "90 km/h",
+              "text": "tốc độ khai thác tối đa, đoạn 4 làn hạn chế",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camlo",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.4
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 98 km",
+              "text": "dự án mở rộng Cam Lộ – La Sơn",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "6.463 tỷ đồng",
+              "text": "tổng mức đầu tư",
+              "from": 6,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Nền đất yếu chờ lún",
+              "sub": "Mô phỏng minh họa – dự án đang làm",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camlo-delay",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hết năm 2027",
+              "text": "hạn mới được đề xuất, chưa chốt",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.4
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.164,5 tỷ đồng",
+              "text": "chênh lệch chi phí",
+              "from": 3,
+              "to": 8
+            },
+            {
+              "type": "bignum",
+              "value": "1 năm",
+              "text": "được kiến nghị rút ngắn",
+              "from": 9,
+              "to": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "widen",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.178 km",
+              "text": "4 làn hạn chế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "152.135 tỷ đồng",
+              "text": "dự kiến mở rộng 1.144 km lên 6 làn",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "966 km",
+              "text": "15 dự án thành phần ghép thành 2 dự án",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
       ]
     },
     {
       "id": "open",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "chase"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          }
+        }
+      ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 320,
-        "sweep": 25
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.914 km",
+              "text": "đã khai thác, gồm cả khai thác tạm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14,
+            "radius": 900,
+            "radiusEnd": 2400,
+            "heightEnd": 1200
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 4
+            }
+          ]
         }
       ]
     }

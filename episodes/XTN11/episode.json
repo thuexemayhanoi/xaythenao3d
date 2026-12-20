@@ -16,7 +16,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Chiều cao chỉ là ước tính",
     "illustrative": false
   },
@@ -103,187 +103,1246 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 200
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~100 m",
-          "text": "kỳ quan cao nhất thế giới cổ đại",
-          "from": 0.3,
-          "to": 4.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "height": 4,
+            "heightEnd": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100–140 m",
+              "text": "chiều cao ước tính",
+              "from": 3,
+              "to": 9
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Hải đăng Alexandria: kỳ quan cao nhất thế giới cổ đại trông ra sao?",
-          "from": 4.5
-        }
-      ]
-    },
-    {
-      "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
-        {
-          "type": "map",
-          "country": "Ai Cập",
-          "marker": {
-            "name": "Alexandria",
-            "lon": 29.885,
-            "lat": 31.214
-          },
-          "caption": "Hải đăng Alexandria",
-          "sub": "Đảo Pharos · ~280 TCN",
-          "from": 0.6
-        }
-      ]
-    },
-    {
-      "id": "found",
-      "dur": 8,
-      "progress": "foundation",
-      "camera": {
-        "view": "hero",
-        "startDeg": 160
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "at": [
-            0,
-            3,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Bệ đá lớn",
-          "from": 2
-        }
-      ]
-    },
-    {
-      "id": "base",
-      "dur": 10,
-      "progress": "base",
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": []
+        },
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Xây từng hàng đá",
-          "from": 1.5,
-          "offset": [
-            0,
-            4,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Hải đăng Alexandria: kỳ quan cao nhất thế giới cổ đại trông ra sao?",
+              "from": 2
+            }
           ]
         }
       ]
     },
     {
-      "id": "cut",
-      "dur": 10,
-      "progress": [
-        0.58,
-        0.58
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "id": "map",
+      "parts": [
         {
-          "type": "label",
-          "at": [
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Ai Cập",
+              "marker": {
+                "name": "Hải đăng Alexandria",
+                "lon": 29.885,
+                "lat": 31.214
+              },
+              "caption": "Hải đăng Alexandria",
+              "sub": "Heptastadion ≈ 1,26 km",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 16
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,26 km",
+              "text": "đê Heptastadion nối đảo với đất liền",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
             0,
-            30,
             0
           ],
-          "text": "Dốc xoắn bên trong",
-          "from": 2,
-          "sub": "kéo đá lên bằng gia súc (giả thuyết)"
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Thủy thủ cần một điểm mốc",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                50,
+                0
+              ],
+              "text": "Ai ra lệnh xây?",
+              "sub": "Ptolemy I",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 305,
+              "end": 280,
+              "valueFrom": 305,
+              "valueTo": 280,
+              "nowFormat": "Năm {v} TCN",
+              "marks": [
+                {
+                  "at": 305,
+                  "label": "Ptolemy I xưng vương"
+                },
+                {
+                  "at": 280,
+                  "label": "Tháp dựng xong"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 năm",
+              "text": "thi công",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "height",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100–140 m",
+              "text": "giới sử học ước tính",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "122 m",
+              "text": "lần đo năm 1195",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "162 m",
+              "text": "theo một mô tả Ả Rập",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "103 m",
+              "text": "mô hình của chúng ta, mô phỏng minh họa",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "146 m",
+              "text": "Đại Kim tự tháp Giza",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100–140 m",
+              "text": "chiều cao ước tính của tháp",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "found",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "foundation",
+          "camera": {
+            "view": "foundation",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                2,
+                0
+              ],
+              "text": "Bệ đá lớn",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "foundation",
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation:end",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.25
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Xây từng hàng đá",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.42
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "55,9 m",
+              "text": "chiều cao tầng vuông",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.589
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "lead",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.25
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.3,
+              1
+            ],
+            "fromDist": 40,
+            "toDist": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                15,
+                0
+              ],
+              "text": "Giả thuyết: nối đá bằng chì",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.3
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.58
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                25,
+                0
+              ],
+              "text": "Dốc xoắn bên trong",
+              "sub": "giả thuyết",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.58
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 11
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.58
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11,
+            "startDeg": 40
+          },
+          "overlays": []
         }
       ]
     },
     {
       "id": "octagon",
-      "dur": 8,
-      "progress": "octagon",
-      "camera": {
-        "view": "crown"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Tầng bát giác",
-          "from": 2,
-          "offset": [
-            0,
-            4,
-            0
+          "weight": 1,
+          "progress": "octagon",
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "27,45 m",
+              "text": "chiều cao tầng bát giác",
+              "from": 4,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "octagon:end",
+            "octagon:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                70,
+                0
+              ],
+              "text": "Tầng bát giác",
+              "sub": "tái dựng của Thiersch",
+              "from": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "800 talent bạc",
+              "note": "khoảng một phần mười ngân khố lúc Ptolemy I lên ngôi",
+              "source": "Pliny",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 23 tấn",
+              "text": "bạc theo một số nguồn",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "cylinder",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.843,
+            0.928
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7,3 m",
+              "text": "chiều cao trụ tròn",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.928,
+            0.928
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "90,7 m",
+              "text": "cộng ba tầng, mô phỏng minh họa",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.928,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "103 m",
+              "text": "mô hình của chúng ta",
+              "from": 3,
+              "to": 9
+            }
           ]
         }
       ]
     },
     {
       "id": "top",
-      "dur": 8,
-      "progress": [
-        "cylinder",
-        "lantern:end"
-      ],
-      "camera": {
-        "view": "crown",
-        "startDeg": 200
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
+          "weight": 1,
+          "progress": [
+            0.85,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                100,
+                0
+              ],
+              "text": "Ngọn lửa trên đỉnh",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "mirror",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                100,
+                0
+              ],
+              "text": "Gương phản chiếu: giả thuyết",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "55 km",
+              "text": "lời tương truyền, chưa có nguồn cổ đại",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statue",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                60,
+                0
+              ],
+              "text": "Tượng thần Triton",
+              "sub": "mô phỏng minh họa",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                100,
+                0
+              ],
+              "text": "Tượng trên đỉnh: có thể có",
+              "from": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balawi",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1166",
+              "text": "Balawi đến Alexandria",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                50,
+                0
+              ],
+              "text": "Mô tả thế kỷ 12",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1909",
+              "text": "Thiersch vẽ lại tháp",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 956,
+              "end": 1323,
+              "valueFrom": 956,
+              "valueTo": 1323,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 956,
+                  "label": "Động đất"
+                },
+                {
+                  "at": 1303,
+                  "label": "Động đất"
+                },
+                {
+                  "at": 1323,
+                  "label": "Động đất"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            0.6
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8,0",
+              "text": "cường độ ước tính, trận năm 1303",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qaitbay",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.08
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1477",
+              "text": "pháo đài Qaitbay xây trên nền tháp cũ",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
             0,
-            96,
             0
           ],
-          "text": "Ngọn lửa + gương phản chiếu",
-          "from": 2,
-          "sub": "(mô tả cổ)"
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "seabed",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 3.300",
+              "text": "hiện vật dưới đáy biển",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Năm 1994",
+              "from": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.2
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22 khối đá",
+              "text": "nặng tới khoảng 80 tấn",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.2
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Cánh cửa granite ≈ 12 m",
+              "sub": "bản dựng ảo",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": []
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 30,
-        "sweep": 50
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~1.600 năm",
-          "text": "đứng vững trước khi đổ vì động đất",
-          "from": 1,
-          "to": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.600 năm",
+              "text": "đứng vững trước khi đổ vì động đất",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "radiusEnd": 300
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "radius": 260,
+            "radiusEnd": 380
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "pharos",
+              "from": 2
+            }
+          ]
         }
       ]
     }

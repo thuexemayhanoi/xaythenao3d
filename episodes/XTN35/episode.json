@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": null,
     "illustrative": false
   },
@@ -358,246 +358,1378 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        0.8,
-        0.8
-      ],
-      "camera": {
-        "view": "hall"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "59",
-          "text": "cột khổng lồ, mỗi cột ~500 tấn",
-          "from": 0.4,
-          "to": 3.8
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "hall",
+            "sweep": 11
+          },
+          "hide": [
+            "town"
+          ],
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "\"Thánh đường ngầm\" chống lũ dưới lòng Tokyo",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "\"Thánh đường ngầm\" chống lũ dưới lòng Tokyo",
-          "from": 4.2
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 11
+          },
+          "hide": [
+            "town"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "500 tấn",
+              "text": "mỗi cột cao 18 m",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "hide": [
+            "town"
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        0.8,
-        0.8
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Nhật Bản",
-          "marker": {
-            "name": "Kasukabe",
-            "lon": 139.8,
-            "lat": 35.98
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
           },
-          "caption": "Kênh xả ngầm vùng thủ đô",
-          "sub": "Saitama · 1992–2006",
-          "from": 0.5
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Nhật Bản",
+              "marker": {
+                "name": "Vùng thủ đô Tokyo",
+                "lon": 139.75,
+                "lat": 35.95
+              },
+              "caption": "Kênh xả ngầm vùng thủ đô",
+              "sub": "Vùng trũng quanh sông Naka và Ayase",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "lu2000",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "flood",
+            "flood:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "town:1",
+            "dir": [
+              1,
+              0.6,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "137 ha",
+              "text": "đất bị ngập",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "flood",
+            "flood:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "248 nhà",
+              "text": "bị ngập",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "flood",
+            "flood:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -100,
+                0,
+                0
+              ],
+              "text": "Chứa tạm rồi bơm đi",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "flood",
+            "flood:end"
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "670.000 m³",
+              "text": "sức chứa của hệ thống",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200 m³ mỗi giây",
+              "text": "công suất bơm",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6,3 km",
+              "text": "chiều dài đường hầm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -100,
+                0,
+                0
+              ],
+              "text": "Giếng đứng",
+              "sub": "5 giếng nối bằng hầm",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50 m",
+              "text": "dưới Quốc lộ 16",
+              "from": 2,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "dig",
-      "dur": 8,
-      "progress": "dig",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -262,
-            2,
-            -41
+          "weight": 1,
+          "progress": [
+            0.0,
+            0.08
           ],
-          "text": "Tường vây",
-          "from": 1.5,
-          "sub": "giữ vách hố sâu ~29 m"
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -100,
+                0,
+                0
+              ],
+              "text": "Tường vây",
+              "from": 2,
+              "to": 9
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            -100,
-            2,
-            0
+          "weight": 1,
+          "progress": [
+            "dig",
+            "dig:end"
           ],
-          "text": "Giếng đứng Ø 32 m",
-          "from": 3,
-          "sub": "sâu ~70 m"
-        }
-      ]
-    },
-    {
-      "id": "tank",
-      "dur": 8,
-      "progress": "tank",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          -262,
-          -14,
-          0
-        ],
-        "radius": 230,
-        "height": 70,
-        "startDeg": 20,
-        "sweep": 16
-      },
-      "overlays": [
+          "camera": {
+            "view": "shaft",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "70 m",
+              "text": "giếng số 1 sâu khoảng",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
         {
-          "type": "label",
-          "at": [
-            -262,
-            -10,
-            -20
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.22
           ],
-          "text": "Bể điều áp 177 × 78 m",
-          "from": 2,
-          "sub": "cao 25,4 m"
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "tunnel",
-      "dur": 8,
-      "progress": "tunnel",
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Khiên đào ở độ sâu ~50 m",
-          "from": 1.5,
-          "offset": [
+          "weight": 1,
+          "progress": [
+            "tunnel",
+            0.45
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50 m",
+              "text": "độ sâu của hầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.55
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "tbm:1",
+            "dir": [
+              1,
+              0.4,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "tbm:1",
+              "text": "Máy khiên",
+              "sub": "đường kính khoảng 10,6 m",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbm",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.34,
+            0.48
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "tbm:1",
+            "dir": [
+              1,
+              0.3,
+              1
+            ],
+            "fromDist": 60,
+            "toDist": 25
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "tbm:1",
+              "text": "Khiên bùn nước",
+              "sub": "đường kính ngoài 12,14 m",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.48,
+            0.6
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.920 m",
+              "text": "một đoạn hầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sections",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.66,
+            0.66
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -50,
+                -56,
+                0
+              ],
+              "text": "Hầm số 1",
+              "sub": "1.369 m",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                100,
+                -56,
+                0
+              ],
+              "text": "Hầm số 2",
+              "sub": "1.920 m",
+              "from": 6,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                200,
+                -56,
+                0
+              ],
+              "text": "Hầm số 3",
+              "sub": "1.384 m",
+              "from": 1,
+              "to": 4
+            },
+            {
+              "type": "label",
+              "at": [
+                300,
+                -56,
+                0
+              ],
+              "text": "Hầm số 4",
+              "sub": "1.235 m",
+              "from": 4,
+              "to": 7
+            },
+            {
+              "type": "label",
+              "at": [
+                360,
+                -56,
+                0
+              ],
+              "text": "Đoạn nối",
+              "sub": "380 m",
+              "from": 7,
+              "to": 10
+            },
+            {
+              "type": "bignum",
+              "value": "6.288 m",
+              "text": "tổng chiều dài",
+              "from": 10,
+              "to": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.18
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -261,
+                -2,
+                0
+              ],
+              "text": "Bể điều áp",
+              "sub": "dài 177 m, rộng 78 m",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.18,
+            0.34
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.34,
+            0.42
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22 m",
+              "text": "dưới mặt đất",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.24,
+            0.34
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 14
+          },
+          "hide": [
+            "town"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "59 cột",
+              "text": "mỗi cột cao 18 m",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.34,
+            0.42
+          ],
+          "camera": {
+            "view": "hall",
+            "sweep": 14
+          },
+          "hide": [
+            "town"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "29.500 tấn",
+              "text": "cả rừng cột (ước tính)",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "230 tỷ yên",
+              "note": "khoảng 1,6 tỷ USD, tỷ giá năm 2024",
+              "source": "Reuters",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "120 tỷ yên",
+              "text": "chi phí tăng thêm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payback",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "65%",
+              "text": "chi phí xây đã hoàn lại",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "148,4 tỷ yên",
+              "text": "thiệt hại giảm (ước tính)",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "743,7 tỷ yên",
+              "text": "dự báo cho 50 năm",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
             0,
-            7,
-            0
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1993,
+              "end": 2006,
+              "valueFrom": 1993,
+              "valueTo": 2006,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1993,
+                  "label": "Khởi công"
+                },
+                {
+                  "at": 2002,
+                  "label": "Thông nước thử"
+                },
+                {
+                  "at": 2006,
+                  "label": "Vận hành toàn tuyến"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "121 lần",
+              "text": "vận hành đến cuối năm 2019",
+              "from": 2,
+              "to": 8
+            }
           ]
         }
       ]
     },
     {
       "id": "cover",
-      "dur": 8,
-      "progress": "cover",
-      "camera": {
-        "view": "hero",
-        "startDeg": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -262,
+          "weight": 1,
+          "progress": [
+            "cover",
+            "cover:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -261,
+                0,
+                0
+              ],
+              "text": "Trên mái bể: sân bóng",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22 m",
+              "text": "bể nằm dưới mặt đất",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
             1,
-            0
+            1
           ],
-          "text": "Trên mái bể: sân bóng",
-          "from": 2
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
         }
       ]
     },
     {
-      "id": "inside",
-      "dur": 8,
-      "progress": [
-        0.8,
-        0.8
-      ],
-      "camera": {
-        "view": "inside"
-      },
-      "overlays": [
+      "id": "pump",
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -280,
-            -12,
-            -9.6
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Cột 2 × 7 × 18 m",
-          "from": 2,
-          "sub": "chống mái, chống đẩy nổi"
-        }
-      ]
-    },
-    {
-      "id": "money",
-      "dur": 9,
-      "progress": [
-        0.8,
-        0.8
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+          "camera": {
+            "view": "hall",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200 m³ mỗi giây",
+              "text": "tổng công suất bơm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
         {
-          "type": "money",
-          "label": "Góc tiền bạc",
-          "value": "~230 tỷ yên",
-          "note": "Tiền chống lũ so với thiệt hại lũ tránh được",
-          "source": "MLIT [Sx]",
-          "from": 1.5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -190,
+                -10,
+                0
+              ],
+              "text": "4 máy bơm",
+              "sub": "mỗi máy 50 m³ mỗi giây",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -190,
+                -10,
+                0
+              ],
+              "text": "Tuabin khí",
+              "sub": "khoảng 14.000 mã lực",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "flood",
-      "dur": 9,
-      "progress": "flood",
-      "camera": {
-        "view": "shaft"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -100,
-            -20,
-            0
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.88
           ],
-          "text": "Nước lũ đổ vào giếng",
-          "from": 1
+          "camera": {
+            "view": "shaft",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -100,
+                0,
+                0
+              ],
+              "text": "Nước lũ đổ vào giếng",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            -262,
-            -10,
-            -20
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.94
           ],
-          "text": "Bể điều áp làm dịu dòng chảy",
-          "from": 4,
-          "sub": "bơm ra sông Edo ~200 m³/s"
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.94,
+            1
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -260,
+                -10,
+                0
+              ],
+              "text": "Bể điều áp làm dịu dòng chảy",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": []
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -100,
+                -60,
+                0
+              ],
+              "text": "Giếng",
+              "sub": "sâu khoảng 70 m",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                100,
+                -56,
+                0
+              ],
+              "text": "Hầm",
+              "sub": "khoảng 50 m",
+              "from": 4
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -261,
+                -15,
+                0
+              ],
+              "text": "Bể điều áp",
+              "sub": "khoảng 22 m",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                -261,
+                -10,
+                20
+              ],
+              "text": "59 cột chống mái",
+              "from": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lu2006",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "flood",
+            "flood:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "town:1",
+            "dir": [
+              1,
+              0.6,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "137 ha → 33 ha",
+              "text": "vùng ngập",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "85 nhà",
+              "text": "bị ngập tháng 12 năm 2006",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bao",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "flood",
+            "flood:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 cm",
+              "text": "sông Naka hạ xuống, bão Hagibis 2019",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "23 giờ",
+              "text": "ngắn đi khi vượt mức nguy hiểm",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.94,
+            1
+          ],
+          "camera": {
+            "view": "inside",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "670.000 m³",
+              "text": "sức chứa hữu hạn",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -261,
+                0,
+                0
+              ],
+              "text": "Không phải lá chắn tuyệt đối",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "148,4 tỷ yên",
+              "text": "thiệt hại giảm trong 18 năm (ước tính)",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 1
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "done",

@@ -17,7 +17,7 @@
       15,
       20
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra số liệu tái định cư và tổng vốn; tránh dựng kịch bản vỡ đập gây hoảng",
     "illustrative": false
   },
@@ -141,228 +141,1626 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "2.335 m",
-          "text": "chiều dài thân đập",
-          "from": 0.3,
-          "to": 2.9
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,3 km",
+              "text": "chiều dài thân đập",
+              "from": 2,
+              "to": 8
+            }
+          ]
         },
         {
-          "type": "bignum",
-          "value": "181 m",
-          "text": "chiều cao",
-          "from": 3.2,
-          "to": 5.8
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "185 m",
+              "text": "cao trình đỉnh đập",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "bignum",
+              "value": "16 triệu m³",
+              "text": "bê tông thân đập",
+              "from": 7,
+              "to": 12
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đập Tam Hiệp được xây thế nào và tốn bao nhiêu tiền?",
-          "from": 6.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đập Tam Hiệp được xây thế nào và tốn bao nhiêu tiền?",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Trung Quốc",
-          "marker": {
-            "name": "Tam Đẩu Bình",
-            "lon": 111.003,
-            "lat": 30.823
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
           },
-          "caption": "Đập Tam Hiệp",
-          "sub": "Sông Dương Tử · Hồ Bắc · 1994–2006",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Trung Quốc",
+              "marker": {
+                "name": "Đập Tam Hiệp",
+                "lon": 111.0,
+                "lat": 30.82
+              },
+              "caption": "Đập Tam Hiệp",
+              "sub": "sông Dương Tử",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "river",
+            "sweep": 12
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "upstream",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "600 km",
+              "text": "chiều dài hồ chứa",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "bignum",
+              "value": "1.080 km²",
+              "text": "mặt hồ",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why_flood",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "river",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15 triệu",
+              "text": "dân vùng Jingjiang, theo phía Trung Quốc",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22,15 tỷ m³",
+              "text": "dung tích phòng lũ",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "upstream",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "27.000–33.000 m³/s",
+              "text": "giảm đỉnh lũ, theo phía Trung Quốc",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "approval",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1992,
+              "end": 1994,
+              "valueFrom": 1992,
+              "valueTo": 1994,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1992,
+                  "label": "3/4/1992 · Quốc hội thông qua"
+                },
+                {
+                  "at": 1994,
+                  "label": "14/12/1994 · Khởi công chính thức"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.02
+          ],
+          "camera": {
+            "view": "river",
+            "sweep": 13
+          },
+          "overlays": []
         }
       ]
     },
     {
       "id": "diversion",
-      "dur": 8,
-      "progress": "diversion",
-      "camera": {
-        "view": "river"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Kênh dẫn dòng bờ phải",
-          "at": "frontier",
-          "from": 1.0,
-          "sub": "sông vẫn chảy trong lúc thi công"
+          "weight": 1,
+          "progress": [
+            "diversion",
+            "diversion:end"
+          ],
+          "camera": {
+            "view": "river",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -165,
+                5,
+                0
+              ],
+              "text": "Kênh dẫn dòng bờ phải",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "diversion",
+            "diversion:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "diversion",
+            "diversion:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": []
         }
       ]
     },
     {
       "id": "cofferdam",
-      "dur": 8,
-      "progress": "cofferdam",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Đê quây thượng lưu và hạ lưu",
-          "at": "frontier",
-          "from": 1.2,
-          "sub": "hố móng được bơm cạn"
+          "weight": 1,
+          "progress": [
+            "cofferdam",
+            "cofferdam:end"
+          ],
+          "camera": {
+            "view": "upstream",
+            "sweep": 12
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "cofferdam",
+            "cofferdam:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "cofferdam",
+            "cofferdam:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "79.000 m³/s",
+              "text": "lũ lớn nhất khi thi công",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closure",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "closure",
+            "closure:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8/11/1997",
+              "text": "chặn dòng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "closure",
+            "closure:end"
+          ],
+          "camera": {
+            "view": "river",
+            "sweep": 11
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "closure",
+            "closure:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 11
+          },
+          "overlays": []
         }
       ]
     },
     {
       "id": "foundation",
-      "dur": 7,
-      "progress": "foundation",
-      "camera": {
-        "view": "low"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "181 m",
+              "text": "cao tính từ nền",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "pour",
-      "dur": 10,
-      "progress": [
-        "concrete",
-        "concrete:end"
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Đổ bê tông từng khối",
-          "at": "frontier",
-          "from": 1.0,
-          "sub": "các khối kề nhau so le độ cao",
-          "to": 6
+          "weight": 1,
+          "progress": [
+            0.22,
+            0.45
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "16 triệu m³",
+              "text": "bê tông thân đập",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.65
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "27,47 triệu m³",
+              "text": "toàn công trình",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.65,
+            0.8
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": []
         }
       ]
     },
     {
       "id": "pour_detail",
-      "dur": 8,
-      "progress": [
-        0.42,
-        0.5
-      ],
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Mỗi lớp đổ vài mét",
-          "at": "frontier",
-          "from": 0.8,
-          "sub": "chờ nhiệt nguội rồi đổ tiếp"
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.45
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                40,
+                0
+              ],
+              "text": "Mỗi lớp đổ vài mét",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.48
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.48,
+            0.5
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "workers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26.000",
+              "text": "công nhân và nhân viên ở cao điểm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.58
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.6
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Hơn 100",
+              "text": "công nhân thiệt mạng, theo báo nhà nước",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spillway",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "equipment",
+            "equipment:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "483 m",
+              "text": "đoạn đập tràn",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "upstream",
+            "sweep": 11
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "180 tỷ NDT",
+              "note": "Xinhua 2006, khoảng 22,5 tỷ USD",
+              "source": "Xinhua 2006",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "203 tỷ NDT",
+              "note": "khoảng 31,8 tỷ USD, nguồn tổng hợp",
+              "source": "Nguồn tổng hợp",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "254,2 tỷ NDT",
+              "note": "gồm cả tái định cư; có ước tính không chính thức tới 75 tỷ USD",
+              "source": "Báo cáo thương mại",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money_fund",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Ai trả tiền",
+              "value": "Quỹ xây dựng Tam Hiệp (1993)",
+              "note": "quan điểm của tổ chức phản đối đập",
+              "source": "Probe International",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "upstream",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Dự báo hoàn vốn",
+              "value": "250 tỷ NDT trong 10 năm",
+              "note": "dự báo Xinhua 2006",
+              "source": "Xinhua 2006",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "0,25 NDT",
+              "text": "mỗi kWh, giá điện bình quân",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25 tỷ NDT",
+              "text": "thu từ hơn 100 tỷ kWh",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resettle",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "impound",
+            "impound:end"
+          ],
+          "camera": {
+            "view": "river",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,3 triệu",
+              "text": "người tái định cư; số liệu các nguồn lệch nhau",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "impound",
+            "impound:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,35 triệu",
+              "text": "kế hoạch năm 1993",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "impound",
+            "impound:end"
+          ],
+          "camera": {
+            "view": "upstream",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1992,
+              "end": 2008,
+              "valueFrom": 1992,
+              "valueTo": 2008,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1992,
+                  "label": "Bắt đầu"
+                },
+                {
+                  "at": 2008,
+                  "label": "Kết thúc"
+                }
+              ],
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "phase3",
-      "dur": 8,
-      "progress": "phase3",
-      "camera": {
-        "view": "hero",
-        "startDeg": 330,
-        "sweep": 20
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Chặn kênh dẫn dòng",
-          "at": "frontier",
-          "from": 1.0,
-          "sub": "nước đi qua cửa xả đáy đập tràn"
+          "weight": 1,
+          "progress": [
+            "phase3",
+            "phase3:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -165,
+                5,
+                0
+              ],
+              "text": "Chặn kênh dẫn dòng",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "phase3",
+            "phase3:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "phase3",
+            "phase3:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": []
         }
       ]
     },
     {
       "id": "equipment",
-      "dur": 8,
-      "progress": "equipment",
-      "camera": {
-        "view": "low"
-      }
-    },
-    {
-      "id": "closure",
-      "dur": 6,
-      "progress": "closure",
-      "camera": {
-        "view": "river"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "equipment",
+            "equipment:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "32 tổ máy",
+              "text": "mỗi tổ 700 MW",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "equipment",
+            "equipment:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6.000 tấn",
+              "text": "mỗi máy phát",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "equipment",
+            "equipment:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "impound",
-      "dur": 10,
-      "progress": "impound",
-      "camera": {
-        "view": "upstream",
-        "sweep": 35
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Mực nước hồ dâng dần",
-          "at": "frontier",
-          "from": 1.5
+          "weight": 1,
+          "progress": [
+            "impound",
+            "impound:end"
+          ],
+          "camera": {
+            "view": "upstream",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                30,
+                -60
+              ],
+              "text": "Tháng 6/2003 bắt đầu tích nước",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "impound",
+            "impound:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "impound",
+            "impound:end"
+          ],
+          "camera": {
+            "view": "river",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.080 km²",
+              "text": "mặt hồ",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milestones",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1992,
+              "end": 1997,
+              "valueFrom": 1992,
+              "valueTo": 1997,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1992,
+                  "label": "Quốc hội thông qua"
+                },
+                {
+                  "at": 1994,
+                  "label": "Khởi công"
+                },
+                {
+                  "at": 1997,
+                  "label": "Chặn dòng"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1997,
+              "end": 2006,
+              "valueFrom": 1997,
+              "valueTo": 2006,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2003,
+                  "label": "Tích nước"
+                },
+                {
+                  "at": 2006,
+                  "label": "Đổ xong bê tông"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2006,
+              "end": 2012,
+              "valueFrom": 2006,
+              "valueTo": 2012,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2012,
+                  "label": "Hoàn thành"
+                }
+              ],
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 12,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "181 m",
+              "text": "cao tính từ nền",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "185 m",
+              "text": "cao trình đỉnh đập",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locks",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "river",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 bậc",
+              "text": "âu thuyền bậc thang đôi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "113 m",
+              "text": "tổng độ cao nâng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "88,2 tỷ kWh",
+              "text": "sản lượng thiết kế mỗi năm",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "bignum",
+              "value": "111,8 tỷ kWh",
+              "text": "năm 2020, theo một tài liệu Stanford",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 1.600 tỷ kWh",
+              "text": "từ tháng 7/2003 đến 2023",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 480 triệu tấn",
+              "text": "than tiêu chuẩn tương đương",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "bignum",
+              "value": "400 tỷ NDT",
+              "text": "tính thô theo 0,25 NDT/kWh",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debate",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "181 m hay 185 m",
+              "text": "tùy cách đo",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200–250 tỷ NDT",
+              "text": "tổng vốn, tùy cách tính",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                60,
+                0
+              ],
+              "text": "Mỗi nguồn nói một giọng",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                60,
+                0
+              ],
+              "text": "Kiểm tra an toàn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -20,
+                20,
+                0
+              ],
+              "text": "Xả lũ có kiểm soát",
+              "from": 1
+            },
+            {
+              "type": "bignum",
+              "value": "70.000 m³/s",
+              "text": "lũ nghìn năm một lần, mực 175 m",
+              "from": 5,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "upstream",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26.500 m³/s",
+              "text": "năm 2020, mực hồ 147 m",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "final",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 40
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "22.500 MW",
-          "text": "công suất lắp đặt",
-          "from": 3,
-          "to": 9
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22.500 MW",
+              "text": "công suất lắp đặt",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14.000 MW",
+              "text": "công suất Itaipú",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 1.600 tỷ kWh",
+              "text": "khoảng 1,3 triệu người phải chuyển nơi ở",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh Xây Thế Nào 3D",
+              "from": 6
+            }
+          ]
         }
       ]
     }

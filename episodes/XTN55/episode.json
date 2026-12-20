@@ -16,7 +16,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Trả xong nợ năm 2006",
     "illustrative": false
   },
@@ -56,238 +56,980 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "30 năm",
-          "text": "để trả xong món nợ",
-          "from": 0.3,
-          "to": 4.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "heightEnd": 60
+          }
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Sân vận động Olympic Montreal: món nợ 30 năm mới trả xong",
-          "from": 4.5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 tỷ CAD",
+              "text": "số nợ",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "tower",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Sân vận động Olympic Montreal: món nợ 30 năm mới trả xong",
+              "from": 4
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Canada",
-          "marker": {
-            "name": "Montreal",
-            "lon": -73.552,
-            "lat": 45.558
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
           },
-          "caption": "Sân vận động Olympic",
-          "sub": "Montreal, Canada · 1976",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Canada",
+              "marker": {
+                "name": "Công viên Olympic, Montreal",
+                "lon": -73.55,
+                "lat": 45.56
+              },
+              "caption": "Sân vận động Olympic",
+              "sub": "Montreal, Quebec",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "56.000",
+              "text": "chỗ ngồi cố định",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "promise",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "124 triệu CAD",
+              "text": "dự toán của Thế vận hội",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "tower",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.03
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,1 triệu",
+              "text": "m³ đất sét và đá vôi",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.03,
+            0.08
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          }
         }
       ]
     },
     {
       "id": "found",
-      "dur": 8,
-      "progress": "foundation",
-      "camera": {
-        "view": "wide",
-        "startDeg": 160
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            0,
-            0
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
           ],
-          "text": "Móng dưới chân 34 công-xôn",
-          "from": 2
+          "camera": {
+            "view": "cut",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "strikes",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.2
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 14
+          }
         }
       ]
     },
     {
       "id": "consoles",
-      "dur": 10,
-      "progress": "consoles",
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Công-xôn bê tông đúc sẵn",
-          "from": 1.5,
-          "sub": "dựng từng cặp đối xứng"
+          "weight": 1,
+          "progress": [
+            "consoles",
+            0.25
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            "consoles:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 16
+          }
         }
       ]
     },
     {
       "id": "ring",
-      "dur": 8,
-      "progress": "ring",
-      "camera": {
-        "view": "hero",
-        "startDeg": 100
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            56,
-            69
+          "weight": 1,
+          "progress": [
+            "ring",
+            "ring:end"
           ],
-          "text": "Vòng kỹ thuật",
-          "from": 2
+          "camera": {
+            "view": "cut",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "ring",
+            "ring:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "468 m",
+              "text": "chu vi vòng (tham khảo)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rush",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "ring",
+            "tower1976"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "tower1976",
+            "tower1976:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          }
         }
       ]
     },
     {
       "id": "tower1976",
-      "dur": 10,
-      "progress": [
-        "tower1976",
-        "halt:end"
-      ],
-      "camera": {
-        "view": "tower"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "1976",
-          "text": "khai mạc khi tháp mới xây dở, chưa có mái",
-          "from": 1,
-          "to": 7
-        }
-      ]
-    },
-    {
-      "id": "tower1987",
-      "dur": 8,
-      "progress": "tower1987",
-      "camera": {
-        "view": "tower",
-        "startDeg": 60
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "at": "frontier",
-          "text": "Tháp nghiêng ~45°",
-          "from": 2
-        }
-      ]
-    },
-    {
-      "id": "roof",
-      "dur": 10,
-      "progress": "roof",
-      "camera": {
-        "view": "hero",
-        "startDeg": 200
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "at": [
-            0,
-            60,
-            0
+          "weight": 1,
+          "progress": [
+            "tower1976",
+            "tower1976:end"
           ],
-          "text": "Mái kevlar treo từ tháp",
-          "from": 2,
-          "sub": "26 dây cáp"
+          "camera": {
+            "view": "tower",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "tower1976",
+            "tower1976:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "770 triệu CAD",
+              "text": "chi phí riêng sân vận động",
+              "from": 6,
+              "to": 12
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            100,
-            30,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Khán đài",
-          "from": 2
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          }
         },
         {
-          "type": "label",
-          "at": [
-            150,
-            100,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Tháp rỗng bên trong",
-          "from": 3.5
+          "camera": {
+            "view": "tower",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "165 m",
+              "text": "cao, nghiêng 45°",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overrun",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 lần",
+              "text": "chi phí vượt",
+              "from": 4,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "720%",
+              "text": "mức vượt chi theo giá thực",
+              "from": 2,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "money",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "low"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "money",
-          "label": "Nợ trả xong",
-          "value": "năm 2006",
-          "from": 1.0,
-          "note": "tổng chi phí cần đối chiếu nguồn"
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "990 triệu CAD",
+              "note": "Montreal gánh 200 triệu CAD, Quebec gánh 790 triệu CAD",
+              "source": "IOC [S1]",
+              "from": 3
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 tỷ CAD",
+              "text": "tổng chi phí cả công trình",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "606 triệu CAD",
+              "note": "Doanh thu; vốn xây dựng 1,21 tỷ CAD, chi vận hành 383 triệu CAD",
+              "source": "IOC [S1]",
+              "from": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 16
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 năm",
+              "text": "chia ra trả nợ",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 16
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "49 triệu CAD",
+              "text": "trung bình mỗi năm",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "differ",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 16
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,47 tỷ CAD",
+              "text": "số cuối theo Canadian Press",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 17
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,7 tỷ CAD",
+              "text": "tính cả bảo trì đến năm 2018",
+              "from": 5,
+              "to": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tower1987",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "tower1987",
+            0.76
+          ],
+          "camera": {
+            "view": "tower",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11 năm",
+              "text": "trễ so với Thế vận hội",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.76,
+            "tower1987:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "roof",
+            0.92
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26",
+              "text": "sợi cáp thép",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.92,
+            "roof:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "tears",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 m × 15 m",
+              "text": "lỗ rách trên mái",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "beam",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "55 tấn",
+              "text": "dầm bê tông rơi xuống",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "94 ngày",
+              "text": "sân đóng cửa",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roof2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "newroof",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "870 triệu CAD",
+              "text": "ngân sách mái thép mới",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "250 triệu CAD",
+              "text": "mức chi dự kiến năm 2017",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20 triệu CAD",
+              "text": "lỗ vận hành mỗi năm",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "lessons",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 năm",
+              "text": "từ khai mạc đến lúc trả xong nợ",
+              "from": 4,
+              "to": 10
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 260,
-        "sweep": 50
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1976,
+              "end": 2006,
+              "valueFrom": 1976,
+              "valueTo": 2006,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1976,
+                  "label": "Khai mạc"
+                },
+                {
+                  "at": 2006,
+                  "label": "Trả xong nợ"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "radiusEnd": 1.6
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Sân vận động Olympic Montreal: món nợ 30 năm mới trả xong",
+              "from": 3
+            }
+          ]
+        }
+      ]
     }
   ]
 }

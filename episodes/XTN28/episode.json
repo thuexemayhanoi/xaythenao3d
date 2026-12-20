@@ -17,7 +17,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": null,
     "illustrative": false
   },
@@ -53,195 +53,1357 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "9 km",
-          "text": "đập chắn bão Oosterschelde",
-          "from": 0.3,
-          "to": 2.9
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "18.000",
+              "text": "tấn, mỗi trụ bê tông",
+              "from": 1,
+              "to": 7
+            }
+          ]
         },
         {
-          "type": "bignum",
-          "value": "65",
-          "text": "trụ bê tông, mỗi trụ tới 18.000 tấn",
-          "from": 3.2,
-          "to": 5.8
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "65",
+              "text": "trụ bê tông giữa cửa sông",
+              "from": 1,
+              "to": 6
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Hà Lan chống biển: hệ thống đê đập Delta Works",
-          "from": 6.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Hà Lan chống biển: hệ thống đê đập Delta Works",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "night1953",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "storm",
+            "storm:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,55 m",
+              "text": "trên mực NAP",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "storm",
+            "storm:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "89",
+              "text": "đoạn đê vỡ",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "storm",
+            "storm:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 240
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.800",
+              "text": "người thiệt mạng",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aftermath",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 đến 1,5 tỷ",
+              "text": "guilder thiệt hại ước tính",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5,4 tỷ",
+              "text": "euro ngày nay, theo một nguồn",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 đến 2 tỷ",
+              "text": "guilder, dự toán trải trong 25 năm",
+              "from": 4,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "country",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26%",
+              "text": "diện tích nằm dưới mực nước biển",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "59%",
+              "text": "có thể bị ngập",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gần 70%",
+              "text": "dân số sống ở vùng dễ ngập",
+              "from": 1,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Hà Lan",
-          "marker": {
-            "name": "Oosterschelde",
-            "lon": 3.69,
-            "lat": 51.65
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
           },
-          "caption": "Delta Works",
-          "sub": "Zeeland · 1950–1997",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Hà Lan",
+              "marker": {
+                "name": "Oosterschelde",
+                "lon": 3.7,
+                "lat": 51.63
+              },
+              "caption": "Delta Works",
+              "sub": "13 hạng mục",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1953,
+              "end": 1997,
+              "valueFrom": 1953,
+              "valueTo": 1997,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1953,
+                  "label": "Trận lụt, công trình đầu khởi công"
+                },
+                {
+                  "at": 1997,
+                  "label": "Khai trương công trình cuối"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 150
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50%",
+              "text": "bờ biển có cồn cát che chắn",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 250
+          }
+        }
+      ]
+    },
+    {
+      "id": "islands",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.03
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 km",
+              "text": "chiều dài đập Oosterschelde",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12,
+            "startDeg": 80
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1969",
+              "text": "Roggeplaat và Neeltje Jans",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.08
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 180
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1971",
+              "text": "đảo Noordland",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ships",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.24
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "350 triệu",
+              "text": "guilder chi thêm cho tàu chuyên dụng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.24,
+            0.3
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "ostrea:1",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "ostrea:1",
+              "text": "Ostrea",
+              "sub": "đặt các trụ xuống đáy",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.34
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 100
+          }
         }
       ]
     },
     {
       "id": "mattress",
-      "dur": 7,
-      "progress": "mattress",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Thảm gia cố đáy biển",
-          "at": "frontier",
-          "from": 1.0,
-          "sub": "chống xói quanh chân trụ"
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.1
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.14
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13,
+            "startDeg": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "casting",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.14,
+            0.25
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15 m",
+              "text": "hố đúc sâu dưới mực nước biển",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.35
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 năm",
+              "text": "để đúc mỗi trụ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.45
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2 tuần",
+              "text": "lại có một trụ mới bắt đầu",
+              "from": 2,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "piers",
-      "dur": 12,
-      "progress": "piers",
-      "camera": {
-        "view": "hero",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Tàu cẩu đặt từng trụ",
-          "at": "ostrea:1",
-          "from": 1.0,
-          "sub": "mỗi trụ tới 18.000 tấn"
+          "weight": 1,
+          "progress": [
+            0.14,
+            0.28
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "ostrea:1",
+            "dir": [
+              1,
+              0.4,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "18.000",
+              "text": "tấn, mỗi trụ nặng tới",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.28,
+            0.42
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.56
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "65",
+              "text": "trụ, lần lượt vào hàng",
+              "from": 2,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "pier_detail",
-      "dur": 8,
-      "progress": [
-        0.3,
-        0.36
-      ],
-      "camera": {
-        "view": "frontier"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.56
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.4,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.56,
+            0.56
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.56,
+            0.56
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "mattress",
+            "storm:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "7 tỷ guilder",
+              "note": "Đập Oosterschelde; nguồn khác ghi 5,5 tỷ guilder",
+              "source": "Infrasite",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7,7 tỷ",
+              "text": "guilder, tháng 6 năm 1983",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Quỹ Delta",
+              "value": "1,25 tỷ euro mỗi năm",
+              "note": "Trung bình đến năm 2032",
+              "source": "Chính phủ Hà Lan",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 150
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17 triệu",
+              "text": "euro mỗi năm vận hành đập",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "sill",
-      "dur": 7,
-      "progress": "sill",
-      "camera": {
-        "view": "low"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.54,
+            0.58
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.62
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 70
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 triệu tấn",
+              "text": "đá hộc gia cố chân trụ",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.66
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 11
+          }
+        }
+      ]
     },
     {
       "id": "beams",
-      "dur": 7,
-      "progress": "beams",
-      "camera": {
-        "view": "low",
-        "startDeg": 280
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.64,
+            0.69
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.69,
+            0.74
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11,
+            "startDeg": 40
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.74,
+            0.78
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11,
+            "startDeg": 130
+          }
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.78,
+            0.8
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4 tháng 10 năm 1986",
+              "text": "khánh thành",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 tháng 11 năm 1987",
+              "text": "mở đường bộ",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10 năm",
+              "text": "riêng việc xây đập",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "gates",
-      "dur": 7,
-      "progress": "gates",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "62 cửa thép trượt",
-          "at": "frontier",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            0.76,
+            0.82
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "62",
+              "text": "cửa thép trượt",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.86
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "42 m",
+              "text": "bề rộng mỗi cửa",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.88
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11,
+            "startDeg": 160
+          }
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 12,
-      "progress": [
-        0.88,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "ostrea"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.88
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,6 km",
+              "text": "phần cửa thép, từ 62 cửa",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.88
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 100
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 km",
+              "text": "cả công trình",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.88
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": 30
+          }
+        }
       ]
     },
     {
       "id": "storm",
-      "dur": 10,
-      "progress": "storm",
-      "camera": {
-        "view": "low",
-        "sweep": 25
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Bão: cửa hạ, biển dâng",
-          "at": [
-            -200,
-            8,
-            0
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.94
           ],
-          "from": 1.0
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "75 đến 80 phút",
+              "text": "để hạ cả 62 cửa",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.94,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 lần",
+              "text": "đập đóng mỗi năm, trung bình",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "maeslant",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1997",
+              "text": "Maeslantkering khai trương",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "bignum",
+              "value": "210 m",
+              "text": "chiều dài mỗi cửa",
+              "from": 7,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 50
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "450 triệu",
+              "text": "euro chi phí",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 150
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2 triệu",
+              "text": "người được bảo vệ",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "final",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 40
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "1/10.000",
-          "text": "mức rủi ro lũ mỗi năm Hà Lan chấp nhận",
-          "from": 3,
-          "to": 9
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 lần trong 4.000 năm",
+              "text": "mức lũ thiết kế",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": 80
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "0,025%",
+              "text": "mỗi năm, theo mức lũ thiết kế",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "0,001%",
+              "text": "rủi ro tử vong mỗi người, mỗi năm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,25 tỷ euro",
+              "text": "mỗi năm, Quỹ Delta trung bình",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 90
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 180
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Hà Lan chống biển: hệ thống đê đập Delta Works",
+              "from": 2
+            }
+          ]
         }
       ]
     }

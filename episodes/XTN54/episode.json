@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Cập nhật tiến độ thi công",
     "illustrative": false
   },
@@ -120,183 +120,1161 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "mid"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "1.000 m",
-          "text": "chiều cao thiết kế",
-          "from": 0.3,
-          "to": 4.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Jeddah Tower: cuộc đua lên độ cao 1.000m",
-          "from": 4.5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "height": 10,
+            "heightEnd": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 1.000 m",
+              "text": "chiều cao thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Jeddah Tower: cuộc đua lên độ cao 1.000m",
+              "from": 2
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Ả Rập Xê Út",
-          "marker": {
-            "name": "Jeddah",
-            "lon": 39.105,
-            "lat": 21.735
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
           },
-          "caption": "Jeddah Tower",
-          "sub": "Jeddah, Ả Rập Xê Út",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Ả Rập Xê Út",
+              "marker": {
+                "name": "Jeddah Tower",
+                "lon": 39.13,
+                "lat": 21.76
+              },
+              "caption": "Jeddah Tower",
+              "sub": "Bờ Biển Đỏ",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,3 triệu",
+              "text": "m² giai đoạn 1",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "157 tầng",
+              "text": "CTBUH đếm 167 tầng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "burj",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "828 m",
+              "text": "Burj Khalifa",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 1.000 m",
+              "text": "Jeddah Tower",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2013,
+              "end": 2019,
+              "valueFrom": 2013,
+              "valueTo": 2019,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2013,
+                  "label": "Khởi công"
+                },
+                {
+                  "at": 2019,
+                  "label": "Dự kiến xong"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,6 tỷ riyal",
+              "text": "hợp đồng năm 2011",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 8
+          }
         }
       ]
     },
     {
       "id": "piles",
-      "dur": 8,
-      "progress": "foundation",
-      "camera": {
-        "view": "foundation"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -50,
-            20
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
           ],
-          "text": "Cọc sâu hơn 100 m",
-          "from": 1.5,
-          "sub": "xuyên lớp đất yếu ven biển"
+          "camera": {
+            "view": "foundation",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "270 cọc",
+              "text": "bê tông khoan nhồi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "110 m",
+              "text": "độ sâu cọc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation:end",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "raft",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 m",
+              "text": "bệ móng bè dày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation:end",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "core",
+            "core:end"
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "core:end",
+            "core:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "core:end",
+            "core:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "core",
+            "core:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "59 thang máy",
+              "text": "theo thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "core:end",
+            "core:end"
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 thang cuốn",
+              "text": "theo thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "rise",
-      "dur": 8,
-      "progress": "rise",
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Lõi leo trước, sàn theo sau",
-          "from": 1.5,
-          "offset": [
-            0,
-            15,
-            0
+          "weight": 1,
+          "progress": [
+            "core",
+            "floors"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.3,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "256 m",
+              "text": "độ cao lõi khi dừng",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "rise",
+            "rise:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "63 tầng",
+              "text": "cao hơn 250 m",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
       "id": "halt",
-      "dur": 8,
-      "progress": "halt",
-      "camera": {
-        "view": "hero",
-        "startDeg": 120
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "2018",
-          "text": "công trường dừng lại",
-          "from": 1,
-          "to": 5
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "halt",
+            "halt:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2018",
+              "text": "công trường dừng lại",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "halt:end",
+            "halt:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "hiatus",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "halt",
+            "halt:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2018,
+              "end": 2025,
+              "valueFrom": 2018,
+              "valueTo": 2025,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2018,
+                  "label": "Dừng thi công"
+                },
+                {
+                  "at": 2019,
+                  "label": "Mốc dự kiến"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "halt:end",
+            "halt:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "halt:end",
+            "halt:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "tender",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "halt:end",
+            "halt:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14 nhà thầu",
+              "text": "được mời thầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "halt:end",
+            "halt:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          }
         }
       ]
     },
     {
       "id": "resume",
-      "dur": 8,
-      "progress": "resume",
-      "camera": {
-        "view": "frontier",
-        "fromDist": 420,
-        "toDist": 260
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Thi công trở lại",
-          "from": 1.5,
-          "sub": "tiến độ cần cập nhật",
-          "offset": [
-            0,
-            20,
-            0
+          "weight": 1,
+          "progress": [
+            "halt:end",
+            "halt:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7,2 tỷ riyal",
+              "text": "hợp đồng hoàn thiện",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume",
+            "resume:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.3,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 35
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "42 tháng",
+              "text": "thời hạn thi công",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "resume",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "7,2 tỷ riyal ≈ 1,9 tỷ USD",
+              "note": "Trong đó 292,8 triệu USD đã trả cho phần việc trước đó",
+              "source": "Time Out Riyadh",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6.400",
+              "text": "công nhân tại hiện trường",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
-      "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "id": "cost",
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            100,
-            0
+          "weight": 1,
+          "progress": [
+            "resume",
+            "resume:end"
           ],
-          "text": "Lõi lục giác",
-          "from": 3
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 lần",
+              "text": "hợp đồng mới so với hợp đồng cũ",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15%",
+              "text": "hợp đồng đã tạm ứng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "resume",
+            "resume:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.3,
+              1
+            ],
+            "fromDist": 90,
+            "toDist": 40
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "237 ngày",
+              "text": "giữa hai mốc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25 tầng",
+              "text": "mọc thêm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "502 m",
+              "text": "chiều cao hiện tại",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "322.000 m³",
+              "text": "bê tông đã đổ, khoảng 72%",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facade",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "resume",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3.900",
+              "text": "tấm mặt dựng, khoảng 14% tổng số",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "530.000 m²",
+              "text": "diện tích sàn thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20 tỷ USD",
+              "text": "dự kiến cho khu đô thị năm 2011",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "500 m",
+              "text": "còn lại tới mốc thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "cuối năm 2028",
+              "text": "kế hoạch hoàn thành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2019,
+              "end": 2028,
+              "valueFrom": 2019,
+              "valueTo": 2028,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2019,
+                  "label": "Kế hoạch ban đầu"
+                },
+                {
+                  "at": 2028,
+                  "label": "Kế hoạch mới"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 60
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            700,
-            0
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
           ],
-          "text": "Phần còn lại trên bản vẽ",
-          "from": 2
+          "camera": {
+            "view": "mid",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "502 m",
+              "text": "chiều cao hôm nay",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "resume:end",
+            "resume:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Jeddah Tower: cuộc đua lên độ cao 1.000m",
+              "from": 2
+            }
+          ]
         }
       ]
     }

@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra tàu lớn nhất hiện tại",
     "illustrative": false
   },
@@ -36,61 +36,1205 @@
   "shots": [
     {
       "id": "hook",
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": -30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "365 m",
+              "text": "chiều dài tàu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7.600 khách",
+              "text": "tối đa",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            0.4
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.350",
+              "text": "thủy thủ đoàn",
+              "from": 0.5,
+              "to": 4
+            },
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đóng một siêu tàu du lịch chở hơn 7.000 khách như thế nào?",
+              "from": 4.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": -40
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "248.663 GT",
+              "text": "Icon of the Seas",
+              "from": 2,
+              "to": 8
+            },
+            {
+              "type": "bignum",
+              "value": "+5%",
+              "text": "so với tàu trước",
+              "from": 9,
+              "to": 13
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13,
+            "startDeg": 50
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10/10/2016",
+              "text": "dự án Icon",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.15
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 30
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.25
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 70
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "yard",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.03
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14,
+            "startDeg": -20
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Phần Lan",
+              "marker": {
+                "name": "Turku",
+                "lon": 22.27,
+                "lat": 60.45
+              },
+              "caption": "Turku, Phần Lan",
+              "sub": "14/6/2021",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.03,
+            0.1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14,
+            "startDeg": 40
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.25
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "201 khối",
+              "text": "thép lắp ghép",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.4
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 40
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "16 khối",
+              "text": "mô phỏng minh họa",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.2
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12/2021",
+              "text": "tàu lai kéo cụm đến Turku",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11,
+            "startDeg": 50
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.35
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10,
+            "startDeg": 100
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "keel",
-      "progress": "keel",
-      "camera": {
-        "view": "frontier"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "keel",
+            "keel:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": -30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Đầu tháng 4/2022",
+              "text": "đặt keel",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "keel:end",
+            "keel:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10,
+            "startDeg": 20
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "keel:end",
+            "keel:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 70
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "hull",
-      "progress": "hull",
-      "camera": {
-        "view": "wide"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "hull",
+            "hull"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "hull",
+            "hull:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "rộng khoảng 48 m",
+              "text": "thân tàu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "hull:end",
+            "hull:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "mớn nước khoảng 9 m",
+              "text": "phần chìm dưới nước",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crane",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.55
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 900 tấn",
+              "text": "khối cabin lớn nhất",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.62
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 tầng",
+              "text": "cao",
+              "from": 1,
+              "to": 4
+            },
+            {
+              "type": "bignum",
+              "value": "khoảng 60 m",
+              "text": "rộng",
+              "from": 5,
+              "to": 9
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "decks",
-      "progress": "decks",
-      "camera": {
-        "view": "low"
-      }
-    },
-    {
-      "id": "float",
-      "progress": "float",
-      "camera": {
-        "view": "hero"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "decks",
+            "decks:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": -20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 boong",
+              "text": "mô hình lược bớt",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "decks:end",
+            "decks:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 30
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "decks:end",
+            "decks:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8,
+            "startDeg": 0
+          },
+          "overlays": []
+        }
+      ]
     },
     {
       "id": "cut",
-      "progress": [
-        0.9,
-        0.9
-      ],
-      "camera": {
-        "view": "cut"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14,
+            "startDeg": 0
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14,
+            "startDeg": 30
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "float",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "float",
+            "float"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12/2022",
+              "text": "hạ thủy",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "float",
+            "float:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 50
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "float:end",
+            "float:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8,
+            "startDeg": 100
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 0
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 15,
+            "startDeg": 40
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "khoảng 2 tỷ USD",
+              "note": "Ước tính của báo chí; Wikipedia ghi khoảng 1,86 tỷ EUR, sai số khoảng ±10%",
+              "source": "Báo chí; Wikipedia",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11,
+            "startDeg": -30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,12 tỷ EUR",
+              "text": "Star of the Seas (ước tính)",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,33 tỷ EUR",
+              "text": "Legend of the Seas (ước tính)",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "revenue",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17,9 tỷ USD",
+              "text": "doanh thu cả tập đoàn năm 2025",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 300 USD",
+              "text": "mỗi khách mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,9 triệu USD",
+              "text": "mỗi ngày (ước tính)",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payback",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.060 ngày",
+              "text": "khoảng 2,9 năm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9,
+            "startDeg": 40
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 80
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5–6 năm (nhận định)",
+              "text": "hoàn vốn mỗi tàu",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fitout",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "outfit",
+            "outfit"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7 hồ bơi",
+              "text": "6 cầu trượt",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "outfit",
+            "outfit:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 40",
+              "text": "nhà hàng và quầy bar",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "67.500 kW",
+              "text": "6 động cơ Wärtsilä",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "LNG hoặc dầu",
+              "text": "động cơ lưỡng nhiên liệu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "env",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": -20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Có tranh luận",
+              "text": "LNG và khí metan",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 30
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 900 ngày",
+              "text": "từ lúc đóng đến khi xong",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "27/11/2023",
+              "text": "giao tàu",
+              "from": 6,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Hoa Kỳ",
+              "marker": {
+                "name": "Miami",
+                "lon": -80.19,
+                "lat": 25.76
+              },
+              "caption": "27/1/2024 chuyến đầu",
+              "sub": "Rời Miami",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 20 quốc tịch",
+              "text": "thợ và kỹ sư",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.7
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 11,
+            "startDeg": 50
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": -30
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.95
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "kế hoạch",
+              "text": "ngày giao có thể đổi",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "outro",
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "top"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "201 khối",
+              "text": "thép ghép lại",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 900 ngày",
+              "text": "khoảng 2 tỷ USD",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 70,
+            "radiusEnd": 1.6,
+            "heightEnd": 2
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đóng một siêu tàu du lịch chở hơn 7.000 khách như thế nào?",
+              "from": 2
+            }
+          ]
+        }
+      ]
     }
   ],
   "world": {

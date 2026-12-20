@@ -16,7 +16,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra chiều dài và vốn",
     "illustrative": true
   },
@@ -345,253 +345,1475 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        0.5,
-        0.55
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~4,1 km",
-          "text": "hầm xuyên đèo Cả",
-          "from": 0.4,
-          "to": 3.8
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "height": 600
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -660,
+                5,
+                0
+              ],
+              "text": "hầm xuyên đèo Cả",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Hầm Đèo Cả: xuyên núi nối Phú Yên và Khánh Hòa",
+              "from": 5
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Hầm Đèo Cả: xuyên núi nối Phú Yên và Khánh Hòa",
-          "from": 4.2
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "60 phút → 10 phút",
+              "text": "qua đèo",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "face",
+            "sweep": 8
+          }
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        0.5,
-        0.5
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Việt Nam",
-          "marker": {
-            "name": "Đèo Cả",
-            "lon": 109.4,
-            "lat": 12.9
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
           },
-          "caption": "Phú Yên – Khánh Hòa",
-          "sub": "Thông xe 2017",
-          "from": 0.5
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Đèo Cả",
+                "lon": 109.22,
+                "lat": 12.85
+              },
+              "caption": "Phú Yên – Khánh Hòa",
+              "sub": "Đèo Cả nằm giữa hai tỉnh",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -300,
+                360,
+                0
+              ],
+              "text": "Đèo cũ",
+              "sub": "98 vòng cua",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Hầm Đèo Cả",
+              "sub": "4.125 m",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                560,
+                120,
+                0
+              ],
+              "text": "Hầm Cổ Mã",
+              "sub": "500 m",
+              "from": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                -14
+              ],
+              "text": "Hai ống song song",
+              "sub": "cách nhau 30 m",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "19.096 tỷ",
+              "text": "vốn phương án đầu của TEDI",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Mô hình chỉ vẽ một ống",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "rock",
-      "dur": 8,
-      "progress": [
-        0.3,
-        0.32
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 5
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -450,
-            230,
-            0
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
           ],
-          "text": "Đá phong hoá mạnh",
-          "from": 1.5,
-          "sub": "yếu, dễ sụt"
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                100,
+                0
+              ],
+              "text": "Đá phong hoá mạnh",
+              "sub": "minh họa",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10,
+            "startDeg": -20
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "NATM",
+              "sub": "đào ngắn, chống ngay",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.15
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -660,
+                5,
+                0
+              ],
+              "text": "Cửa Bắc",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.22
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4 mũi",
+              "text": "thi công",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.22,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Hai mũi đào gặp nhau giữa núi",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "umbrella",
-      "dur": 8,
-      "progress": [
-        0.3,
-        0.30064114285714283
-      ],
-      "camera": {
-        "view": "face"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "crewN:0",
-          "text": "Ô dù ống thép",
-          "from": 1,
-          "sub": "chống vòm trước khi đào"
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.3,
+              0.6
+            ],
+            "fromDist": 70,
+            "toDist": 25
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "frontier",
+              "text": "Ô dù ống thép",
+              "sub": "Kỹ thuật minh họa chung, chưa có nguồn riêng cho Đèo Cả",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "face",
+            "sweep": 12
+          }
         }
       ]
     },
     {
       "id": "blast",
-      "dur": 8,
-      "progress": [
-        0.30058285714285715,
-        0.30139885714285714
-      ],
-      "camera": {
-        "view": "face"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "crewN:0",
-          "text": "Nổ mìn nhẹ, vòng ngắn ~2 m",
-          "from": 0.8
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "face",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "frontier",
+              "text": "Nổ mìn nhẹ, vòng ngắn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.32
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.4,
+              0.5
+            ],
+            "fromDist": 60,
+            "toDist": 25
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10 bước",
+              "text": "của NATM",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.32,
+            0.35
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 9
+          }
         }
       ]
     },
     {
       "id": "support",
-      "dur": 8,
-      "progress": [
-        0.30135999999999996,
-        0.3019428571428571
-      ],
-      "camera": {
-        "view": "face"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "crewN:0",
-          "text": "Phun bê tông + neo ngay",
-          "from": 1
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "face",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "frontier",
+              "text": "Phun bê tông + neo ngay",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.33
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              -1,
+              0.5,
+              0.6
+            ],
+            "fromDist": 55,
+            "toDist": 22
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.33,
+            0.36
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          }
         }
       ]
     },
     {
       "id": "cross",
-      "dur": 8,
-      "progress": [
-        0.7,
-        0.7
-      ],
-      "camera": {
-        "view": "cross"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -400,
-            9,
-            0
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
           ],
-          "text": "Hầm chính",
-          "from": 1.5
+          "camera": {
+            "view": "cross",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Hầm chính",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                -28
+              ],
+              "text": "Hầm lánh nạn",
+              "sub": "Mô hình vẽ một hầm lánh nạn riêng, khác hầm thật",
+              "from": 3
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            -400,
-            5,
-            -28
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.72
           ],
-          "text": "Hầm lánh nạn",
-          "from": 2.5
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.72,
+            0.75
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 10,
+            "startDeg": -10
+          }
         }
       ]
     },
     {
-      "id": "money",
-      "dur": 9,
-      "progress": [
-        0.85,
-        0.86
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "id": "breakthrough",
+      "parts": [
         {
-          "type": "money",
-          "label": "Góc tiền bạc",
-          "value": "Mô hình BOT",
-          "note": "Nhà đầu tư bỏ vốn, thu phí để hoàn vốn",
-          "source": "Đèo Cả Group, Bộ GTVT [Sx]",
-          "from": 1.5
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.78
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "21/6/2016",
+              "text": "hầm nhánh Tây hợp long",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "meet",
+            "meet:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                40,
+                5,
+                0
+              ],
+              "text": "Hợp long",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.82
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          }
         }
       ]
     },
     {
       "id": "lining",
-      "dur": 8,
-      "progress": "lining",
-      "camera": {
-        "preset": "zoomDetail",
-        "target": [
-          -300,
-          5,
-          0
-        ],
-        "dir": [
-          0.2,
-          0.1,
-          1
-        ],
-        "fromDist": 90,
-        "toDist": 45
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -300,
-            10,
-            0
+          "weight": 1,
+          "progress": [
+            "lining",
+            "lining:end"
           ],
-          "text": "Vỏ bê tông cuối",
-          "from": 2
+          "camera": {
+            "view": "cross",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "frontier",
+              "text": "Vỏ bê tông cuối",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "lining",
+            "lining:end"
+          ],
+          "camera": {
+            "view": "face",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "cấp 7",
+              "text": "động đất theo thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "lining",
+            "lining:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": []
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -100,
+                12,
+                0
+              ],
+              "text": "Quạt phản lực",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                100,
+                10,
+                0
+              ],
+              "text": "Đèn LED",
+              "from": 4
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                300,
+                10,
+                0
+              ],
+              "text": "Camera và báo cháy",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.85
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "14/6/2012",
+              "note": "Hợp đồng BOT và BT, vốn trong nước, không dùng ODA",
+              "source": "Chủ đầu tư Đèo Cả [S1]",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.85
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                660,
+                5,
+                0
+              ],
+              "text": "Mô hình BOT",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.85
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "capital",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11.378 tỷ",
+              "text": "tổng mức sau tối ưu",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15.603 tỷ",
+              "text": "con số ban đầu trong hợp đồng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4.225 tỷ",
+              "text": "tiết giảm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "26.154 tỷ là cả gói bốn hầm",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fee",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -660,
+                5,
+                0
+              ],
+              "text": "Thu phí",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "52.000 đến 200.000",
+              "text": "đồng mỗi lượt",
+              "from": 5,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -300,
+                360,
+                0
+              ],
+              "text": "Đèo cũ miễn phí",
+              "sub": "98 vòng cua",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "28 năm",
+              "text": "hoàn vốn dự kiến",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "2044",
+              "text": "chuyển giao cho Nhà nước",
+              "from": 5,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7 trạm",
+              "text": "thu phí",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.280 tỷ",
+              "text": "nếu thiếu hỗ trợ",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 28,
+              "end": 41,
+              "valueFrom": 28,
+              "valueTo": 41,
+              "nowFormat": "{v} năm",
+              "marks": [
+                {
+                  "at": 28,
+                  "label": "Dự kiến 28 năm"
+                },
+                {
+                  "at": 41,
+                  "label": "Nguy cơ 41 năm"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Kịch bản nguy cơ",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benefit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "60 phút → 10 phút",
+              "text": "qua đèo",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Ai được lợi?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2044",
+              "text": "Nhà nước nhận lại hầm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milestones",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -400,
+                10,
+                0
+              ],
+              "text": "31/7/2017",
+              "sub": "Thông kỹ thuật",
+              "from": 0.5,
+              "to": 4
+            },
+            {
+              "type": "label",
+              "at": [
+                -200,
+                10,
+                0
+              ],
+              "text": "21/8/2017",
+              "sub": "Khánh thành",
+              "from": 4
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "1/9/2017",
+              "sub": "Vận hành",
+              "from": 0.5,
+              "to": 4
+            },
+            {
+              "type": "label",
+              "at": [
+                200,
+                10,
+                0
+              ],
+              "text": "3/9/2017",
+              "sub": "Thu phí chính thức",
+              "from": 4
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4 tháng",
+              "text": "xong sớm hơn kế hoạch",
+              "from": 0.5,
+              "to": 4
+            },
+            {
+              "type": "bignum",
+              "value": "4.000 tỷ",
+              "text": "tiết kiệm so với ban đầu",
+              "from": 4,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6,2 km",
+              "text": "hầm Hải Vân 2",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Hầm Đèo Cả",
+              "sub": "thứ hai Việt Nam",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4.125 m",
+              "text": "con số chuẩn dùng trong video",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "done",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                660,
+                5,
+                0
+              ],
+              "text": "Đào ngắn, chống ngay → vỏ hầm → bài toán tiền",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "radius": 1300,
+            "radiusEnd": 1800
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4.125 m",
+              "text": "mỗi ống của hầm thật",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                430,
+                0
+              ],
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13,
+            "radius": 1300,
+            "radiusEnd": 1800,
+            "height": 500
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "60 → 10 phút",
+              "text": "qua đèo",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "radius": 1800,
+            "radiusEnd": 2400,
+            "height": 700
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 2
+            }
+          ]
         }
       ]
     }

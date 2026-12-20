@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra mức đội vốn",
     "illustrative": false
   },
@@ -57,61 +57,1391 @@
   "shots": [
     {
       "id": "hook",
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Sân bay Berlin: trễ 9 năm và đội vốn gấp nhiều lần",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "runway",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2011 → 2020",
+              "text": "dự kiến và thực tế",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "~2 tỷ € → ~6 tỷ €",
+              "text": "dự toán và chi phí xây",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.06
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Đức",
+              "marker": {
+                "name": "Sân bay Berlin Brandenburg (BER)",
+                "lon": 13.5033,
+                "lat": 52.3667
+              },
+              "caption": "Khởi công tháng 9 năm 2006",
+              "sub": "Hẹn khai trương ngày 30 tháng 10 năm 2011",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.06,
+            0.12
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Dự toán khoảng 2 tỷ euro",
+              "from": 4
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "site",
-      "progress": "site",
-      "camera": {
-        "view": "wide"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.06
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.470 ha",
+              "text": "diện tích sân bay",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.06,
+            0.12
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "970 ha đất mở rộng",
+              "sub": "so với Schönefeld cũ",
+              "from": 3,
+              "to": 11
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "runway",
-      "progress": "runway",
-      "camera": {
-        "view": "runway"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.22
+          ],
+          "camera": {
+            "view": "runway",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                -250
+              ],
+              "text": "3.600 m",
+              "sub": "đường băng bắc",
+              "from": 1,
+              "to": 4.5
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                237
+              ],
+              "text": "4.000 m",
+              "sub": "đường băng nam",
+              "from": 4.5,
+              "to": 8.5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.22,
+            0.32
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.32,
+            0.4
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "1.900 m",
+              "sub": "giữa hai đường băng",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.43
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "360.000 m²",
+              "text": "tổng diện tích sàn",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.43,
+            0.47
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "25 cầu ống lồng",
+              "sub": "16 ở Main Pier, 9 ở South Pier",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.47,
+            0.5
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 40 triệu",
+              "text": "hành khách mỗi năm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "structure",
-      "progress": "structure",
-      "camera": {
-        "view": "frontier"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.58
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                4,
+                0
+              ],
+              "text": "Kết cấu",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.65
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                40,
+                3,
+                0
+              ],
+              "text": "Ống kỹ thuật",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                -40,
+                -1,
+                0
+              ],
+              "text": "Tầng hầm",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "roof",
-      "progress": "roof",
-      "camera": {
-        "view": "low"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.65,
+            0.75
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.85
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                8,
+                0
+              ],
+              "text": "Mái sạch, không ống khói",
+              "from": 2,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                2,
+                0
+              ],
+              "text": "Quạt kéo khói xuống tầng hầm",
+              "from": 2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -40,
+                6,
+                0
+              ],
+              "text": "Năm 2010",
+              "sub": "liên danh thiết kế phá sản",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                40,
+                6,
+                0
+              ],
+              "text": "Năm 2014",
+              "sub": "người phụ trách chống cháy gây tranh cãi",
+              "from": 2,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 tháng 6 năm 2012",
+              "text": "ngày khai trương mới",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "8 tháng 5 năm 2012: hủy",
+              "from": 6,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "56,2%",
+              "text": "mức sẵn sàng thực tế",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "cut",
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "cables",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                2,
+                0
+              ],
+              "text": "khoảng 90 km cáp lắp sai",
+              "sub": "theo Irish Times",
+              "from": 2,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "defects",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "66.500 lỗi",
+              "text": "được ghi nhận",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "34.000 lỗi đáng kể",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5.845",
+              "text": "lỗi nghiêm trọng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "khoảng 800 nhân viên",
+              "sub": "thay cho hệ thống tự động",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "khoảng gấp 3 lần",
+              "note": "Dự toán khoảng 2 tỷ euro, chi phí xây khoảng 6 tỷ euro",
+              "source": "Tổng hợp báo chí [S1]",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 7 tỷ euro",
+              "text": "tính cả lãi vay và tiền trả nợ",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money-base",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,83 tỷ",
+              "text": "euro, dự toán ban đầu",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                8,
+                0
+              ],
+              "text": "hơn 7,3 tỷ euro",
+              "sub": "dự báo cuối",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,6 lần",
+              "text": "so với mốc 2,83 tỷ",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money-forecast",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2012,
+              "end": 2018,
+              "valueFrom": 2012,
+              "valueTo": 2018,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2012,
+                  "label": "ít nhất 4,5 tỷ euro"
+                },
+                {
+                  "at": 2014,
+                  "label": "5,4 tỷ euro"
+                },
+                {
+                  "at": 2018,
+                  "label": "7,3 tỷ euro"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6 lần",
+              "text": "khai trương bị hoãn",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money-flaws",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                2,
+                0
+              ],
+              "text": "hệ thống hút khói",
+              "sub": "khoảng nửa tỷ euro",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                60,
+                3,
+                0
+              ],
+              "text": "tường chống ồn",
+              "sub": "600 triệu euro",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "màn hình thông tin chuyến bay",
+              "sub": "nửa triệu euro",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money-who",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "37%",
+              "text": "bang Berlin và bang Brandenburg, mỗi bên",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26%",
+              "text": "chính phủ liên bang",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,1 tỷ euro",
+              "text": "khoản vay cổ đông, năm 2016",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money-debt",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,1 tỷ euro",
+              "text": "nợ của FBB cuối năm 2019",
+              "from": 1,
+              "to": 7
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Theo Khaleej Times",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "416 triệu euro",
+              "text": "doanh thu năm 2019",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,7 tỷ euro",
+              "text": "hỗ trợ tái cấp vốn tối đa",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opening",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "31 tháng 10 năm 2020",
+              "sub": "BER mở cửa",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "runway",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                237
+              ],
+              "text": "4 tháng 11 năm 2020",
+              "sub": "đường băng nam hoạt động",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "8 tháng 11 năm 2020",
+              "sub": "Tegel đóng cửa",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "36 triệu",
+              "text": "lượt khách năm 2019, Tegel và Schönefeld cũ",
+              "from": 1,
+              "to": 7
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "công suất hơn 40 triệu",
+              "from": 7,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26 triệu",
+              "text": "lượt khách năm 2025",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson1",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Hình thức đi sau chức năng",
+              "from": 2,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                6,
+                0
+              ],
+              "text": "Thử sớm, sửa rẻ",
+              "from": 2,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          }
+        }
+      ]
     },
     {
       "id": "outro",
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "top"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Khoảng gấp 3 lần",
+              "text": "6 tỷ euro so với 2 tỷ euro",
+              "from": 1,
+              "to": 7
+            },
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Sân bay Berlin: trễ 9 năm và đội vốn gấp nhiều lần",
+              "from": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14,
+            "heightEnd": 900
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 14 năm",
+              "text": "từ khởi công đến mở cửa",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
     }
   ],
   "world": {

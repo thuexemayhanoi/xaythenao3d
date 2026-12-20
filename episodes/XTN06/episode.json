@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra độ dốc và chiều dài tuyến dẫn nước",
     "illustrative": false
   },
@@ -119,234 +119,1013 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          0,
-          25,
-          0
-        ],
-        "radius": 260,
-        "height": 10,
-        "startDeg": 200,
-        "sweep": 25,
-        "lookUp": 5
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Người La Mã xây cầu dẫn nước này bằng cách nào?",
-          "from": 5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "heightEnd": 60
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Người La Mã dẫn nước hàng chục km chỉ nhờ độ dốc như thế nào?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "48,77 m",
+              "text": "chiều cao cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 50 km",
+              "text": "chiều dài con kênh",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Pháp",
+              "marker": {
+                "name": "Nîmes",
+                "lon": 4.36,
+                "lat": 43.84
+              },
+              "caption": "Uzès → Nîmes",
+              "sub": "Nemausus xưa",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20 km",
+              "text": "đường thẳng",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "50 km",
+              "text": "tuyến thực tế",
+              "from": 7,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "piers1",
+          "camera": {
+            "view": "side",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "slope",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 12 m",
+              "text": "chênh cao",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 25 cm mỗi km",
+              "text": "độ dốc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1/4.000",
+              "text": "tỉ lệ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gần 49 m",
+              "text": "chiều cao cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "quarry",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.02
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 600 m",
+              "text": "mỏ Estel đến cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.02
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20.000 m³",
+              "text": "đá",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "50.000 tấn",
+              "text": "khối lượng ước tính",
+              "from": 7,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crew",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.02
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "800 đến 1.000",
+              "text": "người",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.06
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 đến 5 năm",
+              "text": "thi công",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "piers",
-      "dur": 9,
-      "progress": "piers1",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          -45,
-          6,
-          0
-        ],
-        "radius": 90,
-        "height": 20,
-        "startDeg": 210,
-        "sweep": 25
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Trụ xây từng hàng đá",
-          "from": 2,
-          "sub": "không dùng vữa"
+          "weight": 1,
+          "progress": "piers1",
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": "piers1",
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6 vòm",
+              "text": "tầng dưới",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "khoảng 142 m",
+              "text": "chiều dài tầng dưới",
+              "from": 6,
+              "to": 11
+            }
+          ]
         }
       ]
     },
     {
       "id": "centering",
-      "dur": 10,
-      "progress": "arches1",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          -45,
-          10,
-          0
-        ],
-        "radius": 85,
-        "height": 10,
-        "startDeg": 200,
-        "sweep": 20
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -45,
-            8,
-            -3
-          ],
-          "text": "Vòm gỗ (khung chống)",
-          "from": 2,
-          "sub": "gác lên đá nhô ở trụ"
+          "weight": 1,
+          "progress": "arches1",
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
         },
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Đá khóa",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            "arches1",
+            "arches1:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "arches",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "arches1",
+            "arches1:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.19,
+            0.19
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 24,5 m",
+              "text": "vòm lớn nhất",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "fill",
-      "dur": 8,
-      "progress": "fill1",
-      "camera": {
-        "view": "hero",
-        "startDeg": 200,
-        "sweep": 15
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "fill1",
+          "camera": {
+            "view": "drive",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 6 m",
+              "text": "chiều rộng tầng dưới",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "fill1",
+            "fill1:end"
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 22 m",
+              "text": "chiều cao tầng dưới",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tier2",
-      "dur": 10,
-      "progress": [
-        "tier2",
-        "tier2:end"
-      ],
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          0,
-          25,
-          0
-        ],
-        "radius": 230,
-        "height": 40,
-        "startDeg": 210,
-        "sweep": 25
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Tầng giữa",
-          "from": 2,
-          "sub": "trụ nằm đúng trên trụ tầng dưới"
+          "weight": 1,
+          "progress": [
+            "tier2",
+            "tier2:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11 vòm",
+              "text": "tầng giữa",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "tier2",
+            "tier2:end"
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 240 m",
+              "text": "chiều dài tầng giữa",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Không rõ chi phí",
+              "note": "Không còn sổ sách ghi lại",
+              "source": "Wikipedia Pont du Gard [S1]",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "800 đến 1.000",
+              "text": "người làm việc nhiều năm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "money2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "water",
+            "water:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gần 6 m",
+              "text": "đường kính bể tròn",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "water",
+            "water:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10 ống chì",
+              "text": "chia nước",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "tier3",
-      "dur": 8,
-      "progress": [
-        "tier3",
-        "channel:end"
-      ],
-      "camera": {
-        "view": "frontier",
-        "dir": [
-          0.4,
-          0.5,
-          -1
-        ],
-        "fromDist": 70,
-        "toDist": 40
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "tier3",
+            "tier3:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "47 vòm",
+              "text": "ban đầu",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "tier3",
+            "channel:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "35 vòm",
+              "text": "còn lại ngày nay",
+              "from": 1,
+              "to": 4
+            },
+            {
+              "type": "bignum",
+              "value": "khoảng 275 m",
+              "text": "chiều dài hiện nay",
+              "from": 5,
+              "to": 9
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut",
-        "radius": 75,
-        "height": 6,
-        "center": [
-          -44.5,
-          28,
-          0
-        ]
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -45,
-            49.5,
-            0
+          "weight": 1,
+          "progress": [
+            "channel",
+            "channel:end"
           ],
-          "text": "Kênh dẫn nước",
-          "from": 3,
-          "sub": "lòng kênh trát vữa đỏ chống thấm"
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 1,2 m",
+              "text": "rộng lòng kênh",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.97,
+            0.97
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 1,8 m",
+              "text": "cao lòng kênh",
+              "from": 1,
+              "to": 5
+            }
+          ]
         }
       ]
     },
     {
       "id": "water",
-      "dur": 8,
-      "progress": "water",
-      "camera": {
-        "preset": "zoomDetail",
-        "target": [
-          -60,
-          49,
-          0
-        ],
-        "dir": [
-          -0.4,
-          0.6,
-          -1
-        ],
-        "fromDist": 40,
-        "toDist": 18
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -60,
-            50,
-            0
+          "weight": 1,
+          "progress": "water",
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "water:1",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 2,5 cm",
+              "text": "hạ thấp trên 275 m",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "water",
+          "camera": {
+            "view": "side",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1/11.000",
+              "text": "tỉ lệ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Nước tự chảy",
-          "from": 2,
-          "sub": "dốc rất nhỏ trên cả tuyến"
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Pháp",
+              "marker": {
+                "name": "Nîmes",
+                "lon": 4.36,
+                "lat": 43.84
+              },
+              "caption": "Uzès → Nîmes",
+              "sub": "hơn 24 giờ",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "water",
+          "camera": {
+            "view": "drive",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 2 km mỗi giờ",
+              "text": "tốc độ dòng nước",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decline",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 5 thế kỷ",
+              "text": "hoạt động",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "afterlife",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1699 đến 1702",
+              "text": "sửa các vòm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "heritage",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1985",
+              "text": "UNESCO công nhận di sản thế giới",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 1 triệu",
+              "text": "lượt khách mỗi năm",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 330,
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 12 m",
+              "text": "chênh cao",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 50 km",
+              "text": "chặng đường",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 1
+            }
+          ]
         }
       ]
     }

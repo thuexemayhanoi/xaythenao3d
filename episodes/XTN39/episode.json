@@ -16,7 +16,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Cao 461,2m; kiểm tra số liệu móng",
     "illustrative": true
   },
@@ -104,201 +104,1303 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 240
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "461 m",
-          "text": "trên nền đất yếu Sài Gòn",
-          "from": 0.3,
-          "to": 4.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Landmark 81: dựng tòa tháp 461m trên nền đất yếu Sài Gòn",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Landmark 81: dựng tòa tháp 461m trên nền đất yếu Sài Gòn",
-          "from": 4.5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "461,2 m",
+              "text": "đỉnh kiến trúc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -30,
+                0
+              ],
+              "text": "trên nền đất yếu Sài Gòn",
+              "from": 1,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 250
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Việt Nam",
-          "marker": {
-            "name": "TP.HCM",
-            "lon": 106.722,
-            "lat": 10.795
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
           },
-          "caption": "Landmark 81",
-          "sub": "TP. Hồ Chí Minh · 2018",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Landmark 81",
+                "lon": 106.7219,
+                "lat": 10.7951
+              },
+              "caption": "Landmark 81",
+              "sub": "Bên bờ sông Sài Gòn, TP.HCM",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "81 tầng",
+              "text": "tầng nổi",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "bignum",
+              "value": "241.000 m²",
+              "text": "tổng diện tích sàn",
+              "from": 7,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soft-ground",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "28 m",
+              "text": "sét rất yếu",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "bamboo",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.393,
+            0.744
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.744,
+            0.9
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                150,
+                0
+              ],
+              "text": "Vingroup",
+              "sub": "Chủ đầu tư",
+              "from": 0.5,
+              "to": 4.5
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                250,
+                0
+              ],
+              "text": "Atkins",
+              "sub": "Kiến trúc",
+              "from": 4.8,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                150,
+                0
+              ],
+              "text": "Arup",
+              "sub": "Kết cấu và địa kỹ thuật",
+              "from": 0.5,
+              "to": 4.5
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                250,
+                0
+              ],
+              "text": "Coteccons",
+              "sub": "Tổng thầu",
+              "from": 4.8,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.12
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -20,
+                0
+              ],
+              "text": "Bachy Soletanche",
+              "sub": "Phần cọc",
+              "from": 0.5,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why-piles",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.12
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -20,
+                0
+              ],
+              "text": "Bè trên cọc",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.12
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "piles",
-      "dur": 8,
-      "progress": "foundation",
-      "camera": {
-        "view": "foundation"
-      },
-      "hide": [
-        "city"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -40,
-            20
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
           ],
-          "text": "Cọc barrette",
-          "from": 1.5,
-          "sub": "xuyên lớp sét yếu (ước lượng)"
+          "camera": {
+            "view": "foundation",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -30,
+                0
+              ],
+              "text": "Cọc barrette",
+              "from": 1,
+              "to": 8
+            },
+            {
+              "type": "bignum",
+              "value": "143 cọc",
+              "text": "cắm sâu xuống nền",
+              "from": 8,
+              "to": 11
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            0,
-            0,
-            35
+          "weight": 1,
+          "progress": [
+            0.06,
+            0.12
           ],
-          "text": "Bè móng dày",
-          "from": 4.5
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.12
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "90 m",
+              "text": "sâu nhất",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.08
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8.950 tấn",
+              "text": "một cọc được thử tải",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.12
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "dig",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.04
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25.000 m³",
+              "text": "đất yếu bị lấy đi",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.04,
+            0.09
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.09,
+            0.12
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5.000 đến 6.500 tấn",
+              "text": "thép móng (ước tính)",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raft",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.12
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8,4 m",
+              "text": "chỗ dày nhất",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.12
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3.000 m²",
+              "text": "diện tích bè",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.12
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17.000 m³",
+              "text": "bê tông",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pour",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.09,
+            0.12
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "41 giờ",
+              "text": "đổ liên tục",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.12
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "28 máy bơm",
+              "text": "cùng chạy",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.12
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 18
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "1,4 tỷ USD?",
+              "note": "Ước tính theo CTBUH; các nguồn lệch nhau khoảng 5 lần",
+              "source": "CTBUH",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 17
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "1,4 tỷ USD?",
+              "note": "Ước tính theo CTBUH; các nguồn lệch nhau khoảng 5 lần",
+              "source": "CTBUH",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money-who",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.670 tỷ đồng",
+              "text": "hợp đồng phần thân",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.39,
+            0.744
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "450 phòng",
+              "text": "khách sạn",
+              "from": 1,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "core",
-      "dur": 8,
-      "progress": "core",
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Lõi bê tông leo trước",
-          "from": 1.5,
-          "offset": [
-            0,
-            12,
-            0
+          "weight": 1,
+          "progress": [
+            "core",
+            "core:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                150,
+                0
+              ],
+              "text": "Lõi bê tông leo trước",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.39
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "tầng 61",
+              "text": "lõi dẫn trước sàn",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "core",
+            "core:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                100,
+                0
+              ],
+              "text": "Lõi bê tông",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.39
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3.600 tấn",
+              "text": "thép hình HISTAR 460",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.393,
+            0.45
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                25,
+                0
+              ],
+              "text": "17 dầm chuyển ở tầng 6",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "cranes",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2 cẩu tháp",
+              "text": "bám vào thân tòa nhà",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.744
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "462 m",
+              "text": "độ cao cẩu lên được",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pace",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.393,
+            0.55
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 đến 3,5 ngày",
+              "text": "một tầng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.744
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.744,
+            0.9
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 triệu giờ",
+              "text": "an toàn lao động",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
       "id": "floors",
-      "dur": 10,
-      "progress": "floors",
-      "camera": {
-        "view": "mid"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "9 ống ghép thành một bó",
-          "from": 2,
-          "offset": [
-            0,
-            20,
-            0
+          "weight": 1,
+          "progress": [
+            "floors",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                200,
+                0
+              ],
+              "text": "Các khối ghép thành một bó",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.744
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.744,
+            0.744
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "382,6 m",
+              "text": "tầng cao nhất có người ở",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
       "id": "topout",
-      "dur": 8,
-      "progress": [
-        "topout",
-        "spire:end"
-      ],
-      "camera": {
-        "view": "crown"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            430,
-            0
+          "weight": 1,
+          "progress": [
+            "topout",
+            "topout:end"
           ],
-          "text": "Chóp đỉnh",
-          "from": 3
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "45 ngày",
+              "text": "sớm hơn dự kiến",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "spire",
+            "spire:end"
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "61 m",
+              "text": "tháp thép trên đỉnh",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8
+          }
         }
       ]
     },
     {
-      "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "city"
-      ],
-      "overlays": [
+      "id": "two-heights",
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            80,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Lõi bê tông",
-          "from": 3
+          "camera": {
+            "view": "hero",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "461,2 m",
+              "text": "chiều cao kiến trúc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "469,5 m",
+              "text": "tính cả chóp ăng-ten",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "450 phòng",
+              "text": "khách sạn",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "349 m",
+              "text": "Keangnam, theo CTBUH",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 100 m",
+              "text": "tòa tháp Sài Gòn cao hơn",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 160,
-        "sweep": 45
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "81",
-          "text": "tầng",
-          "from": 1,
-          "to": 5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Landmark 81: dựng tòa tháp 461m trên nền đất yếu Sài Gòn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "143 cọc",
+              "text": "giữ tòa tháp đứng vững",
+              "from": 1,
+              "to": 4
+            },
+            {
+              "type": "bignum",
+              "value": "90 m",
+              "text": "sâu nhất",
+              "from": 4.5,
+              "to": 8
+            }
+          ]
         }
       ]
     }

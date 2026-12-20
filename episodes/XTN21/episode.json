@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Trụ cao nhất 343m (Eiffel 330m)",
     "illustrative": false
   },
@@ -195,264 +195,1561 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "center": [
-          -300,
-          220,
-          0
-        ],
-        "radius": 1500,
-        "height": 90,
-        "startDeg": 160,
-        "sweep": 22,
-        "lookUp": 0
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Cầu Millau: cây cầu cao hơn tháp Eiffel",
-          "from": 5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 200
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 30,
+            "height": 330,
+            "heightEnd": 380
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "343 m",
+              "text": "so với tháp Eiffel 330 m",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Cầu Millau: cây cầu cao hơn tháp Eiffel",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valley",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 10,
+            "height": 700,
+            "heightEnd": 350
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Pháp",
+              "marker": {
+                "name": "Millau",
+                "lon": 3.0225,
+                "lat": 44.0775
+              },
+              "caption": "Thung lũng sông Tarn, Pháp",
+              "sub": "Miền nam nước Pháp",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 80
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "270 m",
+              "text": "từ mặt đường xuống mặt sông",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "343 m",
+              "text": "chiều cao tối đa của cầu",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 12,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "336,4 m",
+              "text": "theo Guinness World Records",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1998,
+              "end": 2001,
+              "valueFrom": 1998,
+              "valueTo": 2001,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1998,
+                  "label": "Chọn mô hình nhượng quyền"
+                },
+                {
+                  "at": 2001,
+                  "label": "Eiffage thắng thầu, khởi công"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.06
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 40
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -684,
+                300,
+                0
+              ],
+              "text": "Michel Virlogeux",
+              "sub": "Kỹ sư",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                684,
+                300,
+                0
+              ],
+              "text": "Norman Foster",
+              "sub": "Kiến trúc sư",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10,
+            "startDeg": 10
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 150
+          },
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "spans",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -1128,
+                290,
+                0
+              ],
+              "text": "204 m",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                -855,
+                290,
+                0
+              ],
+              "text": "342 m",
+              "from": 3
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.460 m",
+              "text": "tổng chiều dài cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 60
+          },
+          "overlays": []
         }
       ]
     },
     {
       "id": "piers",
-      "dur": 10,
-      "progress": "piers",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          -684,
-          130,
-          0
-        ],
-        "radius": 520,
-        "height": 20,
-        "heightEnd": 120,
-        "startDeg": 30,
-        "sweep": 40
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Trụ P2",
-          "from": 2,
-          "sub": "ván khuôn leo lên từng đợt"
+          "weight": 1,
+          "progress": [
+            0,
+            0.12
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": 250
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -684,
+                150,
+                0
+              ],
+              "text": "Trụ P2",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.32
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.3,
+              0.7
+            ],
+            "fromDist": 120,
+            "toDist": 60
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "245 m",
+              "text": "chiều cao trụ P2",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "piers:end",
+            "piers:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8,
+            "startDeg": 330
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "pier-shape",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.32
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "85.000 m³",
+              "text": "bê tông cho cả cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "piers:end",
+            "piers:end"
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 13,
+            "startDeg": 15
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50.000 m³",
+              "text": "bê tông cường độ cao",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "temp",
-      "dur": 8,
-      "progress": "temp",
-      "camera": {
-        "view": "wide",
-        "startDeg": 160,
-        "sweep": 20
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -513,
-            180,
-            0
+          "weight": 1,
+          "progress": [
+            "temp",
+            "temp:end"
           ],
-          "text": "Trụ tạm bằng thép",
-          "from": 2,
-          "sub": "đỡ mặt cầu giữa hai trụ chính"
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 200
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "temp:end",
+            "temp:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "173 m",
+              "text": "trụ tạm cao nhất",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "temp:end",
+            "temp:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": 100
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "steel",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.38,
+            0.4
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 300
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.46
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.46,
+            0.5
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 9,
+            "startDeg": 330
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "36.000 tấn",
+              "text": "thép kết cấu mặt cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "launch",
-      "dur": 12,
-      "progress": "launch",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          -500,
-          200,
-          0
-        ],
-        "radius": 1500,
-        "height": 160,
-        "startDeg": 25,
-        "sweep": 18
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Đẩy mặt cầu từ hai bờ",
-          "from": 2,
-          "sub": "mũi dẫn hướng đi trước"
+          "weight": 1,
+          "progress": [
+            0.38,
+            0.5
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "18",
+              "text": "lần đẩy",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.62
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 + 6",
+              "text": "lần đẩy từ phía nam và phía bắc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.72
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 120
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
         }
       ]
     },
     {
       "id": "nose",
-      "dur": 8,
-      "progress": [
-        0.5,
-        0.53
-      ],
-      "camera": {
-        "view": "frontier",
-        "dir": [
-          0.4,
-          0.25,
-          1
-        ],
-        "fromDist": 260,
-        "toDist": 120
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Mũi dẫn (avant-bec)",
-          "from": 2,
-          "sub": "đón mặt cầu lên đỉnh trụ"
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.3,
+              0.6
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.6
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 9,
+            "startDeg": 350
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.64
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        }
+      ]
+    },
+    {
+      "id": "jacks",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.58
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0.8,
+              -0.2,
+              1
+            ],
+            "fromDist": 60,
+            "toDist": 25
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "60 cm",
+              "text": "mỗi nhịp đẩy",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.64
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 12,
+            "startDeg": 20
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "171 m",
+              "text": "một đợt đẩy",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Khoảng 400 triệu EUR",
+              "note": "Tính cả trạm thu phí",
+              "source": "Eiffage [S1]",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 50
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "75 năm",
+              "text": "hợp đồng nhượng quyền",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toll",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "drive",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Phí xe con",
+              "value": "10,90 EUR",
+              "note": "Năm 2024, ngoài mùa hè",
+              "source": "Eiffage [S1]",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 9,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13,30 EUR",
+              "text": "phí mùa hè",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50 triệu",
+              "text": "lượt xe từ khi mở",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.55
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 90
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "500 đến gần 600",
+              "text": "người ở đỉnh điểm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.7
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 250
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "236,5 triệu EUR",
+              "text": "mua 49% cổ phần công ty vận hành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.68
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 20
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.68,
+            0.72
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "28/5/2004",
+              "text": "hai nửa mặt cầu nối nhau",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "launch:end",
+            "launch:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": 160
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "270 m",
+              "text": "cách mặt sông",
+              "from": 1,
+              "to": 5
+            }
+          ]
         }
       ]
     },
     {
       "id": "pylons",
-      "dur": 9,
-      "progress": "pylons",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          0,
-          300,
-          0
-        ],
-        "radius": 700,
-        "height": 60,
-        "startDeg": 40,
-        "sweep": 25
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            330,
-            0
+          "weight": 1,
+          "progress": [
+            "pylons",
+            "pylons:end"
           ],
-          "text": "Dựng tháp trên mặt cầu",
-          "from": 2
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "pylons:end",
+            "pylons:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 200
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "87 m",
+              "text": "mỗi tháp trên mặt cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "pylons:end",
+            "pylons:end"
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 8,
+            "startDeg": 340
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4.600 tấn",
+              "text": "khối lượng tháp thép",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "stays",
-      "dur": 9,
-      "progress": "stays",
-      "camera": {
-        "view": "hero",
-        "startDeg": 40,
-        "sweep": 20
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            342,
-            320,
-            0
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.86
           ],
-          "text": "Căng dây văng",
-          "from": 2,
-          "sub": "một mặt phẳng giữa cầu"
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.2,
+              0.8
+            ],
+            "fromDist": 150,
+            "toDist": 70
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11",
+              "text": "cặp dây văng mỗi tháp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.93
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 100
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "154",
+              "text": "dây văng toàn cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "stays:end",
+            "stays:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 250
+          },
+          "hide": [
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.500 tấn",
+              "text": "tổng khối lượng dây văng",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut",
-        "radius": 110,
-        "height": -6
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -500,
-            266,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Hộp thép rỗng",
-          "from": 3,
-          "sub": "mặt cắt ngang dầm"
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "32 m",
+              "text": "chiều rộng hộp thép",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,2 m",
+              "text": "chiều dày hộp thép",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.93,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "270 m",
+              "text": "so với mặt sông",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "drive",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                278,
+                16
+              ],
+              "text": "Tấm chắn gió",
+              "sub": "Hai bên mặt đường",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "finish",
-      "dur": 8,
-      "progress": "finish",
-      "camera": {
-        "view": "drive"
-      },
-      "hide": [
-        "traffic"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "finish",
+            "finish:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8,
+            "startDeg": 330
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14/12/2004",
+              "text": "khánh thành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "drive",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "16/12/2004",
+              "text": "xe bắt đầu chạy",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20.000 m",
+              "text": "bán kính đường cong",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 180
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50 cm",
+              "text": "co giãn theo nhiệt độ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "traffic:1",
+            "dir": [
+              1,
+              0.4,
+              1
+            ],
+            "fromDist": 90,
+            "toDist": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "120 năm",
+              "text": "tuổi thọ theo thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2006",
+              "text": "giải Outstanding Structure Award",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 9,
+            "startDeg": 350
+          },
+          "overlays": []
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "270 m",
+              "text": "độ cao mặt đường",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 220
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "245 m",
+              "text": "trụ P2, cao nhất thế giới",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 320,
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "342 m",
+              "text": "một nhịp giữa của cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 120,
+            "radius": 1400,
+            "radiusEnd": 2600,
+            "height": 500,
+            "heightEnd": 900
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 3
+            }
+          ]
         }
       ]
     }

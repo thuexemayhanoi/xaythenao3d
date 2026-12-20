@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra số liệu vốn ban đầu và quyết toán",
     "illustrative": false
   },
@@ -276,244 +276,1247 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        0.4,
-        0.42
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "x5",
-          "text": "đội vốn: ~2,8 → ~14,6 tỷ USD",
-          "from": 0.4,
-          "to": 3.8
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.42
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Big Dig: dự án đường hầm đội vốn gấp 5 lần",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Big Dig: dự án đường hầm đội vốn gấp 5 lần",
-          "from": 4.2
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.46
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14,8 tỷ USD",
+              "text": "hóa đơn khi hoàn thành",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.46,
+            0.5
+          ],
+          "camera": {
+            "view": "cut"
+          }
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        0,
-        0
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Mỹ",
-          "marker": {
-            "name": "Boston",
-            "lon": -71.06,
-            "lat": 42.36
-          },
-          "caption": "Central Artery / Tunnel",
-          "sub": "Boston · 1991–2007",
-          "from": 0.5
-        }
-      ]
-    },
-    {
-      "id": "elevated",
-      "dur": 8,
-      "progress": "elevated",
-      "camera": {
-        "view": "under"
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "at": [
-            0,
-            18,
-            0
-          ],
-          "text": "\"Quái vật xanh\" trên cao",
-          "from": 1.5,
-          "sub": "6 làn, kẹt xe 10 giờ/ngày"
-        }
-      ]
-    },
-    {
-      "id": "slurry",
-      "dur": 8,
-      "progress": "slurry",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "at": [
-            0,
+          "weight": 1,
+          "progress": [
             1,
-            -21
+            1
           ],
-          "text": "Tường vây vữa sét",
-          "from": 1.5,
-          "sub": "đào rãnh, đổ bê tông"
-        }
-      ]
-    },
-    {
-      "id": "dig",
-      "dur": 9,
-      "progress": "dig",
-      "camera": {
-        "view": "under"
-      },
-      "overlays": [
+          "camera": {
+            "view": "top"
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Mỹ",
+              "marker": {
+                "name": "Boston",
+                "lon": -71.06,
+                "lat": 42.36
+              },
+              "caption": "Central Artery / Tunnel",
+              "sub": "Big Dig",
+              "from": 1
+            }
+          ]
+        },
         {
-          "type": "label",
-          "at": [
-            -60,
-            -10,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Đào dưới cao tốc đang chạy",
-          "from": 1.5,
-          "sub": "trụ cầu được chống đỡ tạm"
-        }
-      ]
-    },
-    {
-      "id": "box",
-      "dur": 8,
-      "progress": "box",
-      "camera": {
-        "view": "hero",
-        "startDeg": 10
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "at": "frontier",
-          "text": "Đổ hộp hầm 8–10 làn",
-          "from": 1.5,
-          "offset": [
-            0,
-            8,
-            0
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5,6 km",
+              "text": "đoạn ngầm của tuyến I-93",
+              "from": 2,
+              "to": 8
+            }
           ]
         }
       ]
     },
     {
-      "id": "cross",
-      "dur": 8,
-      "progress": [
-        0.74,
-        0.74
-      ],
-      "camera": {
-        "view": "cross"
-      },
-      "overlays": [
+      "id": "elevated",
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -12,
-            -9
+          "weight": 1,
+          "progress": [
+            "elevated",
+            "elevated:end"
           ],
-          "text": "Hộp hầm hai chiều",
-          "from": 1.5
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Quái vật xanh",
+              "sub": "Green Monster",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "elevated",
+            "elevated:end"
+          ],
+          "camera": {
+            "view": "under",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "elevated",
+            "elevated:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20.000",
+              "text": "cư dân phải rời đi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "elevated",
+            "elevated:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gần 200.000",
+              "text": "xe mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "elevated",
+            "elevated:end"
+          ],
+          "camera": {
+            "view": "top"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10 giờ",
+              "text": "kẹt xe mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.1
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "prep",
+            "prep:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1982,
+              "end": 1998,
+              "valueFrom": 1982,
+              "valueTo": 1998,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1982,
+                  "label": "Dự toán khoảng 2,6–2,8 tỷ USD"
+                },
+                {
+                  "at": 1991,
+                  "label": "Khởi công"
+                },
+                {
+                  "at": 1998,
+                  "label": "Dự kiến xong"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "prep",
+            "prep:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6 tỷ USD",
+              "text": "dự toán khi khởi công",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "prep",
+            "prep:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Dời hạ tầng ngầm",
+              "sub": "29 dặm đường ống và cáp",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "prep",
+            "prep:end"
+          ],
+          "camera": {
+            "view": "under",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "109",
+              "text": "hợp đồng xây dựng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.3
+          ],
+          "camera": {
+            "view": "top"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3,8 triệu",
+              "text": "yard khối bê tông",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slurry",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "slurry",
+            "slurry:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Tường vây vữa sét",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "slurry",
+            "slurry:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "slurry",
+            "slurry:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26.000 feet",
+              "text": "tổng chiều dài tường vây",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wall",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.2
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Tường nối vào đá nền",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "cross"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "37 m",
+              "text": "độ sâu ở đoạn sâu nhất",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "underpin",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.25
+          ],
+          "camera": {
+            "view": "under",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Chống đỡ tạm trụ cầu",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.32
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gần 200.000",
+              "text": "xe mỗi ngày vẫn chạy",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dig",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "dig",
+            "dig:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Đào dưới cao tốc đang chạy",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "dig",
+            "dig:end"
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "dig",
+            "dig:end"
+          ],
+          "camera": {
+            "view": "under",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "37 m",
+              "text": "độ sâu ở đoạn sâu nhất",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "box",
+            "box:end"
+          ],
+          "camera": {
+            "view": "top"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Đổ hộp hầm 8–10 làn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "box",
+            "box:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "box",
+            "switch:end"
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "box",
+            "box:end"
+          ],
+          "camera": {
+            "view": "cross"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Hộp hầm hai chiều",
+              "sub": "kích thước minh họa",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "box",
+            "box:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "27 → 14",
+              "text": "đường lên xuống",
+              "from": 1,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "money",
-      "dur": 9,
-      "progress": [
-        0.6,
-        0.62
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "money",
-          "label": "Góc tiền bạc",
-          "value": "~14,6 tỷ USD",
-          "note": "Dự toán 1982 chỉ ~2,8 tỷ USD",
-          "source": "Massachusetts DOT, Boston Globe [Sx]",
-          "from": 1.5
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.6
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "14,798 tỷ USD",
+              "note": "Dự toán đầu khoảng 2,6–2,8 tỷ USD, khởi công khoảng 6 tỷ USD, năm 2000 trần 10,8 tỷ USD",
+              "source": "Massachusetts DOT, FHWA",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.6
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 tỷ USD",
+              "text": "chênh lệch so với dự toán đầu",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "payers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.72,
+            0.78
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8,549 tỷ USD",
+              "text": "mức trần liên bang",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.78,
+            0.8
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "58%",
+              "text": "liên bang trả",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.85
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "168 triệu USD",
+              "text": "người đi đường tiết kiệm mỗi năm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.6
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Tháng 2 năm 2000: lộ khoản vượt vốn",
+              "sub": "ít nhất 1,4 tỷ USD",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.65
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "11/4/2000: ông James Kerasiotes mất chức",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.65,
+            0.7
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8,549 tỷ USD",
+              "text": "mức trần của liên bang",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14,798 tỷ USD",
+              "text": "theo số liệu tháng 5 năm 2007",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5,3 lần",
+              "text": "giá danh nghĩa",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "radius": 500,
+            "radiusEnd": 800
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 lần",
+              "text": "quy về giá năm 1982",
+              "from": 1,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "demolish",
-      "dur": 8,
-      "progress": "demolish",
-      "camera": {
-        "view": "hero",
-        "startDeg": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            200,
-            18,
-            0
+          "weight": 1,
+          "progress": [
+            "demolish",
+            "demolish:end"
           ],
-          "text": "Dỡ cao tốc trên cao",
-          "from": 1.5
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Dỡ cao tốc trên cao",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "demolish",
+            "demolish:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5",
+              "text": "cây cầu Tobin bằng lượng thép tháo ra",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collapse",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.72,
+            0.72
+          ],
+          "camera": {
+            "view": "cross"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "10/7/2006: sập trần hầm I-90",
+              "sub": "ngoài mô hình hộp hầm",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.72,
+            0.72
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20",
+              "text": "bu lông neo tuột khỏi tường",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.72,
+            0.72
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "450 triệu USD",
+              "text": "nhà thầu đồng ý trả",
+              "from": 1,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": []
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "19,5 phút → 2,8 phút",
+              "text": "theo chủ đầu tư",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cross"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "168 triệu USD",
+              "text": "tiết kiệm mỗi năm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "done",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            6,
-            0
+          "weight": 1,
+          "progress": [
+            "greenway",
+            "greenway:end"
           ],
-          "text": "Rose Kennedy Greenway",
-          "from": 1
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Rose Kennedy Greenway",
+              "sub": "17 acre",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "300 acre",
+              "text": "đất mở",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "interest",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "24,3 tỷ USD",
+              "text": "gồm lãi vay và giao thông công cộng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9,3 tỷ USD",
+              "text": "nợ còn lại, trả đến năm 2038",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "550 triệu USD",
+              "text": "phải trả mỗi năm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lessons",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "slurry",
+            "finish:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "city:1",
+              "text": "Bài học tiền tỷ",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "radius": 500,
+            "radiusEnd": 900,
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "~14,8 tỷ USD",
+              "text": "giá danh nghĩa",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "radius": 600,
+            "radiusEnd": 1200,
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Big Dig: dự án đường hầm đội vốn gấp 5 lần",
+              "from": 1
+            }
+          ]
         }
       ]
     }

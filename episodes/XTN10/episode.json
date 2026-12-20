@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra ước tính khối lượng đá đục bỏ",
     "illustrative": false
   },
@@ -47,118 +47,937 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đền Kailasa: cả ngôi đền đục ra từ một khối núi",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đền Kailasa: đục từ đỉnh núi xuống, không ghép một viên đá",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200.000 tấn",
+              "text": "đá đã bị lấy đi (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ellora",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Ấn Độ",
+              "marker": {
+                "name": "Ellora",
+                "lon": 75.18,
+                "lat": 20.03
+              },
+              "caption": "34 hang được đánh số",
+              "sub": "Quần thể Ellora",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 756,
+              "end": 773,
+              "valueFrom": 756,
+              "valueTo": 773,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 756,
+                  "label": "Krishna I (?)"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "legend",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Truyền thuyết",
+              "text": "không phải sử liệu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "shape",
+            "shape:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.35
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.75
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "shape",
+            "shape:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          }
         }
       ]
     },
     {
       "id": "timelapse",
-      "dur": 12,
-      "progress": [
-        0,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 40
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.35
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.75
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "prep",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "82 × 46 m",
+              "text": "hố đào ở đáy",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          }
+        }
+      ]
     },
     {
       "id": "trench",
-      "dur": 9,
-      "progress": "trench",
-      "camera": {
-        "view": "wide"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.2
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.35
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.45
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Giả thuyết",
+              "text": "nêm gỗ và nước, chưa có bằng chứng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.55
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          }
+        }
+      ]
     },
     {
       "id": "shape",
-      "dur": 10,
-      "progress": "shape",
-      "camera": {
-        "view": "hero",
-        "startDeg": 50
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.65
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.65,
+            0.75
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.75
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "khoảng 200.000 tấn đá bị đục bỏ",
+              "note": "Không nguồn nào ghi chi phí xây dựng; số liệu là ước tính",
+              "source": "ASI; UNESCO",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "workers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.6
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.75
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "250 thợ",
+              "text": "ước tính của một học giả",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.9
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5,5 năm",
+              "text": "phần đục thô, chưa tính chạm khắc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "halls",
-      "dur": 8,
-      "progress": "halls",
-      "camera": {
-        "view": "cut",
-        "cutFrom": 0,
-        "cutTo": 0
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "halls",
+            "halls:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Điện mandapa",
+              "text": "sảnh cột trước tháp thờ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "halls",
+            "halls:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
     },
     {
       "id": "galleries",
-      "dur": 7,
-      "progress": "galleries",
-      "camera": {
-        "view": "top",
-        "radius": 45,
-        "height": 110
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "galleries",
+            "galleries:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "galleries",
+            "galleries:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Nước thấm",
+              "text": "vào các khe đá",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            12,
-            2
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Điện mandapa",
-          "sub": "khoét rỗng bên trong khối đá",
-          "from": 4
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 m",
+              "text": "tháp vimana",
+              "from": 1,
+              "to": 6
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            0,
-            30,
-            -16
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Tháp vimana ~30 m",
-          "sub": "đục trước tiên, từ đỉnh",
-          "from": 5
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gấp đôi",
+              "text": "diện tích Parthenon (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "rubble",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Đá thải đi đâu?",
+              "text": "chưa có khảo sát",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "18 năm?",
+              "text": "suy từ thời gian trị vì",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100 năm?",
+              "text": "ước tính khác",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virupaksha",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "ASI",
+              "text": "chủ sở hữu và quản lý",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          }
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 160
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đền Kailasa: đục từ đỉnh núi xuống, không ghép một viên đá",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200.000 tấn",
+              "text": "đá đã bị bỏ đi (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     }
   ]
 }

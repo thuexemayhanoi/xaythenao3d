@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": null,
     "illustrative": false
   },
@@ -284,267 +284,1313 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "close",
-        "startDeg": 120
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "3,97°",
-          "text": "độ nghiêng hôm nay",
-          "from": 0.3,
-          "to": 4.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "north",
+            "sweep": 12
+          }
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Tháp nghiêng Pisa: sai từ móng, cứu thế nào để không đổ?",
-          "from": 4.5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gần 4°",
+              "text": "độ nghiêng hôm nay",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1.1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Tháp nghiêng Pisa: sai từ móng, cứu thế nào để không đổ?",
+              "from": 2
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Ý",
-          "marker": {
-            "name": "Pisa",
-            "lon": 10.396,
-            "lat": 43.723
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
           },
-          "caption": "Tháp nghiêng Pisa",
-          "sub": "Pisa, Ý · khởi công 1173",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Ý",
+              "marker": {
+                "name": "Pisa",
+                "lon": 10.396,
+                "lat": 43.723
+              },
+              "caption": "Tháp nghiêng Pisa",
+              "sub": "UNESCO công nhận năm 1987",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "soil",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "foundation",
+          "camera": {
+            "view": "cutWide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -6,
+                0
+              ],
+              "text": "Sét mềm",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "foundation",
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10 đến 40 m",
+              "text": "tầng sét mềm dày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                10,
+                -1.5,
+                0
+              ],
+              "text": "Nước ngầm nông",
+              "sub": "1 đến 2 m dưới mặt đất",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "found",
-      "dur": 8,
-      "progress": "foundation",
-      "camera": {
-        "view": "foundation"
-      },
-      "hide": [
-        "town"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -2,
-            0
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
           ],
-          "text": "Móng vành sâu ~3 m",
-          "from": 1.5
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "19,6 m",
+              "text": "đường kính móng vành",
+              "from": 1,
+              "to": 6
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            0,
-            -15,
-            8
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
           ],
-          "text": "Sét mềm",
-          "from": 3.5,
-          "sub": "lún không đều"
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -3,
+                0
+              ],
+              "text": "Móng vành sâu ~3 m (nhiều tài liệu)",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.1
+          ],
+          "camera": {
+            "view": "close",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -5,
+                0
+              ],
+              "text": "Sét mềm",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8",
+              "text": "tầng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 200",
+              "text": "cột bao hành lang",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "phase1",
-      "dur": 8,
-      "progress": "phase1",
-      "camera": {
-        "view": "close"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Xây từng tầng đá cẩm thạch",
-          "from": 1.5,
-          "offset": [
-            0,
-            3,
-            0
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.15
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Xây từng tầng đá cẩm thạch",
+              "sub": "1173",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.22
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.22,
+            0.25
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Tầng 3",
+              "sub": "1178",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sink",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -3,
+                5
+              ],
+              "text": "Lún lệch",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.35
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.35
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 m",
+              "text": "toàn tháp đã lún",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
       "id": "pause1",
-      "dur": 8,
-      "progress": "pause1",
-      "camera": {
-        "view": "side"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~100 năm",
-          "text": "công trường bỏ dở",
-          "from": 1,
-          "to": 6
+          "weight": 1,
+          "progress": "pause1",
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "công trường bỏ dở",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "pause1",
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "pause1",
+            "pause1:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "phase2",
-      "dur": 10,
-      "progress": "phase2",
-      "camera": {
-        "view": "side"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Tầng trên xây cao hơn ở phía lún",
-          "from": 2,
-          "sub": "tháp cong như quả chuối",
-          "offset": [
-            0,
-            3,
-            0
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.43
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Công trường mở lại",
+              "sub": "1272",
+              "from": 1
+            }
           ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.43,
+            0.52
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                15,
+                6
+              ],
+              "text": "Tầng trên xây cao hơn ở phía lún",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.52,
+            0.55
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "war",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.58
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "radius": 60,
+            "radiusEnd": 90
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.6
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "sau trận Meloria",
+              "sub": "những năm 1280",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          }
         }
       ]
     },
     {
       "id": "bell",
-      "dur": 8,
-      "progress": "bell",
-      "camera": {
-        "view": "close",
-        "startDeg": 60
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Tầng chuông",
-          "from": 2,
-          "offset": [
-            0,
-            3,
-            0
+          "weight": 1,
+          "progress": "bell",
+          "camera": {
+            "view": "crown",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                50,
+                0
+              ],
+              "text": "Tầng chuông",
+              "sub": "1372",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "bell",
+            "bell:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "199 năm",
+              "text": "tổng thời gian xây",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
       "id": "lean",
-      "dur": 8,
-      "progress": "lean",
-      "camera": {
-        "view": "side"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "5,5°",
-          "text": "năm 1990 – đóng cửa tháp",
-          "from": 2,
-          "to": 7
+          "weight": 1,
+          "progress": [
+            "lean",
+            "lean:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.78,
+            0.8
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,5 m",
+              "text": "đỉnh nhô ra so với chân",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                8
+              ],
+              "text": "Đóng cửa tháp",
+              "sub": "7/1/1990",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
-      "id": "cut",
-      "dur": 9,
-      "progress": [
-        0.8,
-        0.8
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "town"
-      ],
-      "overlays": [
+      "id": "committee",
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -8,
-            4
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
           ],
-          "text": "Lớp sét mềm phía nam",
-          "from": 2,
-          "sub": "lún nhiều hơn"
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4 người",
+              "text": "chết khi tháp Pavia sụp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "close",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                20,
+                0
+              ],
+              "text": "Ủy ban quốc tế",
+              "sub": "Burland",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "rescue",
+            "rescue:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "khoảng 20 đến 30 triệu USD",
+              "note": "Các nguồn cho con số khác nhau; chưa xác nhận ai trả",
+              "source": "tùy nguồn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "rescue",
+            "rescue:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "rescue",
+            "rescue:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25 triệu bảng Anh",
+              "text": "một con số được ghi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "rescue",
+            "rescue:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,07",
+              "text": "hệ số an toàn năm 1993 (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "close",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7%",
+              "text": "tải đất còn chịu thêm được",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "rescue",
-      "dur": 12,
-      "progress": "rescue",
-      "camera": {
-        "view": "north"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            3,
-            -12
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.83
           ],
-          "text": "600 tấn chì",
-          "from": 1,
-          "sub": "đối trọng phía bắc (1993)"
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                -9
+              ],
+              "text": "Đối trọng chì phía bắc",
+              "sub": "1993",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            0,
-            -2,
-            -24
+          "weight": 1,
+          "progress": [
+            0.83,
+            0.86
           ],
-          "text": "Khoan rút đất dưới móng bắc",
-          "from": 6,
-          "sub": "1999–2001"
+          "camera": {
+            "view": "north",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "600 tấn",
+              "text": "chì đặt ở phía bắc",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "900 tấn",
+              "text": "lượng chì về sau",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -4,
+                6
+              ],
+              "text": "Lớp sét mềm phía nam",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "cables",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.88
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                30,
+                0
+              ],
+              "text": "Cáp an toàn",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.88
+          ],
+          "camera": {
+            "view": "close",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                8
+              ],
+              "text": "Đai thép",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.9
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -3,
+                -6
+              ],
+              "text": "Khoan rút đất dưới móng bắc",
+              "sub": "xiên 20 đến 30°",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.92
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 lỗ",
+              "text": "thử năm 1999, nghiêng bớt 0,02°",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.92,
+            0.95
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "41 lỗ",
+              "text": "bản chính thức từ năm 2000",
+              "from": 0.5,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "38 m³",
+              "text": "đất được rút ra",
+              "from": 6,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "rescue",
+            "rescue:end"
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "40 đến 45 cm",
+              "text": "đỉnh tháp được kéo lại",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "rescue",
+            "rescue:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                8
+              ],
+              "text": "độ nghiêng hôm nay: gần 4°",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reopen",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "close",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11 năm",
+              "text": "đóng cửa",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                8
+              ],
+              "text": "Mở cửa lại",
+              "sub": "2001",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.05
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -3,
+                0
+              ],
+              "text": "Móng quyết định tất cả",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 100,
-        "sweep": 40
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~4°",
-          "text": "đứng vững thêm ít nhất 200 năm (ước tính)",
-          "from": 1,
-          "to": 7
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200 năm",
+              "text": "đứng vững thêm ít nhất (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "radius": 70,
+            "radiusEnd": 130
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Tháp nghiêng Pisa: sai từ móng, cứu thế nào để không đổ?",
+              "from": 1
+            }
+          ]
         }
       ]
     }

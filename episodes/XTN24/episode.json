@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra số liệu lún mới nhất",
     "illustrative": false
   },
@@ -76,180 +76,1305 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "4 km",
-          "text": "đảo nhân tạo giữa vịnh Osaka",
-          "from": 0.3,
-          "to": 2.9
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "đảo nhân tạo giữa vịnh Osaka",
+              "from": 2,
+              "to": 10
+            }
+          ]
         },
         {
-          "type": "bignum",
-          "value": "18 m",
-          "text": "nước sâu, đáy là sét mềm",
-          "from": 3.2,
-          "to": 5.8
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13,7 m",
+              "text": "độ lún trung bình của đảo 1",
+              "from": 2,
+              "to": 8
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Sân bay xây trên đảo nhân tạo đang lún dần: Kansai",
-          "from": 6.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -8,
+                0
+              ],
+              "text": "nước sâu, đáy là sét mềm",
+              "from": 0,
+              "to": 6
+            },
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Sân bay xây trên đảo nhân tạo đang lún dần: Kansai",
+              "from": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Nhật Bản",
-          "marker": {
-            "name": "Vịnh Osaka",
-            "lon": 135.24,
-            "lat": 34.43
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
           },
-          "caption": "Sân bay Kansai",
-          "sub": "Osaka · 1987–1994",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Nhật Bản",
+              "marker": {
+                "name": "Sân bay Kansai",
+                "lon": 135.244,
+                "lat": 34.435
+              },
+              "caption": "Sân bay Kansai",
+              "sub": "Đảo 1: ~4 km × ~1,3 km",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Đảo 1",
+              "sub": "khoảng 510 ha",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.055 ha",
+              "text": "cả hai đảo cộng lại",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seabed",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "nước sâu ~18 m",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -10,
+                0
+              ],
+              "text": "sét mềm ~20 m",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "settle",
+            "settle:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -20,
+                0,
+                0
+              ],
+              "text": "kế hoạch: lún 8 m",
+              "from": 1,
+              "to": 7
+            },
+            {
+              "type": "label",
+              "at": [
+                20,
+                0,
+                0
+              ],
+              "text": "dự báo kỹ thuật: 7,5 đến 11,5 m",
+              "from": 7,
+              "to": 13
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "fill",
+            "fill:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                4,
+                0
+              ],
+              "text": "mốc thiết kế",
+              "sub": "cao hơn mực nước biển 4 m",
+              "from": 2,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sand",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "barge:1",
+              "text": "lớp cát phủ đáy 1,5 m",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.12
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          }
         }
       ]
     },
     {
       "id": "drains",
-      "dur": 8,
-      "progress": "drains",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Giếng cát xuyên lớp sét",
-          "at": [
-            0,
-            5,
-            0
+          "weight": 1,
+          "progress": [
+            "drains",
+            "drains:end"
           ],
-          "from": 1.0,
-          "sub": "nước trong sét thoát lên, nền cứng nhanh"
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 triệu",
+              "text": "giếng cát xuyên lớp sét",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "drains:end",
+            "drains:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "rig:1",
+            "dir": [
+              1,
+              0.4,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "rig:1",
+              "text": "Giếng cát Ø 40 cm",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                -5,
+                0
+              ],
+              "text": "lưới 2,5 m × 2,5 m",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.12
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          }
         }
       ]
     },
     {
       "id": "seawall",
-      "dur": 9,
-      "progress": "seawall",
-      "camera": {
-        "view": "hero",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Đê kè bao quanh",
-          "at": "frontier",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.22
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "Đê kè bao quanh",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.22,
+            0.36
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "fill",
-      "dur": 10,
-      "progress": "fill",
-      "camera": {
-        "view": "low"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Sà lan đổ đất",
-          "at": "barge:0",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            0.32,
+            0.5
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "barge:1",
+              "text": "Sà lan đổ đất",
+              "sub": "khởi công năm 1987",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.7
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "180 triệu m³",
+              "text": "đất đá cho riêng đảo 1",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 12,
-      "progress": [
-        "fill:end",
-        "settle:end"
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "barge",
-        "barge2",
-        "rig"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "fill",
+            "fill:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "barge",
+            "barge2"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -8,
+                0
+              ],
+              "text": "Giếng cát thoát nước",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "settle",
+            "settle:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "hide": [
+            "barge",
+            "barge2"
+          ]
+        }
       ]
     },
     {
       "id": "settle",
-      "dur": 7,
-      "progress": "settle",
-      "camera": {
-        "view": "low"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "text": "Lớp sét bị ép, đảo lún",
-          "at": [
-            0,
-            8,
-            0
+          "weight": 1,
+          "progress": [
+            "settle",
+            "settle:end"
           ],
-          "from": 1.0
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Lớp sét bị ép, đảo lún",
+              "from": 0,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "9,82 m",
+              "text": "lún trước khi khai thác năm 1994",
+              "from": 5,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.82
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11,9 m",
+              "text": "lún đến tháng 12 năm 2001",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Sân bay mở cửa",
+              "sub": "4/9/1994",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50 cm",
+              "text": "lún mỗi năm lúc mở cửa",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "dưới 10 cm",
+              "text": "mỗi năm từ năm 2007",
+              "from": 5,
+              "to": 9
+            }
+          ]
         }
       ]
     },
     {
       "id": "airport",
-      "dur": 10,
-      "progress": "airport",
-      "camera": {
-        "view": "hero",
-        "sweep": 30
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.95
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Nhà ga 1,7 km",
+              "sub": "Renzo Piano",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.95,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Sky Gate 3,75 km",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terminal-jacks",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.95,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "900 cột được theo dõi và nâng",
+              "from": 1,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                2,
+                0
+              ],
+              "text": "kích nâng và tấm đệm thép",
+              "from": 1,
+              "to": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deep-layers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "settle",
+            "settle:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -20,
+                0
+              ],
+              "text": "đến ~400 m dưới đáy biển",
+              "from": 1,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12,9 m",
+              "text": "lún trung bình đến tháng 12 năm 2012",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "14–20 tỷ USD (ước tính)",
+              "note": "Số thấp là số báo năm 1993, số cao tính đến năm 2008",
+              "source": "Simple Flying dẫn New York Times 1993",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "money-who",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "New Kansai International Airport Company",
+              "sub": "chủ sở hữu",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 150 triệu USD",
+              "text": "nâng và gia cố đê kè",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "island2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Đảo 2: 2007",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17,7 m",
+              "text": "đảo 2 lún tổng cộng đến tháng 12 năm 2025",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jebi",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "Bão Jebi, 4/9/2018",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "Đóng cửa 4 đến 13/9/2018",
+              "from": 7,
+              "to": 13
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3.000",
+              "text": "hành khách kẹt lại",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raise",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "nâng thêm khoảng 1 m",
+              "from": 1,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "500–510 triệu USD",
+              "text": "ngân sách chống thiên tai",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benefit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "34,1 triệu",
+              "text": "hành khách năm 2025",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "27,5 triệu",
+              "text": "là khách quốc tế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latest",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "settle",
+            "settle:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13,7 m",
+              "text": "tổng lún đến tháng 12 năm 2025",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "9,82 m trước khi khai thác",
+              "sub": "thêm 3,90 m sau đó",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 cm",
+              "text": "lún trong 1 năm gần nhất",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forecast",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "DỰ BÁO, không phải thực tế",
+              "from": 0,
+              "to": 13
+            },
+            {
+              "type": "bignum",
+              "value": "17,6 m",
+              "text": "đảo 1 lún đến cuối thế kỷ 21",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2067",
+              "text": "đảo 1 ngang mực nước biển (dự báo)",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "final",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 40
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "> 11 m",
-          "text": "đảo đã lún",
-          "from": 3,
-          "to": 9
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "đảo đã lún",
+              "from": 2,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13,7 m",
+              "text": "độ lún trung bình của đảo 1",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Sân bay xây trên đảo nhân tạo đang lún dần: Kansai",
+              "from": 3
+            }
+          ]
         }
       ]
     }

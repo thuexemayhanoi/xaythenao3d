@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra dân số hiện tại",
     "illustrative": false
   },
@@ -137,146 +137,1235 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "city"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "1 triệu",
-          "text": "người theo quy hoạch dài hạn",
-          "from": 0.3,
-          "to": 4.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Kangbashi: thành phố xây cho cả triệu người rồi bỏ trống?",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Kangbashi: thành phố xây cho cả triệu người rồi bỏ trống?",
-          "from": 4.5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 triệu",
+              "text": "dân theo tầm nhìn dài hạn",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 12
+          }
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "city",
-        "startDeg": 120
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Trung Quốc",
-          "marker": {
-            "name": "Ordos",
-            "lon": 109.78,
-            "lat": 39.61
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
           },
-          "caption": "Kangbashi",
-          "sub": "Ordos, Nội Mông",
-          "from": 0.6
-        }
-      ]
-    },
-    {
-      "id": "block",
-      "dur": 8,
-      "progress": "block",
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Trung Quốc",
+              "marker": {
+                "name": "Kangbashi",
+                "lon": 109.78,
+                "lat": 39.61
+              },
+              "caption": "Kangbashi",
+              "sub": "Cách Dongsheng khoảng 20–25 km",
+              "from": 1
+            }
+          ]
+        },
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Khung bê tông lên mỗi tuần vài tầng",
-          "from": 1.5,
-          "offset": [
-            0,
-            5,
-            0
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,22 triệu",
+              "text": "dân cả thành phố Ordos, cuối năm 2023",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "32 km²",
+              "text": "phần lõi đô thị theo quy hoạch",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
-      "id": "boom",
-      "dur": 10,
-      "progress": "boom",
-      "camera": {
-        "view": "city",
-        "startDeg": 60
-      },
-      "overlays": [
+      "id": "coal",
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~5 năm",
-          "text": "dựng xong cả một thành phố",
-          "from": 2,
-          "to": 7
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "149,6 tỷ tấn",
+              "text": "trữ lượng than",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "240.578",
+              "text": "nhân dân tệ/người, GDP bình quân năm 2012",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "80%",
+              "text": "GDP của Ordos từ than (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.3
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "300.000",
+              "text": "người vào năm 2020",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1 triệu",
+              "text": "tầm nhìn cho cả cụm lõi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "155 km²",
+              "text": "vùng kiểm soát xung quanh",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Năm 2004",
+              "sub": "Xây dựng khởi động",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.02
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.400",
+              "text": "dân trước đó",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Hạ tầng trước, nhà sau",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "core",
+            "core:end"
+          ],
+          "camera": {
+            "view": "street",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "core:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Khung bê tông lên từng tầng",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "core",
+            "floors"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "floors",
+            "topout:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "boom",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22",
+              "text": "trường học xây mới, 2004–2010",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "street",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "gov",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "spire",
+            "spire:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "31/07/2006",
+              "text": "chính quyền dời trụ sở",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "spire",
+            "spire:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.000",
+              "text": "nhân dân tệ/m², giá căn hộ công chức giai đoạn đầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3.000",
+              "text": "nhân dân tệ/m² người mua phải trả",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            40,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Căn hộ chưa ai ở",
-          "from": 2
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Căn hộ chưa ai ở",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "street",
+            "sweep": 9
+          }
         }
       ]
     },
     {
       "id": "empty",
-      "dur": 10,
-      "progress": "empty",
-      "camera": {
-        "view": "street"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "city:5",
-          "text": "Đèn không sáng",
-          "from": 2
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "street",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Đèn không sáng",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30.000",
+              "text": "người, so với mục tiêu 300.000",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Hơn 5 tỷ nhân dân tệ",
+              "note": "Đầu tư vào khu mới, 2004–2010",
+              "source": "Báo Trung Quốc",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "lending",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "cutWide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200 tỷ",
+              "text": "nhân dân tệ đổ vào cho vay lãi cao (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "burst",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20.000",
+              "text": "nhân dân tệ/m², giá nhà Ordos năm 2011",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "75–80%",
+              "text": "giá nhà giảm (cả Ordos)",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "street",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "court",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10.256",
+              "text": "vụ kiện nợ, 11 tháng đầu năm 2012",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "46%",
+              "text": "tổng số vụ dân sự",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "boom",
+            "boom:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200.000",
+              "text": "người rời Ordos (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "street",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "debt",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "300 tỷ",
+              "text": "nhân dân tệ, nợ của Ordos (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghostname",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "empty",
+            "empty:end"
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Thành phố ma, hay chưa đầy?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "street",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "grow",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2009,
+              "end": 2025,
+              "valueFrom": 30000,
+              "valueTo": 131300,
+              "nowFormat": "{v} người",
+              "marks": [
+                {
+                  "at": 2020,
+                  "label": "118.796"
+                },
+                {
+                  "at": 2022,
+                  "label": "124.500"
+                },
+                {
+                  "at": 2023,
+                  "label": "126.900"
+                },
+                {
+                  "at": 2025,
+                  "label": "131.300"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "street",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,5 lần",
+              "text": "dân số tăng so với 2009–2010",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ratio",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "44%",
+              "text": "so với 300.000",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13%",
+              "text": "so với mốc 1 triệu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "91%",
+              "text": "căn hộ có người ở (tự báo cáo)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Bài học: xây nhà dễ, giữ người khó",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "street",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "131.300",
+              "text": "người, tăng từ khoảng 30.000",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "city",
-        "startDeg": 200,
-        "sweep": 50
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "131.300",
+              "text": "người, khoảng 44% mục tiêu 300.000",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "radiusEnd": 1800
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Kangbashi: thành phố xây cho cả triệu người rồi bỏ trống?",
+              "from": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": null,
     "illustrative": false
   },
@@ -89,127 +89,1050 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Machu Picchu: thành phố trên đỉnh núi đứng vững 500 năm nhờ đâu?",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "heightEnd": 60
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Machu Picchu: ghép đá không cần vữa trên đỉnh núi động đất",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          }
         }
       ]
     },
     {
       "id": "timelapse",
-      "dur": 12,
-      "progress": [
-        0,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 40
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.35
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.7
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Peru",
+              "marker": {
+                "name": "Machu Picchu",
+                "lon": -72.545,
+                "lat": -13.163
+              },
+              "caption": "Machu Picchu",
+              "sub": "Dãy Andes",
+              "from": 0.5
+            },
+            {
+              "type": "bignum",
+              "value": "2.430 m",
+              "text": "so với mực nước biển",
+              "from": 5,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "dating",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.5
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1420,
+              "end": 1450,
+              "valueFrom": 0,
+              "valueTo": 1,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1420,
+                  "label": "Mốc mới: khoảng năm 1420"
+                },
+                {
+                  "at": 1450,
+                  "label": "Mốc truyền thống: khoảng năm 1450"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.8
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1420 – 1530",
+              "text": "có người ở",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dating-why",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.7
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1420,
+              "end": 1438,
+              "valueFrom": 0,
+              "valueTo": 1,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1420,
+                  "label": "Mốc khoảng năm 1420"
+                },
+                {
+                  "at": 1438,
+                  "label": "Pachacuti lên ngôi năm 1438"
+                }
+              ],
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                30,
+                0
+              ],
+              "text": "Có tranh luận",
+              "from": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "faults",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.18
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Giả thuyết",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.18,
+            0.22
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "quarry",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.1
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.2
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Nước: bài toán số một",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.15
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        }
+      ]
     },
     {
       "id": "foundation",
-      "dur": 8,
-      "progress": "foundation",
-      "camera": {
-        "view": "cut",
-        "cutFrom": 0,
-        "cutTo": 0
-      }
-    },
-    {
-      "id": "terraces",
-      "dur": 10,
-      "progress": "terraces",
-      "camera": {
-        "view": "hero",
-        "startDeg": 35
-      }
-    },
-    {
-      "id": "wall",
-      "dur": 7,
-      "progress": [
-        0.4,
-        0.45
-      ],
-      "camera": {
-        "view": "frontier"
-      }
-    },
-    {
-      "id": "buildings",
-      "dur": 9,
-      "progress": "buildings",
-      "camera": {
-        "view": "city"
-      }
-    },
-    {
-      "id": "roofs",
-      "dur": 7,
-      "progress": "roofs",
-      "camera": {
-        "view": "city",
-        "startDeg": 120
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "foundation",
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation:end",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        }
+      ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            38,
-            20
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.62
           ],
-          "text": "Lớp thoát nước đá vỡ",
-          "sub": "dưới thành phố",
-          "from": 4
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Lớp thoát nước đá vỡ",
+              "sub": "Đá lớn, sỏi, cát, đất mặt",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            0,
-            20,
-            80
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
           ],
-          "text": "Đá lớn, sỏi, cát, đất mặt",
-          "sub": "mỗi bậc ruộng",
-          "from": 5
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,1 m",
+              "text": "lớp đệm phân cấp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drains",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "129",
+              "text": "lỗ thoát",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.62
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.940 mm",
+              "text": "mưa mỗi năm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "90%",
+              "text": "thấm xuống ruộng",
+              "from": 2,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raindrop",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.62
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "terraces",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "terraces",
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Số bậc và chiều cao cách điệu",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "terraces:end",
+            "terraces:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Chưa có số liệu",
+              "note": "Thành phố cho giới quý tộc Inca",
+              "source": "UNESCO WHC 274; Britannica",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.45
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.45
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall-flex",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                5,
+                0
+              ],
+              "text": "Minh họa nguyên lý",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "trapezoid",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.75
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.86
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "buildings",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "buildings",
+          "camera": {
+            "view": "city",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "buildings:end",
+            "buildings:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "roofs",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": "roofs",
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "city",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "500 đến 1.000",
+              "text": "người",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "purpose",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "heightEnd": 150
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "abandon",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "heritage",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Chưa biết: chi phí, nhân công, số bậc thật",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          }
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Machu Picchu: ghép đá không cần vữa trên đỉnh núi động đất",
+              "from": 9
+            },
+            {
+              "type": "bignum",
+              "value": "60%",
+              "text": "công sức xây dựng nằm dưới đất",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "radiusEnd": 600,
+            "heightEnd": 400
+          }
+        }
+      ]
     }
   ]
 }

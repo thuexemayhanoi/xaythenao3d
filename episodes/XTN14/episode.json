@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra trọng lượng khối đá lớn nhất",
     "illustrative": false
   },
@@ -272,119 +272,1193 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Thành nhà Hồ: những khối đá hàng chục tấn được xếp thế nào?",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Thành nhà Hồ: ghép đá khổng lồ không cần vữa từ năm 1397",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26 tấn",
+              "text": "khối đá lớn (ước tính)",
+              "from": 0,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Thành nhà Hồ",
+                "lon": 105.6,
+                "lat": 20.08
+              },
+              "caption": "Vùng Thanh Hóa",
+              "sub": "Hướng về Thăng Long cũ",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1397",
+              "text": "Hồ Quý Ly dựng kinh đô mới",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "870,5 m × 883,5 m",
+              "text": "mặt bằng gần vuông",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3,5 km",
+              "text": "một vòng tường thành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "142,2 ha",
+              "text": "diện tích bên trong",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "timelapse",
-      "dur": 12,
-      "progress": [
-        0,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 40
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "base",
+            "base:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 tháng",
+              "text": "từ tháng Giêng đến tháng 3 năm 1397",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1.2,
+          "progress": [
+            "body",
+            "body:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "top",
+            "top:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
     },
     {
       "id": "moat",
-      "dur": 8,
-      "progress": [
-        0,
-        0.3
-      ],
-      "camera": {
-        "view": "moat"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "moat",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "moat:0",
+              "text": "Rộng khoảng 90 m",
+              "sub": "trên miệng hào",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": "moat:1",
+              "text": "Đáy rộng 52 m",
+              "from": 3
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6,5 m",
+              "text": "độ sâu khoảng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10–20 m",
+              "text": "đoạn hào còn lại ngày nay",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earth",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.2
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.6,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 35
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100.000 m³",
+              "text": "đất đào đắp (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "quarry",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 km",
+              "text": "núi An Tôn, phía Tây",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 km",
+              "text": "dãy Xuân Đài, phía Nam",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20.000 đến 25.000 m³",
+              "text": "đá, chỉ là bậc độ lớn",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stones",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10–16 tấn",
+              "text": "khối đá thông thường",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26 tấn",
+              "text": "khối lớn nhất (ước tính)",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Giả thuyết",
+              "text": "chưa có kết luận chắc chắn",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "labor",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Làm song song",
+              "text": "minh họa, không phải số liệu",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
     },
     {
       "id": "base",
-      "dur": 8,
-      "progress": "base",
-      "camera": {
-        "view": "frontier"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "base",
+            "base:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Gia cố nền",
+              "text": "lớp đá dăm dàn đều sức nặng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "base",
+            "base:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.6
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "trên 20 m",
+              "text": "chân thành, tính cả đất đắp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.85
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4–6 m",
+              "text": "phần thành đá",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Thành nhà Hồ",
+                "lon": 105.6,
+                "lat": 20.08
+              },
+              "caption": "Làng xã được điều về xây thành",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.7
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "294 địa danh",
+              "note": "Chỉ có một nguồn, cần dùng thận trọng",
+              "source": "Trung tâm Bảo tồn Di sản Thành nhà Hồ [S1]",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.85
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "money-cost",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.7
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.85
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        }
+      ]
     },
     {
       "id": "body",
-      "dur": 10,
-      "progress": "body",
-      "camera": {
-        "view": "gate"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "gate:0",
-          "offset": [
-            0,
-            4,
-            0
+          "weight": 1,
+          "progress": [
+            "body",
+            "body:end"
           ],
-          "text": "Vòm cuốn trên khuôn gỗ",
-          "sub": "đá xếp từ hai chân lên đỉnh",
-          "from": 2
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Ghép khít, không vữa",
+              "text": "xếp so le theo kiểu hình chữ công",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "body",
+            "body:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.4,
+              1
+            ],
+            "fromDist": 60,
+            "toDist": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.7
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 70,
+            "toDist": 25
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Cắt đá cho khớp",
+              "text": "suy luận dựng phim",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.85
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "mortar",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Vì sao không cần vữa?",
+              "text": "minh họa nguyên lý",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "gate",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "34,85 m",
+              "text": "bề ngang cổng, 3 lối đi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "gate:0",
+            "dir": [
+              0,
+              0.3,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15 m",
+              "text": "chiều sâu của cổng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "gate:0",
+            "dir": [
+              0,
+              0.2,
+              1
+            ],
+            "fromDist": 70,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "gate:0",
+              "text": "Vòm cuốn trên khuôn gỗ",
+              "sub": "cao 8,5 m, rộng 5,85 m",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "gate",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "top",
-      "dur": 8,
-      "progress": "top",
-      "camera": {
-        "view": "hero",
-        "startDeg": 60
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "top",
+            "top:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5–6 m",
+              "text": "cao trung bình hiện nay",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "gate",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10 m",
+              "text": "cao nhất, ở Cửa Nam",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            5,
-            435
+          "weight": 1,
+          "progress": [
+            "base",
+            "top:end"
           ],
-          "text": "Lõi đất nện",
-          "sub": "hai lớp vỏ đá khối lớn",
-          "from": 4
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Lõi đất nện",
+              "text": "mỗi lớp giải quyết một vấn đề",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "capital",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1400,
+              "end": 1407,
+              "valueFrom": 1400,
+              "valueTo": 1407,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1400,
+                  "label": "Kinh đô"
+                },
+                {
+                  "at": 1407,
+                  "label": "Hết vai trò"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "heritage",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "27 tháng 6 năm 2011",
+              "text": "UNESCO công nhận Di sản Thế giới",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "155,5 ha",
+              "text": "vùng di sản",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "21 di sản",
+              "text": "nổi bật nhất thế giới, theo CNN năm 2015",
+              "from": 1,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26 tấn",
+              "text": "khối đá lớn (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 tháng",
+              "text": "theo sử sách chép",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Thành nhà Hồ: ghép đá khổng lồ không cần vữa từ năm 1397",
+              "from": 2
+            }
+          ]
+        }
+      ]
     }
   ]
 }
