@@ -1,13 +1,13 @@
 // Rectangular moat (hào nước) around a site: the trench is dug down, its banks get a stone/laterite lining,
 // then water is let in. Used inside builders/temple.js (Angkor) and directly as a prop (e.g. Thành nhà Hồ).
-// Prop params: { outer: [W, D], width, depth, waterDepth, dig: [from, to], line: [from, to], fill: [from, to],
+// Prop params: { outer: [W, D], width, depth, waterDepth, dig: [from, to], line: [from, to], fill: [from, to], bridges,
 //                lining (colour), earth (colour), grass (colour) }  windows are construction progress 0..1.
-// When the episode has world.terrain, set "y" a little above ground (e.g. 0.05) so the moat reads on top.
+// With world.terrain, lower the ground under the moat with terrain "holes" (4 strips, depth > moat depth).
 import * as THREE from 'three';
 import { clamp01 } from '../builders/ancient_kit.js';
 
 export function makeMoat({ outer = [400, 300], width = 30, depth = 5, waterDepth = 3.5, dig = [0, 0.15], line = [0.15, 0.25],
-  fill = [0.85, 1], lining = 0xb5562f, earth = 0x9c6b43, grass = 0x8fbf5f, water = 0x3aa0d8, y = 0 } = {}, clip = null) {
+  fill = [0.85, 1], bridges = [], lining = 0xb5562f, earth = 0x9c6b43, grass = 0x8fbf5f, water = 0x3aa0d8, y = 0 } = {}, clip = null) {
   const g = new THREE.Group();
   const [W, D] = outer, w = width;
   // four trench strips: [cx, cz, sx, sz]
@@ -28,6 +28,12 @@ export function makeMoat({ outer = [400, 300], width = 30, depth = 5, waterDepth
     soil.scale.set(sx, 1, sz);
     return { cx, cz, sx, sz, soil, top, wat, bankA, bankB, alongX: sx > sz };
   });
+  // causeways across the moat: [x, z, width, length, alongZ] (earth with stone facing), built with the lining
+  const bridgeMeshes = bridges.map(([bx, bz, bw, bl, alongZ = true]) => {
+    const m = new THREE.Mesh(box, lineMat);
+    m.position.set(bx, y - depth, bz); m.scale.set(alongZ ? bw : bl, depth + 0.3, alongZ ? bl : bw);
+    m.castShadow = m.receiveShadow = true; g.add(m); return m;
+  });
   const state = { level: 0 };
   return {
     group: g,
@@ -38,6 +44,7 @@ export function makeMoat({ outer = [400, 300], width = 30, depth = 5, waterDepth
       const f = clamp01((p - fill[0]) / Math.max(1e-6, fill[1] - fill[0]));
       const floor = -depth * e;
       state.level = waterDepth * f;
+      bridgeMeshes.forEach(m => { m.visible = l > 0; });
       for (const s of parts) {
         s.soil.position.y = y - depth - 1; s.soil.scale.set(s.sx, depth + 1 + floor, s.sz);
         s.top.visible = e < 0.02;

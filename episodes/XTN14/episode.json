@@ -30,10 +30,40 @@
     ],
     "terrain": {
       "type": "grass",
-      "size": 3000,
-      "segments": 200,
-      "flatRadius": 700,
-      "seed": 14
+      "size": 2600,
+      "segments": 260,
+      "flatRadius": 800,
+      "seed": 14,
+      "holes": [
+        {
+          "x0": -495,
+          "z0": 450,
+          "x1": 495,
+          "z1": 495,
+          "depth": 7
+        },
+        {
+          "x0": -495,
+          "z0": -495,
+          "x1": 495,
+          "z1": -450,
+          "depth": 7
+        },
+        {
+          "x0": 450,
+          "z0": -495,
+          "x1": 495,
+          "z1": 495,
+          "depth": 7
+        },
+        {
+          "x0": -495,
+          "z0": -495,
+          "x1": -450,
+          "z1": 495,
+          "depth": 7
+        }
+      ]
     },
     "fogNear": 1200,
     "fogFar": 4200
@@ -73,7 +103,7 @@
     "courses": 8,
     "blockLen": 3.0,
     "color": 10134426,
-    "note": "Thành nhà Hồ (1397): mặt bằng gần vuông ~870 x 880 m; tường ốp đá khối lớn (dài tới ~6-7 m, nặng ~16-26 tấn), lõi đất; cổng Nam 3 lối vòm cuốn, rộng ~34 m, cao ~10 m. Mô hình: tường cao 8 m, cổng prop ancient_gate. Chưa có hào (cần nền không terrain). Nguồn: UNESCO WHC 1358; Trung tâm Bảo tồn Di sản Thành nhà Hồ."
+    "note": "Thành nhà Hồ (1397): mặt bằng gần vuông ~870 x 880 m; tường ốp đá khối lớn (dài tới ~6-7 m, nặng ~16-26 tấn), lõi đất; cổng Nam 3 lối vòm cuốn, rộng ~34 m, cao ~10 m. Mô hình: tường cao 8 m, cổng prop ancient_gate. Hào rộng ~45 m quanh thành (terrain holes + prop ancient_moat), có đường đắp qua hào trước cổng Nam. Nguồn: UNESCO WHC 1358; Trung tâm Bảo tồn Di sản Thành nhà Hồ."
   },
   "props": [
     {
@@ -128,6 +158,39 @@
           1.4
         ]
       ]
+    },
+    {
+      "id": "moat",
+      "type": "ancient_moat",
+      "outer": [
+        990,
+        990
+      ],
+      "width": 45,
+      "depth": 5,
+      "waterDepth": 3.5,
+      "dig": [
+        0,
+        0.25
+      ],
+      "line": [
+        0.25,
+        0.4
+      ],
+      "fill": [
+        0.9,
+        1
+      ],
+      "bridges": [
+        [
+          0,
+          472.5,
+          14,
+          49,
+          true
+        ]
+      ],
+      "lining": 9802906
     }
   ],
   "views": {
@@ -192,6 +255,18 @@
       ],
       "fromDist": 45,
       "toDist": 24
+    },
+    "moat": {
+      "preset": "orbit",
+      "center": [
+        0,
+        0,
+        472.5
+      ],
+      "radius": 110,
+      "height": 40,
+      "startDeg": 30,
+      "sweep": 30
     }
   },
   "shots": [
@@ -224,6 +299,17 @@
       "camera": {
         "view": "hero",
         "sweep": 40
+      }
+    },
+    {
+      "id": "moat",
+      "dur": 8,
+      "progress": [
+        0,
+        0.3
+      ],
+      "camera": {
+        "view": "moat"
       }
     },
     {

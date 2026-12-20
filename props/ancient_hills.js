@@ -4,7 +4,8 @@
 import * as THREE from 'three';
 import { rng } from '../kit/noise.js';
 
-export default function ancientHills({ peaks = [], green = 0x6f9e4a, rock = 0x8c8174, snow = null, seed = 1 }) {
+// noise: 0 gives a smooth cone whose height is exactly h * (1 - (r / R)^(1 / sharpness)) (walls can follow it).
+export default function ancientHills({ peaks = [], green = 0x6f9e4a, rock = 0x8c8174, snow = null, seed = 1, noise = 1 }) {
   const g = new THREE.Group();
   const rand = rng(seed);
   const cg = new THREE.Color(green), cr = new THREE.Color(rock), cs = snow != null ? new THREE.Color(snow) : null, c = new THREE.Color();
@@ -17,7 +18,7 @@ export default function ancientHills({ peaks = [], green = 0x6f9e4a, rock = 0x8c
       const f = py / h, a = Math.atan2(pz, px);
       // concave profile (steep near the top) + angular noise
       const k = (1 - Math.pow(1 - f, sharp)) / Math.max(1e-3, f || 1);
-      const n = 1 + 0.16 * Math.sin(a * 3 + ph) + 0.09 * Math.sin(a * 7 + ph * 2) + 0.05 * Math.sin(py * 0.15 + a * 5);
+      const n = 1 + noise * (0.16 * Math.sin(a * 3 + ph) + 0.09 * Math.sin(a * 7 + ph * 2) + 0.05 * Math.sin(py * 0.15 + a * 5));
       const s = f > 0.999 ? 0 : (1 - (1 - Math.pow(1 - f, sharp))) / Math.max(1e-3, 1 - f) * n;
       pos.setX(i, px * s); pos.setZ(i, pz * s);
       void k;

@@ -58,7 +58,7 @@ export default function ancientGate(p) {
     }
   });
   // paving on top of the gate (covers the earth core)
-  parts.add('block', { x: 0, y: H - 0.25, z: 0, sx: W, sy: 0.3, sz: D - 0.1, color: new THREE.Color(color).multiplyScalar(0.9).getHex(), t0: T(0.86), t1: T(0.87), jitter: 0 });
+  parts.add('block', { x: 0, y: H, z: 0, sx: W, sy: 0.3, sz: D - 0.1, color: new THREE.Color(color).multiplyScalar(0.9).getHex(), t0: T(0.86), t1: T(0.87), jitter: 0 });
   // crenellated parapet
   for (let x = -W / 2 + 0.6; x < W / 2; x += 2.4) for (const zf of [-1, 1]) {
     const t0 = T(0.88 + (x + W / 2) / W * 0.04);
