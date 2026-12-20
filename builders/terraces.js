@@ -15,8 +15,8 @@ import { ClipSet, Parts, solid, boxGeo, defaultViews, win, ANCIENT, rng } from '
 export default function buildTerraces(P = {}) {
   const clip = new ClipSet();
   const group = new THREE.Group();
-  const N = P.terraces ?? 14, h = P.step ?? 3, ratio = P.ratio ?? 1.8;
-  const Rp = P.plateauR ?? 55, run = P.run ?? 5.5;           // plateau radius (short axis), terrace depth
+  const N = P.terraces ?? 12, h = P.step ?? 3.5, ratio = P.ratio ?? 1.5;
+  const Rp = P.plateauR ?? 50, run = P.run ?? 4;           // plateau radius (short axis), terrace depth
   const H = N * h, R0 = Rp + N * run;
   const span = THREE.MathUtils.degToRad(P.arcDeg ?? 210);     // terraced sector, centred on +z
   const st = { foundation: [0, 0.22], terraces: [0.22, 0.62], buildings: [0.62, 0.86], roofs: [0.86, 1], ...(P.stages || {}) };
@@ -25,7 +25,7 @@ export default function buildTerraces(P = {}) {
   const rand = rng(P.seed ?? 3);
 
   // Natural slope core (back side) and plateau: a lathe scaled into an ellipse.
-  const core = solid(clip, new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(R0 + 6, 0), new THREE.Vector2(Rp, H), new THREE.Vector2(0, H)].reverse(), 64).scale(ratio, 1, 1), 0x7fa85a, 0x8a7a68);
+  const core = solid(clip, new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(R0 + 6, 0), new THREE.Vector2(Rp, H), new THREE.Vector2(0, H)], 64).scale(ratio, 1, 1), 0x7fa85a, 0x8a7a68);
   group.add(core);
 
   const parts = new Parts(clip, { seed: 7 });
@@ -117,10 +117,10 @@ export default function buildTerraces(P = {}) {
   api.heightAt = p => api.frontier(p).y;
   api.views = defaultViews(radius, H);
   Object.assign(api.views, {
-    hero: { preset: 'orbit', center: [0, H * 0.6, 0], radius: R0 * 2.6, height: H * 1.6, startDeg: 15, sweep: 25 },
+    hero: { preset: 'orbit', center: [0, H * 0.6, 0], radius: R0 * 2.2, height: H * 1.8, startDeg: 15, sweep: 25 },
     wide: { preset: 'orbit', center: [0, H * 0.5, 0], radius: R0 * 4.2, height: H * 3.2, startDeg: 40, sweep: 35 },
     city: { preset: 'orbit', center: [0, H + 2, 0], radius: 70, height: 38, startDeg: 30, sweep: 30 },
-    cut: { preset: 'sectionCut', axis: 'x', cutFrom: R0 * ratio, cutTo: 0, center: [0, H * 0.5, R0 * 0.3], radius: R0 * 2.4, height: H * 0.9, startDeg: 72, sweep: 12 },
+    cut: { preset: 'sectionCut', axis: 'x', cutFrom: R0 * ratio, cutTo: 0, center: [0, H * 0.5, R0 * 0.3], radius: R0 * 1.6, height: H * 1.1, startDeg: 62, sweep: 12 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.6, 0.6, 1], fromDist: 60, toDist: 24 },
   });
   api.setProgress(1);
