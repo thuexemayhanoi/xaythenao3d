@@ -21,7 +21,78 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "building": {
+    "builder": "canal",
+    "mode": "locks",
+    "length": 2600,
+    "width": 150,
+    "depth": 13,
+    "bank": 10,
+    "lanes": 2,
+    "chambers": 3,
+    "chamberLength": 305,
+    "chamberWidth": 33.5,
+    "lift": 8.7,
+    "wallThick": 15,
+    "centerWall": 18,
+    "ground": 9420634,
+    "groundHigh": 6266437,
+    "upperOpen": 250,
+    "lowerOpen": 400
+  },
+  "props": [
+    {
+      "id": "ship",
+      "type": "ship",
+      "kind": "cargo",
+      "length": 200,
+      "beam": 30,
+      "slot": 0
+    },
+    {
+      "id": "ship2",
+      "type": "ship",
+      "kind": "bulk",
+      "length": 180,
+      "beam": 30,
+      "slot": 1
+    }
+  ],
+  "shots": [
+    {
+      "id": "t",
+      "dur": 8,
+      "progress": [
+        0,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "c",
+      "dur": 8,
+      "progress": [
+        0.9,
+        0.9
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "ship2"
+      ]
+    }
+  ],
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.8,
+      0.4
+    ],
+    "fogNear": 1600,
+    "fogFar": 4500
+  }
 }

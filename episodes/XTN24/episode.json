@@ -21,7 +21,60 @@
     "verify": "Kiểm tra số liệu lún mới nhất",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "building": {
+    "builder": "reclaim",
+    "shape": "rect"
+  },
+  "props": [
+    {
+      "id": "barge",
+      "type": "ship",
+      "kind": "barge",
+      "length": 30,
+      "pos": [
+        200,
+        0,
+        -300
+      ],
+      "dump": [
+        0.32,
+        0.7
+      ],
+      "cycle": 6
+    }
+  ],
+  "shots": [
+    {
+      "id": "t",
+      "dur": 8,
+      "progress": [
+        0,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "c",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    }
+  ],
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.4
+    ],
+    "fogNear": 1800,
+    "fogFar": 5000
+  }
 }

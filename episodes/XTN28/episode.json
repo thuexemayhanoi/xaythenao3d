@@ -21,7 +21,59 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "building": {
+    "builder": "canal",
+    "mode": "barrier",
+    "piers": 22,
+    "pierSpacing": 45,
+    "channelDepth": 35,
+    "crest": 12,
+    "surge": 3.5
+  },
+  "props": [
+    {
+      "id": "ostrea",
+      "type": "ship",
+      "kind": "craneship",
+      "length": 90,
+      "slot": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "t",
+      "dur": 8,
+      "progress": [
+        0,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "c",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "ostrea"
+      ]
+    }
+  ],
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.4,
+      0.7,
+      0.6
+    ],
+    "fogNear": 1500,
+    "fogFar": 4500
+  }
 }

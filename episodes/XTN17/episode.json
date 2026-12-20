@@ -21,7 +21,77 @@
     "verify": "Kiểm tra số liệu tái định cư và tổng vốn; tránh dựng kịch bản vỡ đập gây hoảng",
     "illustrative": false
   },
-  "building": null,
+  "building": {
+    "builder": "dam",
+    "type": "gravity",
+    "scale": 0.5,
+    "length": 2335,
+    "height": 181,
+    "crestWidth": 15,
+    "baseWidth": 124,
+    "riverWidth": 900,
+    "valleyShape": 1.6,
+    "rim": 1.35,
+    "spillway": {
+      "x0": -260,
+      "x1": 220,
+      "drop": 22,
+      "piers": 22
+    },
+    "powerhouse": [
+      {
+        "x0": 240,
+        "x1": 900,
+        "units": 14
+      },
+      {
+        "x0": -900,
+        "x1": -300,
+        "units": 12
+      }
+    ],
+    "diversion": {
+      "type": "channel",
+      "x": -330,
+      "side": -1
+    },
+    "cableway": false,
+    "rockColor": 10129280,
+    "topColor": 7317847
+  },
   "props": [],
-  "shots": []
+  "shots": [
+    {
+      "id": "t",
+      "dur": 8,
+      "progress": [
+        0,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "c",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    }
+  ],
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.55
+    ],
+    "fogNear": 1800,
+    "fogFar": 5200
+  }
 }

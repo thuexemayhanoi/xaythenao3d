@@ -21,7 +21,139 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "building": {
+    "builder": "canal",
+    "mode": "sealevel",
+    "length": 3000,
+    "width": 205,
+    "depth": 24,
+    "pilotWidth": 54,
+    "pilotDepth": 8,
+    "bank": 7,
+    "ground": 15123842,
+    "groundHigh": 15123842,
+    "lowerOpen": 200
+  },
+  "props": [
+    {
+      "id": "dredger",
+      "type": "ship",
+      "kind": "dredger",
+      "length": 90,
+      "path": [
+        [
+          -1500,
+          0
+        ],
+        [
+          1500,
+          0
+        ]
+      ],
+      "move": {
+        "by": "progress",
+        "range": [
+          0.12,
+          0.5
+        ]
+      },
+      "spray": {
+        "to": [
+          0,
+          14,
+          150
+        ],
+        "rel": true,
+        "when": [
+          0.12,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "dredger2",
+      "type": "ship",
+      "kind": "dredger",
+      "length": 90,
+      "path": [
+        [
+          -1400,
+          40
+        ],
+        [
+          1500,
+          40
+        ]
+      ],
+      "move": {
+        "by": "progress",
+        "range": [
+          0.5,
+          0.8
+        ]
+      },
+      "spray": {
+        "to": [
+          0,
+          14,
+          -180
+        ],
+        "rel": true,
+        "when": [
+          0.5,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "ship",
+      "type": "ship",
+      "kind": "cargo",
+      "length": 300,
+      "beam": 45,
+      "slot": 0
+    },
+    {
+      "id": "ship2",
+      "type": "ship",
+      "kind": "bulk",
+      "length": 220,
+      "beam": 36,
+      "slot": 1
+    }
+  ],
+  "shots": [
+    {
+      "id": "t",
+      "dur": 8,
+      "progress": [
+        0,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "c",
+      "dur": 8,
+      "progress": [
+        0.95,
+        0.95
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    }
+  ],
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.45,
+      0.85,
+      0.3
+    ],
+    "fogNear": 1500,
+    "fogFar": 4200
+  }
 }
