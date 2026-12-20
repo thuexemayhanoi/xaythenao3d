@@ -1,0 +1,379 @@
+// Land reclamation builder: artificial islands raised from the seabed.
+//   shape "palm" (Palm Jumeirah): rock breakwater crescent built first, then trunk and fronds "rainbowed" with
+//                 dredged sand, vibro-compaction, then roads, villas and the crescent hotel.
+//   shape "rect" (Kansai airport island): sand mat + vertical sand drains into the soft clay seabed, perimeter
+//                 seawall, fill dumped by barges until the island rises out of the sea, the clay consolidates and the
+//                 island settles, then runway, terminal and the bridge to the mainland.
+// Axes: shore / mainland toward +z. 1 unit = 1 m x "scale" horizontally; vertical sizes x "vScale" (exaggerated so a
+// 3 m high island reads on screen; say so in building.note). The sea surface is y = 0.
+// Pure setProgress(p). Section cut (axis x): water, fill, rock armour, seabed layers and sand drains are capped.
+import * as THREE from 'three';
+import { fbm, rng } from '../kit/noise.js';
+import { makeWater, WATER } from '../props/sea.js';
+import { COL, makeMats, addMesh, smooth, clamp01, heightfield, capGeometry } from './_water_common.js';
+
+const STAGES = {
+  palm: [['survey', 'Khảo sát, cắm phao định vị', 0, 0.05], ['breakwater', 'Đê chắn sóng hình lưỡi liềm (lõi cát, vỏ đá)', 0.05, 0.4],
+    ['trunk', 'Phun cát tạo thân cây cọ', 0.32, 0.52], ['fronds', 'Phun cát tạo 16 tàu lá', 0.5, 0.8],
+    ['compaction', 'Nén chặt nền bằng rung sâu', 0.8, 0.88], ['buildings', 'Đường, biệt thự, khách sạn', 0.88, 1]],
+  rect: [['drains', 'Thảm cát và giếng cát thoát nước vào lớp sét', 0, 0.12], ['seawall', 'Đê kè bao quanh đảo', 0.08, 0.36],
+    ['fill', 'Sà lan đổ đất lấp đầy, đảo nhô khỏi mặt biển', 0.32, 0.7], ['settle', 'Lớp sét bị ép, đảo lún dần', 0.68, 0.82],
+    ['airport', 'Đường băng, nhà ga, cầu nối đất liền', 0.8, 1]],
+};
+
+export default function buildReclaim(params = {}) {
+  const shape = params.shape || 'palm';
+  const P = {
+    depth: shape === 'palm' ? 10.5 : 18, landHeight: shape === 'palm' ? 3 : 4, scale: shape === 'palm' ? 0.25 : 0.3,
+    vScale: shape === 'palm' ? 3 : 2, seed: 8,
+    trunkLength: 2000, trunkWidth: 400, fronds: 16, frondLength: 1250, frondWidth: 80, crescentRadius: 2500, crescentWidth: 200,
+    islandLength: 4000, islandWidth: 1250, seawallWidth: 60, clayDepth: 20, settlement: 11.5, shoreDistance: 4000,
+    ...params,
+  };
+  const S = P.scale, V = P.vScale;
+  const sea = -P.depth * V, top = P.landHeight * V;
+  const settleV0 = P.settlement * P.vScale * 0.35;
+  const crest = shape === 'rect' ? top + settleV0 : top; // Kansai fill is raised by the expected settlement
+  const M = makeMats();
+  const group = new THREE.Group();
+  const rand = rng(P.seed);
+  const st = Object.fromEntries(STAGES[shape].map(([id, , a, b]) => [id, (P.stageTimes || {})[id] || [a, b]]));
+  const stages = STAGES[shape].map(([id, label]) => ({ id, label, from: st[id][0], to: st[id][1] }));
+  let cut = null, lastP = 1;
+  const settleV = settleV0; // drawn settlement (illustrative)
+
+  // ---- elements: capsules from A to B, half width w, underwater slope sw ----
+  const els = [];
+  const sandMat = M(COL.sandFill), rockMat = M(COL.armour), wetMat = M(COL.sandWet);
+  const addEl = (a, b, w, kind, win, extra = {}) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const sw = (kind === 'rock' ? 1.6 : 4) * (crest - sea) * (kind === 'fill' ? 0.3 : 1);
+    const sh = new THREE.Shape();
+    const r = Math.min(w, len / 2);
+    if (kind === 'fill' || extra.box) { sh.moveTo(0, -w); sh.lineTo(len, -w); sh.lineTo(len, w); sh.lineTo(0, w); sh.closePath(); }
+    else { sh.moveTo(r, -w); sh.lineTo(len - r, -w); sh.absarc(len - r, 0, w, -Math.PI / 2, Math.PI / 2, false); sh.lineTo(r, w); sh.absarc(r, 0, w, Math.PI / 2, Math.PI * 1.5, false); }
+    const H = crest - sea;
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.01, bevelEnabled: true, bevelThickness: H, bevelSize: sw, bevelSegments: 1, curveSegments: 10 });
+    geo.rotateX(-Math.PI / 2); // extrude axis -> +y; shape y -> -z
+    // y now spans -H..H+0.01 with the wide skirt at 0: lift so the skirt sits on the seabed and the top at `top`
+    const mat = kind === 'rock' ? rockMat : sandMat;
+    const m = addMesh(group, geo, mat);
+    m.position.set(a[0], sea, a[1]);
+    m.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+    els.push({ a, b, w, sw, len, kind, win, m, H, ...extra });
+  };
+
+  const markers = [];
+  let frontierV = new THREE.Vector3();
+  const XW = shape === 'palm' ? 3600 * S : 3600 * S + P.islandLength * S / 2;
+  const shoreZ = shape === 'palm' ? 2150 * S : (P.islandWidth / 2 + P.shoreDistance) * S;
+
+  if (shape === 'palm') {
+    const tl = P.trunkLength * S, tw = P.trunkWidth * S / 2, z0 = 2000 * S - 50 * S, z1 = z0 - tl;
+    // crescent: arc around the -z side, built in 28 pieces with two openings
+    const Rc = P.crescentRadius * S, cz = z1 + 900 * S, cwid = P.crescentWidth * S / 2;
+    const nC = 28, a0 = Math.PI * 1.08, a1 = Math.PI * 1.92;
+    for (let k = 0; k < nC; k++) {
+      if (k === 7 || k === 20) continue; // circulation gaps
+      const fa = a0 + (a1 - a0) * (k - 0.08) / nC, fb = a0 + (a1 - a0) * (k + 1.08) / nC;
+      const A = [Rc * Math.cos(fa), cz + Rc * Math.sin(fa)], B = [Rc * Math.cos(fb), cz + Rc * Math.sin(fb)];
+      const ord = Math.abs(k - nC / 2) / (nC / 2); // from the middle outward
+      const t0 = st.breakwater[0] + (st.breakwater[1] - st.breakwater[0]) * ord * 0.85;
+      addEl(A, B, cwid, 'rock', [t0, t0 + (st.breakwater[1] - st.breakwater[0]) * 0.18], { box: true });
+    }
+    addEl([0, z0], [0, z1], tw, 'sand', st.trunk);
+    // fronds: 8 per side, fanning out from the trunk toward the crescent
+    const n = P.fronds / 2, fw = P.frondWidth * S / 2;
+    for (let k = 0; k < n; k++) for (const s of [-1, 1]) {
+      const zb = z1 + tl * 0.88 - k * tl * 0.11;
+      const th = THREE.MathUtils.degToRad(14 + k * 3);
+      const len = (P.frondLength * S) * (1 - k * 0.035);
+      const A = [s * tw * 0.9, zb], B = [s * (tw + Math.cos(th) * len), zb - Math.sin(th) * len];
+      const idx = k * 2 + (s > 0 ? 0 : 1);
+      const span = (st.fronds[1] - st.fronds[0]) / (n * 2);
+      addEl(A, B, fw, 'sand', [st.fronds[0] + idx * span, st.fronds[0] + (idx + 1.6) * span], { frond: true });
+    }
+    // crown head
+    addEl([0, z1 + 30 * S], [0, z1 - 180 * S], tw * 1.25, 'sand', [st.trunk[1] - 0.04, st.trunk[1]]);
+    // survey buoys along the future outline
+    const bm = M(0xffd21f);
+    for (const e of els) for (let f = 0; f <= 1; f += 0.5) {
+      const b = addMesh(group, new THREE.CylinderGeometry(4 * S + 2, 4 * S + 2, 6, 8), bm, { shadow: false });
+      b.position.set(e.a[0] + (e.b[0] - e.a[0]) * f, 1, e.a[1] + (e.b[1] - e.a[1]) * f);
+      markers.push(b);
+    }
+  } else {
+    const IL = P.islandLength * S / 2, IW = P.islandWidth * S / 2, sw = P.seawallWidth * S / 2;
+    const C = [[-IL, -IW], [IL, -IW], [IL, IW], [-IL, IW]];
+    for (let k = 0; k < 4; k++) {
+      const A = C[k], B = C[(k + 1) % 4];
+      const n = k % 2 ? 2 : 6; // split long sides so the wall visibly advances
+      for (let j = 0; j < n; j++) {
+        const fa = j / n, fb = (j + 1.02) / n;
+        const a = [A[0] + (B[0] - A[0]) * fa, A[1] + (B[1] - A[1]) * fa], b = [A[0] + (B[0] - A[0]) * Math.min(1, fb), A[1] + (B[1] - A[1]) * Math.min(1, fb)];
+        const ord = (k * 6 + j) / 16;
+        const t0 = st.seawall[0] + (st.seawall[1] - st.seawall[0]) * Math.min(0.82, ord * 0.82);
+        addEl(a, b, sw, 'rock', [t0, t0 + (st.seawall[1] - st.seawall[0]) * 0.2], { box: true });
+      }
+    }
+    addEl([-IL + sw, 0], [IL - sw, 0], IW - sw, 'fill', st.fill);
+  }
+
+  // ---- seabed + shore ----
+  const seabed = (x, z) => {
+    const n = (fbm(x / (400 * S), z / (400 * S), P.seed, 3) - 0.5) * 2 * V;
+    const land = smooth(z, shoreZ, shoreZ + 250 * S);
+    return THREE.MathUtils.lerp(sea + n, 2.5 * V, land);
+  };
+  const ZN = -XW, ZP = shoreZ + 900 * S;
+  const sandC = new THREE.Color(COL.sandWet), landC = new THREE.Color(shape === 'palm' ? 0xe8cf95 : 0x86b85c);
+  addMesh(group, heightfield({ x0: -XW, x1: XW, z0: ZN, z1: ZP, nx: 120, nz: 120, h: seabed,
+    col: (x, z, y, sl, c) => c.copy(sandC).lerp(landC, smooth(y, -0.5 * V, 1 * V)).multiplyScalar(0.92 + fbm(x / 80, z / 80, 5, 2) * 0.16) }),
+  M(0xffffff, { vertexColors: true, roughness: 0.95 }), { shadow: false });
+  // mainland city blocks along the shore
+  const city = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xeeeae0), 160);
+  { const m4 = new THREE.Matrix4(); for (let i = 0; i < 160; i++) { const w = (30 + rand() * 50) * S * 2, h = (shape === 'palm' ? 20 + rand() * 120 : 8 + rand() * 30) * S * 2;
+    m4.makeScale(w, h, w); m4.setPosition(-XW * 0.8 + rand() * XW * 1.6, 2.5 * V + h / 2, shoreZ + 300 * S + rand() * 500 * S); city.setMatrixAt(i, m4); } }
+  city.castShadow = true; group.add(city);
+
+  const water = makeWater({ rect: [-XW, ZN, XW, shoreZ + 150 * S], depth: 1, color: WATER.sea, opacity: 0.8 });
+  water.setSpan(sea - 6 * V, 0);
+  group.add(water.mesh);
+
+  // ---- Kansai extras: sand mat, drains (cut only), runway, terminal, tower, bridge ----
+  const extra = {};
+  if (shape === 'rect') {
+    const IL = P.islandLength * S / 2, IW = P.islandWidth * S / 2;
+    extra.mat = addMesh(group, new THREE.BoxGeometry(IL * 2 + 60 * S, 0.8 * V, IW * 2 + 60 * S), M(0xf1dfb0), { shadow: false });
+    extra.mat.position.set(0, sea + 0.3 * V, 0);
+    const deckY = top + 0.1;
+    extra.runway = addMesh(group, new THREE.BoxGeometry(3500 * S, 0.3, 60 * S), M(0x3d4249), { shadow: false });
+    extra.runway.position.set(0, deckY, -IW * 0.45);
+    extra.stripes = new THREE.InstancedMesh(new THREE.BoxGeometry(30 * S, 0.1, 3 * S), M(0xffffff), 40);
+    { const m4 = new THREE.Matrix4(); for (let i = 0; i < 40; i++) { m4.makeTranslation(-1700 * S + i * 87 * S, 0, 0); extra.stripes.setMatrixAt(i, m4); } }
+    group.add(extra.stripes);
+    extra.taxi = addMesh(group, new THREE.BoxGeometry(3200 * S, 0.25, 25 * S), M(0x5b6068), { shadow: false });
+    extra.taxi.position.set(0, deckY, -IW * 0.1);
+    // terminal: long thin wing with a curved roof (1.7 km), main building in the middle
+    const tg = new THREE.Group();
+    const wing = addMesh(tg, new THREE.BoxGeometry(1700 * S, 10 * V, 40 * S), M(0xdfe7ee));
+    wing.position.y = 5 * V;
+    const roof = addMesh(tg, new THREE.CylinderGeometry(60 * S, 60 * S, 1700 * S, 24, 1, false, -0.6, 1.2), M(0xb9c7d4, { metalness: 0.3, roughness: 0.4 }));
+    roof.rotation.z = Math.PI / 2; roof.scale.set(1, 1, 0.35); roof.position.y = 10 * V - 60 * S * 0.82;
+    roof.position.y = 10 * V - 60 * S * Math.cos(0.6) + 0.5;
+    const main = addMesh(tg, new THREE.BoxGeometry(320 * S, 14 * V, 150 * S), M(0xe8eef3));
+    main.position.set(0, 7 * V, 75 * S);
+    tg.position.set(0, top, IW * 0.42);
+    group.add(tg); extra.terminal = tg;
+    extra.tower = addMesh(group, new THREE.CylinderGeometry(6 * S, 9 * S, 86 * S, 12), M(0xf2f2ee));
+    extra.tower.position.set(IL * 0.55, top + 43 * S, IW * 0.05);
+    // bridge to the mainland (Sky Gate Bridge, 3.75 km)
+    const bg = new THREE.Group();
+    const bl = shoreZ - IW;
+    addMesh(bg, new THREE.BoxGeometry(30 * S, 2 * V, bl), M(0xcfd3d6)).position.set(0, top + 8 * V, bl / 2);
+    for (let i = 0; i <= 12; i++) addMesh(bg, new THREE.BoxGeometry(8 * S, 8 * V - sea, 8 * S), M(0xbfc4c8)).position.set(0, (sea + top + 8 * V) / 2, i * bl / 12);
+    bg.position.set(IL * 0.7, 0, IW);
+    group.add(bg); extra.bridge = bg;
+  } else {
+    // villas on the fronds, road on the trunk, hotel on the crescent apex
+    const fr = els.filter(e => e.frond);
+    const per = 26;
+    const villas = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xf6efe2), fr.length * per * 2);
+    const roofs = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 1, 4), M(0xd2694a), fr.length * per * 2);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
+    let k = 0;
+    for (const e of fr) {
+      const ang = Math.atan2(e.b[1] - e.a[1], e.b[0] - e.a[0]);
+      for (let i = 0; i < per; i++) for (const s of [-1, 1]) {
+        const f = 0.08 + 0.88 * i / per, d = s * e.w * 0.55;
+        const x = e.a[0] + (e.b[0] - e.a[0]) * f - Math.sin(ang) * d, z = e.a[1] + (e.b[1] - e.a[1]) * f + Math.cos(ang) * d;
+        q.setFromAxisAngle(Y, -ang + Math.PI / 4);
+        const sz = e.w * 0.42;
+        m4.compose(new THREE.Vector3(x, top + sz * 0.3, z), q, new THREE.Vector3(sz, sz * 0.6, sz));
+        villas.setMatrixAt(k, m4);
+        m4.compose(new THREE.Vector3(x, top + sz * 0.6 + sz * 0.2, z), q, new THREE.Vector3(sz, sz * 0.4, sz));
+        roofs.setMatrixAt(k, m4); k++;
+      }
+    }
+    villas.castShadow = roofs.castShadow = true;
+    group.add(villas, roofs); extra.villas = [villas, roofs];
+    const trunk = els.find(e => e.kind === 'sand' && !e.frond);
+    extra.road = addMesh(group, new THREE.BoxGeometry(18 * S * 2, 0.3, trunk.len), M(0x4b4f55), { shadow: false });
+    extra.road.position.set(0, top + 0.2, (trunk.a[1] + trunk.b[1]) / 2);
+    // towers along the trunk
+    extra.towers = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xe9eef2), 24);
+    for (let i = 0; i < 24; i++) { const s = i % 2 ? 1 : -1, h = (40 + rand() * 60) * S * 2; m4.makeScale(60 * S, h, 60 * S); m4.setPosition(s * trunk.w * 0.55, top + h / 2, trunk.a[1] - (i >> 1) / 12 * trunk.len * 0.9 - 40 * S); extra.towers.setMatrixAt(i, m4); }
+    extra.towers.castShadow = true; group.add(extra.towers);
+    const Rc = P.crescentRadius * S, cz = (2000 * S - 50 * S - P.trunkLength * S) + 900 * S;
+    const hotel = new THREE.Group();
+    addMesh(hotel, new THREE.BoxGeometry(60 * S, 90 * S, 40 * S), M(0xf2b6a0)).position.set(-55 * S, 45 * S, 0);
+    addMesh(hotel, new THREE.BoxGeometry(60 * S, 90 * S, 40 * S), M(0xf2b6a0)).position.set(55 * S, 45 * S, 0);
+    addMesh(hotel, new THREE.BoxGeometry(170 * S, 22 * S, 40 * S), M(0xf2b6a0)).position.set(0, 100 * S, 0);
+    hotel.position.set(0, top, cz - Rc);
+    group.add(hotel); extra.hotel = hotel;
+  }
+
+  // ---- element height function (for the cut and the frontier) ----
+  const segDist = (x, z, e, f) => {
+    const dx = e.b[0] - e.a[0], dz = e.b[1] - e.a[1];
+    let t = ((x - e.a[0]) * dx + (z - e.a[1]) * dz) / (e.len * e.len);
+    t = THREE.MathUtils.clamp(t, 0, f);
+    if (e.kind === 'fill') { // rectangle: distance outside the box
+      const along = (x - e.a[0]) * dx / e.len + (z - e.a[1]) * dz / e.len, across = Math.abs(-(x - e.a[0]) * dz / e.len + (z - e.a[1]) * dx / e.len);
+      const ea = Math.max(0, -along, along - e.len * f);
+      return Math.hypot(ea, Math.max(0, across - e.w)) + Math.min(0, Math.max(-along, along - e.len * f, across - e.w)) + e.w;
+    }
+    return Math.hypot(x - e.a[0] - dx * t, z - e.a[1] - dz * t);
+  };
+  const elState = (e, p) => {
+    const g = smooth(p, e.win[0], e.win[1]);
+    if (e.kind === 'fill') return { f: 1, g };
+    return { f: clamp01(g * 1.6), g: clamp01((g - 0.1) / 0.9) };
+  };
+  const settleAt = p => (shape === 'rect' ? settleV * smooth(p, st.settle[0], st.settle[1]) : 0.3 * V * smooth(p, st.compaction[0], st.compaction[1]));
+  const heightAtXZ = (x, z, p, kinds) => {
+    let best = -Infinity;
+    for (const e of els) {
+      if (kinds && !kinds.includes(e.kind)) continue;
+      const { f, g } = elState(e, p);
+      if (g <= 0 && f <= 0) continue;
+      const d = segDist(x, z, e, Math.max(0.001, f));
+      const H = (crest - sea) * Math.max(g, 0.02);
+      const h = sea + H * clamp01((e.w + e.sw * Math.max(g, 0.05) - d) / (e.sw * Math.max(g, 0.05)));
+      if (d < e.w + e.sw * Math.max(g, 0.05)) best = Math.max(best, h - settleAt(p));
+    }
+    return best;
+  };
+
+  const cutGroup = new THREE.Group(); group.add(cutGroup);
+  const cm = { sand: M(COL.sandFill, { side: THREE.DoubleSide }), rock: M(COL.armour, { side: THREE.DoubleSide }), clay: M(0x7d6f58, { side: THREE.DoubleSide }),
+    base: M(0xb08b5a, { side: THREE.DoubleSide }), water: M(WATER.sea, { side: THREE.DoubleSide, transparent: true, opacity: 0.85 }),
+    drain: M(0xfff3cf, { side: THREE.DoubleSide }), mat: M(0xf1dfb0, { side: THREE.DoubleSide }) };
+  const clearCut = () => { for (const ch of [...cutGroup.children]) { ch.geometry.dispose(); cutGroup.remove(ch); } };
+  const buildCut = p => {
+    clearCut();
+    const x = cut.offset, N = 500, z0 = ZN, z1 = shoreZ + 140 * S;
+    const add = (pts, m, dx) => cutGroup.add(new THREE.Mesh(capGeometry(pts, 'x', x + dx), m));
+    const settle = settleAt(p);
+    const sb = z => seabed(x, z);
+    // seabed layers: clay (compressed under the island as it settles), then firm sand/gravel
+    const clayD = P.clayDepth * V;
+    const under = z => (shape === 'rect' ? (heightAtXZ(x, z, 1, ['fill', 'rock']) > -Infinity ? 1 : 0) : 0);
+    const clayTop = [], clayBot = [];
+    for (let k = 0; k <= N; k++) { const z = z0 + (z1 - z0) * k / N; const s = settle * under(z); clayTop.push([z, sb(z) - s]); clayBot.push([z, sb(z) - clayD]); }
+    add([...clayTop, ...clayBot.slice().reverse()], shape === 'rect' ? cm.clay : cm.base, 0.05);
+    add([...clayBot, [z1, sea - clayD - 200 * V], [z0, sea - clayD - 200 * V]], cm.base, 0.05);
+    if (shape === 'rect' && p > st.drains[0] + 0.03) {
+      const n = Math.floor(80 * smooth(p, st.drains[0], st.drains[1]));
+      const IW = P.islandWidth * S / 2 + 30 * S;
+      for (let i = 0; i < n; i++) {
+        const z = -IW + (2 * IW) * (i + 0.5) / 80, s = settle * under(z);
+        add([[z - 1.2 * S, sb(z) - clayD], [z + 1.2 * S, sb(z) - clayD], [z + 1.2 * S, sb(z) - s], [z - 1.2 * S, sb(z) - s]], cm.drain, 0.1);
+      }
+    }
+    // fill / rock above the seabed
+    const prof = kinds => { const pts = []; for (let k = 0; k <= N; k++) { const z = z0 + (z1 - z0) * k / N; pts.push([z, heightAtXZ(x, z, p, kinds)]); } return pts; };
+    const fillLayer = (pts, m, dx) => {
+      // split into runs where the element rises above the seabed
+      let run = [];
+      const flush = () => { if (run.length > 2) add([...run, ...run.slice().reverse().map(([z]) => [z, sb(z) - settle * under(z)])], m, dx); run = []; };
+      for (const [z, y] of pts) { if (y > sb(z) - settle * under(z) + 0.05) run.push([z, y]); else flush(); }
+      flush();
+    };
+    fillLayer(prof(['sand', 'fill']), cm.sand, 0.12);
+    fillLayer(prof(['rock']), cm.rock, 0.16);
+    // water
+    const wpts = [];
+    for (let k = 0; k <= N; k++) { const z = z0 + (z1 - z0) * k / N; const g = Math.max(sb(z) - settle * under(z), heightAtXZ(x, z, p)); wpts.push([z, Math.min(0, g)]); }
+    add([...wpts, [z1, 0], [z0, 0]], cm.water, 0.2);
+  };
+
+  const api = {
+    group, stages, radius: Math.max(XW * 0.75, 900 * S), topY: top + 20 * S,
+    waterAt: () => 0,
+    setProgress(p) {
+      p = clamp01(p); lastP = p;
+      const settle = settleAt(p);
+      let last = null;
+      for (const e of els) {
+        const { f, g } = elState(e, p);
+        e.m.visible = f > 0.002 && !(cut && Math.min(e.a[0], e.b[0]) - e.w > cut.offset);
+        // skirt on the seabed (y = sea), crest at sea + H*g; the bevel geometry spans -H..H around its origin
+        const hh = Math.max(0.02, g);
+        e.m.scale.set(e.kind === 'fill' ? 1 : Math.max(0.002, f), hh, 1);
+        e.m.position.y = sea - settle * (shape === 'rect' ? 1 : 1);
+        if (e.kind === 'fill') {
+          e.m.scale.set(1, hh, 1);
+        }
+        if (g > 0 && g < 1) last = e;
+      }
+      if (last) {
+        const { f, g } = elState(last, p);
+        const ff = last.kind === 'fill' ? 0.5 : Math.min(1, f);
+        frontierV.set(last.a[0] + (last.b[0] - last.a[0]) * ff, sea + (crest - sea) * g, last.a[1] + (last.b[1] - last.a[1]) * ff);
+      }
+      for (const m of markers) m.visible = p > st[shape === 'palm' ? 'survey' : 'drains'][0] + 0.005 && p < (shape === 'palm' ? st.trunk[0] : 1);
+      // sand gets lighter as it dries / is compacted
+      sandMat.color.set(COL.sandWet).lerp(new THREE.Color(COL.sandFill), shape === 'palm' ? smooth(p, st.compaction[0], st.compaction[1]) * 0.7 + 0.3 : smooth(p, st.fill[1] - 0.05, st.settle[1]));
+      if (shape === 'rect') {
+        extra.mat.visible = p > st.drains[0] + 0.01;
+        const a = smooth(p, st.airport[0], st.airport[1]);
+        const yOff = -settle;
+        extra.runway.visible = extra.stripes.visible = a > 0.25; extra.taxi.visible = a > 0.35;
+        extra.runway.position.y = top + 0.15 + yOff; extra.taxi.position.y = top + 0.12 + yOff;
+        extra.stripes.position.set(0, top + 0.35 + yOff, extra.runway.position.z);
+        extra.terminal.visible = a > 0.45; extra.terminal.scale.y = clamp01((a - 0.45) / 0.4) + 0.001; extra.terminal.position.y = top + yOff;
+        extra.tower.visible = a > 0.7; extra.tower.position.y = top + yOff + 43 * S;
+        extra.bridge.visible = a > 0.15; extra.bridge.scale.z = clamp01((a - 0.15) / 0.5) + 0.001;
+        if (p > st.airport[0] && a < 1) frontierV.set(0, top, extra.runway.position.z);
+      } else {
+        const b = smooth(p, st.buildings[0], st.buildings[1]);
+        extra.road.visible = b > 0.05; extra.towers.visible = b > 0.3; extra.hotel.visible = b > 0.55;
+        extra.towers.scale.y = Math.max(0.01, clamp01((b - 0.3) / 0.5));
+        extra.hotel.scale.y = Math.max(0.01, clamp01((b - 0.55) / 0.4));
+        for (const v of extra.villas) { v.visible = b > 0.15; v.count = Math.floor(v.instanceMatrix.count * clamp01((b - 0.15) / 0.7)); }
+        for (const v of [...extra.villas, extra.towers, extra.road, extra.hotel]) v.position.y = -settle;
+        if (p > st.buildings[0]) frontierV.set(0, top, 0);
+      }
+      if (cut) buildCut(p);
+    },
+    frontier(p) { if (p !== lastP) api.setProgress(p); return frontierV.clone(); },
+    // Work boats stand off the point being built (dredger rainbowing sand, rock or fill barge), facing it.
+    shipAt(p, slot = 0) {
+      const win = shape === 'palm' ? [st.breakwater[0], st.fronds[1]] : [st.seawall[0], st.fill[1]];
+      if (p < win[0] || p > win[1]) return null;
+      const f = api.frontier(p);
+      let dx = f.x, dz = f.z - (shape === 'palm' ? -300 * S : 0);
+      const n = Math.hypot(dx, dz) || 1; dx /= n; dz /= n;
+      const off = (shape === 'palm' ? 170 : 130) * S + slot * 70 * S;
+      const side = slot % 2 ? 1 : -1;
+      const x = f.x + dx * off - dz * side * slot * 60 * S, z = f.z + dz * off + dx * side * slot * 60 * S;
+      return { x, z, y: 0, heading: Math.atan2(-(f.z - z), f.x - x) };
+    },
+    setCut(c) {
+      const same = (c && cut && Math.abs(c.offset - cut.offset) < 1e-6) || (!c && !cut);
+      if (same) return;
+      cut = c ? { axis: 'x', offset: c.offset } : null;
+      const planes = cut ? [new THREE.Plane(new THREE.Vector3(-1, 0, 0), cut.offset)] : [];
+      M.setClip(planes);
+      for (const m of Object.values(cm)) m.clippingPlanes = null;
+      water.setClip(planes);
+      if (!cut) clearCut();
+      api.setProgress(lastP);
+    },
+  };
+  const R = api.radius;
+  const cutX = P.cutAt != null ? P.cutAt * S : 0;
+  const cz = shape === 'palm' ? 0 : 0;
+  api.views = {
+    hero: { preset: 'orbit', center: [0, 0, cz], radius: R * (shape === 'palm' ? 1.2 : 0.85), height: R * (shape === 'palm' ? 0.42 : 0.3), startDeg: 200, sweep: 25 },
+    wide: { preset: 'orbit', center: [0, 0, cz], radius: R * (shape === 'palm' ? 1.6 : 1.1), height: R * (shape === 'palm' ? 1.25 : 0.8), startDeg: 160, sweep: 30 },
+    top: { preset: 'orbit', center: [0, 0, cz], radius: R * 0.05, height: R * 2.4, startDeg: 180, sweep: 10 },
+    low: { preset: 'orbit', center: [0, top, shape === 'palm' ? 150 * S : 0], radius: R * 0.6, height: 70 * S, startDeg: shape === 'palm' ? 35 : 215, sweep: 18 },
+    frontier: { preset: 'zoomDetail', target: 'frontier', dir: [-0.6, 0.8, -1], fromDist: R * 0.7, toDist: R * 0.3 },
+    cut: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.6, cutTo: cutX, center: [cutX, sea * 0.5, shape === 'palm' ? -400 * S : 0],
+      radius: R * 0.42, height: 20 * S, startDeg: 80, sweep: 12 },
+  };
+  api.setProgress(1);
+  return api;
+}

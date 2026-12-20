@@ -21,7 +21,229 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.4,
+      0.7,
+      0.6
+    ],
+    "fogNear": 1500,
+    "fogFar": 4500
+  },
+  "building": {
+    "builder": "canal",
+    "mode": "barrier",
+    "piers": 22,
+    "pierSpacing": 45,
+    "channelDepth": 35,
+    "crest": 12,
+    "surge": 3.5,
+    "note": "Đập chắn bão Oosterschelde (công trình lớn nhất của Delta Works): dài ~9 km, 65 trụ bê tông đúc sẵn cao 30–38 m, nặng tới 18.000 t, cách nhau 45 m, 62 cửa thép trượt; dựng 1976–1986. Ở đây dựng một luồng điển hình 22 trụ. Thứ tự: thảm gia cố đáy, tàu cẩu Ostrea đặt trụ, dầm ngưỡng + đổ đá, dầm trên và đường, cửa thép; bão thì hạ cửa. Nguồn: Rijkswaterstaat; Deltawerken.com."
+  },
+  "props": [
+    {
+      "id": "ostrea",
+      "type": "ship",
+      "kind": "craneship",
+      "length": 90,
+      "slot": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "9 km",
+          "text": "đập chắn bão Oosterschelde",
+          "from": 0.3,
+          "to": 2.9
+        },
+        {
+          "type": "bignum",
+          "value": "65",
+          "text": "trụ bê tông, mỗi trụ tới 18.000 tấn",
+          "from": 3.2,
+          "to": 5.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Hà Lan chống biển: hệ thống đê đập Delta Works",
+          "from": 6.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Hà Lan",
+          "marker": {
+            "name": "Oosterschelde",
+            "lon": 3.69,
+            "lat": 51.65
+          },
+          "caption": "Delta Works",
+          "sub": "Zeeland · 1950–1997",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "mattress",
+      "dur": 7,
+      "progress": "mattress",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Thảm gia cố đáy biển",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "chống xói quanh chân trụ"
+        }
+      ]
+    },
+    {
+      "id": "piers",
+      "dur": 12,
+      "progress": "piers",
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Tàu cẩu đặt từng trụ",
+          "at": "ostrea:1",
+          "from": 1.0,
+          "sub": "mỗi trụ tới 18.000 tấn"
+        }
+      ]
+    },
+    {
+      "id": "pier_detail",
+      "dur": 8,
+      "progress": [
+        0.3,
+        0.36
+      ],
+      "camera": {
+        "view": "frontier"
+      }
+    },
+    {
+      "id": "sill",
+      "dur": 7,
+      "progress": "sill",
+      "camera": {
+        "view": "low"
+      }
+    },
+    {
+      "id": "beams",
+      "dur": 7,
+      "progress": "beams",
+      "camera": {
+        "view": "low",
+        "startDeg": 280
+      }
+    },
+    {
+      "id": "gates",
+      "dur": 7,
+      "progress": "gates",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "62 cửa thép trượt",
+          "at": "frontier",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 12,
+      "progress": [
+        0.88,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "ostrea"
+      ]
+    },
+    {
+      "id": "storm",
+      "dur": 10,
+      "progress": "storm",
+      "camera": {
+        "view": "low",
+        "sweep": 25
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Bão: cửa hạ, biển dâng",
+          "at": [
+            -200,
+            8,
+            0
+          ],
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 40
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "1/10.000",
+          "text": "mức rủi ro lũ mỗi năm Hà Lan chấp nhận",
+          "from": 3,
+          "to": 9
+        }
+      ]
+    }
+  ]
 }

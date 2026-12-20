@@ -21,7 +21,241 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.8,
+      0.4
+    ],
+    "fogNear": 1600,
+    "fogFar": 4500
+  },
+  "building": {
+    "builder": "canal",
+    "mode": "locks",
+    "length": 2600,
+    "width": 150,
+    "depth": 13,
+    "bank": 10,
+    "lanes": 2,
+    "chambers": 3,
+    "chamberLength": 305,
+    "chamberWidth": 33.5,
+    "lift": 8.7,
+    "wallThick": 15,
+    "centerWall": 18,
+    "ground": 9420634,
+    "groundHigh": 6266437,
+    "upperOpen": 250,
+    "lowerOpen": 400,
+    "note": "Đoạn điển hình: âu Gatun phía Đại Tây Dương, 3 bậc × 2 làn, buồng âu 305 × 33,5 m, mỗi bậc nâng ~8,7 m (tổng ~26 m lên hồ Gatun); tường bê tông đổ theo khối, cửa âu hai cánh kiểu chữ V, nước vào buồng qua cống ngầm dưới đáy. Không dựng nhát cắt Culebra và đập Gatun (kênh dài 82 km). Nguồn: Panama Canal Authority (ACP); Wikipedia 'Panama Canal locks'."
+  },
+  "props": [
+    {
+      "id": "ship",
+      "type": "ship",
+      "kind": "cargo",
+      "length": 200,
+      "beam": 30,
+      "slot": 0
+    },
+    {
+      "id": "ship2",
+      "type": "ship",
+      "kind": "bulk",
+      "length": 180,
+      "beam": 30,
+      "slot": 1
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        0.9,
+        0.9
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "82 km",
+          "text": "xuyên eo đất Panama",
+          "from": 0.3,
+          "to": 2.9
+        },
+        {
+          "type": "bignum",
+          "value": "26 m",
+          "text": "tàu được nâng lên bằng 3 bậc âu",
+          "from": 3.2,
+          "to": 5.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Kênh đào Panama: công trình từng khiến công ty Pháp phá sản",
+          "from": 6.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Panama",
+          "marker": {
+            "name": "Âu Gatun",
+            "lon": -79.92,
+            "lat": 9.27
+          },
+          "caption": "Kênh đào Panama",
+          "sub": "Âu Gatun · 1904–1914",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "excavate",
+      "dur": 8,
+      "progress": "excavate",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Đào hố móng âu",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "đất đá chở đi bằng tàu hỏa"
+        }
+      ]
+    },
+    {
+      "id": "walls",
+      "dur": 10,
+      "progress": "walls",
+      "camera": {
+        "view": "low"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Tường âu đổ theo từng khối",
+          "at": "frontier",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "walls_detail",
+      "dur": 7,
+      "progress": [
+        0.4,
+        0.48
+      ],
+      "camera": {
+        "view": "frontier"
+      }
+    },
+    {
+      "id": "gates",
+      "dur": 8,
+      "progress": "gates",
+      "camera": {
+        "view": "low",
+        "sweep": 15
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Cửa âu hai cánh",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "khép thành chữ V, chịu áp lực nước"
+        }
+      ]
+    },
+    {
+      "id": "flood",
+      "dur": 7,
+      "progress": "flood",
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "transit",
+      "dur": 16,
+      "progress": "transit",
+      "camera": {
+        "view": "low",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Nước dâng, tàu nổi lên",
+          "at": "ship:0",
+          "from": 1.0,
+          "sub": "không cần bơm: nước tự chảy từ hồ xuống",
+          "offset": [
+            0,
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 12,
+      "progress": [
+        0.905,
+        0.94
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "ship2"
+      ]
+    },
+    {
+      "id": "final",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 40
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "1914",
+          "text": "năm thông tàu",
+          "from": 3,
+          "to": 9
+        }
+      ]
+    }
+  ]
 }

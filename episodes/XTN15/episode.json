@@ -21,7 +21,265 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.6,
+      0.6,
+      0.4
+    ],
+    "fogNear": 900,
+    "fogFar": 2600
+  },
+  "building": {
+    "builder": "canal",
+    "mode": "locks",
+    "length": 900,
+    "width": 40,
+    "depth": 3,
+    "bank": 4,
+    "lanes": 1,
+    "chambers": 1,
+    "chamberLength": 76,
+    "chamberWidth": 12,
+    "lift": 3,
+    "wallThick": 4,
+    "gateType": "lift",
+    "wallColor": 13218954,
+    "ground": 9417818,
+    "groundHigh": 7313992,
+    "note": "Đoạn điển hình: kênh đất rộng ~40 m, sâu ~3 m, có một âu hai cửa (âu kiểu 'pound lock' do Kiều Duy Nhạc làm năm 984 thời Tống: hai cửa cách nhau ~76 m, nước dâng ~3 m); cửa phai gỗ kéo lên. Toàn tuyến ~1.794 km (Bắc Kinh–Hàng Châu), nối thông thời Tùy (605–610); đào bằng sức người, đất đắp thành bờ. Kích thước là xấp xỉ. Nguồn: UNESCO 'The Grand Canal' (2014); Needham, Science and Civilisation in China, t.4."
+  },
+  "props": [
+    {
+      "id": "ship",
+      "type": "ship",
+      "kind": "junk",
+      "length": 18,
+      "slot": 0
+    },
+    {
+      "id": "boat2",
+      "type": "ship",
+      "kind": "junk",
+      "length": 14,
+      "pos": [
+        260,
+        3,
+        8
+      ],
+      "level": 0,
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          150,
+          0
+        ]
+      ],
+      "move": {
+        "by": "time",
+        "range": [
+          0,
+          40
+        ],
+        "loop": true
+      },
+      "visibleWhen": [
+        0.8,
+        1
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        0.9,
+        0.9
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "1.794 km",
+          "text": "Bắc Kinh – Hàng Châu",
+          "from": 0.3,
+          "to": 2.9
+        },
+        {
+          "type": "bignum",
+          "value": "984",
+          "text": "năm có âu thuyền hai cửa đầu tiên",
+          "from": 3.2,
+          "to": 5.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đại Vận Hà: con kênh đào nhân tạo dài nhất thế giới cổ đại",
+          "from": 6.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Trung Quốc",
+          "marker": {
+            "name": "Dương Châu",
+            "lon": 119.42,
+            "lat": 32.39
+          },
+          "caption": "Đại Vận Hà",
+          "sub": "Bắc Kinh – Hàng Châu · từ thế kỷ 5 TCN",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "excavate",
+      "dur": 8,
+      "progress": "excavate",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Đào bằng tay",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "đất đào đắp thành bờ kênh"
+        }
+      ]
+    },
+    {
+      "id": "walls",
+      "dur": 10,
+      "progress": "walls",
+      "camera": {
+        "view": "low"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Tường âu bằng đá",
+          "at": "frontier",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "walls_detail",
+      "dur": 7,
+      "progress": [
+        0.4,
+        0.48
+      ],
+      "camera": {
+        "view": "frontier"
+      }
+    },
+    {
+      "id": "gates",
+      "dur": 8,
+      "progress": "gates",
+      "camera": {
+        "view": "low",
+        "sweep": 15
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Cửa phai gỗ",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "kéo lên, hạ xuống"
+        }
+      ]
+    },
+    {
+      "id": "flood",
+      "dur": 7,
+      "progress": "flood",
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "transit",
+      "dur": 16,
+      "progress": "transit",
+      "camera": {
+        "view": "low",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Nước dâng 3 m",
+          "at": "ship:0",
+          "from": 1.0,
+          "sub": "thuyền lên mực kênh trên",
+          "offset": [
+            0,
+            10,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 12,
+      "progress": [
+        0.905,
+        0.94
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "ship2"
+      ]
+    },
+    {
+      "id": "final",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 40
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "2.500 năm",
+          "text": "từ đoạn kênh đầu tiên",
+          "from": 3,
+          "to": 9
+        }
+      ]
+    }
+  ]
 }

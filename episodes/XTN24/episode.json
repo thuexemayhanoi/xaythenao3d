@@ -21,7 +21,237 @@
     "verify": "Kiểm tra số liệu lún mới nhất",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.4
+    ],
+    "fogNear": 1800,
+    "fogFar": 5000
+  },
+  "building": {
+    "builder": "reclaim",
+    "shape": "rect",
+    "note": "Đảo 1 sân bay Kansai: ~4 km × 1,25 km, nước sâu ~18 m trên lớp sét mềm dày ~20 m; giếng cát thoát nước để sét cố kết nhanh, đê kè bao, rồi đổ đất (~180 triệu m³) tới khi nhô khỏi mặt biển; đảo đã lún hơn 11 m. Nhà ga dài 1,7 km (Renzo Piano), cầu Sky Gate 3,75 km. Thu nhỏ ngang ~1:3, phóng đại chiều đứng ×2; độ lún vẽ minh họa. Nguồn: Kansai Airports; ASCE; Wikipedia 'Kansai International Airport'."
+  },
+  "props": [
+    {
+      "id": "barge",
+      "type": "ship",
+      "kind": "barge",
+      "length": 30,
+      "slot": 0,
+      "dump": [
+        0.32,
+        0.7
+      ],
+      "cycle": 6
+    },
+    {
+      "id": "barge2",
+      "type": "ship",
+      "kind": "barge",
+      "length": 26,
+      "slot": 1,
+      "loadColor": 9274488
+    },
+    {
+      "id": "rig",
+      "type": "ship",
+      "kind": "craneship",
+      "length": 30,
+      "pos": [
+        -300,
+        0,
+        -260
+      ],
+      "visibleWhen": [
+        0,
+        0.13
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "4 km",
+          "text": "đảo nhân tạo giữa vịnh Osaka",
+          "from": 0.3,
+          "to": 2.9
+        },
+        {
+          "type": "bignum",
+          "value": "18 m",
+          "text": "nước sâu, đáy là sét mềm",
+          "from": 3.2,
+          "to": 5.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Sân bay xây trên đảo nhân tạo đang lún dần: Kansai",
+          "from": 6.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Nhật Bản",
+          "marker": {
+            "name": "Vịnh Osaka",
+            "lon": 135.24,
+            "lat": 34.43
+          },
+          "caption": "Sân bay Kansai",
+          "sub": "Osaka · 1987–1994",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "drains",
+      "dur": 8,
+      "progress": "drains",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Giếng cát xuyên lớp sét",
+          "at": [
+            0,
+            5,
+            0
+          ],
+          "from": 1.0,
+          "sub": "nước trong sét thoát lên, nền cứng nhanh"
+        }
+      ]
+    },
+    {
+      "id": "seawall",
+      "dur": 9,
+      "progress": "seawall",
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Đê kè bao quanh",
+          "at": "frontier",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "dur": 10,
+      "progress": "fill",
+      "camera": {
+        "view": "low"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Sà lan đổ đất",
+          "at": "barge:0",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 12,
+      "progress": [
+        "fill:end",
+        "settle:end"
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "barge",
+        "barge2",
+        "rig"
+      ]
+    },
+    {
+      "id": "settle",
+      "dur": 7,
+      "progress": "settle",
+      "camera": {
+        "view": "low"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Lớp sét bị ép, đảo lún",
+          "at": [
+            0,
+            8,
+            0
+          ],
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "airport",
+      "dur": 10,
+      "progress": "airport",
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      }
+    },
+    {
+      "id": "final",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 40
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "> 11 m",
+          "text": "đảo đã lún",
+          "from": 3,
+          "to": 9
+        }
+      ]
+    }
+  ]
 }
