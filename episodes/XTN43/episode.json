@@ -16,7 +16,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra mức đội vốn",
     "illustrative": true
   },
@@ -653,255 +653,1509 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        0.6,
-        0.65
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "19,7 km",
-          "text": "tuyến metro đầu tiên của TP.HCM",
-          "from": 0.4,
-          "to": 3.8
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.62
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -370,
+                0,
+                0
+              ],
+              "text": "Tuyến metro đầu tiên của TP.HCM",
+              "from": 2
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Metro số 1 TP.HCM: đào ga ngầm dưới trung tâm Sài Gòn",
-          "from": 4.2
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.64
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.64,
+            0.65
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Metro số 1 TP.HCM: đào ga ngầm dưới trung tâm Sài Gòn",
+              "from": 2
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        0.6,
-        0.6
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Việt Nam",
-          "marker": {
-            "name": "TP.HCM",
-            "lon": 106.7,
-            "lat": 10.77
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
           },
-          "caption": "Bến Thành – Suối Tiên",
-          "sub": "Khởi công 2012 · vận hành 2024",
-          "from": 0.5
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Bến Thành",
+                "lon": 106.698,
+                "lat": 10.772
+              },
+              "caption": "Bến Thành – Suối Tiên",
+              "sub": "19,7 km",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,6 km",
+              "text": "đoạn ngầm",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14 ga",
+              "text": "trên toàn tuyến",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17.387 tỷ đồng",
+              "text": "tổng mức đầu tư năm 2007",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15,
+            "startDeg": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Tháng 8/2012",
+              "text": "khởi công",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "6 năm",
+              "text": "dự tính",
+              "from": 7,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13%",
+              "text": "chiều dài tuyến là đoạn ngầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12,
+            "startDeg": 90
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.220 tỷ đồng",
+              "text": "mỗi km, số bình quân",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.01
+          ],
+          "camera": {
+            "view": "station",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -370,
+                0,
+                0
+              ],
+              "text": "Dọn mặt bằng",
+              "sub": "Vòng xoay trước chợ Bến Thành",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.01,
+            0.02
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13,
+            "startDeg": 150
+          }
         }
       ]
     },
     {
       "id": "walls",
-      "dur": 8,
-      "progress": "walls",
-      "camera": {
-        "view": "station"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -368,
-            1,
-            -15
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.04
           ],
-          "text": "Tường vây sâu ~40 m",
-          "from": 1.5
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "35–40 m",
+              "text": "tường vây sâu",
+              "from": 4,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.04,
+            0.06
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -370,
+                -10,
+                15
+              ],
+              "text": "Tường vây",
+              "sub": "dày 1,5 m (ga Nhà hát)",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.06,
+            0.08
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 160
+          }
         }
       ]
     },
     {
       "id": "roof",
-      "dur": 8,
-      "progress": "roof",
-      "camera": {
-        "view": "station",
-        "startDeg": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -368,
-            1,
-            0
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.13
           ],
-          "text": "Đổ mái trước, trả mặt đường",
-          "from": 2,
-          "sub": "phố trên vẫn chạy"
+          "camera": {
+            "view": "top",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -370,
+                -2,
+                0
+              ],
+              "text": "Đổ mái trước, trả mặt đường",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.13,
+            0.18
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 15,
+            "startDeg": 20
+          }
         }
       ]
     },
     {
       "id": "topdown",
-      "dur": 9,
-      "progress": "topdown",
-      "camera": {
-        "view": "station"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -368,
-            -12,
-            -8
+          "weight": 1,
+          "progress": [
+            0.16,
+            0.26
           ],
-          "text": "Đào dưới mái, đổ từng sàn",
-          "from": 1.5,
-          "sub": "từ trên xuống"
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -370,
+                -15,
+                0
+              ],
+              "text": "Đào dưới mái, đổ từng sàn",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.26,
+            0.34
+          ],
+          "camera": {
+            "view": "station",
+            "sweep": 12,
+            "startDeg": 60
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.34,
+            0.4
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "nhahat",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.38
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "190 m × 26 m",
+              "text": "ga Nhà hát",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                10,
+                -10,
+                0
+              ],
+              "text": "4 tầng ngầm",
+              "from": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.38,
+            0.45
+          ],
+          "camera": {
+            "view": "station",
+            "sweep": 15,
+            "startDeg": 40
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "40 m",
+              "text": "độ sâu theo thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contract",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.15
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -185,
+                0,
+                0
+              ],
+              "text": "Gói 1a: 515 m",
+              "from": 1
+            },
+            {
+              "type": "bignum",
+              "value": "4.850 tỷ đồng",
+              "text": "giá trúng thầu",
+              "from": 5,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.28
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                10,
+                0,
+                0
+              ],
+              "text": "Gói 1B: Shimizu–Maeda",
+              "sub": "ký ngày 21/7/2014",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.28,
+            0.4
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10,
+            "startDeg": 110
+          }
         }
       ]
     },
     {
       "id": "tbm",
-      "dur": 8,
-      "progress": "tbm",
-      "camera": {
-        "view": "hero",
-        "startDeg": 8
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "TBM đào về ga Bến Thành",
-          "from": 1.5,
-          "offset": [
-            0,
-            5,
-            0
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.6
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                226,
+                -20,
+                0
+              ],
+              "text": "TBM đào về ga Bến Thành",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.75
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "781 m",
+              "text": "mỗi ống hầm",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.86
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12,
+            "startDeg": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 m",
+              "text": "chỗ sâu nhất, gần đúng",
+              "from": 3,
+              "to": 8
+            }
           ]
         }
       ]
     },
     {
       "id": "tbmzoom",
-      "dur": 8,
-      "progress": [
-        0.6,
-        0.61
-      ],
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "tbmL:0",
-          "text": "Khiên đào Ø ~6,8 m",
-          "from": 1
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "tbmL:1",
+            "dir": [
+              1,
+              0.3,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "tbmL:1",
+              "text": "Khiên đào Ø ~6,8 m",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.61
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              -1,
+              0.4,
+              1
+            ],
+            "fromDist": 60,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "300 tấn",
+              "text": "cả máy",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.61,
+            0.61
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          }
         }
       ]
     },
     {
-      "id": "cross",
-      "dur": 8,
-      "progress": [
-        0.95,
-        0.95
-      ],
-      "camera": {
-        "view": "cross"
-      },
-      "overlays": [
+      "id": "tbmrun",
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -360,
-            -11,
-            -8
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.6
           ],
-          "text": "Ga Bến Thành nhiều tầng",
-          "from": 1.5
-        }
-      ]
-    },
-    {
-      "id": "ramp",
-      "dur": 8,
-      "progress": [
-        0.75,
-        0.75
-      ],
-      "camera": {
-        "view": "ramp"
-      },
-      "overlays": [
+          "camera": {
+            "view": "frontier",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12 m",
+              "text": "mỗi ngày (kế hoạch)",
+              "from": 0,
+              "to": 5
+            },
+            {
+              "type": "label",
+              "at": "tbmL:1",
+              "text": "Ống đầu: 26/5/2017 – 31/10/2017",
+              "from": 6
+            }
+          ]
+        },
         {
-          "type": "label",
-          "at": [
-            330,
-            8,
-            0
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.7
           ],
-          "text": "Tuyến trồi lên, chuyển sang cầu cạn",
-          "from": 1.5
+          "camera": {
+            "view": "cut",
+            "sweep": 11,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3.900",
+              "text": "tấm vỏ hầm đã lắp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.86
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "tbmR:1",
+              "text": "Ống thứ hai: khởi động 26/1/2018",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "money",
-      "dur": 9,
-      "progress": [
-        0.7,
-        0.72
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "money",
-          "label": "Góc tiền bạc",
-          "value": "~43.700 tỷ đồng",
-          "note": "Vì sao đội vốn và trễ hạn nhiều năm",
-          "source": "MAUR, báo chí [Sx]",
-          "from": 1.5
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.71
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17.387 tỷ đồng",
+              "text": "tổng mức đầu tư năm 2007",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.71,
+            0.72
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 70
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "43.757 tỷ đồng",
+              "note": "Tăng thêm khoảng 26.370 tỷ đồng, gấp khoảng 2,5 lần ban đầu",
+              "source": "MAUR",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.72,
+            0.72
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "47.325 tỷ đồng",
+              "text": "từng lên đến, gấp khoảng 2,7 lần",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.72,
+            0.72
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6 lần",
+              "text": "cách nói sai",
+              "from": 0,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "26,12 nghìn tỷ đồng",
+              "text": "một mốc khác",
+              "from": 7,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.72,
+            0.72
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 15,
+            "startDeg": 100
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17.387 tỷ đồng",
+              "text": "mốc gốc đúng",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "bignum",
+              "value": "2,5 lần",
+              "text": "gấp khoảng",
+              "from": 8,
+              "to": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "causes",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.76
+          ],
+          "camera": {
+            "view": "station",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -370,
+                -10,
+                0
+              ],
+              "text": "Vì sao tăng vốn?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.76,
+            0.77
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12,
+            "startDeg": 80
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.77,
+            0.78
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -370,
+                -20,
+                0
+              ],
+              "text": "Ga Bến Thành",
+              "sub": "tích hợp các tuyến 1, 2, 3A và 4",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oda",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.78,
+            0.78
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "38.265,55 tỷ đồng",
+              "text": "vốn JICA",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "5.491,6 tỷ đồng",
+              "text": "vốn đối ứng",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.78,
+            0.78
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "87,5%",
+              "text": "ODA trên tổng vốn",
+              "from": 0,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "4",
+              "text": "thỏa thuận vay",
+              "from": 7,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.78,
+            0.78
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 180
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "23.931,89 tỷ đồng",
+              "text": "thành phố vay lại",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "14.333,66 tỷ đồng",
+              "text": "phần cấp phát",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claims",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "300",
+              "text": "khiếu nại",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 11,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 30.000 tỷ đồng",
+              "text": "nhà thầu đề nghị",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "70%",
+              "text": "tổng mức đầu tư",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delays",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.82
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4 lần",
+              "text": "gia hạn",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.82
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": 120
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2018,
+              "end": 2023,
+              "valueFrom": 2018,
+              "valueTo": 2023,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2018,
+                  "label": "Mục tiêu ban đầu"
+                },
+                {
+                  "at": 2021,
+                  "label": "quý IV/2021"
+                },
+                {
+                  "at": 2022,
+                  "label": "quý IV/2022"
+                },
+                {
+                  "at": 2023,
+                  "label": "quý IV/2023"
+                }
+              ],
+              "from": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ramp",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.82
+          ],
+          "camera": {
+            "view": "ramp",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                300,
+                -5,
+                0
+              ],
+              "text": "Tuyến trồi lên, chuyển sang cầu cạn",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.9
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17,1 km",
+              "text": "phần trên cao",
+              "from": 4,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.95,
+            0.95
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -370,
+                -20,
+                0
+              ],
+              "text": "Ga Bến Thành nhiều tầng",
+              "sub": "4 tầng ngầm, sâu nhất khoảng 30 m",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.95,
+            0.95
+          ],
+          "camera": {
+            "view": "station",
+            "sweep": 14,
+            "startDeg": 50
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30–40 m",
+              "text": "theo thiết kế",
+              "from": 2,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": []
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 12,
+            "startDeg": 20
+          }
+        }
+      ]
     },
     {
       "id": "done",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "station",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22/12/2024",
+              "text": "chính thức vận hành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": 80
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "55.000",
+              "text": "hành khách trong 6 giờ đầu",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "riders",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "station",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "18,95 triệu",
+              "text": "lượt khách sau 1 năm",
+              "from": 0,
+              "to": 4
+            },
+            {
+              "type": "bignum",
+              "value": "52.000",
+              "text": "lượt mỗi ngày",
+              "from": 5,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10,
+            "startDeg": 100
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "114,2%",
+              "text": "kế hoạch",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 41,5 triệu",
+              "text": "lượt đến hết tháng 10/2026",
+              "from": 0,
+              "to": 4
+            },
+            {
+              "type": "bignum",
+              "value": "61.200",
+              "text": "lượt mỗi ngày",
+              "from": 5,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13%",
+              "text": "chiều dài tuyến là đoạn ngầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 90
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,5 lần",
+              "text": "gấp khoảng, so với ban đầu",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10,
+            "radius": 1100,
+            "radiusEnd": 1700
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 2
+            }
+          ]
         }
       ]
     }

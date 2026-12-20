@@ -17,7 +17,7 @@
       10,
       12
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": null,
     "illustrative": false
   },
@@ -170,278 +170,1686 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 210,
-        "sweep": 20
-      },
-      "hide": [
-        "wave",
-        "fall",
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Vì sao cây cầu này tự xoắn rồi sập?",
-          "from": 5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": -30
+          },
+          "hide": [
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Cầu Tacoma Narrows: cây cầu \"nhảy múa\" rồi sập năm 1940",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 12,
+            "startDeg": 10
+          },
+          "hide": [
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "129 ngày",
+              "text": "sau lễ khánh thành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12,
+            "startDeg": 20,
+            "height": 200,
+            "heightEnd": 500
+          },
+          "hide": [
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Vì sao cây cầu này tự xoắn rồi sập?",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Nhịp chính ~853 m",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 40
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -426,
+                129,
+                0
+              ],
+              "text": "Cầu treo dài thứ 3 thế giới",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 80
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                62,
+                0
+              ],
+              "text": "Dầm giàn ~7,6 m",
+              "sub": "thiết kế gốc của Eldridge",
+              "from": 2,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 13,
+            "startDeg": -20
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                5.95
+              ],
+              "text": "Cáp gánh ~50% lực gió",
+              "from": 1,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14,
+            "startDeg": -10
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "36%",
+              "text": "giảm chi phí theo ước tính",
+              "from": 4,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 12,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                5.95
+              ],
+              "text": "Độ võng cáp ~70,7 m",
+              "from": 2,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": 30
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ]
         }
       ]
     },
     {
       "id": "towers",
-      "dur": 9,
-      "progress": "towers",
-      "camera": {
-        "view": "hero",
-        "startDeg": 30,
-        "sweep": 20
-      },
-      "hide": [
-        "wave",
-        "twist",
-        "fall",
-        "traffic"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "found",
+            "found:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "823 m",
+              "text": "giữa hai trụ",
+              "from": 3,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "towers",
+            "towers:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": -30
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "towers:end",
+            "towers:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": 20
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -426,
+                129,
+                0
+              ],
+              "text": "Tháp thép",
+              "sub": "cao khoảng 130–137 m",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        }
       ]
     },
     {
       "id": "spin",
-      "dur": 9,
-      "progress": "spin",
-      "camera": {
-        "view": "frontier",
-        "dir": [
-          0.3,
-          0.3,
-          1
-        ],
-        "fromDist": 110,
-        "toDist": 70
-      },
-      "hide": [
-        "wave",
-        "twist",
-        "fall",
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Kéo sợi cáp chủ",
-          "from": 2
+          "weight": 1,
+          "progress": [
+            "spin",
+            "spin:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 13
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                5.95
+              ],
+              "text": "Kéo sợi cáp chủ",
+              "sub": "bó tròn đường kính khoảng 44 cm",
+              "from": 2,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.62
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 14,
+            "startDeg": 10
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15,2 m",
+              "text": "khoảng cách giữa các cáp treo",
+              "from": 3,
+              "to": 9
+            }
+          ]
         }
       ]
     },
     {
       "id": "hang",
-      "dur": 10,
-      "progress": "hang",
-      "camera": {
-        "view": "hero",
-        "startDeg": 25,
-        "sweep": 20
-      },
-      "hide": [
-        "wave",
-        "twist",
-        "fall",
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Treo dầm từ giữa nhịp ra",
-          "from": 2
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.75
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 13
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                5.95
+              ],
+              "text": "Treo dầm từ giữa nhịp ra",
+              "from": 2,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.88
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13,
+            "startDeg": -20
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9.370 tấn",
+              "text": "thép kết cấu",
+              "from": 3,
+              "to": 9
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut",
-        "radius": 45,
-        "height": -3
-      },
-      "hide": [
-        "wave",
-        "twist",
-        "fall",
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -213,
-            61,
-            5
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Dầm bản đặc, rất mảnh",
-          "from": 3,
-          "sub": "gió không lọt qua được"
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                62,
+                0
+              ],
+              "text": "Dầm bản đặc, rất mảnh",
+              "sub": "cao khoảng 2,4 m",
+              "from": 1,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": -20
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1:350",
+              "text": "chiều cao dầm so với nhịp chính",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8,5 tấn",
+              "text": "mỗi mét nhịp giữa",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10,8 tấn",
+              "text": "mỗi mét, cầu thay thế 1950",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stiff",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": -10
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                62,
+                0
+              ],
+              "text": "Mảnh thì dễ xoắn",
+              "from": 2,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "71,8 lần",
+              "text": "nhịp dài hơn bề rộng mặt cầu",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6,4 triệu USD",
+              "text": "tổng chi phí xây cầu",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "found",
+            "towers:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 30
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -426,
+                0,
+                0
+              ],
+              "text": "Hai trụ móng ~38%",
+              "sub": "khoảng 2,4 triệu USD",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11,
+            "startDeg": -20
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "6,4 triệu USD",
+              "note": "Riêng hai trụ móng khoảng 2,4 triệu USD, tức khoảng 38%",
+              "source": "HAER, WSDOT",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "drive",
+            "sweep": 11
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "55 cent",
+              "text": "giá vé lúc khai trương",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "50 cent",
+              "text": "sau 2 tháng",
+              "from": 5.5,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": -30
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Cầu tự trả nợ bằng phí",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money3",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "found",
+            "spin"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Hơn 200",
+              "text": "công nhân trên công trường",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "hang",
+            "finish"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 10
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "19 tháng",
+              "text": "từ ngày 23 tháng 11 năm 1938 đến khi xong",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Ngày 1 tháng 7 năm 1940",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "drive",
+            "sweep": 8
+          },
+          "hide": [
+            "twist",
+            "fall"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": -30
+          },
+          "hide": [
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "\"Galloping Gertie\"",
+              "sub": "Gertie phi nước đại",
+              "from": 1,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "gallop",
-      "dur": 12,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          0,
-          50,
-          0
-        ],
-        "radius": 650,
-        "height": 30,
-        "startDeg": 30,
-        "sweep": 15
-      },
-      "hide": [
-        "twist",
-        "fall"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            66,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Mặt cầu nhấp nhô",
-          "from": 2,
-          "sub": "biệt danh \"Galloping Gertie\""
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": -30
+          },
+          "hide": [
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Mặt cầu nhấp nhô",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 12,
+            "startDeg": 0
+          },
+          "hide": [
+            "twist",
+            "fall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 20
+          },
+          "hide": [
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -420,
+                62,
+                0
+              ],
+              "text": "Giảm chấn thủy lực",
+              "sub": "ở hai đầu nhịp giữa",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 11,
+            "startDeg": -10
+          },
+          "hide": [
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                5.95
+              ],
+              "text": "Chữa cháy khi cầu còn đang xây",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": -20
+          },
+          "hide": [
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Ngày 7 tháng 11 năm 1940",
+              "from": 0.5,
+              "to": 4
+            },
+            {
+              "type": "bignum",
+              "value": "68 km/h",
+              "text": "tốc độ gió",
+              "from": 4.5,
+              "to": 8.5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9,
+            "startDeg": 20
+          },
+          "hide": [
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "0,6 đến 1,5 m",
+              "text": "sóng mặt cầu",
+              "from": 1,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "twist",
-      "dur": 14,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "preset": "dolly",
-        "from": [
-          -700,
-          75,
-          120
-        ],
-        "to": [
-          -650,
-          80,
-          90
-        ],
-        "target": [
-          -200,
-          60,
-          0
-        ],
-        "targetEnd": [
-          -150,
-          60,
-          0
-        ],
-        "fov": 34
-      },
-      "hide": [
-        "wave",
-        "fall",
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -213,
-            66,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Xoắn quanh trục cầu",
-          "from": 3,
-          "sub": "một nút đứng yên ở giữa nhịp"
+          "camera": {
+            "view": "drive",
+            "sweep": 12
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                62,
+                0
+              ],
+              "text": "Xoắn quanh trục cầu",
+              "from": 0.5,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "0,2 Hz",
+              "text": "tần số xoắn",
+              "from": 5.5,
+              "to": 10.5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8,5 m",
+              "text": "biên độ dao động",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "collapse",
-      "dur": 14,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          0,
-          40,
-          0
-        ],
-        "radius": 700,
-        "height": 40,
-        "startDeg": 35,
-        "sweep": 12
-      },
-      "hide": [
-        "wave",
-        "twist",
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            30,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Nhịp giữa rơi xuống eo biển",
-          "from": 6
+          "camera": {
+            "view": "side",
+            "sweep": 10,
+            "startDeg": -20
+          },
+          "hide": [
+            "wave",
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                62,
+                0
+              ],
+              "text": "Nhịp giữa rơi xuống eo biển",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 30
+          },
+          "hide": [
+            "wave",
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "129 ngày",
+              "text": "từ lễ khánh thành",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Phim của Barney Elliott",
+              "sub": "quay bằng phim 16 mm",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 30
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1998",
+              "text": "vào kho lưu trữ phim quốc gia Mỹ",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cause",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                62,
+                0
+              ],
+              "text": "Rung xoắn tự kích (flutter)",
+              "from": 1,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13,
+            "startDeg": 0
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "0,84 Hz",
+              "text": "tần số xoáy, khác xa 0,2 Hz của cầu",
+              "from": 3,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solid",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                62,
+                0
+              ],
+              "text": "Giàn cho gió đi qua",
+              "from": 1,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 11,
+            "startDeg": 10
+          },
+          "hide": [
+            "wave",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                62,
+                0
+              ],
+              "text": "Dầm đặc chặn gió lại",
+              "from": 1,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blame",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13,
+            "startDeg": -30
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Ai chịu trách nhiệm?",
+              "from": 1,
+              "to": 12
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13,
+            "startDeg": 20
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Báo cáo điều tra",
+              "sub": "ngày 28 tháng 3 năm 1941",
+              "from": 3,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aftermath",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "traffic"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -30,
+                0
+              ],
+              "text": "Xác cầu dưới đáy biển",
+              "sub": "Di tích Quốc gia năm 1992",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "towers",
+            "finish"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "startDeg": -20
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "29 tháng",
+              "text": "xây cầu thay thế, so với 19 tháng",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": 20
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                64,
+                0
+              ],
+              "text": "Cầu 1950: dầm giàn cao khoảng 7,6 m",
+              "from": 1,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 320,
-        "sweep": 25
-      },
-      "hide": [
-        "wave",
-        "twist",
-        "fall"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": 0,
+            "radius": 1500,
+            "radiusEnd": 1900,
+            "height": 250,
+            "heightEnd": 500
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11,
+            "startDeg": 30,
+            "radius": 1900,
+            "radiusEnd": 2800,
+            "height": 500,
+            "heightEnd": 1000
+          },
+          "hide": [
+            "wave",
+            "twist",
+            "fall"
+          ],
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 1
+            }
+          ]
         }
       ]
     }

@@ -17,7 +17,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra số liệu lỗ và chi phí",
     "illustrative": false
   },
@@ -327,221 +327,1351 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        0.55,
-        0.6
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "14,14 m",
-          "text": "đường kính khiên đào",
-          "from": 0.4,
-          "to": 3.8
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đường hầm dưới vịnh Tokyo: siêu dự án từng lỗ nặng",
-          "from": 4.2
+          "weight": 1.5,
+          "progress": [
+            0.55,
+            0.6
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14,14 m",
+              "text": "bề rộng khiên đào",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1.5,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đường hầm dưới vịnh Tokyo: siêu dự án từng lỗ nặng",
+              "from": 3
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        0.6,
-        0.6
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Nhật Bản",
-          "marker": {
-            "name": "Vịnh Tokyo",
-            "lon": 139.85,
-            "lat": 35.5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
           },
-          "caption": "Kawasaki – Kisarazu",
-          "sub": "Nhật Bản · 1989–1997",
-          "from": 0.5
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Nhật Bản",
+              "marker": {
+                "name": "Kawasaki",
+                "lon": 139.82,
+                "lat": 35.49
+              },
+              "caption": "Kawasaki – Kisarazu",
+              "sub": "15,1 km",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9,6 km",
+              "text": "đoạn hầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "15 phút",
+              "text": "đi hết tuyến",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "island",
-      "dur": 8,
-      "progress": "island",
-      "camera": {
-        "view": "island"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -600,
-            8,
-            0
+          "weight": 1,
+          "progress": [
+            0.03,
+            0.07
           ],
-          "text": "Đảo nhân tạo Kawasaki",
-          "from": 1.5,
-          "sub": "giếng tròn Ø ~98 m"
+          "camera": {
+            "view": "island",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -600,
+                0,
+                0
+              ],
+              "text": "Đảo nhân tạo Kawasaki",
+              "sub": "Khởi công năm 1989",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.07,
+            0.1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.12
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "shaft",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.1
+          ],
+          "camera": {
+            "view": "island",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1.2,
+          "progress": [
+            0.1,
+            0.16
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -600,
+                -40,
+                0
+              ],
+              "text": "Giếng xuất phát",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.16,
+            0.16
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
+          }
         }
       ]
     },
     {
       "id": "drive",
-      "dur": 8,
-      "progress": "drive",
-      "camera": {
-        "view": "hero",
-        "startDeg": 6
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -200,
-            -10,
-            15
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.4
           ],
-          "text": "Sét biển rất yếu",
-          "from": 1.5,
-          "sub": "khiên giữ áp lực bùn ở gương"
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -300,
+                -40,
+                0
+              ],
+              "text": "Sét biển rất yếu",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.6
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.8
+          ],
+          "camera": {
+            "view": "cut"
+          }
         }
       ]
     },
     {
       "id": "tbm",
-      "dur": 8,
-      "progress": [
-        0.5,
-        0.51
-      ],
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "tbmA:0",
-          "text": "Khiên đào bùn Ø 14 m",
-          "from": 1
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.3,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "14,14 m",
+              "text": "mặt cắt khiên đào",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.52
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3.200 tấn",
+              "text": "mỗi máy",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.52,
+            0.52
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13,5 m",
+              "text": "thân máy dài",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slurry",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.52
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0,
+              0.2,
+              1
+            ],
+            "fromDist": 60,
+            "toDist": 28
+          }
+        }
+      ]
+    },
+    {
+      "id": "cutter",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.2,
+              0.5
+            ],
+            "fromDist": 50,
+            "toDist": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.200 dao",
+              "text": "trên đĩa cắt",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.52
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,5 phút",
+              "text": "quay một vòng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lining",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.6
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              -1,
+              0.2,
+              1
+            ],
+            "fromDist": 60,
+            "toDist": 30
+          }
         }
       ]
     },
     {
       "id": "cross",
-      "dur": 8,
-      "progress": [
-        0.7,
-        0.7
-      ],
-      "camera": {
-        "view": "cross"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -48,
-            -15
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
           ],
-          "text": "Ống Bắc",
-          "from": 1.5
+          "camera": {
+            "view": "cross"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -52,
+                -15
+              ],
+              "text": "Ống Bắc",
+              "from": 2
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                -52,
+                15
+              ],
+              "text": "Ống Nam",
+              "from": 3
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            0,
-            -48,
-            15
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
           ],
-          "text": "Ống Nam",
-          "from": 2.5
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "60 m",
+              "text": "dưới mực nước biển",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "meet",
-      "dur": 8,
-      "progress": "meet",
-      "camera": {
-        "view": "meet"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            300,
-            -42,
-            15
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.5
           ],
-          "text": "Hai khiên gặp nhau",
-          "from": 2,
-          "sub": "đất được đông lạnh để nối an toàn"
-        }
-      ]
-    },
-    {
-      "id": "money",
-      "dur": 9,
-      "progress": [
-        0.86,
-        0.87
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "24 tháng",
+              "text": "đào hầm",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
         {
-          "type": "money",
-          "label": "Góc tiền bạc",
-          "value": "~1.440 tỷ yên",
-          "note": "Phí qua hầm cao, lượng xe thấp: lỗ nặng nhiều năm",
-          "source": "NEXCO East, báo chí Nhật [Sx]",
-          "from": 1.5
-        }
-      ]
-    },
-    {
-      "id": "tower",
-      "dur": 8,
-      "progress": "tower",
-      "camera": {
-        "view": "island",
-        "startDeg": 40
-      },
-      "overlays": [
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.76
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,8 km",
+              "text": "mỗi khiên đào",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
         {
-          "type": "label",
-          "at": "tower:0",
-          "text": "Tháp Gió (Kaze no Tō)",
-          "from": 3,
-          "sub": "thông gió cho hầm"
+          "weight": 1,
+          "progress": [
+            "meet",
+            "meet:end"
+          ],
+          "camera": {
+            "view": "meet"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                300,
+                -50,
+                -15
+              ],
+              "text": "Hai khiên gặp nhau",
+              "from": 2
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": []
+      "parts": [
+        {
+          "weight": 1.3,
+          "progress": [
+            0.88,
+            0.96
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.96,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "tower",
+            "tower:end"
+          ],
+          "camera": {
+            "view": "island",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "tower:1",
+              "text": "Tháp Gió (Kaze no Tō)",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,4 km",
+              "text": "đoạn cầu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "18/12/1997",
+              "text": "ngày khai trương",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.18
+          ],
+          "camera": {
+            "view": "island",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.18,
+            0.5
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.82
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.87
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "~1.440 tỷ yên",
+              "note": "Tổng vốn, đã gồm lãi vay trong lúc xây",
+              "source": "Kiểm toán nhà nước Nhật [S1]",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.87,
+            0.87
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.232 tỷ yên",
+              "text": "chi phí xây dựng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.87,
+            0.87
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25%",
+              "text": "vượt dự toán",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interest",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.444 tỷ yên",
+              "text": "nợ còn phải hoàn trả",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "debt",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25.000 xe",
+              "text": "dự kiến mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10.000 xe",
+              "text": "thực tế mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5,3 so với 11,8 tỷ yên",
+              "text": "thu so với kế hoạch",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7,3 tỷ yên",
+              "text": "hụt thu",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.75
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4.000 → 3.000 yên",
+              "text": "phí một chiều",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.9
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "40 → 50 năm",
+              "text": "kỳ trả nợ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fail",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11.533 xe/ngày",
+              "text": "tháng 7 năm 2000",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.320 yên",
+              "text": "xe có ETC năm 2002",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yen800",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "800 yên",
+              "text": "xe con có ETC",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "-80%",
+              "text": "so với 4.000 yên",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20.772 → 51.760 xe/ngày",
+              "text": "năm 2008 → năm 2022",
+              "from": 2,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,1 lần",
+              "text": "so với năm 2008",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jam",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "93 → 2.073 lần tắc",
+              "text": "năm 2008 → năm 2022",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.200 yên",
+              "text": "từ 13 đến 20 giờ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "chiba",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Nhật Bản",
+              "marker": {
+                "name": "Kisarazu",
+                "lon": 139.9,
+                "lat": 35.38
+              },
+              "caption": "Theo ước tính của tỉnh Chiba",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "115,5 tỷ yên",
+              "text": "hiệu quả kinh tế",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9,
+            "radiusEnd": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10.000 xe",
+              "text": "mỗi ngày",
+              "from": 1,
+              "to": 9
+            },
+            {
+              "type": "bignum",
+              "value": "51.760 xe",
+              "text": "hiện nay",
+              "from": 3,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 2
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "done",
