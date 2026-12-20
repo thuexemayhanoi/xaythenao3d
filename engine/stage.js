@@ -36,7 +36,8 @@ const scene = new THREE.Scene();
 const world = ep.world || {};
 const skyPreset = world.sky || 'day';
 const sunDir = new THREE.Vector3(...(world.sun || [0.55, 0.7, 0.45])).normalize();
-scene.add(makeSky({ preset: skyPreset, sunDir }));
+const sky = makeSky({ preset: skyPreset, sunDir });
+scene.add(sky);
 scene.fog = new THREE.Fog(SKIES[skyPreset].horizon, world.fogNear ?? 900, world.fogFar ?? 3200);
 if (world.terrain) scene.add(makeTerrain(world.terrain));
 
@@ -46,7 +47,7 @@ if (building) scene.add(building.group);
 setupLighting(scene, { sunDir, subjectRadius: building?.radius ?? 120, preset: skyPreset });
 
 // Props: static kit pieces and progress-driven site props.
-const props = {};
+const props = {}, propSpec = {};
 const place = (obj, p) => {
   if (p.pos) obj.position.set(...p.pos);
   if (p.rotY) obj.rotation.y = THREE.MathUtils.degToRad(p.rotY);
@@ -69,7 +70,8 @@ for (const p of ep.props || []) {
   else prop = (await import(`../props/${p.type}.js`)).default({ ...p, building, props, scene });
   place(prop.group, p);
   scene.add(prop.group);
-  props[p.id || p.type + Object.keys(props).length] = prop;
+  const pid = p.id || p.type + Object.keys(props).length;
+  props[pid] = prop; propSpec[pid] = p;
 }
 
 const cam = new THREE.PerspectiveCamera(40, W / H, 0.5, 8000);
@@ -130,6 +132,7 @@ window.renderAt = (shotId, u) => {
   const t = starts[shotId] + u * shot.dur;
   const ctx = { t, u, progress, building };
   if (building) building.setProgress(progress);
+  building?.setTime?.(t);
   for (const [id, prop] of Object.entries(props)) {
     prop.group.visible = !(shot.hide || []).includes(id);
     prop.update(ctx);
@@ -143,6 +146,12 @@ window.renderAt = (shotId, u) => {
   cam.updateProjectionMatrix();
   cam.lookAt(c.target);
   if (building) building.setCut(c.cut || null);
+  // Đạo cụ có "cut": true bị cắt cùng công trình (bỏ phần có toạ độ > offset trên trục cắt).
+  const planes = c.cut ? [new THREE.Plane(new THREE.Vector3(c.cut.axis === 'x' ? -1 : 0, 0, c.cut.axis === 'z' ? -1 : 0), c.cut.offset)] : null;
+  for (const [id, prop] of Object.entries(props)) if (propSpec[id]?.cut) prop.group.traverse(o => {
+    for (const m of [].concat(o.material || [])) m.clippingPlanes = planes;
+  });
+  sky.position.copy(cam.position); // vòm trời đi theo máy quay: công trình dài vài km không ra ngoài vòm
   cam.updateMatrixWorld();
   updateOverlays(shot.dur * u, { ...ctx, project: (at, off) => project(at, progress, off) });
   renderer.render(scene, cam);
