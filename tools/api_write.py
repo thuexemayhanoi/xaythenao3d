@@ -226,7 +226,7 @@ def absorb(job, msg, batch, ttl):
 
 
 # Ngân sách cả dự án (đô la Mỹ, theo logs/api_usage.jsonl). Gần hết thì dừng trước khi gửi, để người dùng quyết.
-BUDGET = float(os.environ.get("XTN_API_BUDGET", "50"))
+BUDGET = float(os.environ.get("XTN_API_BUDGET", "60"))
 RESERVE = 3.0       # dừng khi còn dưới mức này
 PER_JOB = 0.30      # ước tính rộng tay cho một yêu cầu
 

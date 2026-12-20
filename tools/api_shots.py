@@ -204,6 +204,9 @@ def main():
     ttl = "1h" if batch else "5m"
     for e in eps:
         script = (e["dir"] / "script.md").read_text(encoding="utf-8")
+        if e["meta"].get("status") != "Kịch bản" and not a.ep:  # chỉ tập có kịch bản đã đạt, chưa lên cảnh
+            aw.log(f"{e['code']}: bỏ qua (Trạng thái: {e['meta'].get('status') or 'trống'})")
+            continue
         if "(chưa viết)" in script or not e["ep"].get("building"):
             aw.log(f"{e['code']}: bỏ qua ({'chưa có kịch bản' if '(chưa viết)' in script else 'chưa có mô hình 3D'})")
             continue
