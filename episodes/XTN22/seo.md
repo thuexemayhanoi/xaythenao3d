@@ -2,55 +2,59 @@
 
 ## Tiêu đề (3 phương án, mỗi cái ≤ 70 ký tự, chứa từ khóa chính)
 1. Đường hầm Gotthard: hầm dài nhất thế giới xây thế nào?
-2. Gotthard: xuyên dãy Alps bằng hầm đường sắt dài nhất thế giới
-3. Hầm dài nhất thế giới ở Thụy Sĩ: Gotthard xây thế nào?
+2. Hầm Gotthard Thụy Sĩ: xuyên dãy Alps dài khoảng 57 km
+3. Gotthard: hầm đường sắt dài nhất thế giới và cái giá của nó
 
-## Mô tả (2 dòng đầu là hook; 150–300 từ; có dòng "Lời dẫn được soạn với sự hỗ trợ của AI, mọi con số có nguồn ở cuối mô tả; hình là mô phỏng 3D minh họa."; cuối mô tả liệt kê nguồn chính kèm link)
-Phía trên đầu bạn là tới 2.300 m đá, phía dưới là đường ray chạy xuyên dãy Alps.
-Làm sao người ta đào một đường hầm dài khoảng 57 km, và Thụy Sĩ trả bao nhiêu để hàng lên tàu?
+## Mô tả
+Một đoàn tàu chạy qua lòng núi, dưới lớp đá dày tới 2.300 m. Hầm Gotthard ở Thụy Sĩ được xây thế nào?
+Trong video này, chúng ta đi từ cửa hầm đến giếng Sedrun sâu 800 m, và xem ai trả tiền cho công trình này.
 
-Trong tập này, chúng ta xem đường hầm Gotthard của Thụy Sĩ được xây thế nào, từng bước:
-- Vì sao phải đào hầm thấp, gần như không dốc, thay cho tuyến cũ vượt núi.
-- Hai ống đơn, hầm nối, hai trạm đa chức năng và giếng đứng Sedrun.
-- Khoan nổ mìn, máy TBM tì vách, phun bê tông, neo đá và vòng thép mềm.
-- Lượng đá đào ra, nhiệt độ trong núi, nhân lực và cái giá nhân mạng.
-- Góc tiền bạc: chi phí xây hầm và khoản trợ cấp đề xuất để hàng lên tàu.
-- Lớp vỏ bê tông, lắp hệ thống đường sắt và ngày hầm chính thức mở.
+Hầm Gotthard là hầm đường sắt dài nhất thế giới, dài khoảng 57 km (57,1 km theo số liệu chính thức). Nếu tính cả hầm ngang, giếng và hầm phụ, tổng chiều dài là khoảng 152 km.
 
-Lưu ý: chiều dài chính thức của hầm là 57,1 km. Nếu cộng cả hầm ngang, giếng và hầm phụ, tổng chiều dài khoảng 152 km. Khoản trợ cấp 59 triệu CHF mỗi năm giai đoạn 2027–2030 và 486 triệu CHF đến năm 2035 là đề xuất, chưa phải luật.
+Nội dung chính:
+- Vì sao Thụy Sĩ chọn đào xuyên chân núi thay vì leo qua hầm cũ.
+- Cách chia mỗi ống thành 3 đoạn, giếng Sedrun và hai trạm đa chức năng.
+- Máy TBM tì vách hoạt động ra sao, và vì sao đoạn đá yếu dùng khoan nổ mìn cùng vòng thép mềm.
+- Khối đá đào ra: 28,2 triệu tấn, khoảng 4 đến 5 lần thể tích Đại Kim tự tháp Giza.
+- Góc tiền bạc: hầm tốn khoảng 12,2 tỷ CHF, và Thụy Sĩ trả bao nhiêu để hàng hóa xuống tàu. Khoản 59 triệu CHF mỗi năm cho 2027–2030 mới là đề xuất, chưa phải luật.
+- Lợi ích: Zürich–Milan rút ngắn khoảng 1 giờ theo Hochtief.
 
 Lời dẫn được soạn với sự hỗ trợ của AI, mọi con số có nguồn ở cuối mô tả; hình là mô phỏng 3D minh họa.
-
-Đăng ký kênh Xây Thế Nào 3D để xem siêu công trình tiếp theo.
 
 Nguồn chính:
 - AlpTransit Gotthard AG: https://www.alptransit.ch/en/gotthard/gotthard-base-tunnel/?mdrv=www.alptransit.ch
 - Bộ Môi trường, Giao thông, Năng lượng Thụy Sĩ: https://www.newsd.admin.ch/newsd/message/attachments/39644.pdf
 - swissinfo.ch: https://www.swissinfo.ch/eng/swiss-democracy/the-gotthard-base-tunnel-ten-years-on/91672319
 - Herrenknecht: https://www.herrenknecht.com/en/references/referencesdetail/gotthard-base-tunnel/
-- Global Railway Review: https://www.globalrailwayreview.com/construction-completed-on-the-worlds-longest-railway-tunnel/2863454.article
 - Premier Construction News: https://premierconstructionnews.com/2016/01/22/gotthard-base-tunnel/
-- Tunnels and Tunnelling: https://www.tunnelsandtunnelling.com/analysis/the-gotthard-base-tunnel-and-sedrun/
-- RailFreight: https://www.railfreight.com/railfreight/2026/11/19/switzerland-wants-to-extend-transalpine-rail-freight-subsidies-until-2035/
+- Global Railway Review: https://www.globalrailwayreview.com/construction-completed-on-the-worlds-longest-railway-tunnel/2863454.article
+- Tunnels and Tunnelling (giếng Sedrun): https://www.tunnelsandtunnelling.com/analysis/the-gotthard-base-tunnel-and-sedrun/
 - Hochtief: https://www.hochtief-infrastructure.com/civil/infrastructure-projects/details/gotthard-base-tunnel
+- Kiểm toán Liên bang Thụy Sĩ (đường cao tốc lăn): https://www.efk.admin.ch/en/audit/audit-of-the-rolling-highway/
+- RailFreight (trợ cấp đến 2035): https://www.railfreight.com/railfreight/2026/11/19/switzerland-wants-to-extend-transalpine-rail-freight-subsidies-until-2035/
+- swissinfo.ch (trợ cấp vận tải hàng): https://www.swissinfo.ch/eng/swiss-politics/federal-support-for-transalpine-rail-transport/92400694
 
-## Chương (mỗi cảnh lớn một dòng "[--:--] Tên chương"; mốc thời gian điền sau khi có giọng đọc)
-[--:--] Mở đầu: hầm dài nhất thế giới
-[--:--] Hầm cũ và lý do đào hầm thấp
-[--:--] Bản đồ: 57 km hay 152 km?
-[--:--] Thiết kế hai ống đơn
-[--:--] Cửa hầm và giếng Sedrun
-[--:--] Khoan nổ mìn và vòng thép mềm
+## Chương
+[--:--] Mở đầu: tàu xuyên núi
+[--:--] Bản đồ và hai con số 57 km, 152 km
+[--:--] Hầm cũ và lý do đào hầm đáy
+[--:--] Cửa hầm và mặt bằng
+[--:--] Giếng Sedrun
+[--:--] Thiết kế hai ống và hầm ngang
+[--:--] Đá phủ 2.300 m
 [--:--] Máy TBM tì vách
-[--:--] Đá phủ 2.300 m và tốc độ đào
-[--:--] Góc tiền bạc: chi phí và trợ cấp
-[--:--] Đá đào ra, tái chế bê tông và nhân lực
+[--:--] Trình tự thi công
+[--:--] Khối đá 28,2 triệu tấn
 [--:--] Thông hầm 2010
-[--:--] Vỏ bê tông và lắp đường ray
-[--:--] Lợi ích và con số kết
+[--:--] Góc tiền bạc: 12 tỷ CHF
+[--:--] Xe tải xuống tàu
+[--:--] Con người và an toàn
+[--:--] Vỏ bê tông và lắp đặt
+[--:--] Khai trương và lợi ích
+[--:--] Kết
 
-## Thẻ tag (15–25 thẻ, cách nhau dấu phẩy)
-đường hầm gotthard, hầm gotthard, gotthard base tunnel, hầm dài nhất thế giới, hầm đường sắt dài nhất thế giới, thụy sĩ, hầm xuyên alps, dãy alps, máy đào hầm TBM, TBM, siêu công trình, phim mô phỏng 3D, xây dựng 3D, cách xây hầm, đường sắt thụy sĩ, vận tải hàng hóa đường sắt, xây thế nào 3D, kỹ thuật xây dựng, công trình vĩ đại
+## Thẻ tag
+đường hầm gotthard, hầm gotthard, gotthard base tunnel, hầm dài nhất thế giới, hầm đường sắt dài nhất thế giới, thụy sĩ, hầm xuyên dãy alps, dãy alps, hầm đường sắt, máy đào hầm TBM, TBM, siêu công trình, mô phỏng 3D, xây dựng hầm, kỹ thuật xây dựng, giếng Sedrun, đường sắt Thụy Sĩ, vận tải hàng hóa, trợ cấp vận tải đường sắt, công trình thế giới, Xây Thế Nào 3D
 
-## Hashtag (3 cái)
-#Gotthard #HầmDàiNhấtThếGiới #XâyThếNào3D
+## Hashtag
+#Gotthard #HamDaiNhatTheGioi #XayTheNao3D

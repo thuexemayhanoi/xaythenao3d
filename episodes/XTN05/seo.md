@@ -1,19 +1,19 @@
 # SEO · XTN05
 
 ## Tiêu đề (3 phương án, mỗi cái ≤ 70 ký tự, chứa từ khóa chính)
-1. Pantheon: Mái vòm bê tông La Mã không cốt thép được xây thế nào?
-2. Bê tông La Mã và mái vòm Pantheon: bí quyết khoảng 1.900 năm
-3. Đền Pantheon: mái vòm bê tông không cốt thép chưa từng sập
+1. Pantheon: Mái vòm bê tông không cốt thép khoảng 1.900 năm chưa sập
+2. Bê tông La Mã làm nên mái vòm Pantheon như thế nào?
+3. Pantheon được xây thế nào? Bí mật mái vòm không cốt thép
 
-## Mô tả
-Một mái vòm bê tông không có thanh thép nào bên trong, đứng khoảng 1.900 năm.
-Người La Mã đã dựng Pantheon bằng cách nào, khi chưa có xi măng hiện đại?
+## Mô tả (2 dòng đầu là hook; 150–300 từ)
+Mái vòm Pantheon đã đứng giữa Rome khoảng 1.900 năm mà không có một thanh thép cốt nào.
+Đó vẫn là vòm bê tông không cốt thép lớn nhất thế giới. Người La Mã đã đổ nó thế nào?
 
-Trong tập này, chúng ta dựng lại đền Pantheon bằng mô hình 3D: từ vòng móng bê tông, tường trống dày khoảng 6 m, giàn giáo gỗ cho đến mái vòm có đường kính trong khoảng 43,3 m. Chúng ta xem vì sao cốt liệu nhẹ dần lên đỉnh, vì sao có 140 ô lõm, và lỗ oculus làm gì.
+Trong tập này, chúng ta đi theo trình tự thi công bằng mô hình 3D: từ vòng móng bê tông, tường trống dày khoảng 6 m, giàn giáo gỗ (theo giả thuyết của nhiều nhà nghiên cứu), từng vành bê tông nhẹ dần lên đỉnh, 140 ô lõm trên trần, cho đến lỗ oculus rộng khoảng 8,2 m.
 
-Ở "góc tiền bạc", chúng tôi nói thẳng: chưa tìm được nguồn đáng tin về chi phí xây Pantheon, và chưa thể kết luận bê tông La Mã "rẻ hơn" hay "bền hơn" bê tông hiện đại. Chúng tôi chỉ trình bày những gì có nguồn: thành phần vôi, pozzolana và cốt liệu, cùng một nghiên cứu năm 2023 về khả năng tự liền vết nứt vẫn còn tranh luận.
+Bạn sẽ thấy vì sao bê tông ở chân vòm là gạch và tuff, còn gần đỉnh là đá bọt; vì sao vòm mỏng dần từ khoảng 6 m xuống còn khoảng 1,2 đến 1,5 m; và vì sao hình học đường kính trong bằng chiều cao, khoảng 43,3 m, là điểm mấu chốt.
 
-Lưu ý: cách dựng giàn giáo gỗ là tái dựng giả thuyết của các nhà nghiên cứu, không còn di vật.
+Góc tiền bạc: bê tông La Mã có thật sự rẻ và bền hơn bê tông hiện đại? Chúng tôi nói rõ những gì chưa có số liệu (chi phí xây dựng, nhân công) và những gì còn tranh luận (nghiên cứu năm 2023 về khả năng tự liền vết nứt).
 
 Lời dẫn được soạn với sự hỗ trợ của AI, mọi con số có nguồn ở cuối mô tả; hình là mô phỏng 3D minh họa.
 
@@ -24,31 +24,31 @@ Nguồn chính:
 - ArcheoRoma, "Pantheon": https://www.archeoroma.org/sites/pantheon/
 - Illustrarch, "The Pantheon Rome": https://illustrarch.com/history-heritage/75221-the-pantheon-rome.html
 - Madain Project, "Pantheon (Rome)": https://madainproject.com/pantheon_(rome)
-- Collectioner, "Who built the Pantheon in Rome and how": https://collectioner.art/en/journal/who-built-the-pantheon-rome
 - Dezeen, "MIT and Harvard researchers find secret to self-healing Roman concrete": https://www.dezeen.com/2023/01/17/self-healing-roman-concrete-mit-harvard/
-- MIT 21H.405, "The Roman Pantheon – Dome": https://web.mit.edu/21h.405/www/Pantheon/Pantheon/Dome.html
+- Odyssey Traveller, "Pantheon, Rome": https://www.odysseytraveller.com/articles/pantheon-rome/
 
-## Chương
-[--:--] Mở đầu: vòm bê tông không cốt thép
-[--:--] Toàn cảnh thi công
-[--:--] Từ đền của Agrippa đến Hadrian
-[--:--] Hình học quả cầu
-[--:--] Công thức bê tông La Mã
-[--:--] Móng vòng
+## Chương (mỗi cảnh lớn một dòng; mốc thời gian điền sau khi có giọng đọc)
+[--:--] Mở đầu: vòm không cốt thép
+[--:--] Vì sao không cần thép?
+[--:--] Lịch sử: từ Agrippa đến Hadrian
+[--:--] Hình cầu hoàn hảo 43,3 m
+[--:--] Bê tông La Mã làm từ gì
+[--:--] Móng vòng bê tông
 [--:--] Tường trống
-[--:--] Giàn giáo gỗ
-[--:--] Đổ vòm và cốt liệu nhẹ dần
+[--:--] Giàn giáo gỗ (giả thuyết)
+[--:--] Đổ từng vành vòm
+[--:--] Cốt liệu nhẹ dần lên đỉnh
+[--:--] Vòm mỏng dần
 [--:--] Góc tiền bạc: rẻ và bền hơn?
-[--:--] Tự liền vết nứt
-[--:--] Ô lõm và oculus
-[--:--] Tháo giàn giáo
+[--:--] Bê tông tự liền vết nứt: còn tranh luận
+[--:--] 140 ô lõm và lỗ oculus
+[--:--] Tháo giàn đỡ
 [--:--] Hiên cột granite
-[--:--] Từ đền thành nhà thờ
-[--:--] Kỷ lục và những điều chưa biết
-[--:--] Kết
+[--:--] Từ đền thành nhà thờ năm 609
+[--:--] Tổng kết
 
-## Thẻ tag
-pantheon, đền pantheon, bê tông la mã, mái vòm, mái vòm pantheon, bê tông không cốt thép, kiến trúc la mã, la mã cổ đại, rome, ý, oculus, pozzolana, hadrian, kỳ quan cổ đại, xây thế nào 3D, mô phỏng 3D, công trình cổ đại, bê tông tự liền, kỹ thuật xây dựng cổ đại
+## Thẻ tag (15–25 thẻ, cách nhau dấu phẩy)
+pantheon, đền pantheon, pantheon rome, bê tông la mã, mái vòm, mái vòm pantheon, bê tông không cốt thép, kỳ quan cổ đại, kiến trúc la mã, la mã cổ đại, hadrian, oculus, pozzolana, xây dựng cổ đại, mô phỏng 3d, kiến trúc cổ đại, công trình cổ đại, rome, ý, cách xây pantheon, bê tông tự liền vết nứt, xây thế nào 3d
 
-## Hashtag
-#Pantheon #BeTongLaMa #MaiVom
+## Hashtag (3 cái)
+#Pantheon #BêTôngLaMã #XâyThếNào3D

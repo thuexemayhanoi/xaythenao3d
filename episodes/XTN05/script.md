@@ -1,226 +1,265 @@
 // XTN05 · Mái vòm bê tông không cốt thép gần 2.000 năm vẫn chưa sập · lời dẫn
 
 # Cảnh hook
-// Hình: Pantheon hoàn chỉnh (100%). Máy quay bay xuyên qua lỗ oculus rồi lùi ra, chùm nắng rọi xuống sàn. Chữ hiện: "Mái vòm bê tông không cốt thép lớn nhất thế giới được đổ thế nào?"
-Một mái vòm bê tông, không có một thanh thép nào bên trong [S30].
-Nó đã đứng đó khoảng 1.900 năm [S12].
-Đường kính trong của nó khoảng 43,3 m [S1].
-Đây là vòm bê tông không cốt thép lớn nhất thế giới còn tồn tại [S7].
-Không cần thép kéo, không cần xi măng hiện đại.
-Vậy người La Mã đã làm điều đó bằng cách nào?
-Hôm nay chúng ta dựng lại Pantheon, từng lớp một, theo đúng thứ tự người thợ đã làm.
-Và chúng ta sẽ xem câu hỏi "rẻ và bền hơn bê tông hiện đại" có trả lời được không.
+// Hình: Pantheon hoàn chỉnh (tiến độ 100%), máy quay bay chậm từ hiên cột lên mái vòm rồi lao vào lỗ oculus; chữ hiện trên hình: "Mái vòm bê tông không cốt thép lớn nhất thế giới được đổ thế nào?"
+Giữa Rome có một mái vòm bê tông đã đứng khoảng 1.900 năm [S12].
+Bên trong nó không có một thanh thép cốt nào [S30].
+Đường kính trong của vòm khoảng 43,3 m [S1].
+Đến nay đó vẫn là vòm bê tông không cốt thép lớn nhất thế giới [S7].
+Người La Mã đã đổ một khối bê tông khổng lồ như vậy bằng cách nào?
+Và vì sao nó chưa sập?
+Trong tập này, chúng ta đi từ móng lên đến lỗ hở trên đỉnh.
+Cuối tập là góc tiền bạc: bê tông La Mã có thật sự rẻ và bền hơn bê tông hiện đại không?
 
-# Cảnh timelapse
-// Hình: Timelapse 0 → 100%: móng vòng, tường trống, giàn giáo, vòm khép lại, hiên cột mọc lên. Máy quay bay vòng chậm quanh công trình.
-Đây là toàn bộ câu chuyện trong vài giây.
-Một vòng móng, rồi tường tròn dày, rồi mái vòm khép dần về đỉnh.
-Cuối cùng là hàng cột đá đứng chắn trước cửa.
-Nhìn thì đơn giản, nhưng mỗi bước đều có một lý do.
-Móng phải chịu tải, tường phải đỡ vòm, còn vòm phải đủ nhẹ để tự đứng.
-Chúng ta sẽ đi chậm lại, và mở từng lớp ra xem.
+# Cảnh cau-hoi
+// Hình: Mặt cắt dọc Pantheon, các lớp bê tông tô màu khác nhau; mũi tên chỉ lực đẩy xuống và ra ngoài; chữ: "Không cốt thép"
+Bê tông chịu nén rất tốt, nhưng chịu kéo rất kém.
+Vì vậy ngày nay người ta thường nhét thép vào để gánh phần lực kéo.
+Pantheon thì không có thanh thép nào [S30].
+Vòm đứng được nhờ vật liệu và hình học [S30].
+Nói chính xác là vòm bê tông không cốt thép lớn nhất còn tồn tại [S7].
+Vòm gạch đá ở Florence của Brunelleschi còn lớn hơn, nhưng đó là loại khác [S7].
+Vậy bí quyết nằm ở đâu?
+Câu trả lời nằm trong từng lớp bê tông, và ta sẽ bóc từng lớp một.
 
-# Cảnh agrippa
-// Hình: Mặt bằng Rome cổ dạng sơ đồ 3D, một đền nhỏ hình chữ nhật sáng lên rồi mờ đi. Chữ hiện: "khoảng năm 27 trước Công nguyên".
-Đền đầu tiên trên chỗ này do Agrippa xây, khoảng năm 27 trước Công nguyên [S9].
-Đó chưa phải mái vòm mà chúng ta biết ngày nay.
-Công trình hiện tại là bản xây lại dưới thời hoàng đế Hadrian.
-Các nguồn ước tính việc này diễn ra khoảng thập niên 120 [S10].
-Các nguồn còn lệch nhau vài năm, vì không có ghi chép thi công rõ ràng.
-Có nguồn cho rằng việc khởi công có thể bắt đầu từ trước thời Hadrian [S10].
-Dù vậy, tuổi của nó vẫn cỡ khoảng 1.900 năm [S12].
-Vì thế tiêu đề nói "gần 2.000 năm" chỉ là làm tròn.
+# Cảnh lich-su
+// Hình: Dựng nhanh ba giai đoạn trên cùng mặt bằng: đền nhỏ ban đầu, khoảng trống, rồi rotunda của Hadrian mọc lên; mốc thời gian hiện trên hình: "khoảng 27 TCN", "thập niên 120", "năm 609"
+Công trình đầu tiên ở đây do Agrippa xây, khoảng năm 27 trước Công nguyên [S9].
+Đó không phải là tòa nhà ta thấy hôm nay.
+Hoàng đế Hadrian cho xây lại, khoảng thập niên 120 [S10].
+Các nguồn lệch nhau vài năm, vì thời điểm khởi công và khánh thành khác nhau [S10].
+Bản Hadrian chính là rotunda với mái vòm mà ta biết [S26].
+Đến năm 609, đền được chuyển thành nhà thờ [S11].
+Nhờ được dùng liên tục, công trình không bị bỏ hoang.
+Đó là một lý do nó còn nguyên đến ngày nay.
 
-# Cảnh sphere
-// Hình: Mặt cắt đứng rotunda. Một quả cầu trong suốt hiện ra vừa khít bên trong, chạm sàn và chạm vòm. Chữ hiện: "Đường kính = chiều cao ≈ 43,3 m".
-Hãy nhìn mặt cắt này.
-Chiều cao từ sàn đến đỉnh bằng đúng đường kính, khoảng 43,3 m [S2].
-Nên một quả cầu hoàn hảo sẽ nằm vừa khít bên trong [S2].
-Phần mái vòm chính là nửa trên của quả cầu đó.
-Hình học này không chỉ để đẹp.
-Nó cho người thợ một hình mẫu đơn giản để dựng đúng từng vành.
-Chỉ cần một bán kính, họ có thể kiểm tra cả mặt cong.
-Các nguồn đo lệch nhau vài chục cm, nhưng đều quanh con số đó [S1].
+# Cảnh hinh-cau
+// Hình: Mặt cắt Pantheon, một quả cầu trong suốt hiện ra và nằm vừa khít bên trong; đường kính và chiều cao cùng ghi "43,3 m"
+Hãy bắt đầu từ hình học, vì nó đơn giản đến bất ngờ.
+Đường kính trong của rotunda khoảng 43,3 m [S1].
+Chiều cao từ sàn lên đến lỗ trên đỉnh cũng khoảng 43,3 m [S2].
+Hai số bằng nhau, nên một quả cầu có thể nằm vừa khít bên trong [S2].
+Nửa dưới là tường trống hình trụ.
+Nửa trên là vòm bán cầu.
+Hình dạng này không chỉ để đẹp.
+Nó quyết định lực chảy xuống nền như thế nào, và ta sẽ thấy ngay sau đây.
 
-# Cảnh recipe
-// Hình: Cận cảnh ba nguyên liệu rơi vào máng trộn: vôi, tro núi lửa, đá vụn. Nhãn: "vôi", "pozzolana", "cốt liệu".
-Bê tông La Mã là hỗn hợp của vôi, tro núi lửa pozzolana và cốt liệu [S19].
-Cốt liệu là đá hoặc gạch vỡ, giống sỏi trong bê tông ngày nay.
-Điểm khác lớn: họ không dùng xi măng Portland [S29].
-Pozzolana phản ứng với vôi và nước để đông cứng thành khối đá nhân tạo.
-Hỗn hợp này sẽ được đổ vào mọi bộ phận của đền, từ móng đến vòm.
-Điều đáng nói là trong cả công trình không có thanh thép cốt nào [S30].
-Vòm đứng được nhờ vật liệu và hình học, không nhờ thép.
-Mọi quyết định xây dựng sau đây đều xoay quanh hai thứ đó.
+# Cảnh vat-lieu
+// Hình: Cận cảnh ba nguyên liệu rơi vào thùng trộn: vôi, tro núi lửa pozzolana, cốt liệu đá vỡ; hiện nhãn tên từng loại
+Trước khi đổ, ta cần biết bê tông La Mã làm từ gì.
+Hỗn hợp gồm vôi, tro núi lửa pozzolana và cốt liệu [S19].
+Cốt liệu là những mảnh đá, gạch vỡ chọn theo từng phần công trình [S18].
+Điểm khác lớn so với ngày nay là chất kết dính.
+Người La Mã dùng pozzolana, không dùng xi măng Portland [S29].
+Vì thế bê tông của họ khác hẳn loại ta đổ hôm nay.
+Và chiêu then chốt của Pantheon là đổi loại cốt liệu theo độ cao.
+Hãy xem nó bắt đầu từ dưới đất.
 
 # Cảnh foundation
-// Hình: Mặt cắt nền. Rãnh tròn được đào, bê tông đổ vào thành vòng móng. Nhãn: "rộng khoảng 7,3 m", "sâu khoảng 4,5 m".
-Việc đầu tiên là nền, vì cả khối vòm sẽ đè xuống đó.
-Người thợ đổ một vòng móng bê tông, rộng khoảng 7,3 m [S13].
-Móng sâu khoảng 4,5 m [S14].
-Một nguồn khác ghi hơi lệch, khoảng 4,7 m [S14].
-Cốt liệu của móng là các khối travertine, một loại đá vôi cứng [S15].
-Đá nặng, cứng ở dưới cùng là lựa chọn hợp lý để chịu tải.
-Vòng móng cho tải trọng dàn đều ra mặt đất, thay vì dồn vào một điểm.
-Vòng này sẽ đỡ bức tường trống tròn ngay phía trên.
+// Hình: Tiến độ foundation; máy quay nhìn xuống rãnh tròn được đào, bê tông đổ vào thành vòng; mặt cắt cho thấy khối travertine trong móng; chữ: "rộng ~7,3 m · sâu ~4,5 m"
+Móng của Pantheon là một vòng bê tông liền khối.
+Vòng móng rộng khoảng 7,3 m [S13].
+Nó sâu khoảng 4,5 m [S14].
+Cốt liệu của móng là các khối travertine, loại đá đặc và nặng [S15].
+Vì sao chọn đá nặng ở dưới cùng?
+Phần móng phải gánh toàn bộ trọng lượng phía trên, nên cần đặc chắc nhất.
+Móng hình vòng cũng trải đều tải ra xung quanh, hợp với tường tròn.
+Từ đây, tường trống bắt đầu mọc lên.
 
 # Cảnh drum
-// Hình: Tường trống mọc lên từng lớp, mặt cắt hiện lõi bê tông và lớp ốp gạch hai mặt. Nhãn: "dày khoảng 6 m".
-Trên móng là tường trống hình trụ, dày khoảng 6 m [S4].
-Đó là một bức tường rất dày, để đỡ lực đẩy của mái vòm.
-Theo một nghiên cứu, đoạn tường thấp nhất cao khoảng 12,3 m [S16].
-Ở đoạn này, cốt liệu là travertine xen tuff, và hai mặt ốp gạch [S16].
-Lớp gạch ốp có thể đóng vai trò như ván khuôn mà không cần tháo đi.
-Bê tông được đổ vào giữa hai lớp gạch đó.
-Nhìn từ ngoài, ta chỉ thấy gạch, nhưng lõi bên trong mới là bê tông.
-Đây là kiểu xây rất khác với hình dung "tường đá xếp khối".
+// Hình: Tiến độ drum 0 đến 50%; máy quay bay quanh bức tường tròn đang cao dần; mặt cắt hiện lớp ốp gạch bên ngoài và lõi bê tông; chữ: "~12,3 m (theo nghiên cứu)"
+Tường trống được xây thành từng lớp ngang.
+Theo một nghiên cứu, đoạn từ móng đến gờ thứ nhất cao khoảng 12,3 m [S16].
+Ở đoạn này, lõi bê tông dùng travertine xen tuff, ốp gạch bên ngoài [S16].
+Lớp gạch ốp vừa là bề mặt, vừa là khuôn giữ bê tông tươi.
+Bê tông được đổ vào giữa rồi để đông cứng.
+Tường dày khoảng 6 m [S4].
+Một bức tường dày như vậy đủ sức chống lại lực đẩy ra ngoài của vòm.
+Đây là lý do nó có thể bỏ qua cốt thép.
 
-# Cảnh walls
-// Hình: Tường tiếp tục cao lên qua gờ thứ nhất, cốt liệu đổi màu từ đá sang gạch vỡ. Nhãn: "tuff + gạch vỡ", "khoảng 9,5 m".
-Lên cao hơn, vật liệu bắt đầu thay đổi.
-Đoạn tiếp theo cao khoảng 9,5 m, theo cùng nghiên cứu [S17].
-Ở đó cốt liệu là tuff trộn gạch vỡ [S17].
-Càng lên cao, người thợ càng chọn vật liệu nhẹ hơn.
-Phần dưới gánh nhiều tải nên cần đá cứng, phần trên cần nhẹ để bớt tải.
-Đây chính là ý tưởng sẽ được đẩy đến mức cao nhất ở mái vòm.
-Nhưng trước hết họ cần một thứ để đỡ nó.
+# Cảnh tuong-tren
+// Hình: Tiến độ drum 50 đến 100%; màu bê tông nhạt dần khi lên cao; chữ: "~9,5 m · tuff + gạch vỡ"
+Lên cao hơn, vật liệu bắt đầu nhẹ đi.
+Từ gờ thứ nhất đến gờ thứ hai, tường cao khoảng 9,5 m [S17].
+Ở đây cốt liệu là tuff trộn gạch vỡ [S17].
+Tuff nhẹ hơn travertine, và gạch vỡ cũng nhẹ hơn đá đặc.
+Người thợ thay vật liệu mỗi khi lên một đoạn mới.
+Nhờ vậy, tải đè xuống móng giảm dần theo độ cao.
+Nguyên tắc ấy sẽ được đẩy đến cực hạn ở mái vòm.
+Nhưng để đổ vòm, họ cần một thứ rất khó: giàn đỡ.
 
 # Cảnh centering
-// Hình: Giàn giáo gỗ hình bán cầu dựng bên trong rotunda, có mặt cắt. Chữ hiện: "Tái dựng giả thuyết".
-Mái vòm bê tông lúc còn ướt chưa tự đứng được.
-Nhiều nhà nghiên cứu cho rằng họ dựng một giàn giáo gỗ khổng lồ bên trong [S24].
-Giàn này gọi là centering, làm khuôn cho mặt cong của vòm.
-Không còn di vật nào của giàn giáo, nên đây là tái dựng giả thuyết [S24].
-Theo hướng tái dựng này, bê tông được đổ và đầm bằng tay từng vành ngang [S24].
-Mỗi vành khép lại khi bê tông của vành dưới đã đủ cứng.
-Đầm bằng tay giúp bê tông đặc lại, ít rỗng khí.
-Cả công trường chắc hẳn phải làm việc theo nhịp rất đều.
+// Hình: Tiến độ centering; giàn giáo gỗ hình bán cầu dựng bên trong rotunda, máy quay nhìn từ dưới sàn lên; chú thích: "Tái dựng giả thuyết"
+Bê tông tươi không tự đứng thành vòm cong được.
+Nó cần một khung đỡ tạm có hình cong chính xác.
+Nhiều nhà nghiên cứu cho rằng khung này là giàn giáo gỗ, gọi là centering [S24].
+Chưa có di vật nào của giàn giáo còn lại.
+Hình ta thấy là tái dựng dựa trên dấu vết và nghiên cứu [S24].
+Với một vòm rộng như thế, giàn gỗ là cả một công trình đồ sộ.
+Nó phải chịu cả khối bê tông nặng cho đến khi bê tông đông cứng.
+Rồi việc đổ bê tông bắt đầu.
+
+# Cảnh cot-ngang
+// Hình: Mặt cắt vòm đang được đổ từng vành ngang từ chân lên cao; công nhân 3D đầm từng lớp; chữ: "Từng vành ngang, từ dưới lên"
+Theo các tái dựng, bê tông được đổ và đầm bằng tay theo từng vành ngang [S24].
+Mỗi vành nằm trên giàn gỗ, bắt đầu từ chân vòm rồi lên dần [S24].
+Làm theo vành có lý do rõ ràng.
+Mỗi vành khép kín thành một vòng tròn.
+Khi bê tông cứng, vòng ấy tự giữ nhau như vòng đai.
+Nhờ đó vòm chịu nén gần như khắp nơi, đúng thứ bê tông giỏi nhất.
+Công việc này đòi hỏi tổ chức chặt chẽ: trộn, vận chuyển, đổ, đầm, lặp lại.
+Và vật liệu thay đổi theo từng vành.
 
 # Cảnh dome
-// Hình: Vòm mọc từng vành từ chân lên đỉnh, nhãn độ dày chạy từ "khoảng 6 m" xuống "khoảng 1,2–1,5 m".
-Vòm được xây từ chân lên đỉnh.
-Ở chân vòm, độ dày khoảng 6 m [S5].
-Các nguồn ghi từ 5,9 đến 6,4 m, nên ta chỉ nói khoảng [S5].
-Gần lỗ đỉnh, vòm chỉ còn khoảng 1,2–1,5 m [S6].
-Vòm mỏng dần như vậy để giảm sức nặng ở nơi cao nhất.
-Nhẹ ở đỉnh nghĩa là lực đè xuống tường bớt đi rất nhiều.
-Mặt trong vẫn là một mặt cong trơn tru, còn mặt ngoài dày dần xuống chân.
+// Hình: Tiến độ dome; vòm dày dần lên từ chân, màu cốt liệu đổi từ nâu sẫm sang xám nhạt; máy quay bay vòng quanh phần vòm đang đóng kín
+Đây là phần thông minh nhất của Pantheon.
+Ở thấp, cốt liệu là gạch và tuff [S18].
+Lên cao, người ta dùng tuff nhẹ, xỉ núi lửa và đá bọt [S18].
+Càng lên đỉnh, bê tông càng nhẹ.
+Đá bọt chứa nhiều lỗ khí nên nhẹ hơn hẳn đá đặc.
+Chân vòm phải gánh nhiều nhất, nên dùng vật liệu chắc ở đó.
+Đỉnh vòm không phải gánh ai, nên dùng vật liệu nhẹ.
+Tóm lại, vòm là một khối bê tông phân lớp theo trọng lượng.
 
 # Cảnh cut
-// Hình: Mặt cắt dọc vòm, ba vùng màu từ dưới lên. Chữ hiện: "Đá bọt (pumice); Tuff + gạch; Gạch vỡ + tuff".
-Đây là điều tinh tế nhất: không phải chỗ nào cũng dùng cùng một loại bê tông.
-Phần thấp dùng gạch và tuff nặng hơn [S18].
-Càng lên cao, tuff nhẹ, xỉ núi lửa và đá bọt xuất hiện nhiều hơn [S18].
-Đá bọt xốp, đầy lỗ khí, nên nhẹ hơn hẳn đá thường.
-Mỗi lớp được chọn theo vị trí, như một bài toán trọng lượng.
-Có nguồn còn ghi thêm travertine và basalt ở phần thấp [S18].
-Các nguồn mô tả chi tiết có khác biệt, nhưng nguyên tắc thì đồng thuận.
-Thợ phải chở đúng loại vật liệu lên đúng độ cao, vành này qua vành khác.
+// Hình: Mặt cắt xuyên vòm, ba dải màu rõ ràng từ dưới lên; chữ: "Đá bọt (pumice); Tuff + gạch; Gạch vỡ + tuff"
+Hãy nhìn mặt cắt này.
+Dưới cùng là gạch vỡ và tuff, phần nặng và chắc.
+Ở giữa là tuff trộn gạch.
+Trên cùng là đá bọt, phần nhẹ nhất [S18].
+Có nguồn ghi thêm travertine hay basalt ở phần thấp, nên chi tiết còn khác nhau [S18].
+Theo một nghiên cứu mô hình của Mark và Hutchinson, cách phân lớp này giảm ứng suất trong vòm khoảng 80% so với bê tông đồng nhất [S22].
+Đây là số trích lại từ nguồn thứ cấp, nên ta xem là ước tính.
+Nhưng hướng đi rất rõ: làm nhẹ đúng chỗ cần nhẹ.
+
+# Cảnh do-day
+// Hình: Mặt cắt bán vòm, đường cong độ dày thu hẹp từ chân lên đỉnh; chữ: "~6 m → ~1,2–1,5 m"
+Cùng với vật liệu, độ dày của vòm cũng giảm dần.
+Ở chân vòm, bề dày khoảng 6 m [S5].
+Các nguồn ghi từ 5,9 đến 6,4 m, vì có nơi lẫn với bề dày tường [S5].
+Gần lỗ đỉnh, vòm chỉ còn khoảng 1,2 đến 1,5 m [S6].
+Vừa mỏng dần, vừa nhẹ dần.
+Hai thủ thuật này cộng lại làm giảm mạnh tải trọng lên phần dưới.
+Chân vòm dày chính là chỗ chống lại lực đẩy ngang.
+Giờ ta đến góc tiền bạc, và câu hỏi khó nhất của tập.
 
 # Cảnh money
-// Hình: Hai khối bê tông cắt mẫu cạnh nhau, nhãn "La Mã" và "hiện đại". Dấu hỏi lớn trên chữ "rẻ?". Nhãn nhỏ: "chưa có số liệu chi phí".
-Đến góc tiền bạc, và chúng ta phải thành thật.
-Câu hỏi là bê tông La Mã có rẻ và bền hơn bê tông hiện đại không.
-Chúng tôi chưa tìm được nguồn nào về chi phí xây Pantheon.
-Cũng chưa có số liệu đáng tin về số thợ, hay ai trả tiền.
-Điều chắc chắn: nguyên liệu gồm vôi, pozzolana và cốt liệu [S19], không có xi măng Portland [S29].
-Về độ bền, một nguồn ước tính bê tông La Mã chịu nén khoảng 20 MPa [S28].
-Nguồn đó viết chung cho các di tích tương tự, không phải mẫu của Pantheon [S28].
-Con số đó chỉ cùng cỡ bê tông thông thường, nên chưa thể nói "bền hơn".
-Với phần "rẻ", câu trả lời trung thực là: chưa có dữ liệu để kết luận.
+// Hình: Mặt cắt Pantheon mờ đi; hiện biểu tượng đồng tiền La Mã cạnh dấu hỏi lớn; chữ: "Rẻ hơn? Bền hơn?"
+Câu hỏi ban đầu là: bê tông La Mã rẻ và bền hơn bê tông hiện đại?
+Chúng tôi sẽ nói thẳng những gì ta không biết.
+Chưa có nguồn đáng tin về chi phí xây Pantheon.
+Cũng chưa có nguồn về số nhân công hay số năm thi công thực tế.
+Ai trả tiền, Hadrian hay quốc khố, chúng tôi cũng chưa kiểm chứng được.
+Vì vậy, chưa thể nói bê tông La Mã rẻ hơn.
+Ta chỉ biết thành phần: vôi, pozzolana và cốt liệu [S19].
+Đó là chất kết dính khác hẳn xi măng Portland [S29].
 
-# Cảnh heal
-// Hình: Cận cảnh vết nứt trong bê tông, cục vôi nhỏ phản ứng và lấp đầy khe. Chữ hiện: "Nghiên cứu năm 2023 · còn tranh luận".
-Vậy sao bê tông La Mã được cho là bền?
-Năm 2023, một nghiên cứu của MIT và Harvard đưa ra lời giải thích [S27].
-Họ cho rằng các cục vôi sống giúp bê tông tự liền vết nứt [S27].
-Quá trình đó gọi là trộn nóng.
-Nhưng không phải chuyên gia nào cũng đồng ý vai trò trung tâm của nó [S27].
-Mẫu thí nghiệm cũng không phải riêng của Pantheon [S27].
-Nên đây là hướng giải thích đáng chú ý, chưa phải kết luận cuối cùng.
-Và nó cũng không đủ để nói bê tông La Mã bền hơn bê tông hiện đại.
+# Cảnh healing
+// Hình: Cận cảnh siêu nhỏ trong bê tông: một vết nứt chạy qua cục vôi sống, vôi hòa tan và lấp kín vết nứt; chữ: "Nghiên cứu năm 2023 · còn tranh luận"
+Còn phần "bền" thì sao?
+Năm 2023, nhóm MIT và Harvard công bố một cơ chế thú vị trên Science Advances [S27].
+Họ cho rằng các cục vôi sống trong bê tông giúp vết nứt tự liền lại [S27].
+Họ gọi kỹ thuật trộn là trộn nóng, hay hot mixing [S27].
+Nhưng kết quả này còn tranh luận.
+Không phải mọi chuyên gia đồng ý vai trò trung tâm của trộn nóng [S27].
+Mẫu thí nghiệm là bê tông La Mã từ nơi khác và bản mô phỏng.
+Nó chưa được chứng minh riêng cho Pantheon [S27].
+
+# Cảnh money-ket
+// Hình: Hai khối bê tông cạnh nhau, một khối La Mã, một khối hiện đại, không ghi số; chữ: "Bền hơn nói chung? Chưa chứng minh được"
+Còn về cường độ thì sao?
+Một nguồn ghi bê tông La Mã khoảng 20 MPa [S28].
+Con số này chỉ chung chung, không phải mẫu lấy từ Pantheon [S28].
+Nó chỉ cho thấy cường độ cùng cỡ bê tông thông thường [S28].
+Vậy kết luận trung thực là gì?
+Ta không thể nói bê tông La Mã bền hơn bê tông hiện đại nói chung.
+Điều ta nói được hẹp hơn nhiều.
+Pantheon bền nhờ vật liệu, hình học, thiết kế nhẹ dần lên đỉnh, và nhờ được sử dụng liên tục.
 
 # Cảnh coffers
-// Hình: Mặt trong vòm nhìn từ dưới lên, các ô lõm sáng lên theo từng vành. Nhãn: "5 vành × 28 ô = 140 ô".
-Nhìn từ trong, mặt vòm có những ô lõm hình hộp.
-Có 5 vành, mỗi vành 28 ô [S20].
-Tổng cộng là 140 ô [S21].
-Mỗi ô lõm là một chỗ bê tông được bớt đi.
-Vậy là vòm vừa đẹp, vừa nhẹ hơn.
-Hoa văn lặp lại cũng giúp mắt thấy vòm cao và sâu hơn.
-Các ô thu nhỏ dần khi lên cao, tạo cảm giác hút về phía lỗ đỉnh.
-
-# Cảnh stress
-// Hình: Mô hình ứng suất dạng bản đồ nhiệt trên mặt cắt vòm, vùng đỏ giảm dần khi cốt liệu nhẹ. Nhãn: "theo một nghiên cứu mô hình".
-Cốt liệu phân lớp có thật sự giúp không?
-Theo một nghiên cứu mô hình, nó làm giảm ứng suất trong vòm khoảng 80% so với bê tông đồng nhất [S22].
-Chúng tôi chỉ có bản trích lại, chưa đọc nghiên cứu gốc.
-Vì vậy hãy xem con số này như một gợi ý.
-Thông điệp thì rõ: chọn đúng vật liệu đúng chỗ quan trọng không kém tay nghề.
-Đó cũng là cách nghĩ mà kỹ sư ngày nay vẫn dùng khi tối ưu kết cấu.
+// Hình: Máy quay nhìn lên trần vòm từ giữa sàn; các ô lõm hiện lần lượt theo vành, đếm số trên hình: "5 vành × 28 ô = 140 ô"
+Nhìn lên trần, ta thấy các ô lõm hình vuông.
+Có 5 vành ô lõm, mỗi vành 28 ô [S20].
+Nhân lại, tổng cộng là 140 ô [S21].
+Chúng không chỉ để trang trí.
+Mỗi ô lõm làm bớt một phần bê tông khỏi bề mặt vòm.
+Vòm vì thế nhẹ hơn, đúng với mục tiêu từ đầu.
+Các ô cũng tạo nhịp đều cho cả không gian bên trong.
+Và ở trên cùng là chi tiết nổi tiếng nhất.
 
 # Cảnh oculus
-// Hình: Máy quay nhìn thẳng lên lỗ đỉnh, vòng tròn sáng, mặt trời quét vệt sáng trên tường. Nhãn: "oculus ≈ 8,2 m".
-Ở đỉnh vòm là lỗ oculus, rộng khoảng 8,2 m [S3].
+// Hình: Mặt cắt đỉnh vòm, vòng oculus mở ra bầu trời; chùm sáng quét qua sàn theo giờ; chữ: "oculus ~8,2 m (8–9 m)"
+Trên đỉnh vòm là một lỗ tròn không có kính, gọi là oculus.
+Đường kính của nó khoảng 8,2 m [S3].
 Các nguồn ghi từ 8,2 đến 9 m, tùy cách đo [S3].
-Ánh sáng tự nhiên của không gian tròn này đi vào từ lỗ đó.
-Nó cũng khiến chỗ cao nhất của vòm không còn là bê tông đặc.
-Bớt đi phần khó chịu lực nhất, vòm nhẹ hơn nữa.
-Chùm sáng đi qua lỗ, quét dần trên tường như chiếc đồng hồ mặt trời.
-Người đứng bên trong nhìn lên sẽ thấy bầu trời nằm giữa mái vòm.
+Oculus là nguồn sáng duy nhất của cả gian chính.
+Nó cũng có vai trò kết cấu.
+Chính ở đây vòm mỏng nhất, chỉ khoảng 1,2 đến 1,5 m [S6].
+Lỗ hở bỏ đi phần bê tông không cần thiết ở đúng chỗ khó nhất.
+Ánh sáng chảy xuống, và bóng nắng di chuyển trên tường suốt cả ngày.
 
 # Cảnh strike
-// Hình: Giàn giáo gỗ được tháo, vòm đứng một mình. Máy quay lùi chậm, mặt cắt hiện các vòng nén.
-Khi bê tông đủ cứng, người thợ tháo giàn giáo.
-Đây là khoảnh khắc căng thẳng nhất.
-Vòm bây giờ phải tự gánh sức nặng của chính nó.
-Nó đứng vững, và còn đứng đến hôm nay.
-Trong vòm không có thanh thép cốt nào [S30].
-Hình bán cầu cùng vật liệu nhẹ dần lên đỉnh đã làm nên điều đó.
-Sau hàng thế kỷ, đây vẫn là bằng chứng sống cho cách tính của người La Mã.
+// Hình: Tiến độ strike; giàn gỗ được tháo dần từ trên xuống, vòm lộ ra, máy quay đứng giữa rotunda nhìn lên; chữ: "Tháo giàn đỡ"
+Khi bê tông đủ cứng, đến khoảnh khắc nguy hiểm nhất: tháo giàn đỡ.
+Từ đây, vòm phải tự đứng.
+Nếu tính toán sai, cả khối sẽ nứt hoặc sập.
+Giàn giáo gỗ là một phần của giả thuyết tái dựng [S24].
+Người ta cho rằng việc tháo được làm từ từ.
+Vòm đứng vững, và đến nay vẫn đứng [S30].
+Không có thanh thép nào giữ nó, chỉ có vật liệu và hình học [S30].
+Bây giờ ta quay ra phía trước tòa nhà.
+
+# Cảnh timelapse
+// Hình: Timelapse toàn bộ công trình từ mặt bằng trống đến hoàn chỉnh (tiến độ 0 đến 100%), máy quay bay vòng chậm; hiện lần lượt nhãn: móng, tường trống, giàn giáo, vòm, tháo giàn
+Hãy xem lại toàn bộ quá trình trong một lần.
+Đầu tiên là vòng móng, đặc chắc với travertine [S15].
+Rồi tường trống dày khoảng 6 m, nhẹ dần theo độ cao [S4].
+Tiếp theo là giàn gỗ, theo giả thuyết [S24].
+Sau đó là từng vành bê tông, nhẹ dần lên đỉnh [S18].
+Cuối cùng giàn được tháo, để lại một vòm liền khối.
+Mỗi bước đều có lý do.
+Nặng ở dưới, nhẹ ở trên, dày ở chân, mỏng ở đỉnh.
 
 # Cảnh portico
-// Hình: Máy quay orbit quanh hiên cột. Chữ hiện: "16 cột granite".
-Trước rotunda là hiên cột đón khách.
-Hàng cột gồm 16 cột granite [S25].
-Các cột được chở từ Ai Cập, theo tuyến sông Nile, Địa Trung Hải rồi sông Tiber [S25].
-Chúng tôi chưa có nguồn về chiều cao cột, nên không đọc số đó.
-Mặt tiền kiểu đền cổ che giấu khối tròn phía sau.
-Người đi vào bất ngờ khi thấy không gian tròn khổng lồ bên trong.
-Sự tương phản giữa cửa vuông vức và vòm tròn là chủ ý của kiến trúc sư.
+// Hình: Máy quay orbit quanh hiên cột phía trước; 16 cột granite hiện lần lượt, đường vận chuyển từ Ai Cập vẽ trên bản đồ; chữ: "16 cột granite"
+Phía trước rotunda là hiên cột.
+Hiên có 16 cột granite [S25].
+Những cột này được vận chuyển từ Ai Cập [S25].
+Tuyến đường đi qua sông Nile, Địa Trung Hải rồi sông Tiber [S25].
+Granite là đá cứng, và mỗi cột là một khối nguyên.
+Chúng tôi chưa có nguồn đáng tin về chiều cao cột, nên không đọc số này.
+Hiên cột trông như một ngôi đền cổ điển.
+Nhưng sau cánh cửa là một thứ hoàn toàn khác: khối tròn đội mái vòm.
 
 # Cảnh church
-// Hình: Pantheon với thánh giá và chuông nhỏ hiện ra, ngày tháng trôi nhanh. Chữ hiện: "năm 609".
-Công trình sống sót nhờ đổi công năng.
-Năm 609, nó được chuyển thành nhà thờ [S11].
-Một nguồn ghi hoàng đế Phocas tặng nó cho Giáo hội [S11].
-Đó là nhà thờ Santa Maria ad Martyres [S26].
-Britannica mô tả nó là khối tròn bê tông ốp gạch, vòm bê tông và hiên cột Corinth [S26].
-Có người dùng thì có người bảo vệ.
-Đó là một lý do nữa để mái vòm còn nguyên.
+// Hình: Bên trong rotunda thời trung cổ, bàn thờ và tranh được thêm vào; mốc "609" hiện trên hình; mặt cắt tô màu thành phần: gạch, bê tông, hiên Corinth
+Năm 609, đền trở thành nhà thờ [S11].
+Theo UCLA, hoàng đế Phocas tặng nó cho Giáo hội [S11].
+Từ đó nó mang tên Santa Maria ad Martyres [S26].
+Britannica tả công trình là một khối tròn bê tông ốp gạch [S26].
+Nó có mái vòm bê tông và hiên cột kiểu Corinth [S26].
+Việc chuyển thành nhà thờ có nghĩa là luôn có người trông nom.
+Một công trình được dùng thì sẽ được sửa.
+Một phần của sự tồn tại lâu dài nằm ở con người, không chỉ ở bê tông.
 
-# Cảnh record
-// Hình: Hai mặt cắt vòm đặt cạnh nhau: Pantheon và vòm Florence, nhãn vật liệu khác nhau.
-Pantheon giữ kỷ lục vòm lớn nhất trong hơn 1.000 năm, theo MIT [S8].
-Cho đến khi vòm nhà thờ Florence được xây ở thế kỷ 15 [S8].
-Vòm Florence lớn hơn, nhưng là vòm gạch và đá, loại khác [S7].
-Vì vậy phải nói chính xác: Pantheon là vòm bê tông không cốt thép lớn nhất [S7].
-Cách nói đó chính xác, và cũng đủ ấn tượng.
-Nó cũng cho thấy "lớn nhất" luôn phụ thuộc vào loại vật liệu ta đang so sánh.
-
-# Cảnh limits
-// Hình: Mô hình Pantheon mờ dần với các nhãn "chưa biết": chi phí, số thợ, số năm thi công.
-Còn rất nhiều điều chúng ta chưa biết.
-Chi phí chính xác, số nhân công, thời gian thi công thật sự đều thiếu nguồn.
-Cách dựng giàn giáo vẫn là giả thuyết [S24].
-Cơ chế tự liền vết nứt vẫn còn tranh luận [S27].
-Một video tốt nên nói rõ chỗ nào biết, chỗ nào chưa biết.
-Chính những khoảng trống đó giữ cho Pantheon còn hấp dẫn.
-Mỗi nghiên cứu mới lại thêm một mảnh ghép cho bức tranh.
+# Cảnh khong-thep
+// Hình: Mặt cắt Pantheon cuối cùng, các đường lực nén chạy dọc vòm và tường xuống móng, không có thanh thép; chữ: "Không cốt thép"
+Vậy câu hỏi đầu tập có lời đáp chưa?
+Vòm không cần thép vì nó chủ yếu chịu nén [S30].
+Cốt liệu nhẹ dần lên đỉnh để giảm tải [S18].
+Vòm mỏng dần, từ khoảng 6 m xuống còn khoảng 1,2 đến 1,5 m [S5][S6].
+Tường dày khoảng 6 m đỡ lấy lực đẩy [S4].
+Và các ô lõm bớt thêm trọng lượng nữa [S20].
+Ở đây chẳng có phép màu nào.
+Chỉ có một thiết kế chọn đúng vật liệu cho đúng vị trí.
 
 # Cảnh outro
-// Hình: Pantheon hoàn chỉnh (100%), máy quay lùi xa dần, chùm sáng qua oculus. Chữ hiện: "~1.900 năm · không cốt thép".
-Khoảng 1.900 năm trôi qua [S12], và mái vòm không có một thanh thép nào vẫn đứng đó [S30].
-Bí quyết nằm ở vật liệu nhẹ dần lên đỉnh [S18], hình học tròn đều [S2] và tay nghề.
-Có thể công nghệ hiện đại không phải lúc nào cũng cần thêm vật liệu, mà cần hiểu vật liệu hơn.
-Nếu thích cách chúng tôi dựng công trình từng lớp, hãy đăng ký kênh Xây Thế Nào 3D.
+// Hình: Pantheon hoàn chỉnh (tiến độ 100%), máy quay lùi xa dần lên cao, thành phố Rome nhỏ lại; hiện số lớn "~1.900 năm" rồi logo kênh
+Khoảng 1.900 năm, và vòm vẫn đứng đó [S12].
+Đường kính khoảng 43,3 m, không một thanh thép [S1][S30].
+Nó vẫn là vòm bê tông không cốt thép lớn nhất thế giới [S7].
+Bê tông La Mã có rẻ hay không, ta chưa đủ số liệu để nói.
+Có bền hơn bê tông hiện đại không, cũng chưa chứng minh được.
+Nhưng một điều thì chắc: thiết kế thông minh có thể sống lâu hơn cả đế chế.
+Nếu bạn thích cách ta bóc từng lớp công trình, hãy đăng ký kênh Xây Thế Nào 3D.
+Hẹn gặp lại ở siêu công trình tiếp theo.
