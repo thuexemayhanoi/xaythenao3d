@@ -6,15 +6,31 @@ Hệ thống làm phim cho kênh YouTube **Xây Thế Nào 3D**: phim mô phỏn
 
 Mọi thứ chạy trên CPU (three.js r187 headless qua Chromium SwiftShader), chỉ dùng công cụ miễn phí.
 
-## Trạng thái
+## Dây chuyền 55 tập (chạy hàng loạt)
 
-| Bước | Nội dung | Trạng thái |
+```sh
+python3 tools/status.py                        # tiến độ cả 55 tập
+python3 tools/api_write.py --all               # nguồn + lời dẫn + SEO cho mọi tập chưa có (Claude API, Batches)
+python3 tools/api_shots.py --all               # lời dẫn → danh sách cảnh 3D cho mọi tập có mô hình (Claude API, Batches)
+python3 tools/status.py --queue 20             # 20 tập sẵn sàng → render-queue.txt
+git add render-queue.txt && git commit -m "Render" && git push   # GitHub Actions render song song, xuất MP4
+```
+
+Phim **không dùng giọng đọc AI**. Lời dẫn hiện thành chữ ở đáy khung (đủ lâu để đọc, 17 ký tự/giây), kèm nhạc nền và tiếng chuyển cảnh. Có người thật đọc thì thu mỗi cảnh một file `<id cảnh>.wav` rồi thêm `--voice-dir`.
+
+| Nhóm công trình | Builder | Tập |
 |---|---|---|
-| 1 | kit/ + builder xếp lớp + camera/ + overlays/, khung mẫu XTN01 | Xong, đã duyệt (`previews/step1/`) |
-| 2 | Bản thử 60 giây XTN01 có giọng đọc (VieNeu-TTS, giọng Thiện Minh) | **Xong, chờ duyệt** (`previews/step2/`) |
-| 3 | Full tập XTN01 12–15 phút | Chờ duyệt Bước 2 |
+| Xếp lớp (kim tự tháp, tường thành) | `layered` | XTN01, XTN02, XTN14 |
+| Sân bay | `airport` | XTN41, XTN49 |
+| Trạm vũ trụ | `station` | XTN25 |
+| Tàu biển (ụ khô) | `cruiseship` | XTN29 |
+| Tòa tháp, sân vận động, thành phố | phiên song song `claude/xtn-c1-towers` | 9 tập |
+| Cầu, đường sắt, cao tốc | phiên song song `claude/xtn-c2-bridges` | 11 tập |
+| Đường hầm | phiên song song `claude/xtn-c3-tunnels` | 10 tập |
+| Đập, kênh đào, lấn biển | phiên song song `claude/xtn-c4-water` | 9 tập |
+| Kỳ quan cổ đại còn lại | phiên song song `claude/xtn-c5-ancient` | 11 tập |
 
-Chưa có: builder tầng lặp / nhịp cầu / đường hầm / đập. Làm ở Bước 3.
+Builder mới theo `docs/BUILDER_CONTRACT.md`; engine tự nạp theo tên, không cần sửa engine.
 
 ## Cấu trúc
 
@@ -31,8 +47,13 @@ kit/          đồ nghề 3D thủ tục dùng chung
   sky.js        bầu trời gradient + mặt trời + mây (day / golden / dusk)
   lighting.js   nắng có bóng đổ + ánh sáng trời
   site.js       đạo cụ theo tiến độ: đường dốc, đội kéo đá, đám đông, bãi đá
-builders/
-  layered.js    xếp lớp: kim tự tháp, tường thành; setProgress(0→1), mặt cắt nguyên khối
+  section.js    tô màu mặt cắt (cap) cho mọi builder
+builders/       mỗi file một loại công trình, export default, có stages + views (docs/BUILDER_CONTRACT.md)
+  layered.js    xếp lớp: kim tự tháp, tường thành
+  airport.js    sân bay: san lấp → đường băng → cột, sàn → mái (hoa sen / phẳng) → kính, tháp, máy bay
+  station.js    trạm vũ trụ: từng mô-đun bay tới ghép, cánh pin mở ra, Trái Đất bên dưới
+  cruiseship.js tàu biển: ghép khối trong ụ khô → boong → hoàn thiện → bơm nước, tàu nổi
+props/          đạo cụ riêng (export default), nạp theo "type"
 camera/
   presets.js    orbit (bay quanh), dolly, zoomDetail (đẩy vào chi tiết), sectionCut (mặt cắt)
 overlays/       tiêu đề, thẻ tiền bạc, bản đồ quốc gia, mốc thời gian, nhãn 3D, số lớn,
@@ -46,7 +67,10 @@ tools/
   excel_sync.py         Excel → 55 thư mục tập, cập nhật cột Trạng thái
   make_film.py          dây chuyền một lệnh: kịch bản → MP4 (xem dưới)
   api_write.py          viết sources.md → script.md + seo.md bằng Claude API (xem dưới)
-  script_check.py       kiểm nguồn [Sx], cấu trúc cảnh, độ dài lời đọc (dùng chung)
+  api_shots.py          script.md → danh sách cảnh 3D trong episode.json bằng Claude API
+  script_check.py       kiểm nguồn [Sx], cấu trúc cảnh, thời gian hiện chữ (dùng chung)
+  status.py             tiến độ 55 tập, xếp hàng render
+.github/workflows/render.yml  render hàng loạt trên GitHub Actions (đẩy render-queue.txt)
 logs/api_usage.jsonl  token và chi phí từng lần gọi API
 assets/music/   nhạc nền kèm nguồn và giấy phép (README.md)
 build/          file trung gian của dây chuyền (không commit)
@@ -59,7 +83,7 @@ previews/       ảnh duyệt theo từng bước
 npm install                 # three 0.187, font Be Vietnam Pro, bản đồ world-atlas
 pip install openpyxl        # cho tools/excel_sync.py
 ```
-Giọng đọc: cài skill vieneu-tts một lần (`sh <skill>/scripts/install.sh`, venv ở `~/.vieneu-tts`). Nếu skill nằm chỗ khác, đặt `VIENEU_SKILL` và `VIENEU_PY`. Cần FFmpeg.
+Cần FFmpeg (có libx264).
 Cần Chromium của Playwright (`require('playwright')`). Nếu Playwright nằm chỗ khác, đặt `PLAYWRIGHT_PATH`.
 
 ## Render thử
@@ -93,29 +117,37 @@ Mỗi tập chạy hai bước:
 
 Tiết kiệm: phần hướng dẫn chung nằm trong system prompt có prompt caching; chạy nhiều tập thì dùng Message Batches (giảm 50% tiền token, web search $10/1.000 lượt không giảm). Lỗi bị từ chối khi gọi trực tiếp có fallback phía server (`fallbacks: "default"`); Batches không hỗ trợ fallback nên tập bị từ chối sẽ báo lỗi để chạy lại.
 
+## Kịch bản → cảnh 3D
+
+```sh
+python3 tools/api_shots.py --ep XTN01 --sheet   # 1 tập, kèm ảnh duyệt previews/shots/XTN01.jpg
+python3 tools/api_shots.py --all                # mọi tập có script.md và mô hình 3D, qua Batches
+```
+Engine báo công trình có những giai đoạn, góc máy, đạo cụ nào (`node engine/render.mjs --ep <Mã> --info`); model chỉ được chọn trong đó. Mỗi cảnh chia 1–4 đoạn hình. Tự kiểm tên giai đoạn/góc máy/đạo cụ, loại chữ trên hình, và mọi con số trên hình phải có trong lời dẫn của cảnh. Sai thì gửi lại sửa một lượt. Khoảng $0,1–0,2 một tập.
+
 ## Làm phim bằng một lệnh
 
 ```sh
-python3 tools/make_film.py --ep XTN01 --script episodes/XTN01/test60.md --out previews/step2/XTN01_test60.mp4
+python3 tools/make_film.py --ep XTN01 --out renders/XTN01/XTN01.mp4                          # lời dẫn hiện chữ
+python3 tools/make_film.py --ep XTN01 --out renders/XTN01/XTN01.mp4 --voice-dir thu_am/XTN01  # giọng người thật
 ```
-Các bước lệnh này chạy:
-1. Kiểm tra nguồn: mọi mã [Sx] phải có trong `sources.md`, mọi câu có con số phải có mã. Thiếu thì QA báo CHƯA ĐẠT.
-2. Bỏ mã [Sx] rồi đọc bằng VieNeu-TTS (mặc định giọng Thiện Minh, `--voice` để đổi). Ra `narration.wav`, `captions.srt`, `timeline.json`.
-3. Căn cảnh theo giọng: `# Cảnh <id>` trong kịch bản là id shot trong `episode.json`. Cảnh kéo dài từ lúc câu đầu của nó bắt đầu tới lúc cảnh sau bắt đầu, cảnh cuối thêm 1,5 giây.
-4. Render 1920×1080, 30 fps, chia khúc 120 khung, chạy song song (`--workers`). Khúc đã render được giữ lại, chạy lại lệnh chỉ làm phần còn thiếu.
-5. Nhạc nền (`assets/music/`) tự nối cho đủ dài, mờ dần ở cuối, thêm tiếng "vút" nhẹ ở mỗi lần chuyển cảnh. Nhạc tự hạ khi có giọng, master −14 LUFS.
-6. Xuất `<tên>.mp4`, `<tên>.srt` (phụ đề lấy từ chính kịch bản, khớp thời gian với giọng), `<tên>_thumb.jpg` (khung có tiêu đề), `<tên>_qa.md`.
+1. Kiểm tra nguồn: mọi mã [Sx] phải có trong `sources.md`, mọi câu có con số phải có mã.
+2. Căn thời gian: mỗi câu lời dẫn hiện đủ lâu để đọc; cảnh dài bằng tổng các câu. Có `--voice-dir` thì cảnh dài theo file thu.
+3. Cảnh nhiều đoạn hình được chia theo `weight`, điểm cắt rơi vào khoảng giữa hai câu.
+4. Render 1920×1080, 30 fps, chia khúc 120 khung, chạy song song (`--workers`). Khúc đã render được giữ lại. `--shard i/n` chỉ render phần thứ i trên n máy.
+5. Nhạc nền tự nối cho đủ dài, tiếng "vút" nhẹ ở mỗi lần chuyển cảnh, master −14 LUFS (hai lượt, không bơm âm lượng).
+6. Xuất `<tên>.mp4`, `<tên>.srt`, `<tên>_thumb.jpg` (khung tiêu đề, không có dải lời dẫn), `<tên>_qa.md`.
 
-QA kiểm tra: 1920×1080, 30 fps, thời lượng khớp giọng, −14 LUFS ±1, true peak, có phụ đề, QA giọng đọc, nguồn số liệu. Mã thoát 0 = đạt, 2 = chưa đạt.
+QA: 1920×1080, 30 fps, thời lượng, −14 LUFS ±1, true peak, phụ đề, không giọng AI, nguồn số liệu. Mã thoát 0 = đạt, 2 = chưa đạt.
 
-Thời gian trên máy 4 nhân: render khoảng 1 khung/giây, tức 1 phút phim mất khoảng 30 phút (bản thử 65 giây: 33 phút). Tập 13 phút ước chừng 6–7 giờ. Thumbnail hiện là khung tiêu đề cắt từ phim; thumbnail thiết kế riêng làm ở Bước 3.
+Thời gian: khoảng 1 khung/giây trên 4 nhân, tập 13 phút khoảng 6–7 giờ một máy. Trên GitHub Actions mỗi tập chia 10 máy (mặc định), xong trong khoảng 1 giờ; MP4 nằm ở mục Artifacts của lần chạy (giữ 30 ngày).
 
 ## Tạo tập mới
 
 1. **Excel trước.** Thêm hoặc sửa dòng trong `Xay The Nao 3D - 55 video dai.xlsx` (Mã, Công trình, Tiêu đề, Góc tiền bạc, Cần kiểm chứng…).
 2. **Đồng bộ:** `python3 tools/excel_sync.py`. Lệnh này tạo `episodes/<Mã>/` cho tập mới và làm mới khối `meta` trong mọi `episode.json`. Nó không ghi đè script.md, sources.md hay phần cảnh đã viết.
 3. **Nguồn trước kịch bản.** Điền `sources.md`: mỗi con số một dòng [Sx], kèm link và ghi chú độ tin cậy. Bắt đầu từ cột "Cần kiểm chứng". Con số nào không có trong sources.md thì không được vào kịch bản hay lên hình.
-4. **Công trình:** trong `episode.json` đặt `world` (bầu trời, nắng, địa hình) và `building`, ví dụ:
+4. **Công trình:** trong `episode.json` đặt `world` (bầu trời day/golden/dusk/space, nắng, địa hình) và `building` (builder nào có sẵn: xem bảng trên), ví dụ:
    ```json
    "building": { "builder": "layered", "shape": "pyramid", "base": 230.3, "height": 146.6, "courses": 48 }
    "building": { "builder": "layered", "shape": "wall", "path": [[-60,0],[0,20],[60,0]], "height": 8, "courses": 12 }
@@ -123,7 +155,7 @@ Thời gian trên máy 4 nhân: render khoảng 1 khung/giây, tức 1 phút phi
 5. **Đạo cụ** (`props`): `straightRamp`, `haulTeams`, `crowd`, `blockPiles`, `crane`, `dumpTruck`, `flatbedTruck`, `scaffold`, `worker`, `stone`, `sledge`. Mỗi đạo cụ có `id`, `pos`, `rotY`.
 6. **Cảnh** (`shots`): mỗi cảnh có `id`, `dur` (giây), `progress: [đầu, cuối]` (tiến độ thi công 0→1), `camera` (preset + tham số), `overlays`, `hide` (id đạo cụ cần ẩn). Camera nhận điểm tên như `"teams:3"` (đội kéo số 3) hoặc `"frontier"` (khối đang đặt).
 7. **Render thử** từng cảnh bằng `engine/render.mjs`. Xem ảnh rồi mới render dài.
-8. **Kịch bản đọc:** viết `script.md` theo định dạng VieNeu (`# Cảnh <id>` mở cảnh, `[voice=Thiện Minh]`, `//` ghi chú), con số kèm [Sx]. Ví dụ: `episodes/XTN01/test60.md`. Rồi chạy `tools/make_film.py`.
+8. **Chữ và cảnh:** `tools/api_write.py --ep <Mã>` (nguồn, lời dẫn, SEO), rồi `tools/api_shots.py --ep <Mã> --sheet` (cảnh 3D). Rồi `tools/make_film.py` hoặc đưa vào `render-queue.txt`.
 9. **Trạng thái:** `python3 tools/excel_sync.py --status <Mã> "Đang dựng"` (Chưa làm / Kịch bản / Đang dựng / Đã đăng).
 
 ## Quy tắc nội dung
@@ -133,5 +165,5 @@ Thời gian trên máy 4 nhân: render khoảng 1 khung/giây, tức 1 phút phi
 - Giả thuyết (ví dụ cách dựng đường dốc) phải gắn nhãn "Giả thuyết" hoặc "mô phỏng minh họa".
 - Tập nhóm "Siêu dự án Việt Nam" luôn có nhãn "Mô phỏng minh họa" (engine tự thêm). Bản đồ Việt Nam luôn có Q.đ. Hoàng Sa và Trường Sa.
 - Font Be Vietnam Pro, bản đồ Natural Earth qua world-atlas, three.js đều miễn phí cho mục đích thương mại.
-- Giọng đọc là AI (VieNeu-TTS, nhãn AI có sẵn trong metadata). Theo Luật Trí tuệ nhân tạo 134/2025/QH15, khi đăng phải ghi rõ trong mô tả video hoặc chữ trên hình.
+- Phim không dùng giọng đọc AI. Lời dẫn do Claude API soạn: mô tả video ghi "Lời dẫn được soạn với sự hỗ trợ của AI" (Luật Trí tuệ nhân tạo 134/2025/QH15).
 - Nhạc nền chỉ dùng bản có nguồn và giấy phép ghi trong `assets/music/README.md`.

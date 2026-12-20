@@ -179,6 +179,8 @@ def request(model, stage, prompt, ttl):
     }
     if stage == "sources":
         params["tools"] = [WEB_SEARCH]
+    else:  # writing from a checked table needs less deliberation; medium effort keeps 55 episodes inside the budget
+        params["output_config"] = {"effort": "medium"}
     return params
 
 

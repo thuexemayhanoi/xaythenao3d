@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import api_write as aw  # noqa: E402
-from script_check import scene_lines, text_timeline  # noqa: E402
+from script_check import TAG, scene_lines, text_timeline  # noqa: E402
 
 ROOT = aw.ROOT
 MAX_TOKENS = 32000
@@ -80,7 +80,7 @@ def prompt(e, inf, script):
     return (f"TẬP {m['code']} · {m['name']} ({m['country']}) · nhóm {m['group']}\nTiêu đề video: {m['title']}\n\n"
             f"MÔ HÌNH 3D CỦA TẬP\nbuilding: {json.dumps(e['ep'].get('building'), ensure_ascii=False)}\n"
             f"stages: {json.dumps(inf['stages'], ensure_ascii=False)}\nviews: {json.dumps(inf['views'])}\n"
-            f"props: {json.dumps(inf['props'])}\n\nTHỜI LƯỢNG TỪNG CẢNH\n{durs}\n\nKỊCH BẢN\n{aw.TAG.sub('', script)}\n\n"
+            f"props: {json.dumps(inf['props'])}\n\nTHỜI LƯỢNG TỪNG CẢNH\n{durs}\n\nKỊCH BẢN\n{TAG.sub('', script)}\n\n"
             "Viết shots.json cho tập này.")
 
 
