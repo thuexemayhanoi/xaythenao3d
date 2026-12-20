@@ -21,7 +21,184 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "building": {
+    "builder": "tunnel",
+    "L": 360,
+    "D": 160,
+    "bottom": -60,
+    "surface": 0,
+    "layers": [
+      {
+        "color": 8176474,
+        "bottom": {
+          "below": 1.5
+        }
+      },
+      {
+        "color": 15253872,
+        "bottom": -10
+      },
+      {
+        "color": 13208139,
+        "bottom": -24
+      },
+      {
+        "color": 13087385,
+        "bottom": -38
+      },
+      {
+        "color": 10260390
+      }
+    ],
+    "bores": [
+      {
+        "id": "main",
+        "R": 3.4,
+        "z": 0,
+        "axis": [
+          [
+            -180,
+            -20
+          ],
+          [
+            180,
+            -22
+          ]
+        ],
+        "method": "tbm",
+        "drives": [
+          {
+            "from": -140,
+            "to": 160,
+            "start": 0.12,
+            "end": 0.85
+          }
+        ],
+        "deck": {
+          "build": [
+            0.86,
+            0.98
+          ]
+        }
+      }
+    ],
+    "pits": [
+      {
+        "id": "launch",
+        "x0": -172,
+        "x1": -140,
+        "z0": -12,
+        "z1": 12,
+        "bottom": -28,
+        "dig": [
+          0.02,
+          0.1
+        ],
+        "walls": {
+          "build": [
+            0,
+            0.03
+          ],
+          "below": 6
+        }
+      },
+      {
+        "id": "recv",
+        "x0": 160,
+        "x1": 176,
+        "z0": -10,
+        "z1": 10,
+        "bottom": -28,
+        "dig": [
+          0.6,
+          0.75
+        ],
+        "walls": {
+          "build": [
+            0.55,
+            0.6
+          ],
+          "below": 6
+        }
+      }
+    ]
+  },
+  "props": [
+    {
+      "id": "tbm",
+      "type": "tbm",
+      "bore": "main"
+    }
+  ],
+  "shots": [
+    {
+      "id": "t",
+      "dur": 8,
+      "progress": [
+        0.5,
+        0.5
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "z",
+      "dur": 8,
+      "progress": [
+        0.5,
+        0.5
+      ],
+      "camera": {
+        "view": "frontier"
+      }
+    },
+    {
+      "id": "x",
+      "dur": 8,
+      "progress": [
+        0.5,
+        0.5
+      ],
+      "camera": {
+        "view": "cross"
+      }
+    },
+    {
+      "id": "f",
+      "dur": 8,
+      "progress": [
+        0.5,
+        0.5
+      ],
+      "camera": {
+        "preset": "dolly",
+        "from": [
+          -120,
+          -15,
+          90
+        ],
+        "to": [
+          -120,
+          -15,
+          90
+        ],
+        "target": [
+          -120,
+          -18,
+          0
+        ]
+      }
+    }
+  ],
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.6
+    ],
+    "fogNear": 1500,
+    "fogFar": 5000
+  }
 }
