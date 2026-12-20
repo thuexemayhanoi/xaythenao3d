@@ -21,7 +21,195 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.45,
+      0.75,
+      0.5
+    ],
+    "terrain": {
+      "type": "grass",
+      "size": 2400,
+      "segments": 160,
+      "flatRadius": 260,
+      "seed": 7
+    },
+    "fogNear": 900,
+    "fogFar": 3000
+  },
+  "building": {
+    "builder": "terraces",
+    "note": "Machu Picchu (~1450): ~60% công trình nằm dưới đất (móng, lớp thoát nước đá granite vỡ); ruộng bậc thang: tường chắn granite + lớp đá lớn, sỏi, cát, đất mặt; ~129 kênh thoát nước; ~200 công trình; tường đá ghép không vữa; mái tranh ichu. Mô hình: 14 bậc cao 3 m, cách điệu theo hình elip. Nguồn: Wright & Valencia Zegarra (ASCE 2000); UNESCO WHC 274; Britannica."
+  },
+  "props": [
+    {
+      "id": "peaks",
+      "type": "ancient_hills",
+      "seed": 4,
+      "peaks": [
+        [
+          -60,
+          -330,
+          130,
+          260,
+          1.6
+        ],
+        [
+          260,
+          -420,
+          180,
+          300,
+          1.4
+        ],
+        [
+          -380,
+          -260,
+          160,
+          220,
+          1.5
+        ],
+        [
+          420,
+          120,
+          200,
+          240,
+          1.3
+        ],
+        [
+          -450,
+          260,
+          190,
+          200,
+          1.3
+        ]
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Machu Picchu: thành phố trên đỉnh núi đứng vững 500 năm nhờ đâu?",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "timelapse",
+      "dur": 12,
+      "progress": [
+        0,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 40
+      }
+    },
+    {
+      "id": "foundation",
+      "dur": 8,
+      "progress": "foundation",
+      "camera": {
+        "view": "cut",
+        "cutFrom": 0,
+        "cutTo": 0
+      }
+    },
+    {
+      "id": "terraces",
+      "dur": 10,
+      "progress": "terraces",
+      "camera": {
+        "view": "hero",
+        "startDeg": 35
+      }
+    },
+    {
+      "id": "wall",
+      "dur": 7,
+      "progress": [
+        0.4,
+        0.45
+      ],
+      "camera": {
+        "view": "frontier"
+      }
+    },
+    {
+      "id": "buildings",
+      "dur": 9,
+      "progress": "buildings",
+      "camera": {
+        "view": "city"
+      }
+    },
+    {
+      "id": "roofs",
+      "dur": 7,
+      "progress": "roofs",
+      "camera": {
+        "view": "city",
+        "startDeg": 120
+      }
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            38,
+            20
+          ],
+          "text": "Lớp thoát nước đá vỡ",
+          "sub": "dưới thành phố",
+          "from": 4
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            20,
+            80
+          ],
+          "text": "Đá lớn, sỏi, cát, đất mặt",
+          "sub": "mỗi bậc ruộng",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      }
+    }
+  ]
 }

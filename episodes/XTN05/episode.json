@@ -21,7 +21,173 @@
     "verify": null,
     "illustrative": false
   },
-  "building": null,
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.6
+    ],
+    "fogNear": 700,
+    "fogFar": 2600
+  },
+  "building": {
+    "builder": "arena",
+    "form": "rotunda",
+    "note": "Pantheon: đường kính trong = chiều cao = 43,3 m; lỗ đỉnh ~8,2 m; tường trống dày ~6 m; vòm mỏng dần 6,4 m -> 1,2 m; cốt liệu nhẹ dần lên đỉnh (travertine/tuff -> gạch -> đá bọt); 140 ô lõm (5 vành x 28); 16 cột granite nguyên khối ~11,9 m. Nguồn: Britannica 'Pantheon'; Mark & Hutchinson 1986; Lancaster 2005."
+  },
   "props": [],
-  "shots": []
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 25
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Mái vòm bê tông không cốt thép lớn nhất thế giới được đổ thế nào?",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "timelapse",
+      "dur": 12,
+      "progress": [
+        0,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 40
+      }
+    },
+    {
+      "id": "foundation",
+      "dur": 7,
+      "progress": "foundation",
+      "camera": {
+        "view": "hero",
+        "height": 70
+      }
+    },
+    {
+      "id": "drum",
+      "dur": 8,
+      "progress": "drum",
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "centering",
+      "dur": 8,
+      "progress": "centering",
+      "camera": {
+        "view": "cut",
+        "cutFrom": 0,
+        "cutTo": 0
+      }
+    },
+    {
+      "id": "dome",
+      "dur": 10,
+      "progress": "dome",
+      "camera": {
+        "view": "frontier"
+      }
+    },
+    {
+      "id": "strike",
+      "dur": 7,
+      "progress": "strike",
+      "camera": {
+        "view": "inside"
+      }
+    },
+    {
+      "id": "portico",
+      "dur": 8,
+      "progress": "portico",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          0,
+          12,
+          40
+        ],
+        "radius": 70,
+        "height": 8,
+        "startDeg": -25,
+        "sweep": 35,
+        "lookUp": 2
+      }
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            44,
+            -5
+          ],
+          "text": "Đá bọt (pumice)",
+          "sub": "nhẹ nhất, quanh lỗ đỉnh",
+          "from": 3.5
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            39,
+            17
+          ],
+          "text": "Tuff + gạch",
+          "from": 4.5
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            27,
+            -26
+          ],
+          "text": "Gạch vỡ + tuff",
+          "sub": "nặng hơn, ở chân vòm",
+          "from": 5.5
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "radiusEnd": 300,
+        "heightEnd": 160
+      }
+    }
+  ]
 }

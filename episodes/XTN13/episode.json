@@ -21,7 +21,252 @@
     "verify": "Số tượng thường được nêu khoảng 8.000",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.45
+    ],
+    "fogNear": 600,
+    "fogFar": 2400
+  },
+  "building": {
+    "builder": "site",
+    "radius": 70,
+    "topY": 6,
+    "pit": {
+      "w": 120,
+      "d": 62,
+      "depth": 5,
+      "groundW": 700,
+      "groundD": 600,
+      "top": 12167036
+    },
+    "note": "Hố 1 đội quân đất nung (Tần Thủy Hoàng, ~246-206 TCN): thật ~230 x 62 m, sâu ~5 m, 11 hành lang ngăn bằng tường đất nện, sàn gạch, mái gỗ + chiếu cói + đất; ~6.000 tượng trong hố 1, cả khu thường nêu ~8.000. Mô hình rút ngắn hố còn 120 m. Tượng: chân đặc, thân rỗng cuộn đất, đầu khuôn + sửa tay, nung ~950-1050 độ C, sơn màu. Nguồn: Britannica; Bảo tàng lăng Tần Thủy Hoàng; Martinón-Torres et al. 2014."
+  },
+  "props": [
+    {
+      "id": "army",
+      "type": "terracotta_army"
+    }
+  ],
+  "stages": [
+    {
+      "id": "dig",
+      "label": "Đào hố sâu ~5 m",
+      "from": 0,
+      "to": 0.15
+    },
+    {
+      "id": "walls",
+      "label": "Tường đất nện ngăn 11 hành lang, lát gạch",
+      "from": 0.15,
+      "to": 0.3
+    },
+    {
+      "id": "produce",
+      "label": "Xưởng: nặn, ráp, nung, sơn tượng",
+      "from": 0.3,
+      "to": 0.55
+    },
+    {
+      "id": "place",
+      "label": "Xếp tượng theo đội hình",
+      "from": 0.45,
+      "to": 0.85
+    },
+    {
+      "id": "roof",
+      "label": "Gác xà gỗ, phủ chiếu và đất",
+      "from": 0.85,
+      "to": 1
+    }
+  ],
+  "views": {
+    "hero": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -2,
+        0
+      ],
+      "radius": 120,
+      "height": 60,
+      "startDeg": 30,
+      "sweep": 25
+    },
+    "wide": {
+      "preset": "orbit",
+      "center": [
+        0,
+        0,
+        10
+      ],
+      "radius": 190,
+      "height": 110,
+      "startDeg": 60,
+      "sweep": 35
+    },
+    "shop": {
+      "preset": "orbit",
+      "center": [
+        10,
+        1.5,
+        53
+      ],
+      "radius": 34,
+      "height": 10,
+      "startDeg": 200,
+      "sweep": 30
+    },
+    "ranks": {
+      "preset": "zoomDetail",
+      "target": "army:0",
+      "dir": [
+        0.6,
+        1,
+        0.3
+      ],
+      "fromDist": 36,
+      "toDist": 22
+    },
+    "cut": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 60,
+      "cutTo": 10,
+      "center": [
+        0,
+        -2,
+        0
+      ],
+      "radius": 80,
+      "height": 45,
+      "startDeg": 65,
+      "sweep": 12
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 9,
+      "progress": [
+        0.86,
+        0.86
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "8.000 tượng đất nung được làm ra theo dây chuyền nào?",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "timelapse",
+      "dur": 12,
+      "progress": [
+        0,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 40
+      }
+    },
+    {
+      "id": "dig",
+      "dur": 7,
+      "progress": "dig",
+      "camera": {
+        "view": "hero",
+        "startDeg": 60
+      }
+    },
+    {
+      "id": "walls",
+      "dur": 8,
+      "progress": "walls",
+      "camera": {
+        "view": "hero",
+        "radius": 90,
+        "height": 45
+      }
+    },
+    {
+      "id": "produce",
+      "dur": 9,
+      "progress": "produce",
+      "camera": {
+        "view": "shop"
+      }
+    },
+    {
+      "id": "place",
+      "dur": 10,
+      "progress": "place",
+      "camera": {
+        "view": "ranks"
+      }
+    },
+    {
+      "id": "roof",
+      "dur": 8,
+      "progress": "roof",
+      "camera": {
+        "view": "hero",
+        "startDeg": 120
+      }
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            10,
+            0,
+            14
+          ],
+          "text": "Mái: xà gỗ, chiếu cói, đất",
+          "from": 3.5
+        },
+        {
+          "type": "label",
+          "at": [
+            10,
+            -3,
+            -26
+          ],
+          "text": "Tường đất nện",
+          "sub": "ngăn các hành lang",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 8,
+      "progress": [
+        0.86,
+        0.86
+      ],
+      "camera": {
+        "view": "wide"
+      }
+    }
+  ]
 }
