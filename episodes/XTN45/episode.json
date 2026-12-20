@@ -21,7 +21,296 @@
     "verify": "Xây 1898–1902",
     "illustrative": true
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.45
+    ],
+    "fogNear": 1800,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "bridge",
+    "type": "truss",
+    "deckY": 14,
+    "trussZ": 4.2,
+    "hEnd": 6,
+    "hMid": 13,
+    "color": 5662827,
+    "ground": [
+      [
+        -1600,
+        10
+      ],
+      [
+        -890,
+        10
+      ],
+      [
+        -860,
+        4
+      ],
+      [
+        -820,
+        -6
+      ],
+      [
+        -320,
+        -7
+      ],
+      [
+        -270,
+        2
+      ],
+      [
+        160,
+        3
+      ],
+      [
+        210,
+        -6
+      ],
+      [
+        790,
+        -7
+      ],
+      [
+        835,
+        4
+      ],
+      [
+        880,
+        10
+      ],
+      [
+        1600,
+        10
+      ]
+    ],
+    "note": "Cầu Long Biên (1898–1902, hãng Daydé & Pillé): 19 nhịp dàn thép trên 20 trụ, phần vượt sông ~1,7 km (kể cả cầu dẫn ~2,3 km), đường sắt đơn ở giữa, đường bộ hẹp hai bên ngoài dàn. Nhịp xen kẽ ~78/106 m, biên trên cong (ước lượng). Trụ đá trên giếng chìm hơi ép; dàn lắp từng thanh, tán đinh, vươn hẫng từ trụ. Nguồn tham khảo: Wikipedia \"Cầu Long Biên\". Kích thước dàn là ước lượng cho mô phỏng minh họa. Số liệu trên hình phải lấy từ sources.md."
+  },
+  "props": [
+    {
+      "id": "water",
+      "type": "bridge_water",
+      "size": 5000,
+      "depth": 4000,
+      "color": "red",
+      "land": "grass",
+      "meander": 160,
+      "rough": 1.5,
+      "trees": 900,
+      "treeColor": 4752445,
+      "houses": 260,
+      "housesNear": [
+        -1500,
+        -900
+      ],
+      "houseH": 12,
+      "corridor": 30
+    },
+    {
+      "id": "train",
+      "type": "line_traffic",
+      "kind": "old",
+      "cars": 7,
+      "speed": 12,
+      "showFrom": 0.99
+    },
+    {
+      "id": "bikes",
+      "type": "line_traffic",
+      "kind": "cars",
+      "perLane": 40,
+      "lanes": [
+        -6.4,
+        6.4
+      ],
+      "speed": 8,
+      "bikes": 0.92,
+      "trucks": 0,
+      "showFrom": 0.99
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 210,
+        "sweep": 22
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Cầu Long Biên được ghép từng thanh thép thế nào?",
+          "from": 5
+        }
+      ]
+    },
+    {
+      "id": "piers",
+      "dur": 10,
+      "progress": "piers",
+      "camera": {
+        "view": "wide",
+        "startDeg": 30,
+        "sweep": 15
+      },
+      "hide": [
+        "train",
+        "bikes"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Giếng chìm hơi ép",
+          "from": 2,
+          "sub": "thợ đào đất dưới đáy sông"
+        }
+      ]
+    },
+    {
+      "id": "erect",
+      "dur": 12,
+      "progress": "erect",
+      "camera": {
+        "preset": "orbit",
+        "center": [
+          -500,
+          12,
+          0
+        ],
+        "radius": 600,
+        "height": 90,
+        "startDeg": 30,
+        "sweep": 25
+      },
+      "hide": [
+        "train",
+        "bikes"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Dàn vươn hẫng từ trụ",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "rivet",
+      "dur": 9,
+      "progress": [
+        0.5,
+        0.52
+      ],
+      "camera": {
+        "view": "frontier",
+        "dir": [
+          0.6,
+          0.5,
+          1
+        ],
+        "fromDist": 90,
+        "toDist": 40
+      },
+      "hide": [
+        "train",
+        "bikes"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Ghép thanh, tán đinh",
+          "from": 2,
+          "sub": "cẩu chân đế trên đầu dàn"
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "dur": 8,
+      "progress": "deck",
+      "camera": {
+        "view": "side"
+      },
+      "hide": [
+        "train",
+        "bikes"
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut",
+        "radius": 40,
+        "height": 4
+      },
+      "hide": [
+        "bikes"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            16,
+            15,
+            0
+          ],
+          "text": "Đường sắt ở giữa",
+          "from": 3,
+          "sub": "đường bộ hai bên ngoài dàn"
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "drive"
+      }
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 320,
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đăng ký kênh để xem công trình tiếp theo",
+          "from": 6
+        }
+      ]
+    }
+  ]
 }

@@ -1062,7 +1062,7 @@ function trussBridge(B, P) {
     der[0].position.set(a, top + hE, zT * 0); der[1].position.set(b, top + hE, 0); der[1].rotation.y = Math.PI;
   });
   B.ends = { left: -L / 2, right: L / 2, leftY: top, rightY: top };
-  B.track = { y: top + 0.62, z: 0 };
+  B.track = { x0: -L / 2, x1: L / 2, y: top + 0.62, z: [0] };
   return {
     L, W, D: 1, topY: top + hM, deckTop: top, S,
     stages: [['piers', 'Hạ giếng chìm hơi ép, xây trụ đá'], ['erect', 'Lắp dàn thép, tán đinh, vươn hẫng từ trụ'], ['deck', 'Lát đường ray và đường bộ hai bên'], ['finish', 'Thông xe, tàu chạy']].map(([id, label]) => ({ id, label, from: S[id][0], to: S[id][1] })),
