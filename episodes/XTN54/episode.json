@@ -21,7 +21,284 @@
     "verify": "Cập nhật tiến độ thi công",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "golden",
+    "sun": [
+      -0.4,
+      0.55,
+      0.6
+    ],
+    "terrain": {
+      "type": "desert",
+      "size": 6000,
+      "segments": 220,
+      "flatRadius": 420
+    },
+    "fogNear": 2600,
+    "fogFar": 8500
+  },
+  "building": {
+    "builder": "tower",
+    "preset": "jeddah",
+    "ghost": true,
+    "timeline": [
+      [
+        0,
+        0
+      ],
+      [
+        0.5,
+        0.4207
+      ],
+      [
+        0.68,
+        0.4207
+      ],
+      [
+        1,
+        0.4947
+      ]
+    ],
+    "note": "Jeddah Tower: thiết kế ≥1.000 m (Adrian Smith + Gordon Gill), ba cánh thuôn đều; ~157 tầng + chóp. Thi công dừng năm 2018 khi kết cấu ở khoảng tầng 63 (~250 m), tái khởi động 2023. Mức tiến độ cuối (timeline) chỉ là giả định ~tầng 80: CẦN CẬP NHẬT theo tin mới trước khi render. Móng: cọc sâu >100 m (đất ven biển yếu). Nguồn: CTBUH; Wikipedia 'Jeddah Tower'."
+  },
+  "props": [
+    {
+      "id": "soil",
+      "type": "tower_soil",
+      "size": 280,
+      "depth": 130,
+      "layers": [
+        {
+          "h": 20,
+          "color": 14334329
+        },
+        {
+          "h": 50,
+          "color": 11643770
+        },
+        {
+          "h": 60,
+          "color": 9145227
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "rise",
+      "label": "Lõi và sàn lên cao",
+      "from": 0.12,
+      "to": 0.5
+    },
+    {
+      "id": "halt",
+      "label": "Dừng thi công 2018–2023",
+      "from": 0.5,
+      "to": 0.68
+    },
+    {
+      "id": "resume",
+      "label": "Thi công trở lại",
+      "from": 0.68,
+      "to": 1
+    }
+  ],
+  "views": {
+    "mid": {
+      "preset": "orbit",
+      "center": [
+        0,
+        300,
+        0
+      ],
+      "radius": 1500,
+      "height": 0,
+      "startDeg": 330,
+      "sweep": 25
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "mid"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "1.000 m",
+          "text": "chiều cao thiết kế",
+          "from": 0.3,
+          "to": 4.2
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Jeddah Tower: cuộc đua lên độ cao 1.000m",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Ả Rập Xê Út",
+          "marker": {
+            "name": "Jeddah",
+            "lon": 39.105,
+            "lat": 21.735
+          },
+          "caption": "Jeddah Tower",
+          "sub": "Jeddah, Ả Rập Xê Út",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "piles",
+      "dur": 8,
+      "progress": "foundation",
+      "camera": {
+        "view": "foundation"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -50,
+            20
+          ],
+          "text": "Cọc sâu hơn 100 m",
+          "from": 1.5,
+          "sub": "xuyên lớp đất yếu ven biển"
+        }
+      ]
+    },
+    {
+      "id": "rise",
+      "dur": 8,
+      "progress": "rise",
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Lõi leo trước, sàn theo sau",
+          "from": 1.5,
+          "offset": [
+            0,
+            15,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "halt",
+      "dur": 8,
+      "progress": "halt",
+      "camera": {
+        "view": "hero",
+        "startDeg": 120
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "2018",
+          "text": "công trường dừng lại",
+          "from": 1,
+          "to": 5
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "dur": 8,
+      "progress": "resume",
+      "camera": {
+        "view": "frontier",
+        "fromDist": 420,
+        "toDist": 260
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Thi công trở lại",
+          "from": 1.5,
+          "sub": "tiến độ cần cập nhật",
+          "offset": [
+            0,
+            20,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            100,
+            0
+          ],
+          "text": "Lõi lục giác",
+          "from": 3
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 60
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            700,
+            0
+          ],
+          "text": "Phần còn lại trên bản vẽ",
+          "from": 2
+        }
+      ]
+    }
+  ]
 }

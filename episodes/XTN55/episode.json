@@ -20,7 +20,274 @@
     "verify": "Trả xong nợ năm 2006",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.4,
+      0.65,
+      0.55
+    ],
+    "terrain": {
+      "type": "grass",
+      "size": 6000,
+      "segments": 200,
+      "flatRadius": 1800
+    },
+    "fogNear": 1800,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "stadium",
+    "note": "Sân vận động Olympic Montreal (Roger Taillibert): ~56.000 chỗ; 34 công-xôn bê tông đỡ vòng kỹ thuật; tháp nghiêng ~165 m, ~45° (tháp nghiêng cao nhất thế giới), xây dở kịp Thế vận hội 1976, hoàn thành 1987; mái kevlar treo bằng cáp từ tháp (1987), thay mái 1998. Nợ trả xong năm 2006 (~1,5 tỉ CAD tổng chi phí, cần kiểm tra). Kích thước elip là ước lượng dựng hình. Nguồn: Parc olympique; Wikipedia 'Olympic Stadium (Montreal)'."
+  },
+  "props": [
+    {
+      "id": "city",
+      "type": "city_blocks",
+      "style": "modern",
+      "inner": 520,
+      "outer": 2000,
+      "cell": 140,
+      "density": 0.6,
+      "seed": 55,
+      "heightScale": 0.6
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "30 năm",
+          "text": "để trả xong món nợ",
+          "from": 0.3,
+          "to": 4.2
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Sân vận động Olympic Montreal: món nợ 30 năm mới trả xong",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Canada",
+          "marker": {
+            "name": "Montreal",
+            "lon": -73.552,
+            "lat": 45.558
+          },
+          "caption": "Sân vận động Olympic",
+          "sub": "Montreal, Canada · 1976",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "found",
+      "dur": 8,
+      "progress": "foundation",
+      "camera": {
+        "view": "wide",
+        "startDeg": 160
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "text": "Móng dưới chân 34 công-xôn",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "consoles",
+      "dur": 10,
+      "progress": "consoles",
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Công-xôn bê tông đúc sẵn",
+          "from": 1.5,
+          "sub": "dựng từng cặp đối xứng"
+        }
+      ]
+    },
+    {
+      "id": "ring",
+      "dur": 8,
+      "progress": "ring",
+      "camera": {
+        "view": "hero",
+        "startDeg": 100
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            56,
+            69
+          ],
+          "text": "Vòng kỹ thuật",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "tower1976",
+      "dur": 10,
+      "progress": [
+        "tower1976",
+        "halt:end"
+      ],
+      "camera": {
+        "view": "tower"
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "1976",
+          "text": "khai mạc khi tháp mới xây dở, chưa có mái",
+          "from": 1,
+          "to": 7
+        }
+      ]
+    },
+    {
+      "id": "tower1987",
+      "dur": 8,
+      "progress": "tower1987",
+      "camera": {
+        "view": "tower",
+        "startDeg": 60
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Tháp nghiêng ~45°",
+          "from": 2
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "dur": 10,
+      "progress": "roof",
+      "camera": {
+        "view": "hero",
+        "startDeg": 200
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            60,
+            0
+          ],
+          "text": "Mái kevlar treo từ tháp",
+          "from": 2,
+          "sub": "26 dây cáp"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            100,
+            30,
+            0
+          ],
+          "text": "Khán đài",
+          "from": 2
+        },
+        {
+          "type": "label",
+          "at": [
+            150,
+            100,
+            0
+          ],
+          "text": "Tháp rỗng bên trong",
+          "from": 3.5
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "low"
+      },
+      "overlays": [
+        {
+          "type": "money",
+          "label": "Nợ trả xong",
+          "value": "năm 2006",
+          "from": 1.0,
+          "note": "tổng chi phí cần đối chiếu nguồn"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 260,
+        "sweep": 50
+      }
+    }
+  ]
 }

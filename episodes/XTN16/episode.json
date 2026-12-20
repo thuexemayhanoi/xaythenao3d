@@ -21,7 +21,325 @@
     "verify": "Cao 828m",
     "illustrative": false
   },
-  "building": null,
-  "props": [],
-  "shots": []
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.35
+    ],
+    "terrain": {
+      "type": "desert",
+      "size": 6000,
+      "segments": 220,
+      "flatRadius": 420
+    },
+    "fogNear": 2600,
+    "fogFar": 8000
+  },
+  "building": {
+    "builder": "tower",
+    "preset": "burj",
+    "note": "Burj Khalifa: cao 828 m; 163 tầng sử dụng (~585 m) + chóp thép ~243 m; mặt bằng chữ Y quanh lõi lục giác, 27 bậc lùi xoắn ốc. Móng ~192 cọc khoan nhồi Ø1,5 m dài ~43 m, bè dày 3,7 m. Nguồn: SOM (Baker et al., 'Engineering the World's Tallest – Burj Dubai'); Wikipedia 'Burj Khalifa'. Bề rộng cánh, cao tầng là ước lượng dựng hình."
+  },
+  "props": [
+    {
+      "id": "soil",
+      "type": "tower_soil",
+      "size": 280,
+      "depth": 110,
+      "top": 13154674,
+      "layers": [
+        {
+          "h": 12,
+          "color": 14334329
+        },
+        {
+          "h": 40,
+          "color": 12884062
+        },
+        {
+          "h": 58,
+          "color": 10520176
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "type": "city_blocks",
+      "style": "modern",
+      "inner": 520,
+      "outer": 1900,
+      "cell": 140,
+      "density": 0.45,
+      "seed": 16,
+      "trees": false
+    }
+  ],
+  "views": {
+    "mid": {
+      "preset": "orbit",
+      "center": [
+        0,
+        230,
+        0
+      ],
+      "radius": 900,
+      "height": 60,
+      "startDeg": 20,
+      "sweep": 35
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "startDeg": 210,
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "828 m",
+          "text": "cao nhất thế giới",
+          "from": 0.3,
+          "to": 4.2
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Burj Khalifa đứng vững trên nền cát sa mạc nhờ đâu?",
+          "from": 4.5
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "UAE",
+          "marker": {
+            "name": "Dubai",
+            "lon": 55.274,
+            "lat": 25.197
+          },
+          "caption": "Burj Khalifa",
+          "sub": "Dubai, UAE · khánh thành 2010",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "piles",
+      "dur": 8,
+      "progress": "foundation",
+      "camera": {
+        "view": "foundation"
+      },
+      "hide": [
+        "city"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            -30,
+            20
+          ],
+          "text": "~192 cọc khoan nhồi",
+          "from": 1.5,
+          "sub": "Ø1,5 m, dài ~43 m"
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            0,
+            40
+          ],
+          "text": "Bè móng dày 3,7 m",
+          "from": 4.5,
+          "sub": "đổ liền một khối"
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "dur": 8,
+      "progress": "core",
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Lõi bê tông leo trước",
+          "from": 1.2,
+          "sub": "ván khuôn leo tự nâng",
+          "offset": [
+            0,
+            14,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "floors",
+      "dur": 10,
+      "progress": "floors",
+      "camera": {
+        "view": "mid"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": "frontier",
+          "text": "Sàn và vách kính theo sau",
+          "from": 2,
+          "offset": [
+            0,
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topout",
+      "dur": 8,
+      "progress": "topout",
+      "camera": {
+        "view": "hero",
+        "startDeg": 300
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "601 m",
+          "text": "bê tông được bơm lên cao",
+          "from": 2,
+          "to": 6
+        }
+      ]
+    },
+    {
+      "id": "spire",
+      "dur": 8,
+      "progress": "spire",
+      "camera": {
+        "view": "crown"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            700,
+            0
+          ],
+          "text": "Chóp thép ~240 m",
+          "from": 1.5,
+          "sub": "lắp trong lõi rồi kích lên"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 9,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "city"
+      ],
+      "overlays": [
+        {
+          "type": "label",
+          "at": [
+            0,
+            120,
+            0
+          ],
+          "text": "Lõi lục giác",
+          "from": 3,
+          "sub": "chống xoắn cho ba cánh"
+        },
+        {
+          "type": "label",
+          "at": [
+            0,
+            60,
+            -40
+          ],
+          "text": "Cánh chữ Y",
+          "from": 4.5,
+          "sub": "giảm lực gió xoáy"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "low"
+      },
+      "overlays": [
+        {
+          "type": "money",
+          "label": "Chi phí xây tòa tháp",
+          "value": "~1,5 tỉ USD",
+          "from": 1.0,
+          "note": "ước tính phổ biến, cần đối chiếu nguồn"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "startDeg": 40,
+        "sweep": 50
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "163",
+          "text": "tầng sử dụng",
+          "from": 1,
+          "to": 5
+        }
+      ]
+    }
+  ]
 }
