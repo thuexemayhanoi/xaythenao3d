@@ -17,7 +17,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra mức đội vốn",
     "illustrative": false
   },
@@ -391,286 +391,1483 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        0.45,
-        0.5
-      ],
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "50 km",
-          "text": "hầm, 38 km dưới đáy biển",
-          "from": 0.4,
-          "to": 3.8
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đào 50km dưới đáy biển: đường hầm eo biển Manche",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đào 50km dưới đáy biển: đường hầm eo biển Manche",
-          "from": 4.2
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.48
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "38 km",
+              "text": "hầm dưới đáy biển",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.48,
+            0.5
+          ],
+          "camera": {
+            "view": "cut"
+          }
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        0.45,
-        0.46
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Anh – Pháp",
-          "marker": {
-            "name": "Eo biển Manche",
-            "lon": 1.5,
-            "lat": 51.0
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
           },
-          "caption": "Folkestone – Coquelles",
-          "sub": "Anh – Pháp · 1988–1994",
-          "from": 0.5
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Anh",
+              "marker": {
+                "name": "Folkestone",
+                "lon": 1.17,
+                "lat": 51.08
+              },
+              "caption": "Folkestone – Coquelles",
+              "sub": "Cửa hầm phía Anh",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Pháp",
+              "marker": {
+                "name": "Coquelles",
+                "lon": 1.81,
+                "lat": 50.93
+              },
+              "caption": "Folkestone – Coquelles",
+              "sub": "Cửa hầm phía Pháp",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1.2,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "50,45 km",
+              "text": "tổng chiều dài",
+              "from": 0.5,
+              "to": 4.5
+            },
+            {
+              "type": "bignum",
+              "value": "37,9 km",
+              "text": "dưới eo biển",
+              "from": 5.5,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treaty",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -450,
+                10,
+                0
+              ],
+              "text": "Hiệp ước Canterbury, 1986",
+              "sub": "12 tháng 2 năm 1986",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.08
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                450,
+                10,
+                0
+              ],
+              "text": "tư nhân",
+              "sub": "nhượng quyền, nhà nước không bảo lãnh",
+              "from": 2
+            }
+          ]
         }
       ]
     },
     {
       "id": "layer",
-      "dur": 8,
-      "progress": [
-        0.3,
-        0.32
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 5
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -300,
-            -98,
-            0
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
           ],
-          "text": "Lớp sét vôi (chalk marl)",
-          "from": 1,
-          "sub": "đủ mềm để đào, đủ kín nước"
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -20,
+                0
+              ],
+              "text": "Nước biển",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "label",
-          "at": [
-            -300,
-            -30,
-            0
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
           ],
-          "text": "Nước biển ~50 m",
-          "from": 2.5
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -85,
+                0
+              ],
+              "text": "Lớp sét vôi (chalk marl)",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                0
+              ],
+              "text": "40–45 m dưới đáy biển",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "75 m",
+              "text": "điểm sâu nhất so với mực nước biển",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "parts": [
+        {
+          "weight": 1.2,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "cross3"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                -15
+              ],
+              "text": "Hầm đường sắt",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                0
+              ],
+              "text": "Hầm dịch vụ",
+              "from": 3
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.95
+          ],
+          "camera": {
+            "view": "rail",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.95,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.05
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -480,
+                -44,
+                0
+              ],
+              "text": "Năm 1988",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.08
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5–8 triệu m³",
+              "text": "đất đá đào ra",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spoil",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.3
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,9 triệu m³",
+              "text": "đất đá đổ ra bờ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -480,
+                0,
+                0
+              ],
+              "text": "Samphire Hoe, 30 ha",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "service",
-      "dur": 8,
-      "progress": "service",
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Hầm dịch vụ đào trước",
-          "from": 1.5,
-          "sub": "dò địa chất cho hai hầm lớn",
-          "offset": [
-            0,
-            4,
-            0
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.3
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          },
+          "hide": [
+            "train"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                0
+              ],
+              "text": "Hầm dịch vụ đào trước",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.5
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "train"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.58
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "hide": [
+            "train"
           ]
         }
       ]
     },
     {
       "id": "tbm",
-      "dur": 8,
-      "progress": [
-        0.4,
-        0.41
-      ],
-      "camera": {
-        "preset": "zoomDetail",
-        "target": "tbmUK:0",
-        "dir": [
-          0.3,
-          0.12,
-          1
-        ],
-        "fromDist": 40,
-        "toDist": 18
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "tbmUK:0",
-          "text": "TBM phía Anh",
-          "from": 1
+          "weight": 1.2,
+          "progress": [
+            0.38,
+            0.42
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "tbmUK:1",
+            "dir": [
+              1,
+              0.4,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "tbmUK:1",
+              "text": "TBM phía Anh",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.45
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "11 máy",
+              "text": "6 phía Anh, 5 phía Pháp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tbm2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.45
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25 m",
+              "text": "mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.45,
+            0.5
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12.000 tấn",
+              "text": "Mười một máy nặng tổng cộng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "workers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13.000–15.000",
+              "text": "người lúc cao điểm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.6
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "cross3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                0
+              ],
+              "text": "Dẫn hướng",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.5
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 9
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.56
+          ],
+          "camera": {
+            "view": "meet",
+            "sweep": 9
+          }
         }
       ]
     },
     {
       "id": "meet",
-      "dur": 9,
-      "progress": "meet",
-      "camera": {
-        "view": "meet"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            30,
-            -94,
-            0
+          "weight": 1.2,
+          "progress": [
+            0.56,
+            0.62
           ],
-          "text": "Gặp nhau giữa đáy biển",
-          "from": 2.5,
-          "sub": "1/12/1990 – lệch chỉ vài chục cm"
+          "camera": {
+            "view": "meet",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                0
+              ],
+              "text": "Gặp nhau giữa đáy biển",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.62,
+            0.84
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.84,
+            0.86
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8
+          }
         }
       ]
     },
     {
-      "id": "cross",
-      "dur": 8,
+      "id": "timeline",
+      "weight": 1,
       "progress": [
-        0.9,
-        0.9
+        0,
+        1
       ],
       "camera": {
-        "view": "cross3"
+        "view": "hero",
+        "sweep": 20
       },
       "overlays": [
         {
-          "type": "label",
-          "at": [
-            40,
-            -94,
-            -15
+          "type": "timeline",
+          "start": 1986,
+          "end": 1994,
+          "valueFrom": 1986,
+          "valueTo": 1994,
+          "nowFormat": "Năm {v}",
+          "marks": [
+            {
+              "at": 1986,
+              "label": "Ký hiệp ước"
+            },
+            {
+              "at": 1988,
+              "label": "Mũi đào đầu tiên"
+            },
+            {
+              "at": 1990,
+              "label": "Hầm dịch vụ gặp nhau"
+            },
+            {
+              "at": 1994,
+              "label": "Khánh thành"
+            }
           ],
-          "text": "Hầm đường sắt",
-          "from": 1.5,
-          "offset": [
-            0,
-            6,
-            0
-          ]
-        },
-        {
-          "type": "label",
-          "at": [
-            40,
-            -96,
-            0
-          ],
-          "text": "Hầm dịch vụ",
-          "from": 2.5,
-          "offset": [
-            0,
-            -6,
-            0
-          ]
-        },
-        {
-          "type": "label",
-          "at": [
-            40,
-            -94,
-            15
-          ],
-          "text": "Hầm đường sắt",
-          "from": 3.5,
-          "offset": [
-            0,
-            6,
-            0
-          ]
+          "from": 1
         }
       ]
     },
     {
       "id": "money",
-      "dur": 9,
-      "progress": [
-        0.75,
-        0.76
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "money",
-          "label": "Góc tiền bạc",
-          "value": "~£4,65 tỷ (đội vốn ~80%)",
-          "note": "Dự án tư nhân, Eurotunnel gánh nợ nhiều năm",
-          "source": "Eurotunnel, NAO [Sx]",
-          "from": 1.5
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.75
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,6 tỷ bảng",
+              "text": "dự toán ban đầu, giá năm 1985",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1.3,
+          "progress": [
+            0.75,
+            0.75
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "4,65 tỷ bảng",
+              "note": "đội vốn khoảng 80%, giá năm 1985",
+              "source": "Eurotunnel/Getlink [S1]",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.75
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 triệu bảng",
+              "text": "mỗi ngày lúc cao điểm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funding",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.75
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 ngân hàng",
+              "text": "và 10 hãng thiết kế, xây dựng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 tỷ bảng",
+              "text": "vay ngân hàng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overrun",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.8
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.85
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "140%",
+              "text": "chi phí tài chính vượt dự báo",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.9
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 tỷ bảng",
+              "text": "tiền danh nghĩa cuối cùng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4,65 tỷ bảng",
+              "text": "giá năm 1985",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 tỷ bảng",
+              "text": "tiền danh nghĩa",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10–12 tỷ bảng",
+              "text": "tiền ngày nay",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "925 triệu bảng",
+              "text": "Groupe Eurotunnel lỗ năm 1995",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "debt2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                10,
+                0
+              ],
+              "text": "Tái cơ cấu lần 2",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,8 tỷ bảng",
+              "text": "gói tái cơ cấu",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "profit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1999",
+              "text": "có lãi ròng lần đầu (theo History.com)",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2086",
+              "text": "quyền khai thác kéo dài đến năm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "cross3"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                -15
+              ],
+              "text": "Hầm đường sắt",
+              "sub": "cách nhau 30 m",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "cross"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                0
+              ],
+              "text": "Hầm dịch vụ",
+              "sub": "cách mỗi ống tàu 15 m",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lateral",
+      "parts": [
+        {
+          "weight": 1.2,
+          "progress": [
+            0.9,
+            0.92
+          ],
+          "camera": {
+            "view": "rail",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                0
+              ],
+              "text": "Lối thông ngang",
+              "sub": "cứ cách 375 m",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.92,
+            0.95
+          ],
+          "camera": {
+            "view": "cross3"
+          }
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "rail"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -95,
-            15
+          "weight": 1.2,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Hầm đường sắt hoàn thành",
-          "from": 4
+          "camera": {
+            "view": "rail",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                -15
+              ],
+              "text": "Hầm đường sắt hoàn thành",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "done",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "rail",
-        "cutFrom": 15
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~35 phút",
-          "text": "qua eo biển bằng tàu con thoi",
-          "from": 1,
-          "to": 5
+          "weight": 1,
+          "progress": [
+            0.95,
+            1
+          ],
+          "camera": {
+            "view": "rail",
+            "sweep": 7
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -100,
+                -15
+              ],
+              "text": "qua eo biển bằng tàu con thoi",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.254.843",
+              "text": "xe khách năm 2023",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 7
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "490 triệu",
+              "text": "người đã đi qua từ 1994",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "rail",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,2 triệu",
+              "text": "xe tải năm 2023",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "25%",
+              "text": "thương mại giữa lục địa và Anh",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cross3"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1.2,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đào 50km dưới đáy biển: đường hầm eo biển Manche",
+              "from": 1
+            }
+          ]
         }
       ]
     }

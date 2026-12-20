@@ -17,7 +17,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra tình trạng hiện tại",
     "illustrative": false
   },
@@ -117,198 +117,1249 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 220
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~600 m",
-          "text": "bỏ hoang hơn 10 năm",
-          "from": 0.3,
-          "to": 4.2
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Siêu tháp gần 600m bỏ hoang gần 10 năm: cái giá của tham vọng",
+              "from": 1
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Siêu tháp gần 600m bỏ hoang hơn 10 năm: cái giá của tham vọng",
-          "from": 4.5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gần 10 năm",
+              "text": "đình trệ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4/2025",
+              "text": "đã thi công lại",
+              "from": 2,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Trung Quốc",
-          "marker": {
-            "name": "Thiên Tân",
-            "lon": 117.11,
-            "lat": 39.08
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top"
           },
-          "caption": "Goldin Finance 117",
-          "sub": "Thiên Tân, Trung Quốc",
-          "from": 0.6
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Trung Quốc",
+              "marker": {
+                "name": "Goldin Finance 117",
+                "lon": 117.38,
+                "lat": 39.05
+              },
+              "caption": "Goldin Finance 117",
+              "sub": "khoảng 8 km tới trung tâm Thiên Tân",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "khoảng 1,8 km²",
+              "from": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10 tỷ USD",
+              "text": "khu tài chính dự định",
+              "from": 14,
+              "to": 20
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            0.06
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2008",
+              "text": "khởi công",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.06,
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "foundation",
+            "sweep": 14
+          }
         }
       ]
     },
     {
       "id": "piles",
-      "dur": 8,
-      "progress": "foundation",
-      "camera": {
-        "view": "foundation"
-      },
-      "hide": [
-        "city"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -40,
-            20
+          "weight": 1,
+          "progress": [
+            "foundation",
+            0.06
           ],
-          "text": "Cọc khoan nhồi sâu",
-          "from": 1.5
+          "camera": {
+            "view": "foundation",
+            "sweep": 10
+          },
+          "hide": [
+            "city"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.06,
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -20,
+                0
+              ],
+              "text": "Cọc khoan nhồi sâu",
+              "sub": "941 cọc",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation:end",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "core",
-      "dur": 8,
-      "progress": "core",
-      "camera": {
-        "view": "frontier"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Lõi + 4 cột siêu lớn ở góc",
-          "from": 1.5,
-          "offset": [
-            0,
-            12,
-            0
-          ]
-        }
-      ]
-    },
-    {
-      "id": "floors",
-      "dur": 10,
-      "progress": "floors",
-      "camera": {
-        "view": "mid"
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "at": "frontier",
-          "text": "Giằng đai mỗi 20 tầng",
-          "from": 2,
-          "offset": [
-            0,
-            20,
-            0
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topout",
-      "dur": 8,
-      "progress": "topout",
-      "camera": {
-        "view": "crown"
-      },
-      "overlays": [
-        {
-          "type": "label",
-          "at": [
-            0,
-            560,
-            0
+          "weight": 1,
+          "progress": [
+            "core",
+            0.25
           ],
-          "text": "Vương miện kim cương",
-          "from": 2,
-          "sub": "chỉ còn khung thép"
-        }
-      ]
-    },
-    {
-      "id": "halt",
-      "dur": 8,
-      "progress": "halt",
-      "camera": {
-        "view": "hero",
-        "startDeg": 120,
-        "sweep": 20
-      },
-      "overlays": [
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                30,
+                0
+              ],
+              "text": "Lõi + 4 cột siêu lớn ở góc",
+              "from": 2
+            }
+          ]
+        },
         {
-          "type": "bignum",
-          "value": "2015",
-          "text": "cất nóc rồi dừng",
-          "from": 1,
-          "to": 5
+          "weight": 1,
+          "progress": [
+            0.25,
+            "core:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "core:end",
+            "core:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "city"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            120,
-            0
+          "weight": 1,
+          "progress": [
+            "floors:end",
+            "floors:end"
           ],
-          "text": "Lõi bê tông",
-          "from": 3
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                60,
+                0
+              ],
+              "text": "Lõi bê tông",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "floors:end",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "cutWide"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "floors:end",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "floors:end",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9,5 trên 1",
+              "text": "cao / rộng",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "floors:end",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "floors:end",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "floors",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "floors",
+            0.55
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 giàn đai",
+              "text": "nối cột góc với lõi",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            "floors:end"
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "128 tầng",
+              "text": "trong đó 117 tầng sử dụng",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "floors:end",
+            "floors:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "pause2010",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.28
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2010,
+              "end": 2011,
+              "valueFrom": 2010,
+              "valueTo": 2011,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2010,
+                  "label": "Dừng 1/2010"
+                },
+                {
+                  "at": 2011,
+                  "label": "Làm tiếp 2011"
+                }
+              ],
+              "from": 4
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.28,
+            0.3
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "topout",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "topout",
+            "topout:end"
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                560,
+                0
+              ],
+              "text": "Vương miện kim cương",
+              "sub": "khung thép trần",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "topout:end",
+            "topout:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "597 m",
+              "text": "Tháng 9 năm 2015",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "topout:end",
+            "topout:end"
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                150,
+                0
+              ],
+              "text": "Xong khung ≠ xong tòa nhà",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "topout:end",
+            "topout:end"
+          ],
+          "camera": {
+            "view": "cutWide"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "topout:end",
+            "topout:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "crash",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "topout:end",
+            "topout:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "12/6/2015",
+              "text": "thị trường chứng khoán sụp đổ",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "topout:end",
+            "topout:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "halt",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "halt",
+            0.88
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                560,
+                0
+              ],
+              "text": "Cất nóc rồi dừng",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            "halt:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 năm 4 tháng",
+              "text": "từ tháng 12/2015 đến tháng 4/2025",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "halt:end",
+            "halt:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                200,
+                0,
+                0
+              ],
+              "text": "Tianjin CTF Finance Centre",
+              "sub": "530 m",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4/2020",
+              "text": "hạn chế nhà siêu cao",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Chủ đầu tư tư nhân tự gánh vốn",
+              "note": "Chưa có số nợ cụ thể",
+              "source": "The B1M",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "court",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "29/11/2025",
+              "text": "lên sàn đấu giá",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8,7 tỷ nhân dân tệ",
+              "text": "giá khởi điểm",
+              "from": 3,
+              "to": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8,7 tỷ nhân dân tệ",
+              "text": "khoảng 1,3 tỷ USD",
+              "from": 5,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "4/2025",
+              "text": "thi công lại",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "569 triệu nhân dân tệ",
+              "text": "khoảng 78 triệu USD",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "facade",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                300,
+                0
+              ],
+              "text": "Mặt dựng gần xong",
+              "sub": "6/3/2026",
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "crown",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "28/3/2026",
+              "text": "cấu kiện đầu tiên",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                570,
+                0
+              ],
+              "text": "7,6 tấn",
+              "sub": "một cấu kiện",
+              "from": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenants",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "17 doanh nghiệp",
+              "text": "cam kết thuê hoặc mua",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                300,
+                0
+              ],
+              "text": "7 nhà nước · 10 tư nhân",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rank",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2027",
+              "text": "dự kiến hoàn thành",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "18 năm",
+              "text": "kể từ ngày khởi công",
+              "from": 4,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                300,
+                0
+              ],
+              "text": "Vốn",
+              "from": 3
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                300,
+                0
+              ],
+              "text": "Thời điểm",
+              "sub": "9/2015 và 12/6/2015",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                300,
+                0
+              ],
+              "text": "Nhu cầu",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 90
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 13 năm",
+              "text": "trễ so với dự kiến",
+              "from": 8,
+              "to": 13
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14,
+            "radiusEnd": 1.6
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh",
+              "from": 3
+            }
+          ]
+        }
+      ]
     }
   ]
 }

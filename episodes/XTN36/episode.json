@@ -17,7 +17,7 @@
       10,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Đối chiếu số liệu chủ đầu tư; ghi \"mô phỏng minh họa\"",
     "illustrative": true
   },
@@ -601,209 +601,1393 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        0.55,
-        0.58
-      ],
-      "camera": {
-        "view": "tow"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "bignum",
-          "value": "~27.000 tấn",
-          "text": "mỗi đốt hầm bê tông",
-          "from": 0.4,
-          "to": 3.8
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.58
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "27.000 tấn",
+              "text": "mỗi đốt hầm bê tông",
+              "from": 1,
+              "to": 6
+            }
+          ]
         },
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Hầm Thủ Thiêm: đặt hầm bê tông khổng lồ xuống đáy sông Sài Gòn",
-          "from": 4.2
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.58
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.58
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Hầm Thủ Thiêm: đặt hầm bê tông khổng lồ xuống đáy sông Sài Gòn",
+              "from": 1
+            }
+          ]
         }
       ]
     },
     {
       "id": "map",
-      "dur": 8,
-      "progress": [
-        0.6,
-        0.6
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "map",
-          "country": "Việt Nam",
-          "marker": {
-            "name": "TP.HCM",
-            "lon": 106.71,
-            "lat": 10.77
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 15
           },
-          "caption": "Hầm Thủ Thiêm",
-          "sub": "Sông Sài Gòn · khánh thành 2011",
-          "from": 0.5
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Hầm Thủ Thiêm",
+                "lon": 106.71,
+                "lat": 10.77
+              },
+              "caption": "Hầm Thủ Thiêm",
+              "sub": "Hầm dìm đầu tiên của Việt Nam",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 15
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.490 m",
+              "text": "chiều dài công trình hầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -14,
+                0
+              ],
+              "text": "Đoạn dìm giữa sông",
+              "sub": "370,8 m",
+              "from": 1,
+              "to": 7
+            },
+            {
+              "type": "label",
+              "at": [
+                -280,
+                -8,
+                0
+              ],
+              "text": "Đoạn đào lấp",
+              "sub": "719,2 m",
+              "from": 8,
+              "to": 14
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                350,
+                -3,
+                0
+              ],
+              "text": "Đoạn hầm hở hình chữ U",
+              "sub": "400 m",
+              "from": 1,
+              "to": 6
+            },
+            {
+              "type": "bignum",
+              "value": "1.490 m",
+              "text": "tổng chiều dài hầm",
+              "from": 7,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "dock",
+            "dock:end"
+          ],
+          "camera": {
+            "view": "dock",
+            "sweep": 7
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "float",
+            "float:end"
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 7
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.46
+          ],
+          "camera": {
+            "view": "tow",
+            "sweep": 8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.44,
+            0.48
+          ],
+          "camera": {
+            "view": "sink",
+            "sweep": 8
+          }
         }
       ]
     },
     {
       "id": "dock",
-      "dur": 8,
-      "progress": "dock",
-      "camera": {
-        "view": "dock"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            306,
-            -5,
-            -230
+          "weight": 1,
+          "progress": [
+            "dock",
+            "dock:end"
           ],
-          "text": "Ụ khô: đúc 4 đốt hầm",
-          "from": 2
+          "camera": {
+            "view": "dock",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6 ha",
+              "text": "bể đúc ở Nhơn Trạch, Đồng Nai",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.3
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                275,
+                0,
+                -230
+              ],
+              "text": "Ụ khô: đúc đốt hầm",
+              "sub": "Mẻ bê tông đầu 13/9/2007",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "concrete",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.2
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0,
+              0.4,
+              -1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30 MPa",
+              "text": "bê tông cốt thép chống thấm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.3
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 m",
+              "text": "đáy và nắp đốt hầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "dock",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100 năm",
+              "text": "tuổi thọ thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.23,
+            0.25
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "27.000 tấn",
+              "text": "mỗi đốt hầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "dock",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "108.000 tấn",
+              "text": "cả 4 đốt",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cracks",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.25
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0,
+              0.5,
+              -1
+            ],
+            "fromDist": 70,
+            "toDist": 25
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2008,
+              "end": 2009,
+              "valueFrom": 2008,
+              "valueTo": 2009,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2008,
+                  "label": "Phát hiện vết nứt"
+                },
+                {
+                  "at": 2009,
+                  "label": "Sửa chữa"
+                }
+              ],
+              "from": 2
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.3
+          ],
+          "camera": {
+            "view": "dock",
+            "sweep": 18
+          }
         }
       ]
     },
     {
       "id": "dredge",
-      "dur": 8,
-      "progress": "dredge",
-      "camera": {
-        "view": "hero"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -14,
-            0
+          "weight": 1,
+          "progress": [
+            "dredge",
+            0.27
           ],
-          "text": "Nạo vét rãnh dưới đáy sông",
-          "from": 1.5
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.27,
+            0.33
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "450.000 m³",
+              "text": "khối lượng nạo vét sau thi công",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.33,
+            0.36
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0,
+              0.6,
+              -1
+            ],
+            "fromDist": 90,
+            "toDist": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "trench",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.36,
+            0.36
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                -24,
+                0
+              ],
+              "text": "Rãnh đặt hầm",
+              "sub": "sâu khoảng 12 m",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.4
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "24 m",
+              "text": "đáy kết cấu sâu tối đa, theo ITA",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.16
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.16,
+            0.34
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -290,
+                -6,
+                0
+              ],
+              "text": "Đoạn đào lấp",
+              "sub": "719,2 m",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.95
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "bid",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.05
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 16
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.200 tỷ đồng",
+              "text": "giá thấp nhất, của Obayashi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 16
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2.083 tỷ đồng",
+              "text": "giá trị gói thầu ghi trong hợp đồng",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.68,
+            0.7
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9.900 tỷ đồng",
+              "text": "tổng vốn dự án",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.72
+          ],
+          "camera": {
+            "view": "mid",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "41.027 triệu yên",
+              "note": "khoảng 456 triệu USD, xấp xỉ 65% tổng vốn",
+              "source": "JICA",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.72,
+            0.72
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "benefit",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Trung tâm quản lý đường hầm",
+              "sub": "hơn 100 nhân sự",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 1 phút",
+              "text": "qua hầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "traffic",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "45.000 ô tô",
+              "text": "thiết kế mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "270.000 xe máy",
+              "text": "thực tế mỗi ngày",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gấp gần 20 lần",
+              "text": "xe máy thực tế so với thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "float",
-      "dur": 9,
-      "progress": [
-        0.3,
-        0.44
-      ],
-      "camera": {
-        "view": "tow"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Ngập ụ – đốt hầm tự nổi",
-          "from": 1.5,
-          "sub": "kéo bằng tàu lai dắt",
-          "offset": [
-            0,
-            8,
-            0
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "dock",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                275,
+                0,
+                -230
+              ],
+              "text": "Ngập ụ – đốt hầm tự nổi",
+              "from": 1,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.48
+          ],
+          "camera": {
+            "view": "tow",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "tow",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.36,
+            0.42
+          ],
+          "camera": {
+            "view": "tow",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22 km",
+              "text": "quãng đường lai dắt",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.48
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "6–10 tiếng",
+              "text": "mỗi chuyến đi",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.36,
+            0.6
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 tháng",
+              "text": "dìm cả 4 đốt",
+              "from": 6,
+              "to": 11
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.81
+          ],
+          "camera": {
+            "view": "tow",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "crew",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.44,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 1.500 người",
+              "text": "cùng tham gia lai dắt và dìm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
+          ],
+          "camera": {
+            "view": "sink",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20 thợ lặn",
+              "text": "kiểm tra dòng chảy cứ 30 phút một lần",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
       "id": "sink",
-      "dur": 9,
-      "progress": [
-        0.55,
-        0.6
-      ],
-      "camera": {
-        "view": "sink"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Bơm nước dằn, hạ từ từ",
-          "from": 1.5,
-          "sub": "phao nâng giữ cân bằng",
-          "offset": [
-            0,
-            10,
-            0
+          "weight": 1,
+          "progress": [
+            0.44,
+            0.46
+          ],
+          "camera": {
+            "view": "sink",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "8/3/2010",
+              "text": "dìm đốt đầu tiên",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.46,
+            0.48
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "13 tiếng",
+              "text": "mỗi lần dìm",
+              "from": 1,
+              "to": 5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.48,
+            0.48
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -139,
+                -19,
+                0
+              ],
+              "text": "Rãnh dưới đáy sông",
+              "sub": "sâu khoảng 12 m",
+              "from": 1,
+              "to": 6
+            }
           ]
         }
       ]
     },
     {
-      "id": "cross",
-      "dur": 8,
-      "progress": [
-        0.84,
-        0.84
-      ],
-      "camera": {
-        "view": "cross"
-      },
-      "overlays": [
+      "id": "fit",
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -14,
-            0
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.55
           ],
-          "text": "Lớp lấp phủ bảo vệ",
-          "from": 2
+          "camera": {
+            "view": "sink",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10 mm",
+              "text": "sai số cho phép khi khớp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.59
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 12
+          }
         }
       ]
     },
     {
-      "id": "money",
-      "dur": 9,
-      "progress": [
-        0.7,
-        0.72
-      ],
-      "camera": {
-        "view": "wide"
-      },
-      "overlays": [
+      "id": "join",
+      "parts": [
         {
-          "type": "money",
-          "label": "Góc tiền bạc",
-          "value": "Vốn ODA Nhật Bản",
-          "note": "Đổi lại: Thủ Thiêm được nối thẳng vào trung tâm",
-          "source": "JICA, Ban QLDA [Sx]",
-          "from": 1.5
+          "weight": 1,
+          "progress": [
+            0.81,
+            0.85
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                185,
+                -14,
+                0
+              ],
+              "text": "Hợp long",
+              "sub": "21/9/2010",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.88
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.81,
+            0.88
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "24 m",
+              "text": "đáy kết cấu sâu tối đa, theo ITA",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.94
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          }
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            -19,
-            0
+          "weight": 1,
+          "progress": [
+            1,
+            1
           ],
-          "text": "Hai ống, mỗi chiều 3 làn xe",
-          "from": 4
+          "camera": {
+            "view": "cut",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3 làn",
+              "text": "mỗi chiều xe",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cross",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "60 km/h",
+              "text": "tốc độ cho phép với ô tô",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "parts": [
+        {
+          "weight": 2,
+          "progress": [
+            0,
+            0.8
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 18
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2005,
+              "end": 2011,
+              "valueFrom": 2005,
+              "valueTo": 2011,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2005,
+                  "label": "Khởi công"
+                },
+                {
+                  "at": 2007,
+                  "label": "Mẻ bê tông đầu tiên"
+                },
+                {
+                  "at": 2008,
+                  "label": "Phát hiện vết nứt"
+                },
+                {
+                  "at": 2009,
+                  "label": "Sửa chữa"
+                },
+                {
+                  "at": 2010,
+                  "label": "Dìm 4 đốt, hợp long"
+                },
+                {
+                  "at": 2011,
+                  "label": "Thông xe"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "legacy",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "100 năm",
+              "text": "tuổi thọ thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "cấp 7",
+              "text": "động đất, theo báo trích tài liệu thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "27.000 tấn",
+              "text": "mỗi đốt hầm",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 1
+            }
+          ]
         }
       ]
     },

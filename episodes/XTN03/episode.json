@@ -17,7 +17,7 @@
       12,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Kiểm tra số liệu khối lượng đá",
     "illustrative": false
   },
@@ -39,135 +39,1196 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 25
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Angkor Wat: ngôi đền đá lớn nhất thế giới được xây thế nào?",
-          "from": 1.0
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Angkor Wat: hàng triệu khối đá sa thạch được chở qua rừng bằng cách nào?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "moat",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "35 km",
+              "text": "từ mỏ đá đến đền",
+              "from": 2,
+              "to": 7
+            }
+          ]
         }
       ]
     },
     {
       "id": "timelapse",
-      "dur": 12,
-      "progress": [
-        0,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "sweep": 40
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.38
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 1113,
+              "end": 1150,
+              "valueFrom": 1113,
+              "valueTo": 1150,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 1113,
+                  "label": "Khởi công"
+                },
+                {
+                  "at": 1150,
+                  "label": "Hoàn thành"
+                }
+              ],
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.38,
+            0.82
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Campuchia",
+              "marker": {
+                "name": "Angkor Wat",
+                "lon": 103.867,
+                "lat": 13.4125
+              },
+              "caption": "Angkor Wat · Campuchia",
+              "sub": "Vua Suryavarman II",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
     },
     {
-      "id": "moat",
-      "dur": 8,
-      "progress": "moat",
-      "camera": {
-        "view": "moat"
-      }
+      "id": "empire",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Campuchia",
+              "marker": {
+                "name": "Vùng Angkor",
+                "lon": 103.867,
+                "lat": 13.4125
+              },
+              "caption": "Đế chế Khmer",
+              "sub": "thế kỷ 9 đến thế kỷ 15",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.000 km²",
+              "text": "vùng đô thị Angkor, theo khảo sát lidar",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "750.000 đến 1 triệu",
+              "text": "dân của cả vùng lúc cực thịnh",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "platform",
-      "dur": 9,
-      "progress": "platform",
-      "camera": {
-        "view": "hero",
-        "startDeg": 40
-      }
+      "id": "site",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "162,6 ha",
+              "text": "khu đền, khoảng 1,6 km²",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.05
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "moat",
+            0.12
+          ],
+          "camera": {
+            "view": "moat",
+            "sweep": 11
+          }
+        }
+      ]
     },
     {
-      "id": "towers",
-      "dur": 8,
-      "progress": "towers",
-      "camera": {
-        "view": "frontier"
-      }
+      "id": "stonecount",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "platform",
+            "platform:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5–10 triệu khối",
+              "text": "ước tính, chưa có số đo chính xác",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        }
+      ]
     },
     {
-      "id": "galleries",
-      "dur": 9,
-      "progress": "galleries",
-      "camera": {
-        "view": "hero",
-        "radius": 260,
-        "height": 140,
-        "startDeg": 120
-      }
-    },
-    {
-      "id": "enclosure",
-      "dur": 8,
-      "progress": "enclosure",
-      "camera": {
-        "view": "wide",
-        "radius": 900,
-        "height": 420
-      }
-    },
-    {
-      "id": "water",
-      "dur": 8,
-      "progress": "water",
-      "camera": {
-        "view": "moat",
-        "startDeg": 10
-      }
+      "id": "numbercheck",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5–10 triệu tấn",
+              "text": "sa thạch, nguồn blog, độ tin cậy thấp",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "7,5–15 triệu tấn",
+              "text": "tối đa nếu mỗi khối tới 1,5 tấn",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "0,5–1 tấn",
+              "text": "mỗi khối, để khớp với 5–10 triệu tấn",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            0,
-            6,
-            -40
+          "weight": 1,
+          "progress": [
+            "platform",
+            "platform:end"
           ],
-          "text": "Lõi đá ong + đất",
-          "sub": "ốp ngoài bằng sa thạch",
-          "from": 4
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
         },
         {
-          "type": "label",
-          "at": [
-            0,
-            -4,
-            60
+          "weight": 1,
+          "progress": [
+            "platform:end",
+            "towers:end"
           ],
-          "text": "Nền cát đầm chặt",
-          "from": 5
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "quarry",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Campuchia",
+              "marker": {
+                "name": "Mỏ đá núi Kulen",
+                "lon": 104.05,
+                "lat": 13.55
+              },
+              "caption": "Mỏ đá cách Angkor khoảng 35 km",
+              "sub": "Núi Kulen",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 50",
+              "text": "mỏ đá thời Angkor",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "frontier",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "35 km",
+              "text": "con số của nghiên cứu học thuật",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quarrying",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.25
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.5,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.25,
+            0.38
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "400 tấn",
+              "text": "12 thợ, khoảng 22 ngày, theo một thí nghiệm hiện đại",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.38,
+            0.5
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 50 mỏ",
+              "text": "nhân nhịp độ lên, đá về đủ",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canal",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "34 km",
+              "text": "tuyến kênh và sông, giả thuyết",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "enclosure",
+            "enclosure:end"
+          ],
+          "camera": {
+            "view": "causeway",
+            "sweep": 12
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.92
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.4,
+              0.8
+            ],
+            "fromDist": 70,
+            "toDist": 30
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.92,
+            0.92
+          ],
+          "camera": {
+            "view": "causeway",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "moat",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "moat",
+            0.06
+          ],
+          "camera": {
+            "view": "moat",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "190 m",
+              "text": "chiều rộng hào, chu vi hơn 5 km",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.06,
+            "moat:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 triệu m³",
+              "text": "cát và phù sa đào ra, chỉ là ước tính",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "platform",
+            0.25
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "water",
+            "water:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "water",
+            "water:end"
+          ],
+          "camera": {
+            "view": "moat",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.82
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.92
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Sức lao động",
+              "note": "Của cải là người, lương thực và đất đai, chưa có bằng chứng gốc cho riêng Angkor Wat",
+              "source": "Suy luận từ cách nhà nước Khmer vận hành",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "labour",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.92
+          ],
+          "camera": {
+            "view": "causeway",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "300.000 người",
+              "text": "và 6.000 voi, truyền tụng, chưa kiểm chứng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.82
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5.000–50.000 người",
+              "text": "ước tính khác, làm trong nhiều thập kỷ",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.82,
+            0.92
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10.000–20.000 người",
+              "text": "thi công, cộng 1.000–2.000 thợ chạm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feed",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.38,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.6
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.22
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.6,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.22,
+            0.3
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.38
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "enclosure",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "enclosure",
+            0.87
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "162,6 ha",
+              "text": "khu đền trong tường bao",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.87,
+            "enclosure:end"
+          ],
+          "camera": {
+            "view": "causeway",
+            "sweep": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "galleries",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "galleries",
+            0.7
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.77
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.77,
+            "galleries:end"
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.4,
+              1
+            ],
+            "fromDist": 70,
+            "toDist": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "towers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "towers",
+            0.5
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            "towers:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "65 m",
+              "text": "tháp trung tâm so với mặt đất",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legacy",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1992",
+              "text": "UNESCO ghi danh Di sản Thế giới",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "tourism",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,02 triệu",
+              "text": "lượt khách nước ngoài năm 2024",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "44,7 triệu USD",
+              "text": "doanh thu năm 2025, giảm 6,5%",
+              "from": 0.5,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "37 USD",
+              "text": "vé một ngày",
+              "from": 7,
+              "to": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "35 km",
+              "text": "mỏ đá cách đền, điều chắc hơn",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "34 km",
+              "text": "tuyến kênh nối mỏ với Angkor",
+              "from": 1,
+              "to": 6
+            }
+          ]
         }
       ]
     },
     {
       "id": "outro",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "causeway"
-      }
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "35 km",
+              "text": "từ mỏ đá đến đền",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 13
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Angkor Wat: hàng triệu khối đá sa thạch được chở qua rừng bằng cách nào?",
+              "from": 2
+            }
+          ]
+        }
+      ]
     }
   ]
 }

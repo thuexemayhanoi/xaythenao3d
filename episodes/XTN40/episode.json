@@ -17,7 +17,7 @@
       10,
       15
     ],
-    "status": "Kịch bản",
+    "status": "Đang dựng",
     "verify": "Dự án đang ở giai đoạn đề xuất: cập nhật tình trạng trước khi làm",
     "illustrative": true
   },
@@ -135,196 +135,1243 @@
   "shots": [
     {
       "id": "hook",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero",
-        "startDeg": 205,
-        "sweep": 22
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Cầu và hầm vượt biển Cần Giờ – Vũng Tàu sẽ được xây thế nào?",
-          "from": 5
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 9,
+            "startDeg": -30
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Cầu – hầm vượt biển Cần Giờ – Vũng Tàu sẽ được xây thế nào?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 10 phút",
+              "text": "thay vì 1,5 đến 2 giờ",
+              "from": 2,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "approach",
+            "approach:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Đã khởi công: đường dẫn phía Cần Giờ",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "pylon",
+            "finish:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 12,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Kế hoạch: cầu, hầm, cửa hầm",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Cần Giờ – Vũng Tàu",
+                "lon": 107.02,
+                "lat": 10.38
+              },
+              "caption": "Tổng khoảng 14,06 km",
+              "sub": "Cầu, đảo, hầm vượt vịnh",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": -20
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Cầu vượt biển dài khoảng 8,01 km",
+              "sub": "Hầm dài khoảng 3,85 km",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Đường bộ hơn 140 km",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": 40
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Phà khoảng 1 giờ, gồm cả chờ",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 8
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Vì sao cần cả cầu lẫn hầm?",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Tàu đến 32.000 TEU",
+              "sub": "Hầm đi dưới đáy luồng",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "found",
+            "finish:end"
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "5 dự án thành phần",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": -15
+          }
+        }
+      ]
+    },
+    {
+      "id": "roadwork",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Đường dẫn phía Cần Giờ – phần đã khởi công",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "approach",
+            "approach:end"
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "gần 1,9 km",
+              "text": "tổng đường dẫn hai đầu tuyến",
+              "from": 2,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "found",
-      "dur": 8,
-      "progress": "found",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          -200,
-          10,
-          0
-        ],
-        "radius": 230,
-        "height": 70,
-        "startDeg": 40,
-        "sweep": 25
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -200,
-            4,
-            0
+          "weight": 1,
+          "progress": [
+            "found",
+            "found:end"
           ],
-          "text": "Móng cọc khoan nhồi",
-          "from": 2
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Móng cọc khoan nhồi (minh họa)",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "found",
+            "found:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 30
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "found",
+            "pylon"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": -20
+          }
         }
       ]
     },
     {
       "id": "approach",
-      "dur": 10,
-      "progress": "approach",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          -800,
-          30,
-          0
-        ],
-        "radius": 420,
-        "height": 80,
-        "startDeg": 30,
-        "sweep": 25
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            -800,
-            40,
-            0
+          "weight": 1,
+          "progress": [
+            "approach",
+            "approach:end"
           ],
-          "text": "Cầu dẫn đúc hẫng",
-          "from": 2,
-          "sub": "xe đúc hai bên trụ"
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": -30
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Cầu dẫn đúc hẫng (minh họa)",
+              "from": 1,
+              "to": 6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "approach",
+            "approach:end"
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "60 m",
+              "text": "nhịp cầu dẫn, phương án đề xuất ban đầu",
+              "from": 3,
+              "to": 9
+            }
+          ]
         }
       ]
     },
     {
       "id": "pylon",
-      "dur": 10,
-      "progress": "pylon",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          -200,
-          70,
-          0
-        ],
-        "radius": 360,
-        "height": 30,
-        "startDeg": 25,
-        "sweep": 30
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": "frontier",
-          "text": "Tháp chữ A",
-          "from": 2
+          "weight": 1,
+          "progress": [
+            "pylon",
+            "pylon:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": -20
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Tháp chữ A (minh họa cầu dây văng)",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Kết cấu thật chưa chốt",
+              "from": 4
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "pylon",
+            "pylon:end"
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "150 m",
+              "text": "nhịp vòm thép trong phương án ban đầu",
+              "from": 3,
+              "to": 9
+            }
+          ]
         }
       ]
     },
     {
       "id": "deck",
-      "dur": 12,
-      "progress": "deck",
-      "camera": {
-        "view": "hero",
-        "startDeg": 25,
-        "sweep": 25
-      },
-      "hide": [
-        "traffic"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "deck",
+            "deck:end"
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": -30
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "closure",
+            "finish:end"
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Căng dây – hợp long",
+              "from": 1,
+              "to": 5
+            },
+            {
+              "type": "bignum",
+              "value": "6 làn xe",
+              "text": "mặt cắt cầu rộng khoảng 26,25 m",
+              "from": 5,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nav",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": -25
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "2 khoang thông thuyền, mỗi khoang rộng tối thiểu 120 m",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Tĩnh không tối thiểu 11 m",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.6
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "104.410",
+              "text": "tỷ đồng, hồ sơ tiền khả thi tháng 12/2025",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.9
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "93.159,64",
+              "text": "tỷ đồng, chủ trương tháng 6/2026",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "110.217,74 tỷ đồng",
+              "note": "Khoảng 4,24 tỷ USD, tăng khoảng 18%. Tổng mức đầu tư sơ bộ",
+              "source": "Báo Đấu thầu [S1]",
+              "from": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payer",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "PPP – hợp đồng BT",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "104.816",
+              "text": "tỷ đồng, thành phố thanh toán",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": -20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5.401",
+              "text": "tỷ đồng, liên danh tự cân đối",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "≈ 25.700 tỷ",
+              "text": "cầu vượt biển",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "> 50.000 tỷ",
+              "text": "hầm vượt biển",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": -30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "≈ 33.419 tỷ",
+              "text": "cửa hầm và phụ trợ",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
       ]
     },
     {
       "id": "island",
-      "dur": 10,
-      "progress": "island",
-      "camera": {
-        "preset": "orbit",
-        "center": [
-          800,
-          0,
-          0
-        ],
-        "radius": 560,
-        "height": 240,
-        "startDeg": 30,
-        "sweep": 30
-      },
-      "hide": [
-        "traffic"
-      ],
-      "overlays": [
+      "parts": [
         {
-          "type": "label",
-          "at": [
-            800,
-            10,
-            -85
+          "weight": 1,
+          "progress": [
+            "island",
+            "island:end"
           ],
-          "text": "Đảo nhân tạo",
-          "from": 2,
-          "sub": "nơi cầu chuyển xuống hầm"
+          "camera": {
+            "view": "cut",
+            "sweep": 11
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Đảo nhân tạo (minh họa)",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "island",
+            "island:end"
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 12,
+            "startDeg": -40
+          }
+        }
+      ]
+    },
+    {
+      "id": "immersed",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "island",
+            "island:end"
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Hầm dìm (nguyên lý chung)",
+              "from": 1
+            },
+            {
+              "type": "bignum",
+              "value": "3 km",
+              "text": "đoạn hầm dìm",
+              "from": 5,
+              "to": 9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 10,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,1 km → 3 km",
+              "text": "chiều dài hầm dìm",
+              "from": 2,
+              "to": 8
+            }
+          ]
         }
       ]
     },
     {
       "id": "cut",
-      "dur": 9,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      },
-      "hide": [
-        "traffic"
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Mặt cắt hầm 30 đến 35 m (chưa chốt)",
+              "sub": "6 làn xe",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "drive",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26,25 m",
+              "text": "mặt cắt cầu",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tunnelparts",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Hầm dìm 3.000 m",
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": "traffic:1",
+              "text": "Hầm kín 430 m · Hầm hở 420 m",
+              "from": 3
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 9
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "3,85 km",
+              "text": "tổng chiều dài hầm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lotus",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 11,
+            "startDeg": -30
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Cửa hầm hoa sen – thiết kế đề xuất, mô phỏng minh họa",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 11,
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "33.419 tỷ",
+              "text": "hai khu cửa hầm và hạng mục phụ trợ",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "side",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,49 km",
+              "text": "hầm Thủ Thiêm",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": -20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,6 lần",
+              "text": "hầm Cần Giờ – Vũng Tàu dài gấp khoảng",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "drive",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 đến 2 giờ",
+              "text": "đi đường bộ hiện nay",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 10 phút",
+              "text": "ước tính của dự án",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.5
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "timeline",
+              "start": 2029,
+              "end": 2030,
+              "valueFrom": 2029,
+              "valueTo": 2030,
+              "nowFormat": "Năm {v}",
+              "marks": [
+                {
+                  "at": 2029,
+                  "label": "Mốc cũ: quý 2/2029"
+                },
+                {
+                  "at": 2030,
+                  "label": "Điều chỉnh: trước 30/6/2030"
+                }
+              ],
+              "from": 1
+            },
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Kế hoạch, chưa xảy ra",
+              "from": 4
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 10,
+            "startDeg": 10
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5 năm → 5,5 năm",
+              "text": "thời gian thực hiện dự án",
+              "from": 2,
+              "to": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut2",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            "found",
+            "finish:end"
+          ],
+          "camera": {
+            "view": "cut",
+            "sweep": 10
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": "water:1",
+              "text": "Toàn tuyến: khoảng 14,06 km",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 10,
+            "startDeg": -20
+          }
+        }
       ]
     },
     {
       "id": "outro",
-      "dur": 10,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "wide",
-        "startDeg": 320,
-        "sweep": 30
-      },
-      "overlays": [
+      "parts": [
         {
-          "type": "title",
-          "kicker": "Xây Thế Nào 3D",
-          "text": "Đăng ký kênh để xem công trình tiếp theo",
-          "from": 6
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "sweep": 8,
+            "startDeg": -20
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "sweep": 8,
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Khoảng 4,24 tỷ USD",
+              "text": "đổi 1,5 đến 2 giờ lấy khoảng 10 phút",
+              "from": 1,
+              "to": 7
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide",
+            "sweep": 8,
+            "startDeg": 60
+          },
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 1
+            }
+          ]
         }
       ]
     }
