@@ -21,72 +21,6 @@
     "verify": null,
     "illustrative": false
   },
-  "building": {
-    "builder": "reclaim",
-    "shape": "palm"
-  },
-  "props": [
-    {
-      "id": "dredger",
-      "type": "ship",
-      "kind": "dredger",
-      "length": 35,
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "path": [
-        [
-          -120,
-          -300
-        ],
-        [
-          120,
-          -320
-        ]
-      ],
-      "move": {
-        "by": "time",
-        "range": [
-          0,
-          40
-        ],
-        "loop": true
-      },
-      "spray": {
-        "to": "frontier",
-        "when": [
-          0.32,
-          0.8
-        ]
-      }
-    }
-  ],
-  "shots": [
-    {
-      "id": "t",
-      "dur": 8,
-      "progress": [
-        0,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      }
-    },
-    {
-      "id": "c",
-      "dur": 8,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      }
-    }
-  ],
   "world": {
     "sky": "day",
     "sun": [
@@ -96,5 +30,227 @@
     ],
     "fogNear": 1800,
     "fogFar": 5000
-  }
+  },
+  "building": {
+    "builder": "reclaim",
+    "shape": "palm",
+    "note": "Đảo cây cọ: thân ~2 km, 16 tàu lá, đê lưỡi liềm dài ~11 km rộng ~200 m; ~94 triệu m³ cát nạo vét từ đáy vịnh và ~7 triệu tấn đá; nước sâu ~10,5 m; 2001–2006. Đê đá xây trước để che sóng, rồi tàu hút phun cát ('rainbowing') đắp thân và lá, nén chặt bằng rung sâu. Thu nhỏ ngang 1:4, phóng đại chiều đứng ×3; vị trí tàu lá là xấp xỉ. Nguồn: Nakheel; Van Oord; Wikipedia 'Palm Jumeirah'."
+  },
+  "props": [
+    {
+      "id": "dredger",
+      "type": "ship",
+      "kind": "dredger",
+      "length": 35,
+      "slot": 0,
+      "spray": {
+        "to": "frontier",
+        "when": [
+          0.3,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "barge",
+      "type": "ship",
+      "kind": "barge",
+      "length": 22,
+      "loadColor": 9274488,
+      "slot": 1,
+      "visibleWhen": [
+        0.05,
+        0.42
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "94 triệu m³",
+          "text": "cát hút từ đáy biển",
+          "from": 0.3,
+          "to": 2.9
+        },
+        {
+          "type": "bignum",
+          "value": "7 triệu tấn",
+          "text": "đá xây đê lưỡi liềm",
+          "from": 3.2,
+          "to": 5.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Palm Jumeirah: đắp đảo hình cây cọ giữa biển bằng cát",
+          "from": 6.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "UAE",
+          "marker": {
+            "name": "Jumeirah",
+            "lon": 55.14,
+            "lat": 25.12
+          },
+          "caption": "Đảo Palm Jumeirah",
+          "sub": "Dubai · 2001–2006",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "dur": 6,
+      "progress": "survey",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Phao định vị bằng GPS",
+          "at": [
+            0,
+            5,
+            0
+          ],
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "breakwater",
+      "dur": 10,
+      "progress": "breakwater",
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Đê lưỡi liềm làm trước",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "che sóng cho cả đảo"
+        }
+      ]
+    },
+    {
+      "id": "trunk",
+      "dur": 9,
+      "progress": "trunk",
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Phun cát (rainbowing)",
+          "at": "dredger:1",
+          "from": 1.0,
+          "sub": "tàu hút bắn cát thành vòng cung"
+        }
+      ]
+    },
+    {
+      "id": "fronds",
+      "dur": 10,
+      "progress": "fronds",
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      }
+    },
+    {
+      "id": "compaction",
+      "dur": 6,
+      "progress": "compaction",
+      "camera": {
+        "view": "low"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Nén chặt bằng rung sâu",
+          "at": [
+            0,
+            10,
+            0
+          ],
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 10,
+      "progress": [
+        0.6,
+        0.6
+      ],
+      "camera": {
+        "view": "cut"
+      },
+      "hide": [
+        "dredger",
+        "barge"
+      ]
+    },
+    {
+      "id": "buildings",
+      "dur": 8,
+      "progress": "buildings",
+      "camera": {
+        "view": "low",
+        "sweep": 20
+      }
+    },
+    {
+      "id": "final",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 40
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "5 năm",
+          "text": "2001–2006",
+          "from": 3,
+          "to": 9
+        }
+      ]
+    }
+  ]
 }

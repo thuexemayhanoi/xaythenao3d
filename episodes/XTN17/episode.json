@@ -21,6 +21,16 @@
     "verify": "Kiểm tra số liệu tái định cư và tổng vốn; tránh dựng kịch bản vỡ đập gây hoảng",
     "illustrative": false
   },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.55
+    ],
+    "fogNear": 1800,
+    "fogFar": 5200
+  },
   "building": {
     "builder": "dam",
     "type": "gravity",
@@ -57,24 +67,276 @@
     },
     "cableway": false,
     "rockColor": 10129280,
-    "topColor": 7317847
+    "topColor": 7317847,
+    "spilling": true,
+    "riverDepth": 10,
+    "note": "Đập trọng lực bê tông: dài 2.335 m, cao 181 m, đỉnh rộng 15 m, đáy ~124 m; đập tràn giữa lòng sông (~483 m), nhà máy bờ trái 14 tổ, bờ phải 12 tổ (chưa dựng nhà máy ngầm và âu tàu/thang nâng tàu). Thi công 3 giai đoạn: kênh dẫn dòng bờ phải + đê quây dọc, xây phần lòng sông chính, rồi chặn kênh và xây nốt. Thu nhỏ 1:2 (scale 0.5) để vừa khung. Nguồn: China Three Gorges Corporation; Wikipedia 'Three Gorges Dam'."
   },
-  "props": [],
-  "shots": [
+  "props": [
     {
-      "id": "t",
-      "dur": 8,
-      "progress": [
+      "id": "barge",
+      "type": "ship",
+      "kind": "barge",
+      "length": 70,
+      "level": 5,
+      "pos": [
         0,
-        1
+        0,
+        700
       ],
-      "camera": {
-        "view": "hero"
+      "path": [
+        [
+          -150,
+          0
+        ],
+        [
+          150,
+          0
+        ]
+      ],
+      "move": {
+        "by": "time",
+        "range": [
+          0,
+          60
+        ],
+        "loop": true
       }
     },
     {
-      "id": "c",
+      "id": "cargo",
+      "type": "ship",
+      "kind": "bulk",
+      "length": 110,
+      "pos": [
+        150,
+        0,
+        -900
+      ],
+      "ride": true,
+      "visibleWhen": [
+        0.97,
+        1
+      ],
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          -300,
+          0
+        ]
+      ],
+      "move": {
+        "by": "time",
+        "range": [
+          0,
+          80
+        ],
+        "loop": true
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "2.335 m",
+          "text": "chiều dài thân đập",
+          "from": 0.3,
+          "to": 2.9
+        },
+        {
+          "type": "bignum",
+          "value": "181 m",
+          "text": "chiều cao",
+          "from": 3.2,
+          "to": 5.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đập Tam Hiệp được xây thế nào và tốn bao nhiêu tiền?",
+          "from": 6.2
+        }
+      ]
+    },
+    {
+      "id": "map",
       "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Trung Quốc",
+          "marker": {
+            "name": "Tam Đẩu Bình",
+            "lon": 111.003,
+            "lat": 30.823
+          },
+          "caption": "Đập Tam Hiệp",
+          "sub": "Sông Dương Tử · Hồ Bắc · 1994–2006",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "diversion",
+      "dur": 8,
+      "progress": "diversion",
+      "camera": {
+        "view": "river"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Kênh dẫn dòng bờ phải",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "sông vẫn chảy trong lúc thi công"
+        }
+      ]
+    },
+    {
+      "id": "cofferdam",
+      "dur": 8,
+      "progress": "cofferdam",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Đê quây thượng lưu và hạ lưu",
+          "at": "frontier",
+          "from": 1.2,
+          "sub": "hố móng được bơm cạn"
+        }
+      ]
+    },
+    {
+      "id": "foundation",
+      "dur": 7,
+      "progress": "foundation",
+      "camera": {
+        "view": "low"
+      }
+    },
+    {
+      "id": "pour",
+      "dur": 10,
+      "progress": [
+        "concrete",
+        "concrete:end"
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Đổ bê tông từng khối",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "các khối kề nhau so le độ cao",
+          "to": 6
+        }
+      ]
+    },
+    {
+      "id": "pour_detail",
+      "dur": 8,
+      "progress": [
+        0.42,
+        0.5
+      ],
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Mỗi lớp đổ vài mét",
+          "at": "frontier",
+          "from": 0.8,
+          "sub": "chờ nhiệt nguội rồi đổ tiếp"
+        }
+      ]
+    },
+    {
+      "id": "phase3",
+      "dur": 8,
+      "progress": "phase3",
+      "camera": {
+        "view": "hero",
+        "startDeg": 330,
+        "sweep": 20
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Chặn kênh dẫn dòng",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "nước đi qua cửa xả đáy đập tràn"
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "dur": 8,
+      "progress": "equipment",
+      "camera": {
+        "view": "low"
+      }
+    },
+    {
+      "id": "closure",
+      "dur": 6,
+      "progress": "closure",
+      "camera": {
+        "view": "river"
+      }
+    },
+    {
+      "id": "impound",
+      "dur": 10,
+      "progress": "impound",
+      "camera": {
+        "view": "upstream",
+        "sweep": 35
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Mực nước hồ dâng dần",
+          "at": "frontier",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 12,
       "progress": [
         1,
         1
@@ -82,16 +344,27 @@
       "camera": {
         "view": "cut"
       }
+    },
+    {
+      "id": "final",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 40
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "22.500 MW",
+          "text": "công suất lắp đặt",
+          "from": 3,
+          "to": 9
+        }
+      ]
     }
-  ],
-  "world": {
-    "sky": "day",
-    "sun": [
-      0.5,
-      0.75,
-      0.55
-    ],
-    "fogNear": 1800,
-    "fogFar": 5200
-  }
+  ]
 }

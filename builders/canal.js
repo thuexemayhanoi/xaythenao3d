@@ -142,8 +142,8 @@ export default function buildCanal(params = {}) {
         for (let i = 0; i < n; i++) {
           const xa = x0 + i * mono, xb = Math.min(x0 + flightL, xa + mono), xm = (xa + xb) / 2;
           const floor = levelAt(Math.min(xm, x0 + flightL - 1)) - D - 2 * S;
-          const top = Math.min(levelAt(xm) + D * 0.2, topLevel) + lift + 3 * S;
-          const yTop = Math.max(top, (xm > x0 + flightL - gateL ? topLevel : levelAt(xm) + lift) + 3 * S);
+          const fb = Math.max(1 * S, D * 0.25); // freeboard above the high pool
+          const yTop = (xm > x0 + flightL - gateL ? topLevel : levelAt(xm) + lift) + fb;
           for (let y = floor; y < yTop - 0.1; y += liftH) lw.push({ x: xm, len: xb - xa, z: w.z, t: w.t, y0: y, y1: Math.min(yTop, y + liftH), i, k: Math.round((y - floor) / liftH) });
         }
       }
@@ -370,11 +370,12 @@ export default function buildCanal(params = {}) {
         for (let i = 0; i < nCh; i++) {
           const xa = chamberX(i) - gateL / 2, xb = chamberX(i) + chL + gateL / 2, fy = i * lift - D - 2 * S;
           if (p < st.walls[0] + 0.05) continue;
-          capZ([[xa, fy - 6 * S], [xb, fy - 6 * S], [xb, fy + 1 * S], [xa, fy + 1 * S]], cutM.cut, 0.08);
-          capZ([[xa + 4 * S, fy - 4.5 * S], [xb - 4 * S, fy - 4.5 * S], [xb - 4 * S, fy - 1.5 * S], [xa + 4 * S, fy - 1.5 * S]], cutM.gal, 0.12);
+          const k = Math.min(1, D / (13 * S));
+          capZ([[xa, fy - 6 * S * k], [xb, fy - 6 * S * k], [xb, fy + 1 * S * k], [xa, fy + 1 * S * k]], cutM.cut, 0.08);
+          capZ([[xa + 4 * S, fy - 4.5 * S * k], [xb - 4 * S, fy - 4.5 * S * k], [xb - 4 * S, fy - 1.5 * S * k], [xa + 4 * S, fy - 1.5 * S * k]], cutM.gal, 0.12);
           const fl = smooth(p, st.flood[0], st.flood[1]);
           const lvl = THREE.MathUtils.lerp(fy, chamberLevel(i, p), fl);
-          if (lvl > fy + 0.2) capZ([[xa, fy + 1 * S], [xb, fy + 1 * S], [xb, lvl], [xa, lvl]], cutM.water, 0.1);
+          if (lvl > fy + 0.2) capZ([[xa, fy + 1 * S * Math.min(1, D / (13 * S))], [xb, fy + 1 * S * Math.min(1, D / (13 * S))], [xb, lvl], [xa, lvl]], cutM.water, 0.1);
         }
       } else {
         const { hw, d } = sectionAt(p);
@@ -401,7 +402,7 @@ export default function buildCanal(params = {}) {
     api.views = {
       hero: { preset: 'orbit', center: [lockCX, api.topY * 0.4, 0], radius: R * 0.85, height: R * 0.3, startDeg: 145, sweep: 25 },
       wide: { preset: 'orbit', center: [0, 0, 0], radius: R * 2.0, height: R * 0.8, startDeg: 200, sweep: 30 },
-      low: { preset: 'orbit', center: [lockCX, api.topY * 0.5, zc], radius: R * 0.45, height: api.topY * 0.6 + 6 * S, startDeg: 120, sweep: 20 },
+      low: { preset: 'orbit', center: [lockCX, api.topY * 0.5, zc], radius: R * 0.5, height: Math.max(api.topY * 0.6 + 6 * S, R * 0.16), startDeg: 120, sweep: 20 },
       top: { preset: 'orbit', center: [lockCX, 0, 0], radius: R * 0.2, height: R * 1.6, startDeg: 90, sweep: 15 },
       follow: { preset: 'zoomDetail', target: 'frontier', dir: [-0.8, 0.6, 1], fromDist: R * 0.7, toDist: R * 0.3 },
       frontier: { preset: 'zoomDetail', target: 'frontier', dir: [-0.6, 0.7, 1], fromDist: R * 0.6, toDist: R * 0.25 },
@@ -545,7 +546,7 @@ export default function buildCanal(params = {}) {
     low: { preset: 'orbit', center: [0, crest * 0.5, zOf(2)], radius: R * 0.5, height: 8 * S, startDeg: 250, sweep: 20 },
     top: { preset: 'orbit', center: [0, 0, 0], radius: R * 0.3, height: R * 2.0, startDeg: 270, sweep: 15 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [-1, 0.6, 0.4], fromDist: 320 * S, toDist: 140 * S },
-    cut: { preset: 'sectionCut', axis: 'z', cutFrom: BW / 2 + 50 * S, cutTo: zc, center: [0, -gD * 0.3, zc], radius: 190 * S, height: 10 * S, startDeg: 8, sweep: 12 },
+    cut: { preset: 'sectionCut', axis: 'z', cutFrom: BW / 2 + 50 * S, cutTo: zc, center: [0, -gD * 0.25, zc], radius: 260 * S, height: 30 * S, startDeg: 22, sweep: 12 },
   };
   api.setProgress(1);
   return api;

@@ -574,10 +574,10 @@ export default function buildDam(params = {}) {
   api.views = {
     hero: { preset: 'orbit', center: [0, cy, cz], radius: Rv * 1.25, height: Math.min(H * 1.9, Rv * 0.75), startDeg: 28, sweep: 22 },
     wide: { preset: 'orbit', center: [0, cy, cz - 100 * S], radius: Rv * 2.4, height: H * 3.2, startDeg: 145, sweep: 30 },
-    upstream: { preset: 'orbit', center: [0, cy, 0], radius: Rv * 1.6, height: H * 1.4, startDeg: 200, sweep: 25 },
+    upstream: { preset: 'orbit', center: [0, cy, 0], radius: Rv * 1.25, height: H * 2.4, startDeg: 200, sweep: 25 },
     low: { preset: 'orbit', center: [0, H * 0.5, cz], radius: Rv * 1.05, height: H * 0.15, startDeg: 15, sweep: 16, lookUp: H * 0.15 },
     top: { preset: 'orbit', center: [0, 0, cz], radius: Rv * 0.4, height: Rv * 2.6, startDeg: 10, sweep: 20 },
-    river: { preset: 'orbit', center: [0, H * 0.2, cz], radius: Rv * 1.3, height: H * 0.9, startDeg: -20, sweep: 30 },
+    river: { preset: 'orbit', center: [0, 0, cz], radius: Rv * 1.2, height: Math.max(H * 2.6, Rv * 0.8), startDeg: 20, sweep: 25 },
     cut: { preset: 'sectionCut', axis: 'x', cutFrom: L / 2 + 20 * S, cutTo: cutX, center: [cutX, H * 0.45, cz + phD * 0.4],
       radius: Math.max(H * 1.15, B + phD) * 2.6, height: H * 0.3, startDeg: 80, sweep: 12 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.9, 0.6, 1.0], fromDist: H * 1.6, toDist: H * 0.55 },

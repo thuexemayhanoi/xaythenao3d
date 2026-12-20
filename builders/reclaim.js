@@ -338,6 +338,18 @@ export default function buildReclaim(params = {}) {
       if (cut) buildCut(p);
     },
     frontier(p) { if (p !== lastP) api.setProgress(p); return frontierV.clone(); },
+    // Work boats stand off the point being built (dredger rainbowing sand, rock or fill barge), facing it.
+    shipAt(p, slot = 0) {
+      const win = shape === 'palm' ? [st.breakwater[0], st.fronds[1]] : [st.seawall[0], st.fill[1]];
+      if (p < win[0] || p > win[1]) return null;
+      const f = api.frontier(p);
+      let dx = f.x, dz = f.z - (shape === 'palm' ? -300 * S : 0);
+      const n = Math.hypot(dx, dz) || 1; dx /= n; dz /= n;
+      const off = (shape === 'palm' ? 170 : 130) * S + slot * 70 * S;
+      const side = slot % 2 ? 1 : -1;
+      const x = f.x + dx * off - dz * side * slot * 60 * S, z = f.z + dz * off + dx * side * slot * 60 * S;
+      return { x, z, y: 0, heading: Math.atan2(-(f.z - z), f.x - x) };
+    },
     setCut(c) {
       const same = (c && cut && Math.abs(c.offset - cut.offset) < 1e-6) || (!c && !cut);
       if (same) return;
@@ -354,12 +366,12 @@ export default function buildReclaim(params = {}) {
   const cutX = P.cutAt != null ? P.cutAt * S : 0;
   const cz = shape === 'palm' ? 0 : 0;
   api.views = {
-    hero: { preset: 'orbit', center: [0, 0, cz], radius: R * 1.2, height: R * 0.42, startDeg: 200, sweep: 25 },
-    wide: { preset: 'orbit', center: [0, 0, cz], radius: R * 1.6, height: R * 1.25, startDeg: 160, sweep: 30 },
+    hero: { preset: 'orbit', center: [0, 0, cz], radius: R * (shape === 'palm' ? 1.2 : 0.85), height: R * (shape === 'palm' ? 0.42 : 0.3), startDeg: 200, sweep: 25 },
+    wide: { preset: 'orbit', center: [0, 0, cz], radius: R * (shape === 'palm' ? 1.6 : 1.1), height: R * (shape === 'palm' ? 1.25 : 0.8), startDeg: 160, sweep: 30 },
     top: { preset: 'orbit', center: [0, 0, cz], radius: R * 0.05, height: R * 2.4, startDeg: 180, sweep: 10 },
-    low: { preset: 'orbit', center: [0, top, cz], radius: R * 0.75, height: 25 * S, startDeg: 215, sweep: 18 },
+    low: { preset: 'orbit', center: [0, top, shape === 'palm' ? 150 * S : 0], radius: R * 0.6, height: 70 * S, startDeg: shape === 'palm' ? 35 : 215, sweep: 18 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [-0.6, 0.8, -1], fromDist: R * 0.7, toDist: R * 0.3 },
-    cut: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.6, cutTo: cutX, center: [cutX, sea * 0.5, shape === 'palm' ? -900 * S : 0],
+    cut: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.6, cutTo: cutX, center: [cutX, sea * 0.5, shape === 'palm' ? -400 * S : 0],
       radius: R * 0.42, height: 20 * S, startDeg: 80, sweep: 12 },
   };
   api.setProgress(1);

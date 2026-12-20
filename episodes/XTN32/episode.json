@@ -21,6 +21,16 @@
     "verify": null,
     "illustrative": false
   },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.45,
+      0.85,
+      0.3
+    ],
+    "fogNear": 1500,
+    "fogFar": 4200
+  },
   "building": {
     "builder": "canal",
     "mode": "sealevel",
@@ -32,7 +42,8 @@
     "bank": 7,
     "ground": 15123842,
     "groundHigh": 15123842,
-    "lowerOpen": 200
+    "lowerOpen": 200,
+    "note": "Đoạn điển hình 3 km của kênh ngang mực biển (không có âu), dài 193 km. Năm 1869: rộng ~54 m mặt nước, sâu ~8 m (vẽ màu cam trong mặt cắt); hiện nay sâu ~24 m, rộng ~205–225 m. Đào từ 1859 bằng sức người rồi tàu cuốc/tàu hút, đất đổ lên bờ; nước biển theo vào sau mũi đào. Nguồn: Suez Canal Authority; Wikipedia 'Suez Canal'."
   },
   "props": [
     {
@@ -66,7 +77,7 @@
         "rel": true,
         "when": [
           0.12,
-          0.8
+          0.5
         ]
       }
     },
@@ -124,36 +135,181 @@
   ],
   "shots": [
     {
-      "id": "t",
-      "dur": 8,
+      "id": "hook",
+      "dur": 10,
       "progress": [
-        0,
+        1,
         1
       ],
       "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "193 km",
+          "text": "nối Địa Trung Hải với Biển Đỏ",
+          "from": 0.3,
+          "to": 2.9
+        },
+        {
+          "type": "bignum",
+          "value": "0",
+          "text": "âu thuyền: mặt nước hai biển ngang nhau",
+          "from": 3.2,
+          "to": 5.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Kênh đào Suez: cắt đôi sa mạc nối Địa Trung Hải với Biển Đỏ",
+          "from": 6.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Ai Cập",
+          "marker": {
+            "name": "Ismailia",
+            "lon": 32.27,
+            "lat": 30.6
+          },
+          "caption": "Kênh đào Suez",
+          "sub": "Port Said – Suez · 1859–1869",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "dur": 7,
+      "progress": "survey",
+      "camera": {
         "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Rãnh dẫn đầu tiên",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "đào bằng sức người"
+        }
+      ]
+    },
+    {
+      "id": "dig",
+      "dur": 10,
+      "progress": "dig",
+      "camera": {
+        "view": "follow"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Tàu cuốc nạo vét",
+          "at": "dredger:0",
+          "from": 1.0,
+          "sub": "đất đổ lên bờ, nước biển theo vào"
+        }
+      ]
+    },
+    {
+      "id": "widen",
+      "dur": 9,
+      "progress": "widen",
+      "camera": {
+        "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Mở rộng, đào sâu",
+          "at": [
+            0,
+            10,
+            0
+          ],
+          "from": 1.0,
+          "sub": "từ 8 m lên 24 m"
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "dur": 6,
+      "progress": "line",
+      "camera": {
+        "view": "low"
       }
     },
     {
-      "id": "c",
-      "dur": 8,
+      "id": "cut",
+      "dur": 10,
       "progress": [
-        0.95,
-        0.95
+        0.85,
+        0.85
       ],
       "camera": {
         "view": "cut"
-      }
+      },
+      "hide": [
+        "ship",
+        "ship2",
+        "dredger",
+        "dredger2"
+      ]
+    },
+    {
+      "id": "transit",
+      "dur": 12,
+      "progress": "transit",
+      "camera": {
+        "view": "low",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Đoàn tàu một chiều",
+          "at": "ship:0",
+          "from": 1.0
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 40
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "~7.000 km",
+          "text": "rút ngắn đường biển châu Âu – châu Á",
+          "from": 3,
+          "to": 9
+        }
+      ]
     }
-  ],
-  "world": {
-    "sky": "day",
-    "sun": [
-      0.45,
-      0.85,
-      0.3
-    ],
-    "fogNear": 1500,
-    "fogFar": 4200
-  }
+  ]
 }

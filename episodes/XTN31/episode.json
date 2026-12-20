@@ -21,6 +21,16 @@
     "verify": null,
     "illustrative": false
   },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.55,
+      0.8,
+      0.35
+    ],
+    "fogNear": 1500,
+    "fogFar": 4200
+  },
   "building": {
     "builder": "dam",
     "type": "arch",
@@ -35,6 +45,7 @@
     "liftHeight": 9,
     "blockWidth": 18,
     "blockDepth": 30,
+    "cutAt": 0,
     "powerhouse": [
       {
         "x0": -150,
@@ -74,24 +85,224 @@
     "cableway": true,
     "rockColor": 10117704,
     "topColor": 12886122,
-    "cutAt": 0
+    "note": "Đập vòm-trọng lực: cao 221 m, đỉnh dài 379 m, dày 14 m ở đỉnh và 200 m ở đáy; 4 đường hầm dẫn dòng Ø15 m qua vách hẻm Black Canyon; bê tông đổ thành các cột khối xen kẽ (lớp 1,5 m thật, ở đây 9 m), có ống nước làm nguội; 4 tháp lấy nước, nhà máy hình chữ U ở chân đập (17 tổ máy). Bán kính vòm 300 m là xấp xỉ. Đập tràn hai bên bờ chưa dựng. Nguồn: U.S. Bureau of Reclamation 'Hoover Dam – Facts and Figures'."
   },
-  "props": [],
+  "props": [
+    {
+      "id": "boat",
+      "type": "ship",
+      "kind": "tug",
+      "length": 18,
+      "pos": [
+        0,
+        0,
+        -420
+      ],
+      "ride": true,
+      "visibleWhen": [
+        0.95,
+        1
+      ],
+      "path": [
+        [
+          -60,
+          0
+        ],
+        [
+          60,
+          -80
+        ]
+      ],
+      "move": {
+        "by": "time",
+        "range": [
+          0,
+          40
+        ],
+        "loop": true
+      }
+    }
+  ],
   "shots": [
     {
-      "id": "t",
-      "dur": 8,
+      "id": "hook",
+      "dur": 10,
       "progress": [
-        0,
+        1,
         1
       ],
       "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "221 m",
+          "text": "chiều cao đập",
+          "from": 0.3,
+          "to": 2.9
+        },
+        {
+          "type": "bignum",
+          "value": "3,3 triệu m³",
+          "text": "bê tông",
+          "from": 3.2,
+          "to": 5.8
+        },
+        {
+          "type": "title",
+          "kicker": "Xây Thế Nào 3D",
+          "text": "Đập Hoover: đổ bê tông khổng lồ giữa sa mạc thời Đại suy thoái",
+          "from": 6.2
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "dur": 8,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide"
+      },
+      "overlays": [
+        {
+          "type": "map",
+          "country": "Mỹ",
+          "marker": {
+            "name": "Black Canyon",
+            "lon": -114.737,
+            "lat": 36.016
+          },
+          "caption": "Đập Hoover",
+          "sub": "Sông Colorado · Nevada–Arizona · 1931–1936",
+          "from": 0.6
+        }
+      ]
+    },
+    {
+      "id": "diversion",
+      "dur": 8,
+      "progress": "diversion",
+      "camera": {
+        "view": "river"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "4 đường hầm dẫn dòng",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "khoét xuyên vách hẻm núi"
+        }
+      ]
+    },
+    {
+      "id": "cofferdam",
+      "dur": 8,
+      "progress": "cofferdam",
+      "camera": {
         "view": "hero"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Đê quây thượng lưu và hạ lưu",
+          "at": "frontier",
+          "from": 1.2,
+          "sub": "hố móng được bơm cạn"
+        }
+      ]
+    },
+    {
+      "id": "foundation",
+      "dur": 7,
+      "progress": "foundation",
+      "camera": {
+        "view": "low"
       }
     },
     {
-      "id": "c",
+      "id": "pour",
+      "dur": 10,
+      "progress": [
+        "concrete",
+        "concrete:end"
+      ],
+      "camera": {
+        "view": "hero",
+        "sweep": 30
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Các cột bê tông xen kẽ",
+          "at": "frontier",
+          "from": 1.0,
+          "sub": "dây cáp treo đưa thùng bê tông tới",
+          "to": 6
+        }
+      ]
+    },
+    {
+      "id": "pour_detail",
       "dur": 8,
+      "progress": [
+        0.42,
+        0.5
+      ],
+      "camera": {
+        "view": "frontier"
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Cột cao chênh nhau",
+          "at": "frontier",
+          "from": 0.8,
+          "sub": "ống nước lạnh luồn trong từng lớp"
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "dur": 8,
+      "progress": "equipment",
+      "camera": {
+        "view": "low"
+      }
+    },
+    {
+      "id": "closure",
+      "dur": 6,
+      "progress": "closure",
+      "camera": {
+        "view": "river"
+      }
+    },
+    {
+      "id": "impound",
+      "dur": 10,
+      "progress": "impound",
+      "camera": {
+        "view": "upstream",
+        "sweep": 35
+      },
+      "overlays": [
+        {
+          "type": "label",
+          "text": "Mực nước hồ dâng dần",
+          "at": "frontier",
+          "from": 1.5
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "dur": 12,
       "progress": [
         1,
         1
@@ -99,16 +310,27 @@
       "camera": {
         "view": "cut"
       }
+    },
+    {
+      "id": "final",
+      "dur": 10,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "wide",
+        "sweep": 40
+      },
+      "overlays": [
+        {
+          "type": "bignum",
+          "value": "5 năm",
+          "text": "1931–1936, sớm hơn kế hoạch 2 năm",
+          "from": 3,
+          "to": 9
+        }
+      ]
     }
-  ],
-  "world": {
-    "sky": "day",
-    "sun": [
-      0.55,
-      0.8,
-      0.35
-    ],
-    "fogNear": 1500,
-    "fogFar": 4200
-  }
+  ]
 }
