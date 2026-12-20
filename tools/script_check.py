@@ -23,6 +23,9 @@ def check_sources(script, sources):
     text = script.read_text(encoding="utf-8") if isinstance(script, Path) else script
     src = sources.read_text(encoding="utf-8") if isinstance(sources, Path) else sources
     known = source_ids(src)
+    # Tên công trình có số ("Landmark 81", "Taipei 101") lấy từ dòng đầu sources.md: không phải số liệu cần nguồn.
+    m = re.match(r"#.*?XTN\d+\s+(.+)", src.splitlines()[0] if src else "")
+    name = re.sub(r"\s*\(.*", "", m.group(1)).strip() if m and re.search(r"\d", m.group(1)) else ""
     errors = []
     for n, line in enumerate(text.splitlines(), 1):
         s = line.strip()
@@ -30,7 +33,7 @@ def check_sources(script, sources):
             continue
         tags = TAG.findall(s)
         errors += [f"dòng {n}: [{t}] không có trong sources.md" for t in tags if t not in known]
-        if NUM.search(NOT_NUM.sub("", TAG.sub("", s))) and not tags:
+        if NUM.search(NOT_NUM.sub("", TAG.sub("", s.replace(name, "") if name else s))) and not tags:
             errors.append(f"dòng {n}: có con số nhưng không có mã nguồn: {s}")
     return errors
 
