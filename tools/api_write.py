@@ -225,7 +225,27 @@ def absorb(job, msg, batch, ttl):
     return False
 
 
+# Ngân sách cả dự án (đô la Mỹ, theo logs/api_usage.jsonl). Gần hết thì dừng trước khi gửi, để người dùng quyết.
+BUDGET = float(os.environ.get("XTN_API_BUDGET", "40"))
+RESERVE = 3.0       # dừng khi còn dưới mức này
+PER_JOB = 0.30      # ước tính rộng tay cho một yêu cầu
+
+
+def spent():
+    return sum(json.loads(l).get("usd", 0) for l in LOG.read_text(encoding="utf-8").splitlines() if l.strip()) if LOG.exists() else 0.0
+
+
+def budget_check(n):
+    used = spent()
+    need = n * PER_JOB
+    if used + need > BUDGET - RESERVE:
+        sys.exit(f"[api_write] DỪNG: ngân sách API sắp hết: đã tiêu ${used:.2f} / ${BUDGET:.0f}, lô {n} yêu cầu cần ~${need:.2f}. "
+                 f"Báo người dùng trước khi chạy tiếp (đặt XTN_API_BUDGET nếu được cấp thêm).")
+    log(f"ngân sách: đã tiêu ${used:.2f} / ${BUDGET:.0f}, lô này ~${need:.2f}")
+
+
 def run_direct(client, jobs, ttl):
+    budget_check(len(jobs))
     for job in jobs:
         log(f"{job['id']}: gửi trực tiếp")
         while True:
@@ -245,6 +265,7 @@ def run_batch(client, jobs, ttl):
             batch, resume = client.messages.batches.retrieve(resume), ""
             log(f"batch {batch.id}: nối lại kết quả đã gửi")
         else:
+            budget_check(len(pending))
             batch = client.messages.batches.create(requests=[{"custom_id": j["id"], "params": j["params"]} for j in pending])
             log(f"batch {batch.id}: {len(pending)} yêu cầu, đang chờ (thường dưới 1 giờ)")
         while (batch := client.messages.batches.retrieve(batch.id)).processing_status != "ended":
