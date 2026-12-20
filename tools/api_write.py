@@ -238,9 +238,15 @@ def run_direct(client, jobs, ttl):
 
 def run_batch(client, jobs, ttl):
     pending = list(jobs)
+    # XTN_RESUME_BATCH=msgbatch_...: lấy kết quả một batch đã gửi (tiến trình trước bị dừng) thay vì trả tiền gửi lại.
+    resume = os.environ.pop("XTN_RESUME_BATCH", "")
     while pending:
-        batch = client.messages.batches.create(requests=[{"custom_id": j["id"], "params": j["params"]} for j in pending])
-        log(f"batch {batch.id}: {len(pending)} yêu cầu, đang chờ (thường dưới 1 giờ)")
+        if resume:
+            batch, resume = client.messages.batches.retrieve(resume), ""
+            log(f"batch {batch.id}: nối lại kết quả đã gửi")
+        else:
+            batch = client.messages.batches.create(requests=[{"custom_id": j["id"], "params": j["params"]} for j in pending])
+            log(f"batch {batch.id}: {len(pending)} yêu cầu, đang chờ (thường dưới 1 giờ)")
         while (batch := client.messages.batches.retrieve(batch.id)).processing_status != "ended":
             time.sleep(30)
         by_id = {j["id"]: j for j in pending}
