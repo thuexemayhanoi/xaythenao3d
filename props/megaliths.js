@@ -14,14 +14,34 @@ import { makeSledge } from '../kit/stone.js';
 
 const clamp01 = x => Math.min(1, Math.max(0, x));
 const sm = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
+// Rough dressed sarsen: tapered, slightly bowed, faces dimpled; base at y = 0 (axis = the long side along y).
+let seedN = 1;
+const rnd = () => { seedN = (seedN * 16807) % 2147483647; return seedN / 2147483647; };
+function roughGeo(w, h, d, bow = 0.12) {
+  const g = new THREE.BoxGeometry(w, h, d, 3, Math.max(3, Math.round(h / 0.8)), 2).translate(0, h / 2, 0);
+  const a = g.attributes.position, seen = new Map();
+  const ph = rnd() * 6.28, tap = 0.08 + rnd() * 0.1;
+  for (let i = 0; i < a.count; i++) {
+    const x = a.getX(i), y = a.getY(i), z = a.getZ(i), key = `${x.toFixed(3)},${y.toFixed(3)},${z.toFixed(3)}`;
+    if (!seen.has(key)) {
+      const f = y / h, sc = 1 - tap * f + 0.05 * Math.sin(f * 7 + ph);
+      seen.set(key, [x * sc * (1 + (rnd() - 0.5) * 0.08), y + (rnd() - 0.5) * 0.06 * (y > 0.01 ? 1 : 0), z * sc * (1 + (rnd() - 0.5) * 0.1) + bow * d * Math.sin(Math.PI * f)]);
+    }
+    const v = seen.get(key); a.setXYZ(i, v[0], v[1], v[2]);
+  }
+  g.computeVertexNormals();
+  return g;
+}
 
 export default function megaliths(p) {
   const W = { bluestones: [0.02, 0.15], trilithons: [0.15, 0.4], uprights: [0.4, 0.7], lintels: [0.7, 0.98], ...p };
   const g = new THREE.Group();
-  const sarsen = mat(p.sarsenColor ?? 0xc9c2ad), blue = mat(0x7f95a8), timber = mat(PALETTE.wood), chalk = mat(0xf1eee2);
+  const sarsen = mat(p.sarsenColor ?? 0xc9c2ad, { flatShading: true }), blue = mat(0x7f95a8, { flatShading: true }), timber = mat(PALETTE.wood), chalk = mat(0xf1eee2);
   const mats = [sarsen, blue, timber, chalk];
   if (p.building?.addCutMaterials) p.building.addCutMaterials(mats);
   const box = (w, h, d, m) => { const s = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), m); s.castShadow = s.receiveShadow = true; return s; };
+  const rough = (w, h, d, m, bow) => { const s = new THREE.Mesh(roughGeo(w, h, d, bow), m); s.castShadow = s.receiveShadow = true; return s; };
+  seedN = p.seed ?? 11;
 
   // Stones to raise, in order: trilithon uprights, then the circle uprights.
   const raise = [];
@@ -40,7 +60,7 @@ export default function megaliths(p) {
     s.t0 = a + (b - a) * j / N; s.t1 = a + (b - a) * (j + 1) / N;
     // pivot group at the base; stone lies flat (pointing outward) then rotates up
     s.pivot = new THREE.Group(); s.pivot.position.set(s.x, 0, s.z); s.pivot.rotation.y = s.ry;
-    s.mesh = box(s.w, s.h + 1.2, s.d, sarsen); s.mesh.position.y = -1.2;
+    s.mesh = rough(s.w, s.h + 1.2, s.d, sarsen); s.mesh.position.y = -1.2;
     s.tilt = new THREE.Group(); s.tilt.add(s.mesh); s.pivot.add(s.tilt);
     s.pit = box(s.w + 1, 0.05, 3, mat(0xe9e4d4)); s.pit.position.set(s.x, 0.02, s.z); s.pit.rotation.y = s.ry;
     g.add(s.pivot, s.pit);
@@ -52,11 +72,11 @@ export default function megaliths(p) {
   lint.reverse(); // trilithon caps first (the uprights stand before the circle is closed)
   lint.forEach((l, k) => {
     const [a, b] = W.lintels; l.t0 = a + (b - a) * k / lint.length; l.t1 = a + (b - a) * (k + 1) / lint.length;
-    l.mesh = box(l.len, 0.8, l.d, sarsen); l.mesh.rotation.y = l.ry; g.add(l.mesh);
+    l.mesh = rough(l.len, 0.8, l.d, sarsen, 0.05); l.mesh.rotation.y = l.ry; g.add(l.mesh);
   });
   // Bluestones: inner circle of ~60 small stones
   const blues = [];
-  for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2; const m = box(0.9, 2, 0.6, blue); m.position.set(Math.sin(a) * 12, 0, Math.cos(a) * 12); m.rotation.y = a; g.add(m); blues.push(m); }
+  for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2; const m = rough(0.9, 2, 0.6, blue, 0.08); m.position.set(Math.sin(a) * 12, 0, Math.cos(a) * 12); m.rotation.y = a; g.add(m); blues.push(m); }
   // Crib of timbers under the current lintel, sledge, rails, crew
   const crib = new THREE.Group(); g.add(crib);
   const logs = []; for (let k = 0; k < 18; k++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 3.2, 6).rotateZ(Math.PI / 2), timber); m.castShadow = true; crib.add(m); logs.push(m); }
@@ -67,6 +87,8 @@ export default function megaliths(p) {
   for (const s of [-1, 1]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 7, 6).translate(0, 3.5, 0), timber); leg.rotation.z = s * 0.25; leg.position.x = s * 1.6; leg.castShadow = true; aframe.add(leg); }
   const crew = []; for (let k = 0; k < 12; k++) { const w = makeWorker({ shirt: k % 3 ? 0xd9c9a3 : 0x9c6b43, pants: 0x9c6b43, hat: 'none' }); g.add(w); crew.push(w); }
   const work = new THREE.Vector3();
+  const ropes = [0, 1].map(() => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 5).translate(0, 0.5, 0), mat(PALETTE.rope ?? 0xc9a86a)); g.add(r); return r; });
+  const span = (r, a, b) => { const d = b.clone().sub(a); r.position.copy(a); r.scale.set(1, d.length(), 1); r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); r.visible = true; };
 
   return {
     group: g,
@@ -93,7 +115,7 @@ export default function megaliths(p) {
         l.mesh.position.set(l.x, l.y * rise, l.z);
         if (e > 0 && e < 1) cur = { lint: l, rise, e };
       }
-      crib.visible = sledge.visible = rails.visible = aframe.visible = false;
+      crib.visible = sledge.visible = rails.visible = aframe.visible = false; ropes.forEach(r => { r.visible = false; });
       crew.forEach(w => { w.visible = false; });
       if (!cur) return;
       if (cur.s) {
@@ -111,6 +133,11 @@ export default function megaliths(p) {
           w.rotation.y = s.ry + Math.PI;
           setWorkerPose(w, 'pull', t * 0.8 + k * 0.13);
         });
+        if (cur.slide >= 1) { // ropes from the stone's head over the A-frame to the hauling crew
+          g.updateMatrixWorld(true);
+          const top = g.worldToLocal(s.tilt.localToWorld(new THREE.Vector3(0, s.h, 0)));
+          ropes.forEach((r, k) => { const side = k ? 0.6 : -0.6; span(r, top, new THREE.Vector3(s.x, 1.1, s.z).addScaledVector(out, -6).add(new THREE.Vector3(Math.cos(s.ry) * side, 0, -Math.sin(s.ry) * side))); });
+        } else { const a = work.clone().setY(0.6).addScaledVector(out, -1.5); ropes.forEach((r, k) => { const side = k ? 0.6 : -0.6; span(r, a, work.clone().setY(1.1).addScaledVector(out, -(4 + 5 * 1.2)).add(new THREE.Vector3(Math.cos(s.ry) * side, 0, -Math.sin(s.ry) * side))); }); }
       } else {
         const l = cur.lint;
         work.set(l.x, l.y * cur.rise, l.z);
