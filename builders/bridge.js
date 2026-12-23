@@ -230,13 +230,46 @@ function island(B, I, xStart, roadY, timing, finish) {
   bld.push({ p: V(xp + dir * 30, 9, 0), s: V(70, 18, 70), t0: finish[0] + 0.02, t1: finish[0] + 0.05, mode: 'grow', color: COL.roof });
   bld.push({ p: V(xp + dir * 30, 19, 0), s: V(40, 3, 60), t0: finish[0] + 0.04, t1: finish[0] + 0.06, mode: 'pop', color: COL.glass });
   bld.push({ p: V(xp + dir * 110, 7, 45 * (I.side ?? 1)), s: V(60, 14, 40), t0: finish[0] + 0.04, t1: finish[0] + 0.07, mode: 'grow', color: 0xf0e6d2 });
-  for (let k = 0; k < (I.tubes ?? 5); k++) {
-    tube.push({ p: V(xp + dir * (40 + k * 182), -22 - k * 0.8, 0), s: V(180, 11.4, 37.95), t0: lerp(timing[0], finish[0], 0.6 + k * 0.06), t1: lerp(timing[0], finish[0], 0.64 + k * 0.06), mode: 'rise', lift: 15 });
+  // immersed tunnel: dredged trench, then box elements floated out and lowered one after another onto the bed,
+  // joined end to end; inside, two road bores (visible in section cuts) with traffic once open.
+  const nT = I.tubes ?? 6, eL = I.elementLen ?? 180, tW = 37.95, tH = 11.4, bed = I.bed ?? Math.min(B.groundAt(xp + dir * 300), -10);
+  const ty = bed - 1.5, tube0 = xp + dir * 8;
+  const trench = [];
+  for (let k = 0; k < nT; k++) trench.push(boxItem(tube0 + dir * (k + 0.5) * eL, bed + 0.05, 0, eL, 0.3, tW + 24, lerp(timing[0], finish[0], 0.45), lerp(timing[0], finish[0], 0.5), 'pop'));
+  B.add(GEO.box, M(0x5c4f3c, { roughness: 1 }), trench, { shadow: false, receive: false });
+  const tubeSegs = [], wins = [];
+  for (let k = 0; k < nT; k++) {
+    const t0 = lerp(timing[0], finish[0], 0.5 + 0.45 * k / nT), t1 = t0 + 0.45 / nT * (finish[0] - timing[0]) * 0.9;
+    tubeSegs.push({ xc: tube0 + dir * (k + 0.5) * eL, len: eL - 0.4, y: ty + tH / 2, t0, t1, mode: 'rise', lift: -ty + tH / 2 });
+    wins.push([t0, t1, tube0 + dir * (k + 0.5) * eL]);
   }
-  B.add(GEO.box, M(COL.concrete), road);
-  B.add(GEO.box, M(0xffffff), bld);
-  B.add(GEO.box, M(COL.tube, { transparent: true, opacity: 0.85 }), tube, { shadow: false });
-  return { cx, a, b, portal: V(xp, depth, 0), end: cx + dir * a };
+  const hw = tW / 2, wall = 1.2;
+  const outerT = [[-hw, 0], [hw, 0], [hw, -tH], [-hw, -tH]];
+  const bore = s0 => [[s0 * 1.2, -1.2], [s0 * (hw - wall), -1.2], [s0 * (hw - wall), -tH + 1.6], [s0 * 1.2, -tH + 1.6]];
+  const tg = sectionGeo(outerT, [bore(1), bore(-1).reverse()]);
+  const tm = sectionMats(COL.tube, COL.cut); B.sectionMats.push(tm);
+  // in a lengthwise (z) cut the tube turns see-through so the bores and the traffic inside show
+  B.updaters.push(() => { const g = !!(B.cut && B.cut.axis === 'z'); for (const m of tm) { if (m.transparent !== g) m.needsUpdate = true; m.transparent = g; m.opacity = g ? 0.2 : 1; m.depthWrite = !g; } });
+  B.add(tg, tm, tubeSegs.map(sg => ({ p: V(sg.xc, sg.y + tH / 2, 0), s: V(sg.len, 1, 1), t0: sg.t0, t1: sg.t1, mode: 'rise', lift: sg.lift })));
+  // pontoon crane lowering the current element
+  const pont = new THREE.Group();
+  for (const z of [-1, 1]) { const o = new THREE.Mesh(GEO.box, M(COL.traveller)); o.scale.set(70, 5, 12); o.position.set(0, 1.5, z * (hw + 10)); o.castShadow = true; pont.add(o); }
+  for (const x of [-25, 25]) { const o = new THREE.Mesh(GEO.box, M(COL.temp)); o.scale.set(3, 3, tW + 30); o.position.set(x, 14, 0); pont.add(o); for (const z of [-1, 1]) { const l = new THREE.Mesh(GEO.box, M(COL.temp)); l.scale.set(2, 12, 2); l.position.set(x, 8, z * (hw + 10)); pont.add(l); } }
+  B.obj(pont);
+  // cars inside the finished tunnel
+  const tcars = [];
+  for (let k = 0; k < nT * 6; k++) { const z = (k % 2 ? 1 : -1) * (hw / 2 + (k % 4 < 2 ? -2 : 2)); tcars.push(boxItem(tube0 + dir * (k * eL / 6 + 12), ty + 2.2, z, 4.4, 1.6, 1.9, finish[1] - 0.01, finish[1], 'pop', { color: [0xd8382b, 0xf3f0e6, 0x2f7fd6, 0xf2b705][k % 4] })); }
+  B.add(GEO.box, M(0xffffff), tcars, { shadow: false });
+  B.updaters.push(p => {
+    const cur = wins.find(([t0, t1]) => p >= t0 - 0.01 && p < t1);
+    pont.visible = !!cur && !(B.cut && cur[2] > B.cut.offset);
+    if (cur) pont.position.set(cur[2], 0, 0);
+  });
+  B.roadFns.push({ x0: Math.min(xStart, xp), x1: Math.max(xStart, xp), f: x => lerp(roadY, depth, smooth(clamp01((x - xStart) / (xp - xStart)))) });
+  B.roadFns.push({ x0: Math.min(xp, tube0 + dir * nT * eL), x1: Math.max(xp, tube0 + dir * nT * eL), f: () => ty + 0.6 });
+  B.tunnelEnd = tube0 + dir * nT * eL;
+  B.tunnel = { x0: tube0, x1: tube0 + dir * nT * eL, y: ty, w: tW, h: tH };
+  return { cx, a, b, portal: V(xp, depth, 0), end: cx + dir * a, tunnel: B.tunnel };
 }
 
 // ---------------------------------------------------------------- balanced cantilever spans (đúc hẫng dầm hộp)
@@ -1198,6 +1231,8 @@ export default function bridge(params = {}) {
     isl = island(B, { ...P.island, dir: right ? 1 : -1 }, xs, y, tw, spec.finishW ?? [0.9, 1]);
     if (right) xR = isl.end; else xL = isl.end;
     extraStages.push({ id: 'island', label: 'Đảo nhân tạo: đóng ống thép, bồi cát, kè đá', from: tw[0], to: tw[1] });
+    const fw = spec.finishW ?? [0.9, 1];
+    extraStages.push({ id: 'tunnel', label: 'Hầm dìm: nạo rãnh, dìm từng đốt hầm, nối khớp', from: lerp(tw[0], fw[0], 0.45), to: lerp(tw[0], fw[0], 0.95) });
   }
   const group = B.group;
   const xMid = (xL + xR) / 2, span = xR - xL;
@@ -1223,7 +1258,7 @@ export default function bridge(params = {}) {
     },
     // Tacoma-style motion, called by props/bridge_motion.js after setProgress.
     setMotion: m => { if (B.motion) B.motion({ ...m, p: lastP }); },
-    roadway: { x0: xL, x1: xR, width: B.W, y: x => { for (const r of B.roadFns) if (x >= r.x0 && x <= r.x1) return r.f(x); return B.deckY(THREE.MathUtils.clamp(x, B.ends.left, B.ends.right)); } },
+    roadway: { x0: xL, x1: B.tunnelEnd != null ? Math.max(xR, B.tunnelEnd) : xR, width: B.W, y: x => { for (const r of B.roadFns) if (x >= r.x0 && x <= r.x1) return r.f(x); return B.deckY(THREE.MathUtils.clamp(x, B.ends.left, B.ends.right)); } },
     track: B.track, island: isl, spec,
   };
   // camera setups (see camera/presets.js); all in metres, derived from the bridge size
@@ -1251,6 +1286,7 @@ export default function bridge(params = {}) {
   const W2 = B.W;
   const foc = [...(spec.focus || [])];
   if (isl) foc.push({ name: 'island', x: isl.cx, y0: 0, y1: 25, s: isl.a * 0.9 }, { name: 'portal', x: isl.portal.x, y0: -6, y1: 14, s: 60 });
+  if (isl?.tunnel) { const tt = isl.tunnel; foc.push({ name: 'tube', x: (tt.x0 + tt.x1) / 2, y0: tt.y, y1: tt.y + tt.h, s: 90 }); }
   if (P.approach) { const ax = (P.approach.left ? (xL + B.ends.left) / 2 : (xR + B.ends.right) / 2); foc.push({ name: 'approach', x: ax, y0: 0, y1: api.roadway.y(ax), s: 90 }); }
   api.focus = foc;
   Object.assign(api.views, focusViews(foc, W2));
