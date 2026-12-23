@@ -629,6 +629,20 @@ function suspension(B, P) {
   }
   B.add(GEO.box, M(color), tower);
   B.add(GEO.box, M(COL.concrete), anch);
+  // fender (đê chắn) around the first tower pier: elliptical concrete wall built in the water, then pumped dry
+  if (P.fender) {
+    const [fa, fb] = P.fender === true ? [91 / 2, 47 / 2] : P.fender, fw = [], n = 40;
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * Math.PI * 2, a1 = ((i + 1) / n) * Math.PI * 2;
+      const p0 = V(xT[0] + Math.cos(a0) * fa, 0, Math.sin(a0) * fb), p1 = V(xT[0] + Math.cos(a1) * fa, 0, Math.sin(a1) * fb);
+      const t = lerp(S.found[0], S.found[1] * 0.6, i / n);
+      fw.push({ p: p0.clone().add(p1).multiplyScalar(0.5).setY(-3), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -Math.atan2(p1.z - p0.z, p1.x - p0.x)), s: V(p0.distanceTo(p1) + 0.6, 14, 3), t0: t, t1: t + 0.01, mode: 'grow' });
+    }
+    B.add(GEO.box, M(COL.concrete), fw);
+    const dry = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.4, 40), M(0x8a7a5a));
+    dry.scale.set(fa - 1.6, 1, fb - 1.6); dry.position.set(xT[0], 0.15, 0); B.obj(dry);
+    B.updaters.push(p => { dry.visible = p > S.found[1] * 0.65 && !(B.cut && xT[0] > B.cut.offset); });
+  }
   flushPierItems(B, pit);
   // main cables (polyline), catwalks
   const cableY = x => {
@@ -708,6 +722,11 @@ function suspension(B, P) {
     for (const z of [-cz, cz]) susp.push({ ...lineItem(V(x, cableY(x) - 0.8, z), V(x, deckY(x) + 0.2, z), P.suspThick ?? 0.45, s.t0 - 0.006, s.t0), seg: s });
   }
   const suspB = B.add(GEO.cyl6, M(P.cableColor ?? color), susp, { shadow: false });
+  if (P.safetyNet) {
+    const net = segs.filter(s => s.main).map(s => ({ p: V(s.xc, s.y - D - (P.trussDepth ?? 7.6) - 2.5, 0), s: V(s.len, 0.08, W + 9), t0: s.t0 + 0.012, t1: s.t0 + 0.014, mode: 'pop', r0: S.finish[0] + 0.05, r1: S.finish[0] + 0.06 }));
+    const nm = new THREE.MeshStandardMaterial({ color: 0xf2e6b0, transparent: true, opacity: 0.55, roughness: 0.9, side: THREE.DoubleSide, depthWrite: false });
+    B.add(GEO.box, nm, net, { shadow: false });
+  }
   const lanes = P.lanes ?? 6;
   const road = roadFinish(B, segs, W, lanes, S.finish[0], S.finish[1], { x0: xA[0], x1: xA[1], lampEvery: 50, edge: 1.2 });
 
@@ -786,7 +805,7 @@ function suspension(B, P) {
       if (p < S.finish[0]) { const k = clamp01((p - H0) / (H1 - H0) / 0.96); const x = order === 'midOut' ? -k * Mn / 2 : xT[0] + k * Mn / 2; return V(x, deckY(x), 0); }
       return V(0, deckY(0), 0);
     },
-    cutX: P.cutX ?? -Mn * 0.25, towersX: xT, segs,
+    cutX: P.cutX ?? -Mn * 0.25, towersX: xT, segs, approachW: [0.6, 0.86], finishW: S.finish,
     focus: [
       { name: 'tower1', x: xT[0], y0: 4, y1: Ht }, { name: 'tower2', x: xT[1], y0: 4, y1: Ht },
       { name: 'anchor1', x: xA[0], y0: Math.max(0, B.groundAt(xA[0])), y1: Math.max(0, B.groundAt(xA[0])) + 40, s: 90 },
