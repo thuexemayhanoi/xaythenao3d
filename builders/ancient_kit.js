@@ -44,6 +44,8 @@ export class ClipSet {
   capMat(color) {
     // polygonOffset pushes caps behind coplanar faces of neighbouring pieces (no z-fighting at shared faces)
     const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8 });
+    m.userData.cap = true;
+    m.visible = this.planes.length > 0; // caps cost a full extra draw: only drawn while a section cut is on
     this.add(m);
     return m;
   }
@@ -53,7 +55,10 @@ export class ClipSet {
     this.key = key;
     const pl = cutPlane(c);
     this.planes = pl ? [pl] : [];
-    for (const m of this.mats) m.clippingPlanes = [...m.userData.basePlanes, ...this.planes];
+    for (const m of this.mats) {
+      m.clippingPlanes = [...m.userData.basePlanes, ...this.planes];
+      if (m.userData.cap) m.visible = this.planes.length > 0;
+    }
   }
 }
 
@@ -102,18 +107,23 @@ export class Parts {
       group.add(inst);
       const cap = opts.cap === null ? null : new THREE.InstancedMesh(geometry, this.clip.capMat(opts.cap ?? this.cutColor), list.length);
       if (cap) { cap.instanceMatrix = inst.instanceMatrix; cap.frustumCulled = false; group.add(cap); }
-      this.meshes[key] = { inst, cap, list };
+      // update() packs only the visible pieces at the front of the buffers: hidden ones cost nothing to draw.
+      this.meshes[key] = { inst, cap, list, cols: inst.instanceColor.array.slice() };
     }
     return this;
   }
   update(p) {
-    for (const { inst, list } of Object.values(this.meshes)) {
+    if (p === this.lastP) return; // static shots: matrices already right
+    this.lastP = p;
+    for (const { inst, cap, list, cols } of Object.values(this.meshes)) {
+      const C = inst.instanceColor.array;
+      let j = 0;
       for (let k = 0; k < list.length; k++) {
         const it = list[k];
-        let e = it.t1 > it.t0 ? clamp01((p - it.t0) / (it.t1 - it.t0)) : (p >= it.t0 ? 1 : 0);
+        const e = it.t1 > it.t0 ? clamp01((p - it.t0) / (it.t1 - it.t0)) : (p >= it.t0 ? 1 : 0);
         let gone = 0;
         if (it.r0 != null) gone = it.r1 > it.r0 ? clamp01((p - it.r0) / (it.r1 - it.r0)) : (p >= it.r0 ? 1 : 0);
-        if (e <= 0 || gone >= 1) { _m.makeScale(0, 0, 0); inst.setMatrixAt(k, _m); continue; }
+        if (e <= 0 || gone >= 1) continue;
         const mode = it.mode || 'grow';
         let sy = it.sy, sx = it.sx, sz = it.sz, y = it.y;
         if (mode === 'grow') sy *= e;
@@ -128,9 +138,12 @@ export class Parts {
         _e.set(it.rx || 0, it.ry || 0, it.rz || 0, it.order || 'YXZ');
         _q.setFromEuler(_e);
         _m.compose(_p.set(it.x, y, it.z), _q, _s.set(sx, sy, sz));
-        inst.setMatrixAt(k, _m);
+        inst.setMatrixAt(j, _m);
+        C[j * 3] = cols[k * 3]; C[j * 3 + 1] = cols[k * 3 + 1]; C[j * 3 + 2] = cols[k * 3 + 2];
+        j++;
       }
-      inst.instanceMatrix.needsUpdate = true;
+      inst.count = j; if (cap) cap.count = j;
+      inst.instanceMatrix.needsUpdate = true; inst.instanceColor.needsUpdate = true;
     }
   }
 }
@@ -208,6 +221,7 @@ export function strataMaterial(clip, colors, { bandH = 3.2, wobble = 0.6, cap = 
         vec4 diffuseColor = vec4( bc * diffuse, opacity );`);
   };
   m.customProgramCacheKey = () => `strata${cap}${colors.join()}${bandH}`;
+  if (cap) { m.userData.cap = true; m.visible = clip.planes.length > 0; }
   clip.add(m);
   return m;
 }
