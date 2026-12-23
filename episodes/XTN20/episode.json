@@ -97,7 +97,8 @@
         -12
       ]
     ],
-    "note": "Cầu Hồng Kông – Chu Hải – Ma Cao (2018): tổng ~55 km gồm ~22,9 km cầu, hầm dìm ~6,7 km và hai đảo nhân tạo. Ở đây chỉ dựng một đoạn điển hình: cầu dây văng luồng tàu Thanh Châu (nhịp chính ~458 m, tháp khung ~163 m), 6 nhịp dầm hộp thép ~85 m mỗi bên, và đảo nhân tạo phía Đông (~625 m) làm bằng các ống thép lớn đóng thành vòng rồi bồi cát. Hầm dìm chỉ là khối giữ chỗ: phần hầm do phiên hầm bổ sung. Nguồn tham khảo: Wikipedia \"Hong Kong–Zhuhai–Macau Bridge\", HZMB Authority. Số liệu trên hình phải lấy từ sources.md."
+    "note": "Cầu Hồng Kông – Chu Hải – Ma Cao (2018): tổng ~55 km gồm ~22,9 km cầu, hầm dìm ~6,7 km và hai đảo nhân tạo. Ở đây chỉ dựng một đoạn điển hình: cầu dây văng luồng tàu Thanh Châu (nhịp chính ~458 m, tháp khung ~163 m), 6 nhịp dầm hộp thép ~85 m mỗi bên, và đảo nhân tạo phía Đông (~625 m) làm bằng các ống thép lớn đóng thành vòng rồi bồi cát. Hầm dìm chỉ là khối giữ chỗ: phần hầm do phiên hầm bổ sung. Nguồn tham khảo: Wikipedia \"Hong Kong–Zhuhai–Macau Bridge\", HZMB Authority. Số liệu trên hình phải lấy từ sources.md.",
+    "soilSection": {}
   },
   "props": [
     {
@@ -210,6 +211,98 @@
         }
       ],
       "seed": 41
+    },
+    {
+      "id": "tcut",
+      "type": "bridge_tunnelcut",
+      "pos": [
+        2000,
+        0,
+        600
+      ],
+      "bed": -12,
+      "span": 220,
+      "mode": "done"
+    },
+    {
+      "id": "tcutS",
+      "type": "bridge_tunnelcut",
+      "pos": [
+        2000,
+        0,
+        900
+      ],
+      "bed": -12,
+      "span": 220,
+      "mode": "sink"
+    },
+    {
+      "id": "tcutT",
+      "type": "bridge_tunnelcut",
+      "pos": [
+        2000,
+        0,
+        1200
+      ],
+      "bed": -12,
+      "span": 220,
+      "mode": "trench"
+    },
+    {
+      "id": "yard",
+      "type": "bridge_landmark",
+      "kind": "yard",
+      "pos": [
+        -1300,
+        0,
+        350
+      ]
+    },
+    {
+      "id": "barsCost",
+      "type": "bars",
+      "pos": [
+        -300,
+        0.3,
+        -280
+      ],
+      "rotY": -15,
+      "height": 45,
+      "items": [
+        {
+          "value": 15.73,
+          "text": "15,73 tỷ NDT",
+          "label": "vốn góp ba bên"
+        },
+        {
+          "value": 120,
+          "text": "120 tỷ NDT",
+          "label": "tổng chi phí dự án"
+        }
+      ]
+    },
+    {
+      "id": "barsCar",
+      "type": "bars",
+      "pos": [
+        -300,
+        0.3,
+        -280
+      ],
+      "rotY": -15,
+      "height": 45,
+      "items": [
+        {
+          "value": 14000,
+          "text": "9.200–14.000",
+          "label": "lượt xe/ngày dự báo"
+        },
+        {
+          "value": 4100,
+          "text": "4.100",
+          "label": "lượt xe/ngày năm đầu"
+        }
+      ]
     }
   ],
   "shots": [
@@ -250,9 +343,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -265,9 +364,15 @@
             "view": "drive"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -277,25 +382,33 @@
             1
           ],
           "camera": {
-            "preset": "sectionCut",
-            "axis": "z",
-            "cutFrom": 40,
-            "cutTo": 0,
-            "center": [
-              1964.9,
-              -8,
-              0
+            "preset": "dolly",
+            "from": [
+              1905,
+              -15,
+              600
             ],
-            "radius": 120,
-            "height": 6,
-            "startDeg": 10,
-            "sweep": 10,
-            "fov": 40
+            "to": [
+              1918,
+              -15.5,
+              600
+            ],
+            "target": [
+              2000,
+              -17,
+              600
+            ],
+            "fov": 52
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -335,9 +448,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -359,9 +478,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -374,9 +499,15 @@
             "view": "aerial"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -410,9 +541,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -422,7 +559,16 @@
             1
           ],
           "camera": {
-            "view": "top@portal"
+            "preset": "orbit",
+            "center": [
+              1397,
+              5,
+              0
+            ],
+            "radius": 420,
+            "height": 160,
+            "startDeg": 120,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -441,9 +587,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -453,20 +605,23 @@
             1
           ],
           "camera": {
-            "preset": "sectionCut",
-            "axis": "z",
-            "cutFrom": 40,
-            "cutTo": 0,
-            "center": [
-              1964.9,
-              -8,
-              0
+            "preset": "dolly",
+            "from": [
+              1932,
+              -13,
+              625
             ],
-            "radius": 95,
-            "height": 6,
-            "startDeg": -12,
-            "sweep": 10,
-            "fov": 40
+            "to": [
+              1942,
+              -14,
+              620
+            ],
+            "target": [
+              2000,
+              -17,
+              600
+            ],
+            "fov": 48
           },
           "overlays": [
             {
@@ -485,9 +640,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -514,9 +674,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -529,9 +695,15 @@
             "view": "water"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -544,9 +716,15 @@
             "view": "side"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -579,9 +757,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -598,6 +782,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -610,9 +802,15 @@
             "view": "low"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -649,6 +847,14 @@
               ],
               "from": 0
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -668,7 +874,15 @@
             "height": 380,
             "startDeg": 120,
             "sweep": 12
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
+          ]
         },
         {
           "weight": 1,
@@ -680,9 +894,15 @@
             "view": "near@mid"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -694,7 +914,16 @@
           "weight": 1,
           "progress": "approach",
           "camera": {
-            "view": "frontierLow"
+            "preset": "orbit",
+            "center": [
+              -1300,
+              10,
+              350
+            ],
+            "radius": 200,
+            "height": 70,
+            "startDeg": 300,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -704,6 +933,13 @@
               "from": 4,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT"
           ]
         },
         {
@@ -713,7 +949,16 @@
             "approach:end"
           ],
           "camera": {
-            "view": "frontierTop"
+            "preset": "orbit",
+            "center": [
+              -1300,
+              8,
+              350
+            ],
+            "radius": 140,
+            "height": 40,
+            "startDeg": 200,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -723,6 +968,13 @@
               "from": 5,
               "to": 10
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT"
           ]
         },
         {
@@ -744,9 +996,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -779,6 +1037,14 @@
               "text": "Ống thép lớn đóng thành vòng",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -817,6 +1083,14 @@
               "from": 5,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -845,6 +1119,14 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -873,7 +1155,15 @@
             "startDeg": 6,
             "sweep": 10,
             "fov": 40
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
+          ]
         },
         {
           "weight": 1,
@@ -884,17 +1174,23 @@
           "camera": {
             "preset": "orbit",
             "center": [
-              1397.5,
+              1397,
               5,
               0
             ],
-            "radius": 380,
-            "height": 70,
-            "startDeg": 150,
+            "radius": 300,
+            "height": 120,
+            "startDeg": 200,
             "sweep": 14
           },
           "hide": [
-            "water"
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "water",
+            "yard"
           ]
         },
         {
@@ -914,7 +1210,15 @@
             "height": 120,
             "startDeg": 250,
             "sweep": 14
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
+          ]
         }
       ]
     },
@@ -956,9 +1260,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -971,9 +1281,15 @@
             "view": "over@island"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -988,7 +1304,20 @@
             "found:end"
           ],
           "camera": {
-            "view": "endOn"
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 1,
+            "cutTo": 0,
+            "center": [
+              -229,
+              -22,
+              0
+            ],
+            "radius": 110,
+            "height": 2,
+            "startDeg": 12,
+            "sweep": 8,
+            "fov": 45
           },
           "overlays": [
             {
@@ -998,6 +1327,16 @@
               "from": 4,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "lifeD",
+            "lifeF",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1008,7 +1347,15 @@
           ],
           "camera": {
             "view": "up@portal"
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
+          ]
         },
         {
           "weight": 1,
@@ -1031,6 +1378,14 @@
               "sub": "Hình minh họa",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1055,6 +1410,14 @@
               "from": 1.5,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1085,6 +1448,14 @@
               "from": 4,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1095,7 +1466,15 @@
           ],
           "camera": {
             "view": "top@pylon1"
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
+          ]
         }
       ]
     },
@@ -1130,6 +1509,14 @@
               "text": "Dầm hộp thép đúc sẵn",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1140,7 +1527,15 @@
           ],
           "camera": {
             "view": "fly"
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
+          ]
         },
         {
           "weight": 1,
@@ -1161,9 +1556,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1197,9 +1598,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1228,9 +1635,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1248,9 +1661,15 @@
             "view": "pass@approach"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1260,7 +1679,16 @@
             1
           ],
           "camera": {
-            "view": "far@pylon1"
+            "preset": "orbit",
+            "center": [
+              -300,
+              20,
+              -280
+            ],
+            "radius": 110,
+            "height": 12,
+            "startDeg": -30,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1274,9 +1702,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1289,9 +1722,15 @@
             "view": "far@endL"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1306,7 +1745,16 @@
             1
           ],
           "camera": {
-            "view": "far@endR"
+            "preset": "orbit",
+            "center": [
+              -300,
+              20,
+              -280
+            ],
+            "radius": 100,
+            "height": 8,
+            "startDeg": -8,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1318,9 +1766,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1349,9 +1802,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1373,9 +1832,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1390,7 +1855,16 @@
             1
           ],
           "camera": {
-            "view": "pass@pylon1"
+            "preset": "orbit",
+            "center": [
+              -300,
+              20,
+              -280
+            ],
+            "radius": 110,
+            "height": 12,
+            "startDeg": -25,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1402,9 +1876,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1414,7 +1893,16 @@
             1
           ],
           "camera": {
-            "view": "under"
+            "preset": "orbit",
+            "center": [
+              -300,
+              20,
+              -280
+            ],
+            "radius": 100,
+            "height": 10,
+            "startDeg": -5,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1426,9 +1914,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1450,9 +1943,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1479,9 +1978,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1502,9 +2007,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1514,7 +2025,16 @@
             1
           ],
           "camera": {
-            "view": "side"
+            "preset": "orbit",
+            "center": [
+              0,
+              40,
+              0
+            ],
+            "radius": 900,
+            "height": 200,
+            "startDeg": 160,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1526,9 +2046,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1555,9 +2081,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1567,7 +2099,23 @@
             1
           ],
           "camera": {
-            "view": "pass@tube"
+            "preset": "dolly",
+            "from": [
+              1975,
+              -21,
+              610
+            ],
+            "to": [
+              1995,
+              -21,
+              610
+            ],
+            "target": [
+              2040,
+              -21,
+              610
+            ],
+            "fov": 60
           },
           "overlays": [
             {
@@ -1579,9 +2127,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1594,9 +2147,15 @@
             "view": "cutZ"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1611,26 +2170,34 @@
             1
           ],
           "camera": {
-            "preset": "sectionCut",
-            "axis": "z",
-            "cutFrom": 40,
-            "cutTo": 0,
-            "center": [
-              1964.9,
-              -8,
-              0
+            "preset": "dolly",
+            "from": [
+              1915,
+              -10,
+              1200
             ],
-            "radius": 150,
-            "height": 6,
-            "startDeg": -8,
-            "sweep": 10,
-            "fov": 40
+            "to": [
+              1925,
+              -11,
+              1200
+            ],
+            "target": [
+              2000,
+              -14,
+              1200
+            ],
+            "fov": 50
           },
           "hide": [
-            "water",
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "water",
+            "yard"
           ],
           "overlays": [
             {
@@ -1648,12 +2215,26 @@
             1
           ],
           "camera": {
-            "view": "far@tube"
+            "preset": "orbit",
+            "center": [
+              1700,
+              5,
+              0
+            ],
+            "radius": 200,
+            "height": 40,
+            "startDeg": 60,
+            "sweep": 12
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "yard"
           ]
         }
       ]
@@ -1689,9 +2270,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1729,9 +2316,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1746,26 +2339,34 @@
             1
           ],
           "camera": {
-            "preset": "sectionCut",
-            "axis": "z",
-            "cutFrom": 30,
-            "cutTo": 0,
-            "center": [
-              1784.9,
-              -8,
-              0
+            "preset": "dolly",
+            "from": [
+              1945,
+              -17,
+              600
             ],
-            "radius": 120,
-            "height": 6,
-            "startDeg": 10,
-            "sweep": 8,
-            "fov": 44
+            "to": [
+              1952,
+              -17,
+              600
+            ],
+            "target": [
+              2000,
+              -18,
+              600
+            ],
+            "fov": 55
           },
           "hide": [
-            "water",
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcutS",
+            "tcutT",
+            "water",
+            "yard"
           ],
           "overlays": [
             {
@@ -1816,9 +2417,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1833,26 +2440,34 @@
             0.7476
           ],
           "camera": {
-            "preset": "sectionCut",
-            "axis": "z",
-            "cutFrom": 40,
-            "cutTo": 0,
-            "center": [
-              2144.9,
+            "preset": "dolly",
+            "from": [
+              1905,
               -8,
-              0
+              900
             ],
-            "radius": 200,
-            "height": 6,
-            "startDeg": 6,
-            "sweep": 10,
-            "fov": 40
+            "to": [
+              1915,
+              -8,
+              900
+            ],
+            "target": [
+              2000,
+              -12,
+              900
+            ],
+            "fov": 55
           },
           "hide": [
-            "water",
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutT",
+            "water",
+            "yard"
           ],
           "overlays": [
             {
@@ -1889,9 +2504,15 @@
             "sweep": 14
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1926,9 +2547,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -1957,9 +2584,15 @@
             "fov": 50
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]
@@ -1992,9 +2625,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -2016,9 +2655,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ],
@@ -2037,9 +2682,15 @@
             "view": "near@pylon2"
           },
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -2070,9 +2721,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         },
         {
@@ -2093,9 +2750,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCar",
+            "barsCost",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut",
+            "tcutS",
+            "tcutT",
+            "yard"
           ]
         }
       ]

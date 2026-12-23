@@ -2,6 +2,8 @@
 //   { "type": "bridge_landmark", "kind": "eiffel", "pos": [x,y,z], "height": 330 }   Eiffel tower silhouette for size comparisons
 //   { "type": "bridge_landmark", "kind": "toll", "pos": [x,y,z], "lanes": 8, "rotY": 0 } toll plaza: road slab, canopy, booths, barriers
 //   { "type": "bridge_landmark", "kind": "ferry", "pos": [x,0,z], "cross": 1200, "speed": 3 } car ferry going back and forth along x
+//   { "type": "bridge_landmark", "kind": "yard", "pos": [x,0,z], "rotY": 0 }  precast yard on a quay: rows of steel deck boxes,
+//       gantry crane over them, a floating crane barge at the quay edge carrying one box out to sea
 //   { "type": "bridge_landmark", "kind": "ruler", "pos": [x,y,z], "height": 343, "color": 0xffc21a } vertical measuring pole with ticks
 // anchor(0) = base, anchor(1) = top.
 import * as THREE from 'three';
@@ -79,7 +81,29 @@ function steelBarge() {
   return g;
 }
 
+function yard() {
+  const g = new THREE.Group();
+  box(g, M(0xb9b3a6, { roughness: 1 }), 240, 7, 130, 0, 0.5, 0);                // quay slab, top at +4
+  box(g, M(0x6f6a62), 240, 1, 2, 0, 4.3, -64);                                     // quay edge
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) {                         // finished deck boxes waiting
+    box(g, M(0xeef0f2, { roughness: 0.5 }), 30, 4.5, 14, -85 + c * 34, 6.3, 10 + r * 18);
+    box(g, M(0xd8382b), 30.2, 0.4, 14.2, -85 + c * 34, 8.7, 10 + r * 18);
+  }
+  for (let c = 0; c < 3; c++) box(g, M(0x8a96a3, { roughness: 0.6 }), 26, 3, 12, -60 + c * 40, 5.5, 52); // panels being welded
+  for (const x of [-110, 110]) for (const z of [-2, 64]) box(g, M(0xffc21a), 3, 34, 3, x, 21, z); // gantry legs
+  for (const z of [-2, 64]) box(g, M(0xffc21a), 224, 4, 3, 0, 38, z);
+  box(g, M(0xe07a1f), 10, 4, 70, 30, 34, 31);                                       // gantry trolley
+  const bargeG = new THREE.Group(); bargeG.position.set(-20, 0, -95); g.add(bargeG);
+  box(bargeG, M(0x3d4a56), 70, 4, 26, 0, 0.8, 0);
+  box(bargeG, M(0x8c5a3c), 70.2, 0.8, 26.2, 0, -0.8, 0);
+  box(bargeG, M(0xeef0f2, { roughness: 0.5 }), 30, 4.5, 14, -10, 5.2, 0);
+  box(bargeG, M(0xe07a1f), 8, 6, 8, 25, 5.8, 0);
+  box(bargeG, M(0xe07a1f), 3, 60, 3, 18, 30, 0, 0.55);
+  return g;
+}
+
 export default function bridgeLandmark(p) {
+  if (p.kind === 'yard') { const group = yard(); return { group, update() {}, anchor: i => group.localToWorld(new THREE.Vector3(0, i ? 30 : 6, 0)) }; }
   if (p.kind === 'steelBarge') { const group = steelBarge(); return { group, update() {}, anchor: () => group.localToWorld(new THREE.Vector3(0, 3, 0)) }; }
   if (p.kind === 'ferry') {
     const group = new THREE.Group(), f = ferry(); group.add(f);
