@@ -60,6 +60,146 @@
       "type": "terracotta_army"
     },
     {
+      "id": "well",
+      "type": "story_ancient",
+      "part": "well",
+      "pos": [
+        70,
+        0,
+        60
+      ]
+    },
+    {
+      "id": "coil",
+      "type": "story_ancient",
+      "part": "coil",
+      "pos": [
+        40,
+        0,
+        62
+      ]
+    },
+    {
+      "id": "kilnCut",
+      "type": "story_ancient",
+      "part": "kiln",
+      "pos": [
+        -45,
+        0,
+        70
+      ]
+    },
+    {
+      "id": "mercury",
+      "type": "story_ancient",
+      "part": "route",
+      "color": 13686496,
+      "width": 3,
+      "points": [
+        [
+          -540,
+          52.4,
+          -90
+        ],
+        [
+          -500,
+          52.4,
+          -40
+        ],
+        [
+          -470,
+          52.4,
+          -80
+        ],
+        [
+          -430,
+          52.4,
+          -30
+        ]
+      ]
+    },
+    {
+      "id": "laborBars",
+      "type": "bars",
+      "pos": [
+        100,
+        0,
+        80
+      ],
+      "rotY": -0.4,
+      "height": 24,
+      "items": [
+        {
+          "value": 700,
+          "text": "~700.000 người",
+          "label": "Tư Mã Thiên",
+          "ghost": true
+        },
+        {
+          "value": 38,
+          "text": "38 năm",
+          "label": "thời gian"
+        }
+      ]
+    },
+    {
+      "id": "moneyBars",
+      "type": "bars",
+      "pos": [
+        100,
+        0,
+        80
+      ],
+      "rotY": -0.4,
+      "height": 24,
+      "items": [
+        {
+          "value": 700,
+          "text": "nhân công",
+          "label": "~700.000 người",
+          "ghost": true
+        },
+        {
+          "value": 380,
+          "text": "thời gian",
+          "label": "38 năm"
+        },
+        {
+          "value": 8,
+          "text": "hóa đơn",
+          "label": "không có"
+        }
+      ]
+    },
+    {
+      "id": "timeBars",
+      "type": "bars",
+      "pos": [
+        100,
+        0,
+        80
+      ],
+      "rotY": -0.4,
+      "height": 20,
+      "items": [
+        {
+          "value": 25,
+          "text": "246 → 221 TCN",
+          "label": "trước thống nhất"
+        },
+        {
+          "value": 11,
+          "text": "221 → 210 TCN",
+          "label": "hoàng đế"
+        },
+        {
+          "value": 2,
+          "text": "210 → 208 TCN",
+          "label": "sau khi mất"
+        }
+      ]
+    },
+    {
       "id": "life",
       "type": "site_life",
       "era": "ancient",
@@ -363,6 +503,72 @@
       "height": 8,
       "startDeg": 90,
       "sweep": 30
+    },
+    "wellV": {
+      "preset": "zoomDetail",
+      "target": [
+        70,
+        1,
+        60
+      ],
+      "dir": [
+        0.5,
+        0.7,
+        1
+      ],
+      "fromDist": 11,
+      "toDist": 5
+    },
+    "fieldV": {
+      "preset": "orbit",
+      "center": [
+        70,
+        1,
+        60
+      ],
+      "radius": 24,
+      "height": 9,
+      "startDeg": 30,
+      "sweep": 25
+    },
+    "coilV": {
+      "preset": "orbit",
+      "center": [
+        40,
+        3,
+        62
+      ],
+      "radius": 7,
+      "height": 1,
+      "startDeg": 90,
+      "sweep": 30
+    },
+    "kilnCutV": {
+      "preset": "zoomDetail",
+      "target": [
+        -46.5,
+        1.8,
+        70
+      ],
+      "dir": [
+        1,
+        0.3,
+        0.25
+      ],
+      "fromDist": 16,
+      "toDist": 9
+    },
+    "barsV": {
+      "preset": "orbit",
+      "center": [
+        100,
+        8,
+        80
+      ],
+      "radius": 60,
+      "height": 10,
+      "startDeg": -35,
+      "sweep": 20
     }
   },
   "shots": [
@@ -385,6 +591,15 @@
               "text": "Hàng nghìn tượng binh mã đất nung được làm ra như thế nào?",
               "from": 1
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -395,7 +610,16 @@
           ],
           "camera": {
             "view": "corridor"
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -406,7 +630,16 @@
           "camera": {
             "view": "hero",
             "heightEnd": 120
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -422,7 +655,16 @@
           "camera": {
             "view": "cut",
             "startDeg": 40
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -432,7 +674,16 @@
           ],
           "camera": {
             "view": "top"
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -441,8 +692,18 @@
             1
           ],
           "camera": {
-            "view": "hero"
-          }
+            "view": "hero",
+            "startDeg": 90
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -456,15 +717,7 @@
             0
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:0",
-            "dir": [
-              0.5,
-              0.5,
-              -1
-            ],
-            "fromDist": 26,
-            "toDist": 12
+            "view": "fieldV"
           },
           "overlays": [
             {
@@ -474,6 +727,32 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.86,
+            0.86
+          ],
+          "camera": {
+            "view": "wellV"
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars"
           ]
         },
         {
@@ -484,18 +763,15 @@
           ],
           "camera": {
             "view": "figure"
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.86,
-            0.86
-          ],
-          "camera": {
-            "view": "endWall",
-            "startDeg": 120
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars"
+          ]
         }
       ]
     },
@@ -521,8 +797,15 @@
             }
           ],
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -544,8 +827,15 @@
             }
           ],
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -575,8 +865,15 @@
             }
           ],
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         }
       ]
@@ -603,6 +900,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -613,7 +919,16 @@
           ],
           "camera": {
             "view": "ranks"
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -623,7 +938,16 @@
           ],
           "camera": {
             "view": "endWall"
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -647,6 +971,15 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -657,7 +990,16 @@
           ],
           "camera": {
             "view": "walls"
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -668,7 +1010,16 @@
           "camera": {
             "view": "hero",
             "startDeg": 120
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -691,7 +1042,16 @@
             ],
             "fromDist": 18,
             "toDist": 8
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -710,6 +1070,15 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -728,7 +1097,16 @@
             ],
             "fromDist": 28,
             "toDist": 14
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -743,7 +1121,16 @@
           ],
           "camera": {
             "view": "cutZ"
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -762,6 +1149,15 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -774,7 +1170,16 @@
             "view": "top",
             "radius": 30,
             "height": 110
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -789,7 +1194,16 @@
           ],
           "camera": {
             "view": "floor"
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -811,7 +1225,16 @@
             ],
             "fromDist": 30,
             "toDist": 16
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -825,8 +1248,16 @@
             0.4
           ],
           "camera": {
-            "view": "line"
-          }
+            "view": "coilV"
+          },
+          "hide": [
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -835,15 +1266,19 @@
             0.5
           ],
           "camera": {
-            "view": "cut",
-            "center": [
-              30,
-              -2,
-              0
-            ],
-            "radius": 30,
-            "height": 4
-          }
+            "view": "coilV",
+            "startDeg": 160,
+            "radius": 5,
+            "height": 3
+          },
+          "hide": [
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -852,16 +1287,16 @@
             0.55
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life2:0",
-            "dir": [
-              1,
-              0.4,
-              0.4
-            ],
-            "fromDist": 22,
-            "toDist": 10
-          }
+            "view": "line"
+          },
+          "hide": [
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -888,7 +1323,16 @@
             ],
             "fromDist": 10,
             "toDist": 5
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -899,7 +1343,16 @@
           "camera": {
             "view": "shop",
             "startDeg": 120
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -914,7 +1367,16 @@
           ],
           "camera": {
             "view": "shop"
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -936,7 +1398,16 @@
             ],
             "fromDist": 20,
             "toDist": 11
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -954,7 +1425,16 @@
             ],
             "fromDist": 16,
             "toDist": 7
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -968,7 +1448,7 @@
             0.5
           ],
           "camera": {
-            "view": "kiln"
+            "view": "kilnCutV"
           },
           "overlays": [
             {
@@ -978,6 +1458,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "coil",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -987,18 +1475,16 @@
             0.55
           ],
           "camera": {
-            "view": "kiln",
-            "target": [
-              -8,
-              1.5,
-              49
-            ],
-            "dir": [
-              -0.6,
-              0.4,
-              -1
-            ]
-          }
+            "view": "kiln"
+          },
+          "hide": [
+            "coil",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -1009,7 +1495,15 @@
           "camera": {
             "view": "shop",
             "startDeg": 300
-          }
+          },
+          "hide": [
+            "coil",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -1041,6 +1535,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1050,10 +1552,7 @@
             0.7
           ],
           "camera": {
-            "view": "shop",
-            "startDeg": 200,
-            "radius": 45,
-            "height": 25
+            "view": "barsV"
           },
           "overlays": [
             {
@@ -1063,6 +1562,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         }
       ]
@@ -1077,8 +1584,7 @@
             1
           ],
           "camera": {
-            "view": "cutZ",
-            "startDeg": 340
+            "view": "barsV"
           },
           "overlays": [
             {
@@ -1091,8 +1597,14 @@
             }
           ],
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "mercury",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1114,6 +1626,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1143,6 +1663,14 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1165,8 +1693,14 @@
             }
           ],
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "mercury",
+            "timeBars",
+            "well"
           ]
         }
       ]
@@ -1181,8 +1715,7 @@
             0.7
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 200
+            "view": "barsV"
           },
           "overlays": [
             {
@@ -1212,6 +1745,14 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "well"
           ]
         },
         {
@@ -1225,7 +1766,15 @@
             "startDeg": 40,
             "radius": 260,
             "height": 10
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "well"
+          ]
         }
       ]
     },
@@ -1240,7 +1789,16 @@
           ],
           "camera": {
             "view": "corridor"
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -1259,6 +1817,15 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1271,7 +1838,16 @@
             "view": "top",
             "radius": 20,
             "height": 90
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -1305,6 +1881,15 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1320,7 +1905,16 @@
               1,
               0.2
             ]
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -1336,7 +1930,16 @@
           "camera": {
             "view": "cut",
             "startDeg": 60
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -1357,6 +1960,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1370,8 +1982,15 @@
             "startDeg": 300
           },
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         }
       ]
@@ -1390,8 +2009,15 @@
             "startDeg": 75
           },
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1404,8 +2030,15 @@
             "view": "cutZ"
           },
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         }
       ]
@@ -1423,7 +2056,16 @@
             "view": "cut",
             "startDeg": 100,
             "height": 40
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -1441,7 +2083,16 @@
               0,
               0
             ]
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -1457,12 +2108,18 @@
           "camera": {
             "view": "mound",
             "startDeg": 160,
-            "height": 160,
-            "radius": 200
+            "height": 260,
+            "radius": 160
           },
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1478,8 +2135,14 @@
             "height": 15
           },
           "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
             "life",
-            "life2"
+            "life2",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         }
       ]
@@ -1496,7 +2159,16 @@
           "camera": {
             "view": "cut",
             "startDeg": 20
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         },
         {
           "weight": 1,
@@ -1514,7 +2186,16 @@
               0,
               0
             ]
-          }
+          },
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
+          ]
         }
       ]
     },
@@ -1538,6 +2219,15 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1558,6 +2248,15 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         },
         {
@@ -1579,6 +2278,15 @@
               "text": "Hàng nghìn tượng binh mã đất nung được làm ra như thế nào?",
               "from": 1
             }
+          ],
+          "hide": [
+            "coil",
+            "kilnCut",
+            "laborBars",
+            "mercury",
+            "moneyBars",
+            "timeBars",
+            "well"
           ]
         }
       ]
