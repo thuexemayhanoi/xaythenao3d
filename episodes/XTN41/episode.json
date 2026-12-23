@@ -110,6 +110,149 @@
       "workers": 10,
       "spread": 7,
       "stacks": 1
+    },
+    {
+      "id": "village",
+      "type": "village",
+      "style": "viet",
+      "pos": [
+        -150,
+        0,
+        -560
+      ],
+      "houses": 18,
+      "spread": 70,
+      "fields": 8,
+      "people": 10,
+      "seed": 41
+    },
+    {
+      "id": "resettle",
+      "type": "village",
+      "style": "modern",
+      "pos": [
+        260,
+        0,
+        -560
+      ],
+      "houses": 24,
+      "spread": 70,
+      "fields": 0,
+      "people": 6,
+      "seed": 42
+    },
+    {
+      "id": "barsMoney",
+      "type": "bars",
+      "pos": [
+        -300,
+        0,
+        -380
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 336630,
+          "text": "336.630 tỷ đồng",
+          "label": "toàn dự án (khái toán)"
+        },
+        {
+          "value": 109717,
+          "text": "109.717 tỷ đồng",
+          "label": "giai đoạn 1"
+        }
+      ]
+    },
+    {
+      "id": "barsRevenue",
+      "type": "bars",
+      "pos": [
+        0,
+        0,
+        -380
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 8,
+          "text": "6–10%",
+          "label": "khai thác ban đầu"
+        },
+        {
+          "value": 100,
+          "text": "100%",
+          "label": "công suất giai đoạn 1",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsProgress",
+      "type": "bars",
+      "pos": [
+        300,
+        0,
+        -380
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 8,
+          "text": "8 gói",
+          "label": "đúng tiến độ",
+          "color": 3844182
+        },
+        {
+          "value": 4,
+          "text": "4 gói",
+          "label": "chậm",
+          "color": 16742938
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "type": "tower_hall",
+      "pos": [
+        760,
+        0.4,
+        -620
+      ],
+      "roof": "lotus",
+      "people": 45,
+      "counters": 4
+    },
+    {
+      "id": "plane",
+      "type": "tower_plane",
+      "from": [
+        -900,
+        70,
+        -275
+      ],
+      "to": [
+        -380,
+        -275
+      ],
+      "roll": 160,
+      "length": 26,
+      "livery": 2010066
+    },
+    {
+      "id": "roofCrane",
+      "type": "crane",
+      "pos": [
+        -100,
+        0,
+        -60
+      ],
+      "height": 60,
+      "jib": 50,
+      "state": {
+        "slewDeg": 30,
+        "trolley": 0.6,
+        "drop": 0.4
+      }
     }
   ],
   "shots": [
@@ -142,8 +285,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -165,8 +314,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -179,8 +334,14 @@
             "view": "gate"
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -212,8 +373,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -247,8 +414,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -292,8 +465,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -327,8 +506,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -367,8 +552,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -378,7 +569,8 @@
             1
           ],
           "camera": {
-            "view": "roofClose"
+            "view": "airside",
+            "startDeg": 40
           },
           "overlays": [
             {
@@ -390,8 +582,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -402,24 +600,31 @@
         {
           "weight": 1,
           "progress": [
-            0.02,
-            0.06
+            0,
+            0
           ],
           "camera": {
-            "view": "life"
+            "view": "villageView"
           },
           "hide": [
-            "lifeTop"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "life",
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.06,
-            0.07
+            0.02,
+            0.06
           ],
           "camera": {
-            "view": "lifeCar",
+            "view": "life",
             "dir": [
               1,
               0.5,
@@ -436,7 +641,13 @@
             }
           ],
           "hide": [
-            "lifeTop"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -447,11 +658,11 @@
         {
           "weight": 1,
           "progress": [
-            0.05,
-            0.1
+            0,
+            0
           ],
           "camera": {
-            "view": "lifeCar"
+            "view": "resettleTop"
           },
           "overlays": [
             {
@@ -467,17 +678,24 @@
             }
           ],
           "hide": [
-            "lifeTop"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "life",
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.1,
-            0.12
+            0,
+            0
           ],
           "camera": {
-            "view": "lifeTop2"
+            "view": "resettleClose"
           },
           "overlays": [
             {
@@ -489,7 +707,14 @@
             }
           ],
           "hide": [
-            "life"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "life",
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -497,6 +722,58 @@
     {
       "id": "site",
       "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.06,
+            0.08
+          ],
+          "camera": {
+            "view": "life",
+            "dir": [
+              0.9,
+              0.45,
+              -0.6
+            ]
+          },
+          "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "lifeTop",
+            "plane",
+            "roofCrane"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.12
+          ],
+          "camera": {
+            "view": "lifeCar"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "115,5 triệu m³",
+              "text": "tổng đào cộng đắp",
+              "from": 2,
+              "to": 8
+            }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "lifeTop",
+            "plane",
+            "roofCrane"
+          ]
+        },
         {
           "weight": 1,
           "progress": [
@@ -512,42 +789,13 @@
             ]
           },
           "hide": [
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.08,
-            0.12
-          ],
-          "camera": {
-            "view": "lifeTop"
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "115,5 triệu m³",
-              "text": "tổng đào cộng đắp",
-              "from": 2,
-              "to": 8
-            }
-          ],
-          "hide": [
-            "life"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.1,
-            0.12
-          ],
-          "camera": {
-            "view": "lifeCar"
-          },
-          "hide": [
-            "lifeTop"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -562,7 +810,12 @@
             0.12
           ],
           "camera": {
-            "view": "low"
+            "view": "lifeCar",
+            "dir": [
+              -0.6,
+              0.5,
+              1
+            ]
           },
           "overlays": [
             {
@@ -574,18 +827,23 @@
             }
           ],
           "hide": [
-            "life",
-            "lifeTop"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.12,
+            0.1,
             0.12
           ],
           "camera": {
-            "view": "cut"
+            "view": "lifeTop2"
           },
           "overlays": [
             {
@@ -601,8 +859,13 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -620,8 +883,14 @@
             "view": "runwayCut"
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -647,7 +916,13 @@
             }
           ],
           "hide": [
-            "life"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "life",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -674,18 +949,24 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.25,
-            0.38
+            0.3,
+            0.35
           ],
           "camera": {
-            "view": "pier"
+            "view": "lifeTop2"
           },
           "overlays": [
             {
@@ -697,19 +978,24 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "plane",
+            "roofCrane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.4,
-            0.4
+            0.38,
+            0.38
           ],
           "camera": {
-            "view": "earth",
-            "startDeg": 60
+            "view": "runwayCut",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -721,8 +1007,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -733,11 +1025,11 @@
         {
           "weight": 1,
           "progress": [
-            0.95,
-            0.95
+            1,
+            1
           ],
           "camera": {
-            "view": "gate"
+            "view": "planeView"
           },
           "overlays": [
             {
@@ -749,8 +1041,13 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "roofCrane"
           ]
         },
         {
@@ -760,7 +1057,7 @@
             1
           ],
           "camera": {
-            "view": "airside"
+            "view": "pier"
           },
           "overlays": [
             {
@@ -772,8 +1069,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -787,8 +1090,14 @@
             "startDeg": 200
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -806,8 +1115,14 @@
             "view": "towerClose"
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -821,8 +1136,14 @@
             "startDeg": 40
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -850,8 +1171,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -874,8 +1201,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -886,12 +1219,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 200
+            "view": "barsMoney"
           },
           "overlays": [
             {
@@ -899,24 +1231,30 @@
               "label": "Góc tiền bạc",
               "value": "336.630 tỷ đồng",
               "note": "khái toán toàn dự án, khoảng 16 tỷ USD",
-              "source": "Số liệu dự án [S1]",
-              "from": 1
+              "source": "VnEconomy",
+              "from": 1,
+              "ref": "S34"
             }
           ],
           "hide": [
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.75,
-            0.75
+            1,
+            1
           ],
           "camera": {
-            "view": "cut",
-            "startDeg": 100
+            "view": "aerial",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -924,13 +1262,20 @@
               "label": "Giai đoạn 1",
               "value": "109.717 tỷ đồng",
               "note": "điều chỉnh ngày 29/3/2025, khoảng 4,7 tỷ USD",
-              "source": "Số liệu dự án [S1]",
-              "from": 1
+              "source": "VnExpress",
+              "from": 1,
+              "ref": "S35"
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -958,8 +1303,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -982,8 +1333,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1010,7 +1367,13 @@
             }
           ],
           "hide": [
-            "lifeTop"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1032,7 +1395,13 @@
             }
           ],
           "hide": [
-            "life"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "life",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1043,25 +1412,31 @@
         {
           "weight": 1,
           "progress": [
-            0.45,
-            0.6
+            1,
+            1
           ],
           "camera": {
-            "view": "frontier"
+            "view": "hallView"
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.7,
-            0.7
+            0.55,
+            0.55
           ],
           "camera": {
-            "view": "roofClose"
+            "view": "cutZ",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -1073,18 +1448,25 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.6,
-            0.6
+            0.65,
+            0.65
           ],
           "camera": {
-            "view": "landside"
+            "view": "landside",
+            "startDeg": 220
           },
           "overlays": [
             {
@@ -1096,8 +1478,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1124,8 +1512,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1138,7 +1532,13 @@
             "view": "lifeTop2"
           },
           "hide": [
-            "life"
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
+            "life",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1161,8 +1561,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1173,12 +1579,11 @@
         {
           "weight": 1,
           "progress": [
-            0.7,
-            0.85
+            0.72,
+            0.82
           ],
           "camera": {
-            "view": "roofClose",
-            "startDeg": 120
+            "view": "roofCrane"
           },
           "overlays": [
             {
@@ -1190,18 +1595,24 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.7,
-            0.85
+            0.8,
+            0.8
           ],
           "camera": {
-            "view": "frontier"
+            "view": "hero",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1213,23 +1624,34 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.78,
-            0.8
+            0.8,
+            0.85
           ],
           "camera": {
-            "view": "roofClose",
-            "startDeg": 30
+            "view": "roofCrane",
+            "startDeg": 260
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -1262,8 +1684,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1286,8 +1714,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1305,8 +1739,14 @@
             "view": "cut"
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1319,8 +1759,14 @@
             "view": "cutZ"
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1335,8 +1781,7 @@
             1
           ],
           "camera": {
-            "view": "airside",
-            "startDeg": 200
+            "view": "hallCounters"
           },
           "overlays": [
             {
@@ -1348,8 +1793,13 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1359,7 +1809,8 @@
             1
           ],
           "camera": {
-            "view": "pier"
+            "view": "gate",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -1375,8 +1826,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1387,12 +1844,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 160
+            "view": "barsRevenue"
           },
           "overlays": [
             {
@@ -1404,8 +1860,13 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1415,8 +1876,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 40
+            "view": "towerClose",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -1428,8 +1889,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1440,12 +1907,11 @@
         {
           "weight": 1,
           "progress": [
-            0.92,
-            0.92
+            0,
+            0.6
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 160
+            "view": "barsProgress"
           },
           "overlays": [
             {
@@ -1457,8 +1923,13 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1472,8 +1943,14 @@
             "startDeg": 300
           },
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1501,8 +1978,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1524,8 +2007,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1548,8 +2037,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1577,8 +2072,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         },
         {
@@ -1588,8 +2089,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 110
+            "view": "towerClose",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1600,8 +2101,14 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsProgress",
+            "barsRevenue",
+            "hall",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane",
+            "roofCrane"
           ]
         }
       ]
@@ -1661,6 +2168,121 @@
       ],
       "fromDist": 32,
       "toDist": 14
+    },
+    "barsMoney": {
+      "preset": "orbit",
+      "center": "barsMoney:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsRevenue": {
+      "preset": "orbit",
+      "center": "barsRevenue:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsProgress": {
+      "preset": "orbit",
+      "center": "barsProgress:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "villageView": {
+      "preset": "zoomDetail",
+      "target": "village:0",
+      "dir": [
+        0.6,
+        0.6,
+        1
+      ],
+      "fromDist": 150,
+      "toDist": 90
+    },
+    "resettleTop": {
+      "preset": "zoomDetail",
+      "target": "resettle:0",
+      "dir": [
+        0.2,
+        1.2,
+        0.6
+      ],
+      "fromDist": 190,
+      "toDist": 130
+    },
+    "planeView": {
+      "preset": "zoomDetail",
+      "target": "plane:0",
+      "dir": [
+        -0.35,
+        0.25,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 55
+    },
+    "hallView": {
+      "preset": "orbit",
+      "center": "hall:0",
+      "radius": 22,
+      "height": 2.5,
+      "startDeg": 200,
+      "sweep": 25,
+      "fov": 60
+    },
+    "hallCounters": {
+      "preset": "zoomDetail",
+      "target": "hall:1",
+      "dir": [
+        1,
+        0.4,
+        1
+      ],
+      "fromDist": 26,
+      "toDist": 14,
+      "fovFrom": 55,
+      "fovTo": 48
+    },
+    "hallCut": {
+      "preset": "orbit",
+      "center": "hall:2",
+      "radius": 70,
+      "height": 5,
+      "startDeg": 75,
+      "sweep": 15,
+      "fov": 50
+    },
+    "roofCrane": {
+      "preset": "orbit",
+      "center": [
+        -90,
+        28,
+        -30
+      ],
+      "radius": 130,
+      "height": 18,
+      "startDeg": 160,
+      "sweep": 20,
+      "fov": 45
+    },
+    "resettleClose": {
+      "preset": "zoomDetail",
+      "target": "resettle:1",
+      "dir": [
+        1,
+        0.4,
+        0.8
+      ],
+      "fromDist": 60,
+      "toDist": 35
     }
   }
 }

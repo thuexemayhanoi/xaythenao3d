@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 import { rng } from '../kit/noise.js';
 import {
-  focusViews, Batch, lineItem, beamItem, boxItem, GEO, sectionGeo, deckSection, sectionMats, simpleCrane, jitter, profileFn,
+  strataWall, STRATA, focusViews, Batch, lineItem, beamItem, boxItem, GEO, sectionGeo, deckSection, sectionMats, simpleCrane, jitter, profileFn,
   clamp01, smooth, lerp,
 } from './bridge_parts.js';
 
@@ -230,13 +230,46 @@ function island(B, I, xStart, roadY, timing, finish) {
   bld.push({ p: V(xp + dir * 30, 9, 0), s: V(70, 18, 70), t0: finish[0] + 0.02, t1: finish[0] + 0.05, mode: 'grow', color: COL.roof });
   bld.push({ p: V(xp + dir * 30, 19, 0), s: V(40, 3, 60), t0: finish[0] + 0.04, t1: finish[0] + 0.06, mode: 'pop', color: COL.glass });
   bld.push({ p: V(xp + dir * 110, 7, 45 * (I.side ?? 1)), s: V(60, 14, 40), t0: finish[0] + 0.04, t1: finish[0] + 0.07, mode: 'grow', color: 0xf0e6d2 });
-  for (let k = 0; k < (I.tubes ?? 5); k++) {
-    tube.push({ p: V(xp + dir * (40 + k * 182), -22 - k * 0.8, 0), s: V(180, 11.4, 37.95), t0: lerp(timing[0], finish[0], 0.6 + k * 0.06), t1: lerp(timing[0], finish[0], 0.64 + k * 0.06), mode: 'rise', lift: 15 });
+  // immersed tunnel: dredged trench, then box elements floated out and lowered one after another onto the bed,
+  // joined end to end; inside, two road bores (visible in section cuts) with traffic once open.
+  const nT = I.tubes ?? 6, eL = I.elementLen ?? 180, tW = 37.95, tH = 11.4, bed = I.bed ?? Math.min(B.groundAt(xp + dir * 300), -10);
+  const ty = bed - 1.5, tube0 = xp + dir * 8;
+  const trench = [];
+  for (let k = 0; k < nT; k++) trench.push(boxItem(tube0 + dir * (k + 0.5) * eL, bed + 0.05, 0, eL, 0.3, tW + 24, lerp(timing[0], finish[0], 0.45), lerp(timing[0], finish[0], 0.5), 'pop'));
+  B.add(GEO.box, M(0x5c4f3c, { roughness: 1 }), trench, { shadow: false, receive: false });
+  const tubeSegs = [], wins = [];
+  for (let k = 0; k < nT; k++) {
+    const t0 = lerp(timing[0], finish[0], 0.5 + 0.45 * k / nT), t1 = t0 + 0.45 / nT * (finish[0] - timing[0]) * 0.9;
+    tubeSegs.push({ xc: tube0 + dir * (k + 0.5) * eL, len: eL - 0.4, y: ty + tH / 2, t0, t1, mode: 'rise', lift: -ty + tH / 2 });
+    wins.push([t0, t1, tube0 + dir * (k + 0.5) * eL]);
   }
-  B.add(GEO.box, M(COL.concrete), road);
-  B.add(GEO.box, M(0xffffff), bld);
-  B.add(GEO.box, M(COL.tube, { transparent: true, opacity: 0.85 }), tube, { shadow: false });
-  return { cx, a, b, portal: V(xp, depth, 0), end: cx + dir * a };
+  const hw = tW / 2, wall = 1.2;
+  const outerT = [[-hw, 0], [hw, 0], [hw, -tH], [-hw, -tH]];
+  const bore = s0 => [[s0 * 1.2, -1.2], [s0 * (hw - wall), -1.2], [s0 * (hw - wall), -tH + 1.6], [s0 * 1.2, -tH + 1.6]];
+  const tg = sectionGeo(outerT, [bore(1), bore(-1).reverse()]);
+  const tm = sectionMats(COL.tube, COL.cut); B.sectionMats.push(tm);
+  // in a lengthwise (z) cut the tube turns see-through so the bores and the traffic inside show
+  B.updaters.push(() => { const g = !!(B.cut && B.cut.axis === 'z'); for (const m of tm) { if (m.transparent !== g) m.needsUpdate = true; m.transparent = g; m.opacity = g ? 0.2 : 1; m.depthWrite = !g; } });
+  B.add(tg, tm, tubeSegs.map(sg => ({ p: V(sg.xc, sg.y + tH / 2, 0), s: V(sg.len, 1, 1), t0: sg.t0, t1: sg.t1, mode: 'rise', lift: sg.lift })));
+  // pontoon crane lowering the current element
+  const pont = new THREE.Group();
+  for (const z of [-1, 1]) { const o = new THREE.Mesh(GEO.box, M(COL.traveller)); o.scale.set(70, 5, 12); o.position.set(0, 1.5, z * (hw + 10)); o.castShadow = true; pont.add(o); }
+  for (const x of [-25, 25]) { const o = new THREE.Mesh(GEO.box, M(COL.temp)); o.scale.set(3, 3, tW + 30); o.position.set(x, 14, 0); pont.add(o); for (const z of [-1, 1]) { const l = new THREE.Mesh(GEO.box, M(COL.temp)); l.scale.set(2, 12, 2); l.position.set(x, 8, z * (hw + 10)); pont.add(l); } }
+  B.obj(pont);
+  // cars inside the finished tunnel
+  const tcars = [];
+  for (let k = 0; k < nT * 6; k++) { const z = (k % 2 ? 1 : -1) * (hw / 2 + (k % 4 < 2 ? -2 : 2)); tcars.push(boxItem(tube0 + dir * (k * eL / 6 + 12), ty + 2.2, z, 4.4, 1.6, 1.9, finish[1] - 0.01, finish[1], 'pop', { color: [0xd8382b, 0xf3f0e6, 0x2f7fd6, 0xf2b705][k % 4] })); }
+  B.add(GEO.box, M(0xffffff), tcars, { shadow: false });
+  B.updaters.push(p => {
+    const cur = wins.find(([t0, t1]) => p >= t0 - 0.01 && p < t1);
+    pont.visible = !!cur && !(B.cut && cur[2] > B.cut.offset);
+    if (cur) pont.position.set(cur[2], 0, 0);
+  });
+  B.roadFns.push({ x0: Math.min(xStart, xp), x1: Math.max(xStart, xp), f: x => lerp(roadY, depth, smooth(clamp01((x - xStart) / (xp - xStart)))) });
+  B.roadFns.push({ x0: Math.min(xp, tube0 + dir * nT * eL), x1: Math.max(xp, tube0 + dir * nT * eL), f: () => ty + 0.6 });
+  B.tunnelEnd = tube0 + dir * nT * eL;
+  B.tunnel = { x0: tube0, x1: tube0 + dir * nT * eL, y: ty, w: tW, h: tH };
+  return { cx, a, b, portal: V(xp, depth, 0), end: cx + dir * a, tunnel: B.tunnel };
 }
 
 // ---------------------------------------------------------------- balanced cantilever spans (đúc hẫng dầm hộp)
@@ -359,7 +392,7 @@ function cableStayed(B, P) {
 
   // --- pylons and stay geometry (anchors)
   const pylonParts = (xp, tw) => {
-    const y0 = onDeck ? deckY(xp) : foundation(B, pit, xp, 30, W + 16, S.found[0], S.found[1], 24);
+    const y0 = onDeck ? deckY(xp) : foundation(B, pit, xp, 30, W + 16, S.found[0], S.found[1], P.pileDepth ?? 24);
     const yH = pylTop(xp), dk = deckY(xp);
     const items = [];
     const leg = (a, b, sx, sz, t0, t1) => {
@@ -400,6 +433,13 @@ function cableStayed(B, P) {
     return { y0, yH, yLo, anchorZ, items, xp };
   };
   const pyls = pylX.map(xp => pylonParts(xp, method === 'launch' ? S.pylons : S.pylon));
+  // soil layers behind the pylon foundations, shown only in a lengthwise (z) section cut
+  if (P.soilSection) {
+    const span0 = Math.min(...pylX) - 700, span1 = Math.max(...pylX) + 700;
+    const soil = strataWall(B.groundAt, { axis: 'z', at: -(W / 2 + 14), a0: span0, a1: span1, layers: P.soilSection.layers ?? STRATA.river, chunk: 20 });
+    B.obj(soil);
+    B.updaters.push(() => { soil.visible = !!(B.cut && B.cut.axis === 'z'); });
+  }
   B.add(GEO.box, M(onDeck ? COL.steelWhite : COL.pier), pyl);
   B.add(GEO.box, M(COL.cap), cross);
 
@@ -629,6 +669,20 @@ function suspension(B, P) {
   }
   B.add(GEO.box, M(color), tower);
   B.add(GEO.box, M(COL.concrete), anch);
+  // fender (đê chắn) around the first tower pier: elliptical concrete wall built in the water, then pumped dry
+  if (P.fender) {
+    const [fa, fb] = P.fender === true ? [91 / 2, 47 / 2] : P.fender, fw = [], n = 40;
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * Math.PI * 2, a1 = ((i + 1) / n) * Math.PI * 2;
+      const p0 = V(xT[0] + Math.cos(a0) * fa, 0, Math.sin(a0) * fb), p1 = V(xT[0] + Math.cos(a1) * fa, 0, Math.sin(a1) * fb);
+      const t = lerp(S.found[0], S.found[1] * 0.6, i / n);
+      fw.push({ p: p0.clone().add(p1).multiplyScalar(0.5).setY(-3), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -Math.atan2(p1.z - p0.z, p1.x - p0.x)), s: V(p0.distanceTo(p1) + 0.6, 14, 3), t0: t, t1: t + 0.01, mode: 'grow' });
+    }
+    B.add(GEO.box, M(COL.concrete), fw);
+    const dry = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.4, 40), M(0x8a7a5a));
+    dry.scale.set(fa - 1.6, 1, fb - 1.6); dry.position.set(xT[0], 0.15, 0); B.obj(dry);
+    B.updaters.push(p => { dry.visible = p > S.found[1] * 0.65 && !(B.cut && xT[0] > B.cut.offset); });
+  }
   flushPierItems(B, pit);
   // main cables (polyline), catwalks
   const cableY = x => {
@@ -708,6 +762,11 @@ function suspension(B, P) {
     for (const z of [-cz, cz]) susp.push({ ...lineItem(V(x, cableY(x) - 0.8, z), V(x, deckY(x) + 0.2, z), P.suspThick ?? 0.45, s.t0 - 0.006, s.t0), seg: s });
   }
   const suspB = B.add(GEO.cyl6, M(P.cableColor ?? color), susp, { shadow: false });
+  if (P.safetyNet) {
+    const net = segs.filter(s => s.main).map(s => ({ p: V(s.xc, s.y - D - (P.trussDepth ?? 7.6) - 2.5, 0), s: V(s.len, 0.08, W + 9), t0: s.t0 + 0.012, t1: s.t0 + 0.014, mode: 'pop', r0: S.finish[0] + 0.05, r1: S.finish[0] + 0.06 }));
+    const nm = new THREE.MeshStandardMaterial({ color: 0xf2e6b0, transparent: true, opacity: 0.55, roughness: 0.9, side: THREE.DoubleSide, depthWrite: false });
+    B.add(GEO.box, nm, net, { shadow: false });
+  }
   const lanes = P.lanes ?? 6;
   const road = roadFinish(B, segs, W, lanes, S.finish[0], S.finish[1], { x0: xA[0], x1: xA[1], lampEvery: 50, edge: 1.2 });
 
@@ -786,7 +845,7 @@ function suspension(B, P) {
       if (p < S.finish[0]) { const k = clamp01((p - H0) / (H1 - H0) / 0.96); const x = order === 'midOut' ? -k * Mn / 2 : xT[0] + k * Mn / 2; return V(x, deckY(x), 0); }
       return V(0, deckY(0), 0);
     },
-    cutX: P.cutX ?? -Mn * 0.25, towersX: xT, segs,
+    cutX: P.cutX ?? -Mn * 0.25, towersX: xT, segs, approachW: [0.6, 0.86], finishW: S.finish,
     focus: [
       { name: 'tower1', x: xT[0], y0: 4, y1: Ht }, { name: 'tower2', x: xT[1], y0: 4, y1: Ht },
       { name: 'anchor1', x: xA[0], y0: Math.max(0, B.groundAt(xA[0])), y1: Math.max(0, B.groundAt(xA[0])) + 40, s: 90 },
@@ -955,8 +1014,9 @@ function stoneArch(B, P) {
   B.obj(water);
   B.updaters.push(p => {
     const k = clamp01((p - 0.97) / 0.03);
-    const len = (last.xEnd - last.x0) * k;
-    water.visible = k > 0 && !B.cut;
+    let len = (last.xEnd - last.x0) * k;
+    if (B.cut && B.cut.axis === 'x') len = Math.min(len, B.cut.offset - last.x0);
+    water.visible = k > 0 && len > 0.1 && !(B.cut && B.cut.axis === 'z');
     water.scale.set(Math.max(0.01, len), chH * 0.55, chW - 0.05);
     water.position.set(last.x0 + len / 2, yC + 0.5 + chH * 0.28, 0);
   });
@@ -1019,18 +1079,28 @@ function trussBridge(B, P) {
     const g = B.groundAt(x), base = Math.min(g, -1), t = lerp(S.piers[0], S.piers[1] - 0.04, i / xb.length);
     const h = top - 0.8 - base;
     if (g > top - 3) { pier.push({ p: V(x, (g + top) / 2 - 1, 0), s: V(10, top - g + 1, W + 2), t0: t, t1: t + 0.03, mode: 'grow', color: COL.stone }); return; }
-    cais.push({ p: V(x, base - 11, 0), s: V(13, 22, W + 4), t0: t, t1: t + 0.02, mode: 'rise', lift: 10, color: 0x9c8b73 });
+    // pneumatic caisson in two halves (the front half disappears in a lengthwise cut) with its lit working chamber
+    for (const sz of [-1, 1]) cais.push({ p: V(x, base - 11, sz * (W + 4) / 4), s: V(13, 22, (W + 4) / 2), t0: t, t1: t + 0.02, mode: 'rise', lift: 10, color: 0x9c8b73 });
+    cais.push({ p: V(x, base - 20.2, -1.2), s: V(11, 3, 2.6), t0: t, t1: t + 0.02, mode: 'rise', lift: 10, color: 0x7fe0ff, chamber: true });
+    cais.push({ p: V(x + 3, (base - 18.7 + 2) / 2, 0.3), s: V(1.4, 2 - (base - 18.7), 1.4), t0: t + 0.01, t1: t + 0.03, mode: 'grow', color: 0x3d4a56, shaft: true });
     pier.push({ p: V(x, base + h / 2, 0), s: V(6.5, h, 2 * zT + 3), t0: t + 0.01, t1: t + 0.05, mode: 'grow', color: jitter(COL.stone, B.rand, 0.04) });
     for (const s of [-1, 1]) pier.push({ p: V(x, base + h * 0.42, s * (zT + 1.5)), s: V(6.5, h * 0.84, 6.5), t0: t + 0.01, t1: t + 0.05, mode: 'grow', color: jitter(COL.stone, B.rand, 0.04), cyl: true });
   });
   B.add(GEO.box, M(0xffffff), pier.filter(p => !p.cyl));
   B.add(new THREE.CylinderGeometry(0.5, 0.5, 1, 12), M(0xffffff), pier.filter(p => p.cyl));
-  B.add(GEO.box, M(0xffffff), cais);
+  B.add(GEO.box, M(0xffffff), cais.filter(c => !c.chamber && !c.shaft));
+  B.add(GEO.cyl, M(0xffffff), cais.filter(c => c.shaft));
+  B.add(GEO.box, M(0xffffff, { emissive: 0x2a9fc0, emissiveIntensity: 0.6 }), cais.filter(c => c.chamber), { shadow: false });
+  if (P.soilSection) { // riverbed layers behind the piers, visible in a lengthwise (z) cut
+    const soil = strataWall(B.groundAt, { axis: 'z', at: -(W / 2 + 4), a0: -L / 2 - 300, a1: L / 2 + 300, layers: STRATA.river, chunk: 20 });
+    B.obj(soil); B.updaters.push(() => { soil.visible = !!(B.cut && B.cut.axis === 'z'); });
+  }
   // truss members
   const mem = [], lat = [];
   const [E0, E1] = S.erect, nS = spans.length, dur = (E1 - E0) * 0.22;
   const hAt = (x, a, b) => { const t = (x - a) / (b - a); return hE + (hM - hE) * Math.sin(Math.PI * t); };
   spans.forEach((sl, si) => {
+    const m0 = mem.length, l0 = lat.length;
     const a = xb[si], b = xb[si + 1], nP = Math.max(4, Math.round(sl / 7.8)), st = E0 + (E1 - E0 - dur) * si / Math.max(1, nS - 1);
     const node = j => a + (b - a) * j / nP;
     const tOf = x => st + dur * (Math.min(x - a, b - x) / (sl / 2)) * 0.97;
@@ -1053,9 +1123,27 @@ function trussBridge(B, P) {
       if (h > 7.5) lat.push(beamItem(V(x, top + h, -zT), V(x, top + h, zT), 0.45, t, t + 0.004));
       if (j < nP) { const x1 = node(j + 1), h1 = hAt(x1, a, b); if (h > 7.5 && h1 > 7.5) lat.push(beamItem(V(x, top + h, -zT), V(x1, top + h1, zT), 0.25, t, t + 0.004)); }
     }
+    for (let k = m0; k < mem.length; k++) mem[k].si = si;
+    for (let k = l0; k < lat.length; k++) lat[k].si = si;
   });
-  B.add(GEO.box, M(P.color ?? COL.truss, { roughness: 0.6 }), mem);
-  B.add(GEO.box, M(P.color ?? COL.truss, { roughness: 0.6 }), lat);
+  const memB = B.add(GEO.box, M(P.color ?? COL.truss, { roughness: 0.6 }), mem);
+  const latB = B.add(GEO.box, M(P.color ?? COL.truss, { roughness: 0.6 }), lat);
+  // war damage (bridge_motion collapse): listed spans drop one end into the river
+  const broken = new Set(P.warSpans ?? [2, 5, 9, 13]);
+  B.motion = ({ collapse = 0, p = 1 }) => {
+    if (!collapse) return;
+    const T = new THREE.Matrix4(), m = new THREE.Matrix4();
+    for (const b of [memB, latB]) {
+      b.items.forEach((it, k) => {
+        if (!broken.has(it.si)) return;
+        const end = it.si % 2 ? xb[it.si + 1] : xb[it.si], dir = it.si % 2 ? 1 : -1;
+        const ang = 0.5 * collapse * dir;
+        T.makeTranslation(end, top, 0).multiply(m.makeRotationZ(ang)).multiply(new THREE.Matrix4().makeTranslation(-end, -top - 10 * collapse, 0));
+        b.mesh.setMatrixAt(k, b.matrixOf(it, Batch.k(it, p)).clone().premultiply(T));
+      });
+      b.mesh.instanceMatrix.needsUpdate = true;
+    }
+  };
   // derricks riding the cantilever tips while erecting
   const der = [0, 1].map(() => { const g = new THREE.Group(); const m = M(COL.rust); const mast = new THREE.Mesh(GEO.box, m); mast.scale.set(0.5, 12, 0.5); mast.position.y = 6; g.add(mast); const boom = new THREE.Mesh(GEO.box, m); boom.scale.set(0.4, 14, 0.4); boom.position.set(5, 7, 0); boom.rotation.z = -1.0; g.add(boom); B.obj(g); return g; });
   // deck: rail track in the middle, road lanes on brackets outside the trusses
@@ -1137,6 +1225,8 @@ export default function bridge(params = {}) {
     isl = island(B, { ...P.island, dir: right ? 1 : -1 }, xs, y, tw, spec.finishW ?? [0.9, 1]);
     if (right) xR = isl.end; else xL = isl.end;
     extraStages.push({ id: 'island', label: 'Đảo nhân tạo: đóng ống thép, bồi cát, kè đá', from: tw[0], to: tw[1] });
+    const fw = spec.finishW ?? [0.9, 1];
+    extraStages.push({ id: 'tunnel', label: 'Hầm dìm: nạo rãnh, dìm từng đốt hầm, nối khớp', from: lerp(tw[0], fw[0], 0.45), to: lerp(tw[0], fw[0], 0.95) });
   }
   const group = B.group;
   const xMid = (xL + xR) / 2, span = xR - xL;
@@ -1162,7 +1252,7 @@ export default function bridge(params = {}) {
     },
     // Tacoma-style motion, called by props/bridge_motion.js after setProgress.
     setMotion: m => { if (B.motion) B.motion({ ...m, p: lastP }); },
-    roadway: { x0: xL, x1: xR, width: B.W, y: x => { for (const r of B.roadFns) if (x >= r.x0 && x <= r.x1) return r.f(x); return B.deckY(THREE.MathUtils.clamp(x, B.ends.left, B.ends.right)); } },
+    roadway: { x0: xL, x1: B.tunnelEnd != null ? Math.max(xR, B.tunnelEnd) : xR, width: B.W, y: x => { for (const r of B.roadFns) if (x >= r.x0 && x <= r.x1) return r.f(x); return B.deckY(THREE.MathUtils.clamp(x, B.ends.left, B.ends.right)); } },
     track: B.track, island: isl, spec,
   };
   // camera setups (see camera/presets.js); all in metres, derived from the bridge size
@@ -1190,6 +1280,7 @@ export default function bridge(params = {}) {
   const W2 = B.W;
   const foc = [...(spec.focus || [])];
   if (isl) foc.push({ name: 'island', x: isl.cx, y0: 0, y1: 25, s: isl.a * 0.9 }, { name: 'portal', x: isl.portal.x, y0: -6, y1: 14, s: 60 });
+  if (isl?.tunnel) { const tt = isl.tunnel; foc.push({ name: 'tube', x: (tt.x0 + tt.x1) / 2, y0: tt.y, y1: tt.y + tt.h, s: 90 }); }
   if (P.approach) { const ax = (P.approach.left ? (xL + B.ends.left) / 2 : (xR + B.ends.right) / 2); foc.push({ name: 'approach', x: ax, y0: 0, y1: api.roadway.y(ax), s: 90 }); }
   api.focus = foc;
   Object.assign(api.views, focusViews(foc, W2));

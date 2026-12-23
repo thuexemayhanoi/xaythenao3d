@@ -139,6 +139,157 @@
       "spread": 7,
       "stacks": 1,
       "work": "mix"
+    },
+    {
+      "id": "village",
+      "type": "village",
+      "style": "modern",
+      "pos": [
+        1750,
+        0,
+        250
+      ],
+      "houses": 14,
+      "spread": 60,
+      "fields": 6,
+      "people": 8,
+      "seed": 53
+    },
+    {
+      "id": "barsCoal",
+      "type": "bars",
+      "pos": [
+        -80,
+        0,
+        60
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 240578,
+          "text": "240.578 NDT",
+          "label": "GDP/người Ordos 2012"
+        },
+        {
+          "value": 115000,
+          "text": "chưa tới một nửa",
+          "label": "Bắc Kinh, Thượng Hải",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsPrice",
+      "type": "bars",
+      "pos": [
+        80,
+        0,
+        60
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 20000,
+          "text": "~20.000 NDT/m²",
+          "label": "2011"
+        },
+        {
+          "value": 4500,
+          "text": "4.000–5.000",
+          "label": "sau khi vỡ"
+        }
+      ]
+    },
+    {
+      "id": "barsDebt",
+      "type": "bars",
+      "pos": [
+        -80,
+        0,
+        -60
+      ],
+      "rotY": 180,
+      "height": 40,
+      "items": [
+        {
+          "value": 300,
+          "text": "~300 tỷ NDT",
+          "label": "nợ Ordos (ước tính)",
+          "ghost": true
+        },
+        {
+          "value": 100,
+          "text": "~1/3",
+          "label": "phần Kangbashi",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsPop",
+      "type": "bars",
+      "pos": [
+        80,
+        0,
+        -60
+      ],
+      "rotY": 180,
+      "height": 40,
+      "items": [
+        {
+          "value": 30000,
+          "text": "~30.000",
+          "label": "2009–2010"
+        },
+        {
+          "value": 118796,
+          "text": "118.796",
+          "label": "2020"
+        },
+        {
+          "value": 124500,
+          "text": "124.500",
+          "label": "2022"
+        },
+        {
+          "value": 126900,
+          "text": "126.900",
+          "label": "2023"
+        },
+        {
+          "value": 131300,
+          "text": "131.300",
+          "label": "2025"
+        }
+      ]
+    },
+    {
+      "id": "barsRatio",
+      "type": "bars",
+      "pos": [
+        0,
+        0,
+        95
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 1000000,
+          "text": "1 triệu",
+          "label": "mốc lõi đô thị",
+          "ghost": true
+        },
+        {
+          "value": 300000,
+          "text": "300.000",
+          "label": "quy hoạch 2020"
+        },
+        {
+          "value": 131300,
+          "text": "131.300",
+          "label": "2025 (44%)"
+        }
+      ]
     }
   ],
   "stages": [
@@ -236,6 +387,62 @@
       ],
       "fromDist": 32,
       "toDist": 14
+    },
+    "barsCoal": {
+      "preset": "orbit",
+      "center": "barsCoal:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsPrice": {
+      "preset": "orbit",
+      "center": "barsPrice:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsDebt": {
+      "preset": "orbit",
+      "center": "barsDebt:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": 168,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsPop": {
+      "preset": "orbit",
+      "center": "barsPop:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": 168,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsRatio": {
+      "preset": "orbit",
+      "center": "barsRatio:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "villageView": {
+      "preset": "zoomDetail",
+      "target": "village:0",
+      "dir": [
+        -1,
+        0.6,
+        0.6
+      ],
+      "fromDist": 140,
+      "toDist": 80
     }
   },
   "shots": [
@@ -260,6 +467,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -271,7 +483,7 @@
             1
           ],
           "camera": {
-            "view": "wide"
+            "view": "city"
           },
           "overlays": [
             {
@@ -283,6 +495,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -294,9 +511,14 @@
             1
           ],
           "camera": {
-            "view": "low"
+            "view": "aerial"
           },
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -313,7 +535,8 @@
             1
           ],
           "camera": {
-            "view": "aerial"
+            "view": "aerial",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -330,6 +553,40 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "city",
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2,22 triệu",
+              "text": "dân cả thành phố Ordos, cuối năm 2023",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -346,29 +603,6 @@
           "overlays": [
             {
               "type": "bignum",
-              "value": "2,22 triệu",
-              "text": "dân cả thành phố Ordos, cuối năm 2023",
-              "from": 1,
-              "to": 6
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "street"
-          },
-          "overlays": [
-            {
-              "type": "bignum",
               "value": "32 km²",
               "text": "phần lõi đô thị theo quy hoạch",
               "from": 1,
@@ -376,6 +610,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -388,11 +627,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "city"
+            "view": "barsCoal"
           },
           "overlays": [
             {
@@ -404,6 +643,11 @@
             }
           ],
           "hide": [
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -415,7 +659,9 @@
             1
           ],
           "camera": {
-            "view": "baseClose"
+            "view": "barsCoal",
+            "startDeg": 20,
+            "radius": 85
           },
           "overlays": [
             {
@@ -427,6 +673,11 @@
             }
           ],
           "hide": [
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -434,11 +685,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0
           ],
           "camera": {
-            "view": "top"
+            "view": "foundation2",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -450,6 +702,12 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -462,12 +720,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.12,
+            0.12
           ],
           "camera": {
-            "view": "city",
-            "startDeg": 108
+            "view": "topDown"
           },
           "overlays": [
             {
@@ -479,6 +736,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -486,11 +748,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.3,
+            0.3
           ],
           "camera": {
-            "view": "topDown"
+            "view": "city",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -502,6 +765,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -509,11 +777,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.3,
+            0.3
           ],
           "camera": {
-            "view": "midClose"
+            "view": "aerial",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -525,6 +794,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -537,11 +811,11 @@
         {
           "weight": 1,
           "progress": [
-            0.06,
-            0.25
+            0,
+            0
           ],
           "camera": {
-            "view": "life"
+            "view": "villageView"
           },
           "overlays": [
             {
@@ -555,16 +829,25 @@
               "sub": "Xây dựng khởi động",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.25,
-            0.45
+            0,
+            0.02
           ],
           "camera": {
-            "view": "lifeTop"
+            "view": "lifeCar"
           },
           "overlays": [
             {
@@ -574,17 +857,33 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.06,
-            0.25
+            0.01,
+            0.03
           ],
           "camera": {
-            "view": "lifeCar"
-          }
+            "view": "life"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -594,7 +893,7 @@
         {
           "weight": 1,
           "progress": [
-            0.01,
+            0.03,
             0.05
           ],
           "camera": {
@@ -613,18 +912,35 @@
             }
           ],
           "hide": [
-            "city"
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.01,
+            0.04,
             0.05
           ],
           "camera": {
             "view": "pilesClose"
-          }
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -633,8 +949,21 @@
             0.05
           ],
           "camera": {
-            "view": "raftTop"
-          }
+            "view": "life",
+            "dir": [
+              0.3,
+              0.5,
+              1
+            ]
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -644,11 +973,11 @@
         {
           "weight": 1,
           "progress": [
-            0.25,
-            0.45
+            0.1,
+            0.4
           ],
           "camera": {
-            "view": "facade"
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -661,29 +990,54 @@
               "text": "Khung bê tông lên từng tầng",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.25,
-            0.45
+            0.2,
+            0.4
           ],
           "camera": {
-            "view": "frontier"
-          }
+            "view": "coreClose"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.45,
-            0.45
+            0.3,
+            0.3
           ],
           "camera": {
             "view": "cutZ"
           },
           "hide": [
-            "city"
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -694,21 +1048,32 @@
         {
           "weight": 1,
           "progress": [
-            0.45,
+            0.15,
             0.8
           ],
           "camera": {
-            "view": "lifeTop2"
-          }
+            "view": "city",
+            "startDeg": 30
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.3,
+            0.7
           ],
           "camera": {
-            "view": "riseDolly"
+            "view": "aerial",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -720,6 +1085,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -727,13 +1097,18 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.4,
+            0.8
           ],
           "camera": {
-            "view": "crown"
+            "view": "street"
           },
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -746,16 +1121,11 @@
         {
           "weight": 1,
           "progress": [
-            0.079,
-            0.145
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "life",
-            "dir": [
-              0.614,
-              0.35,
-              -1.124
-            ]
+            "view": "baseClose"
           },
           "overlays": [
             {
@@ -765,16 +1135,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "cutWide"
+            "view": "hero",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -786,7 +1166,11 @@
             }
           ],
           "hide": [
-            "city",
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -794,11 +1178,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "spireUp"
+            "view": "low"
           },
           "overlays": [
             {
@@ -810,6 +1194,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -841,6 +1230,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "city",
             "life",
             "lifeTop"
@@ -853,429 +1247,16 @@
             1
           ],
           "camera": {
-            "view": "cutTop"
+            "view": "cutZ",
+            "startDeg": 20
           },
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "city",
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "cut"
-          },
-          "hide": [
-            "city",
-            "life",
-            "lifeTop"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "empty",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            0.485,
-            0.607
-          ],
-          "camera": {
-            "view": "crown",
-            "startDeg": 108
-          },
-          "overlays": [
-            {
-              "type": "label",
-              "at": [
-                0,
-                0,
-                0
-              ],
-              "text": "Đèn không sáng",
-              "from": 1
-            }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.82,
-            0.89
-          ],
-          "camera": {
-            "view": "spireUp",
-            "startDeg": 108
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "30.000",
-              "text": "người, so với mục tiêu 300.000",
-              "from": 1,
-              "to": 6
-            }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.485,
-            0.607
-          ],
-          "camera": {
-            "view": "lifeTop2",
-            "dir": [
-              -0.881,
-              0.45,
-              0.765
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "money",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "street",
-            "startDeg": 108
-          },
-          "overlays": [
-            {
-              "type": "money",
-              "label": "Góc tiền bạc",
-              "value": "Hơn 5 tỷ nhân dân tệ",
-              "note": "Đầu tư vào khu mới, 2004–2010",
-              "source": "Báo Trung Quốc",
-              "from": 1
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "aerial",
-            "startDeg": 108
-          },
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "profile",
-            "startDeg": 108
-          },
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "baseClose",
-            "startDeg": 108
-          },
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "lending",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "wide",
-            "startDeg": 108
-          },
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "hero",
-            "startDeg": 108
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "200 tỷ",
-              "text": "nhân dân tệ đổ vào cho vay lãi cao (ước tính)",
-              "from": 1,
-              "to": 6
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "low"
-          },
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "burst",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "city",
-            "startDeg": 179
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "20.000",
-              "text": "nhân dân tệ/m², giá nhà Ordos năm 2011",
-              "from": 1,
-              "to": 5
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "top",
-            "startDeg": 108
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "75–80%",
-              "text": "giá nhà giảm (cả Ordos)",
-              "from": 1,
-              "to": 5
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "topDown",
-            "startDeg": 108
-          },
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "court",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "street",
-            "startDeg": 179
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "10.256",
-              "text": "vụ kiện nợ, 11 tháng đầu năm 2012",
-              "from": 1,
-              "to": 6
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "midClose",
-            "startDeg": 108
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "46%",
-              "text": "tổng số vụ dân sự",
-              "from": 1,
-              "to": 6
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "leave",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            0.27,
-            0.34
-          ],
-          "camera": {
-            "view": "lifeTop",
-            "dir": [
-              0.516,
-              0.55,
-              -1.106
-            ]
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "200.000",
-              "text": "người rời Ordos (ước tính)",
-              "from": 1,
-              "to": 6
-            }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.079,
-            0.145
-          ],
-          "camera": {
-            "view": "lifeCar",
-            "dir": [
-              1.106,
-              0.4,
-              0.516
-            ]
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "riseDolly"
-          },
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "debt",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "aerial",
-            "startDeg": 179
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "300 tỷ",
-              "text": "nhân dân tệ, nợ của Ordos (ước tính)",
-              "from": 1,
-              "to": 6
-            }
-          ],
-          "hide": [
             "life",
             "lifeTop"
           ]
@@ -1290,6 +1271,536 @@
             "view": "cutWide"
           },
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "street",
+            "startDeg": 100
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "text": "Đèn không sáng",
+              "from": 1
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "startDeg": 200
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "30.000",
+              "text": "người, so với mục tiêu 300.000",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "midClose"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "city",
+            "startDeg": 300
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "Hơn 5 tỷ nhân dân tệ",
+              "note": "Đầu tư vào khu mới, 2004–2010",
+              "source": "nguồn thứ cấp, xem phần mô tả",
+              "from": 1,
+              "ref": "S15"
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "profile",
+            "startDeg": 100
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "lifeTop2"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lending",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "view": "aerial",
+            "startDeg": 220
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "view": "city",
+            "startDeg": 250
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200 tỷ",
+              "text": "nhân dân tệ đổ vào cho vay lãi cao (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.6
+          ],
+          "camera": {
+            "view": "baseClose",
+            "startDeg": 60
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burst",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.6
+          ],
+          "camera": {
+            "view": "barsPrice"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "20.000",
+              "text": "nhân dân tệ/m², giá nhà Ordos năm 2011",
+              "from": 1,
+              "to": 5
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "barsPrice",
+            "startDeg": 20,
+            "radius": 85
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "75–80%",
+              "text": "giá nhà giảm (cả Ordos)",
+              "from": 1,
+              "to": 5
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.7
+          ],
+          "camera": {
+            "view": "crown"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "court",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.85
+          ],
+          "camera": {
+            "view": "midClose",
+            "startDeg": 150
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "10.256",
+              "text": "vụ kiện nợ, 11 tháng đầu năm 2012",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            0.85
+          ],
+          "camera": {
+            "view": "low",
+            "startDeg": 330
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "46%",
+              "text": "tổng số vụ dân sự",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cutTop"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200.000",
+              "text": "người rời Ordos (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "street",
+            "startDeg": 250
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "view": "aerial",
+            "startDeg": 330
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.6
+          ],
+          "camera": {
+            "view": "barsDebt"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "300 tỷ",
+              "text": "nhân dân tệ, nợ của Ordos (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "barsDebt",
+            "startDeg": 200,
+            "radius": 85
+          },
+          "hide": [
+            "barsCoal",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "city",
             "life",
             "lifeTop"
@@ -1303,16 +1814,12 @@
         {
           "weight": 1,
           "progress": [
-            0.212,
-            0.25
+            1,
+            1
           ],
           "camera": {
-            "view": "life",
-            "dir": [
-              -1.213,
-              0.35,
-              -0.41
-            ]
+            "view": "street",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -1325,6 +1832,15 @@
               "text": "Thành phố ma, hay chưa đầy?",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1334,9 +1850,15 @@
             1
           ],
           "camera": {
-            "view": "facade"
+            "view": "baseClose",
+            "startDeg": 200
           },
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -1344,17 +1866,22 @@
         {
           "weight": 1,
           "progress": [
-            0.41,
-            0.45
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop",
-            "dir": [
-              -1.179,
-              0.55,
-              -0.316
-            ]
-          }
+            "view": "hero",
+            "startDeg": 100
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1364,16 +1891,11 @@
         {
           "weight": 1,
           "progress": [
-            0.212,
-            0.25
+            0,
+            1
           ],
           "camera": {
-            "view": "lifeCar",
-            "dir": [
-              0.316,
-              0.4,
-              -1.179
-            ]
+            "view": "barsPop"
           },
           "overlays": [
             {
@@ -1403,32 +1925,47 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.73,
-            0.8
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop2",
-            "dir": [
-              0.906,
-              0.45,
-              0.734
-            ]
-          }
+            "view": "barsPop",
+            "startDeg": 200,
+            "radius": 85
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.212,
-            0.25
+            1,
+            1
           ],
           "camera": {
-            "view": "baseClose",
-            "startDeg": 179
+            "view": "top",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -1438,6 +1975,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1448,11 +1994,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "coreClose"
+            "view": "barsRatio"
           },
           "overlays": [
             {
@@ -1464,6 +2010,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -1475,8 +2026,9 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 179
+            "view": "barsRatio",
+            "startDeg": 20,
+            "radius": 85
           },
           "overlays": [
             {
@@ -1488,6 +2040,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -1499,8 +2056,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 179
+            "view": "wide"
           },
           "overlays": [
             {
@@ -1512,6 +2068,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -1528,8 +2089,7 @@
             1
           ],
           "camera": {
-            "view": "city",
-            "startDeg": 250
+            "view": "riseDolly"
           },
           "overlays": [
             {
@@ -1544,6 +2104,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -1555,10 +2120,14 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "startDeg": 179
+            "view": "facade"
           },
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -1570,8 +2139,8 @@
             1
           ],
           "camera": {
-            "view": "topDown",
-            "startDeg": 179
+            "view": "low",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1583,6 +2152,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -1599,10 +2173,15 @@
             1
           ],
           "camera": {
-            "view": "midClose",
-            "startDeg": 179
+            "view": "city",
+            "startDeg": 120
           },
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -1614,8 +2193,8 @@
             1
           ],
           "camera": {
-            "view": "crown",
-            "startDeg": 179
+            "view": "wide",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1627,6 +2206,11 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
@@ -1638,8 +2222,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 250
+            "view": "aerial",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1650,11 +2234,17 @@
             }
           ],
           "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
             "life",
             "lifeTop"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ]
 }

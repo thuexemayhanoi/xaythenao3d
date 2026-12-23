@@ -117,7 +117,9 @@
         3
       ]
     ],
-    "note": "Cầu Cần Thơ (2010): phần dây văng 40+150+550+150+40 m, tháp ~175 m, tĩnh không ~37,5 m, mặt cầu ~26 m. Cầu dẫn rút gọn còn 10 nhịp 40 m mỗi bên (thực tế tổng chiều dài ~2,75 km). Nguồn tham khảo: Wikipedia \"Cần Thơ Bridge\", Bộ GTVT. Số liệu trên hình phải lấy từ sources.md. Mô phỏng minh họa."
+    "note": "Cầu Cần Thơ (2010): phần dây văng 40+150+550+150+40 m, tháp ~175 m, tĩnh không ~37,5 m, mặt cầu ~26 m. Cầu dẫn rút gọn còn 10 nhịp 40 m mỗi bên (thực tế tổng chiều dài ~2,75 km). Nguồn tham khảo: Wikipedia \"Cần Thơ Bridge\", Bộ GTVT. Số liệu trên hình phải lấy từ sources.md. Mô phỏng minh họa.",
+    "pileDepth": 94,
+    "soilSection": true
   },
   "props": [
     {
@@ -135,6 +137,13 @@
       "housesNear": [
         -2200,
         -760
+      ],
+      "clear": [
+        [
+          -1050,
+          140,
+          90
+        ]
       ]
     },
     {
@@ -158,10 +167,10 @@
       "pos": [
         -269,
         2.5,
-        17.0
+        13
       ],
-      "workers": 10,
-      "spread": 5,
+      "workers": 8,
+      "spread": 3,
       "work": "mix",
       "stacks": 1,
       "seed": 31
@@ -229,6 +238,77 @@
         }
       ],
       "seed": 41
+    },
+    {
+      "id": "ferry",
+      "type": "bridge_landmark",
+      "kind": "ferry",
+      "pos": [
+        0,
+        0,
+        520
+      ],
+      "cross": 1100,
+      "speed": 3
+    },
+    {
+      "id": "barsVND",
+      "type": "bars",
+      "pos": [
+        -1050,
+        3.5,
+        140
+      ],
+      "rotY": -25,
+      "height": 40,
+      "items": [
+        {
+          "value": 4800,
+          "text": "4.800 tỷ đồng",
+          "label": "vốn vay ODA Nhật Bản"
+        }
+      ]
+    },
+    {
+      "id": "barsUSD",
+      "type": "bars",
+      "pos": [
+        -1050,
+        3.5,
+        140
+      ],
+      "rotY": -25,
+      "height": 40,
+      "items": [
+        {
+          "value": 342.6,
+          "text": "342,6 triệu USD",
+          "label": "giá năm 2001"
+        }
+      ]
+    },
+    {
+      "id": "rig",
+      "type": "ship",
+      "kind": "craneship",
+      "length": 60,
+      "path": [
+        [
+          -275,
+          52
+        ],
+        [
+          -274.9,
+          52
+        ]
+      ],
+      "move": {
+        "by": "progress",
+        "range": [
+          0,
+          1
+        ]
+      }
     }
   ],
   "shots": [
@@ -254,9 +334,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -278,9 +362,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -301,9 +389,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
       ]
@@ -314,11 +406,19 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0
           ],
           "camera": {
-            "view": "drive"
+            "preset": "zoomDetail",
+            "target": "ferry:0",
+            "dir": [
+              0.4,
+              0.45,
+              1
+            ],
+            "fromDist": 120,
+            "toDist": 70
           },
           "overlays": [
             {
@@ -335,9 +435,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -347,7 +450,16 @@
             1
           ],
           "camera": {
-            "view": "fly"
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              400
+            ],
+            "radius": 420,
+            "height": 60,
+            "startDeg": 30,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -364,9 +476,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -379,9 +494,13 @@
             "view": "side"
           },
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
       ]
@@ -428,9 +547,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -456,9 +579,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
       ]
@@ -485,9 +612,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -513,9 +644,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -528,9 +663,13 @@
             "view": "endOn"
           },
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
       ]
@@ -557,9 +696,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -581,9 +724,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -609,9 +756,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
       ]
@@ -622,11 +773,24 @@
         {
           "weight": 1,
           "progress": [
-            0.04,
-            0.07
+            "found:end",
+            "found:end"
           ],
           "camera": {
-            "view": "frontier"
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 40,
+            "cutTo": 0,
+            "center": [
+              -275,
+              -45,
+              0
+            ],
+            "radius": 230,
+            "height": 10,
+            "startDeg": 8,
+            "sweep": 10,
+            "fov": 44
           },
           "overlays": [
             {
@@ -641,25 +805,41 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
-            0.06
+            0.2,
+            0.2
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeF:0",
-            "dir": [
-              1,
-              0.35,
-              1
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 40,
+            "cutTo": 0,
+            "center": [
+              275,
+              -45,
+              0
             ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "radius": 200,
+            "height": 25,
+            "startDeg": -12,
+            "sweep": 10,
+            "fov": 44
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         },
         {
           "weight": 1,
@@ -669,7 +849,13 @@
           ],
           "camera": {
             "view": "frontierLow"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         }
       ]
     },
@@ -679,11 +865,20 @@
         {
           "weight": 1,
           "progress": [
-            "found",
-            "found:end"
+            0.04,
+            0.07
           ],
           "camera": {
-            "view": "frontierTop"
+            "preset": "orbit",
+            "center": [
+              -275,
+              5,
+              0
+            ],
+            "radius": 110,
+            "height": 45,
+            "startDeg": 40,
+            "sweep": 18
           },
           "overlays": [
             {
@@ -704,6 +899,11 @@
               "from": 9,
               "to": 14
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry"
           ]
         },
         {
@@ -731,6 +931,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry"
           ]
         },
         {
@@ -740,7 +945,20 @@
             "found:end"
           ],
           "camera": {
-            "view": "foot@pylon1"
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 40,
+            "cutTo": 0,
+            "center": [
+              -275,
+              -45,
+              0
+            ],
+            "radius": 120,
+            "height": -5,
+            "startDeg": 14,
+            "sweep": 10,
+            "fov": 44
           },
           "overlays": [
             {
@@ -755,6 +973,11 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry"
           ]
         }
       ]
@@ -765,11 +988,11 @@
         {
           "weight": 1,
           "progress": [
-            "found",
-            "found:end"
+            0.05,
+            0.07
           ],
           "camera": {
-            "view": "foot@endL"
+            "view": "over@pylon1"
           },
           "overlays": [
             {
@@ -779,16 +1002,22 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "found",
-            "found:end"
+            0.06,
+            0.07
           ],
           "camera": {
-            "view": "foot@mid"
+            "view": "near@pylon2"
           },
           "overlays": [
             {
@@ -805,6 +1034,12 @@
               "from": 6,
               "to": 10
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -815,7 +1050,13 @@
           ],
           "camera": {
             "view": "foot@pylon2"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         }
       ]
     },
@@ -843,6 +1084,13 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "lifeD",
+            "rig"
           ]
         },
         {
@@ -862,6 +1110,13 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "lifeD",
+            "rig"
           ]
         },
         {
@@ -871,15 +1126,7 @@
             "pylon:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeD:0",
-            "dir": [
-              0.9,
-              0.5,
-              1
-            ],
-            "fromDist": 26,
-            "toDist": 11
+            "view": "far@pylon1"
           },
           "overlays": [
             {
@@ -889,6 +1136,13 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "lifeD",
+            "rig"
           ]
         }
       ]
@@ -917,6 +1171,12 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -927,7 +1187,13 @@
           ],
           "camera": {
             "view": "frontierLow"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         },
         {
           "weight": 1,
@@ -937,7 +1203,13 @@
           ],
           "camera": {
             "view": "frontier"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         }
       ]
     },
@@ -965,6 +1237,12 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -975,7 +1253,13 @@
           ],
           "camera": {
             "view": "near@pylon1"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         },
         {
           "weight": 1,
@@ -985,7 +1269,13 @@
           ],
           "camera": {
             "view": "frontierTop"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         }
       ]
     },
@@ -1000,14 +1290,14 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "lifeD:0",
+            "target": "frontier",
             "dir": [
               0.9,
-              0.5,
+              0.55,
               1
             ],
-            "fromDist": 26,
-            "toDist": 11
+            "fromDist": 150,
+            "toDist": 85
           },
           "overlays": [
             {
@@ -1021,6 +1311,12 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -1039,7 +1335,13 @@
             ],
             "fromDist": 26,
             "toDist": 11
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         }
       ]
     },
@@ -1067,6 +1369,12 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -1088,9 +1396,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1103,9 +1415,13 @@
             "view": "near@pylon1"
           },
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
       ]
@@ -1120,7 +1436,16 @@
             1
           ],
           "camera": {
-            "view": "top"
+            "preset": "orbit",
+            "center": [
+              -1050,
+              22,
+              140
+            ],
+            "radius": 115,
+            "height": 14,
+            "startDeg": -25,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1128,14 +1453,18 @@
               "label": "Góc tiền bạc",
               "value": "4.800 tỷ đồng",
               "note": "Vốn vay ODA Nhật Bản · giá năm 2001 · 4.842 tỷ đồng, 37,09 tỷ yên",
-              "source": "Tư liệu dự án (sources.md)",
-              "from": 1
+              "source": "Người Lao Động",
+              "from": 1,
+              "ref": "S29"
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1145,7 +1474,16 @@
             1
           ],
           "camera": {
-            "view": "far@pylon1"
+            "preset": "orbit",
+            "center": [
+              -1050,
+              22,
+              140
+            ],
+            "radius": 115,
+            "height": 14,
+            "startDeg": -7,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1157,9 +1495,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1172,9 +1513,13 @@
             "view": "far@endL"
           },
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
       ]
@@ -1207,24 +1552,30 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.4,
-            0.5
+            0.55,
+            0.57
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "lifeF:4",
+            "target": "lifeD:0",
             "dir": [
-              -0.8,
-              0.5,
-              0.6
+              -0.4,
+              0.9,
+              0.7
             ],
-            "fromDist": 26,
-            "toDist": 11
+            "fromDist": 42,
+            "toDist": 24
           },
           "overlays": [
             {
@@ -1234,6 +1585,13 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1243,8 +1601,14 @@
             0.6
           ],
           "camera": {
-            "view": "side"
-          }
+            "view": "under"
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         }
       ]
     },
@@ -1268,6 +1632,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -1292,6 +1662,12 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -1302,7 +1678,13 @@
           ],
           "camera": {
             "view": "pass@mid"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         }
       ]
     },
@@ -1326,25 +1708,38 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.42,
-            0.48
+            0.44,
+            0.46
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "lifeY:0",
+            "target": "lifeD:0",
             "dir": [
-              1,
-              0.3,
-              0.8
+              -0.8,
+              0.5,
+              0.7
             ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "fromDist": 36,
+            "toDist": 18
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "lifeY",
+            "rig"
+          ]
         },
         {
           "weight": 1,
@@ -1354,7 +1749,13 @@
           ],
           "camera": {
             "view": "frontier"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         }
       ]
     },
@@ -1381,6 +1782,12 @@
               "text": "26/9/2007 · Nhịp dẫn phía Vĩnh Long",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -1391,7 +1798,13 @@
           ],
           "camera": {
             "view": "pass@pylon1"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         },
         {
           "weight": 1,
@@ -1400,16 +1813,17 @@
             0.47
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeY:3",
-            "dir": [
-              -0.4,
-              0.6,
-              -1
-            ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "view": "near@approach"
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "rig"
+          ]
         }
       ]
     },
@@ -1445,6 +1859,12 @@
               ],
               "from": 0
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -1464,6 +1884,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         }
       ]
@@ -1492,6 +1918,12 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -1511,6 +1943,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -1521,7 +1959,13 @@
           ],
           "camera": {
             "view": "top@mid"
-          }
+          },
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
+          ]
         }
       ]
     },
@@ -1545,6 +1989,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         },
         {
@@ -1568,6 +2018,12 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsUSD",
+            "barsVND",
+            "ferry",
+            "rig"
           ]
         }
       ]
@@ -1594,9 +2050,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1618,9 +2078,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1633,12 +2097,17 @@
             "view": "cutZ"
           },
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "benefit",
@@ -1667,9 +2136,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1691,9 +2164,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1706,9 +2183,13 @@
             "view": "over@pylon1"
           },
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
       ]
@@ -1740,9 +2221,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1764,9 +2249,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1776,7 +2265,7 @@
             1
           ],
           "camera": {
-            "view": "up@pylon2"
+            "view": "pass@pylon2"
           },
           "overlays": [
             {
@@ -1788,9 +2277,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
       ]
@@ -1817,9 +2310,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1829,12 +2326,16 @@
             1
           ],
           "camera": {
-            "view": "foot@pylon2"
+            "view": "aerial"
           },
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         },
         {
@@ -1855,12 +2356,17 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsUSD",
+            "barsVND",
+            "ferry",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "rig"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ]
 }

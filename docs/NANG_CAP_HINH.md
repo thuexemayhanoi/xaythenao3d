@@ -10,6 +10,8 @@ Bản render đầu cho thấy khoảng hai phần ba số cảnh gần trùng h
 
 Rồi xem bằng mắt: `python3 tools/shot_audit.py <Mã> --sheet previews/v2` và mở `previews/v2/<Mã>.jpg`. Hình phải đúng ý câu lời dẫn: nói móng thì thấy móng, nói tàu thì thấy tàu. Đạt số mà hình sai ý là chưa xong.
 
+Sửa một đoạn thì xem riêng đoạn đó cho nhanh (vài giây): `python3 tools/shot_audit.py <Mã> --still hook~2 --at 0.5 --out a.png`.
+
 ## Cách làm
 
 1. **Thêm góc máy vào builder** (`api.views`), khoảng 12–18 góc khác hẳn nhau và dùng chung cho mọi tập của builder: toàn cảnh, trung cảnh từng bộ phận, cận chi tiết, từ dưới nhìn lên, từ trên xuống, mặt cắt theo hai trục, dolly bay dọc hoặc xuyên qua. Đổi `startDeg` của một vật tròn xoay hay đối xứng không tạo ra hình mới.
@@ -25,7 +27,7 @@ Mỗi cảnh trong `script.md` có dòng `// Hình: …` tả hình cần có. �
 
 | type | Dùng cho |
 |---|---|
-| `bars` | Cột tiền, sản lượng, so sánh số: "biểu đồ cột 3D". Cột mờ `ghost` cho số ước tính |
+| `bars` | Cột tiền, sản lượng, so sánh số: "biểu đồ cột 3D". Cột mờ `ghost` cho số ước tính. Chiều cao cột (`value`) phải đúng tỉ lệ theo sources.md, kể cả cột mờ và khi đổi đơn vị; không đặt chiều cao áng chừng, không để nhãn "?". Số trên cột phải đúng số lời đọc nói; `check_all.py` báo lỗi nếu script.md không có số đó. Cột chỉ mọc ở đoạn đầu tiên quay nó, các đoạn sau của cùng phần giữ nguyên |
 | `village` | Làng, tái định cư, ruộng lúa, dân cư (`viet`, `modern`, `ancient`) |
 | `site_life` | Tốp thợ, máy xúc, xe bồn, xe ben, giàn giáo |
 | `giza_kit` | `boats` thuyền chở đá, `quarry` mỏ đá, `town` làng thợ có lò bánh |
@@ -40,3 +42,13 @@ Lỗi hay gặp khi chấm: thợ hoặc xe đứng trên mặt nước; nói l�
 ## Kiểm tra cuối
 
 `python3 tools/check_all.py <Mã...>` đạt, `python3 tools/shot_audit.py <Mã...>` đạt mục tiêu, `python3 tools/voice.py --check <Mã...>` đủ. Ghi kết quả vào `docs/requests/v2-<nhóm>.md`.
+
+## Trời theo từng cảnh
+
+Đặt `"sky"` ở một shot (cả cảnh) hoặc ở một phần trong `parts` của episode.json: `day` (mặc định), `golden` (nắng chiều, dùng cho "hoàng hôn", "bình minh"), `dusk` (chạng vạng đỏ), `storm` (trời bão), `night` (đêm). Vòm trời, mây, sương mù và nắng đổi theo.
+Chỉ dùng khi dòng `// Hình:` trong script.md ghi như vậy; thường là hook, outro.
+
+## Nguồn trên thẻ tiền
+
+Mỗi overlay `money` có số phải có `"ref": "S7"` (hoặc `"S11 S12"`): mã dòng trong sources.md chứa đúng số đó, trùng mã lời đọc dẫn. `"source"` là tên nơi đăng ghi ở dòng ấy, hiện trên hình, không kèm [Sx]. `check_all.py` báo lỗi nếu thiếu hoặc lệch.
+Nhãn cột trong `bars` phải đúng nghĩa của con số trong sources.md (ví dụ doanh thu không được ghi là chi phí).

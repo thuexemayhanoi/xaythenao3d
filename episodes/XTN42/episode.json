@@ -57,7 +57,7 @@
       }
     ],
     "hillHeight": 90,
-    "hillColor": 6067276,
+    "hillColor": 8368218,
     "note": "Đường sắt tốc độ cao Bắc – Nam: DỰ ÁN THEO KẾ HOẠCH, đây là mô phỏng dự kiến. Dựng một đoạn điển hình ~1,6 km (nền đắp trên đất yếu có bấc thấm, cầu cạn dầm hộp nhịp ~32 m lao bằng xe lao dầm, cửa hầm) đại diện cho cả tuyến ~1.500 km; đường đôi khổ 1.435 mm. Núi và biển gợi đoạn qua đèo Hải Vân. Mọi số liệu trên hình phải lấy từ sources.md."
   },
   "props": [
@@ -88,6 +88,115 @@
       "cars": 8,
       "speed": 97,
       "showFrom": 0.97
+    },
+    {
+      "id": "lifeF",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -604,
+        0,
+        20.0
+      ],
+      "workers": 10,
+      "spread": 5,
+      "work": "mix",
+      "stacks": 1,
+      "seed": 31
+    },
+    {
+      "id": "lifeD",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 8,
+      "spread": 3.5,
+      "work": "mix",
+      "stacks": 0,
+      "seed": 37
+    },
+    {
+      "id": "lifeY",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -550,
+        0,
+        -46.0
+      ],
+      "workers": 14,
+      "spread": 14,
+      "work": "mix",
+      "stacks": 3,
+      "scaffold": true,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            20,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            -6
+          ],
+          "to": [
+            8,
+            -6
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "id": "trainS0",
+      "type": "line_traffic",
+      "kind": "hsr",
+      "cars": 8,
+      "speed": 97,
+      "showFrom": 0,
+      "sync": "shot",
+      "syncFrom": 0.1
+    },
+    {
+      "id": "trainS1",
+      "type": "line_traffic",
+      "kind": "hsr",
+      "cars": 8,
+      "speed": 97,
+      "showFrom": 0,
+      "sync": "shot",
+      "syncFrom": 0.35
+    },
+    {
+      "id": "trainS2",
+      "type": "line_traffic",
+      "kind": "hsr",
+      "cars": 8,
+      "speed": 97,
+      "showFrom": 0,
+      "sync": "shot",
+      "syncFrom": 0.55
     }
   ],
   "shots": [
@@ -101,11 +210,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 200,
-            "height": 4,
-            "heightEnd": 14
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -114,6 +219,14 @@
               "text": "Đường sắt cao tốc Bắc – Nam sẽ được xây thế nào?",
               "from": 2
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -123,9 +236,15 @@
             1
           ],
           "camera": {
-            "view": "fly",
-            "sweep": 13,
-            "startDeg": 240
+            "preset": "zoomDetail",
+            "target": "trainS0:1",
+            "dir": [
+              0.5,
+              0.25,
+              1
+            ],
+            "fromDist": 55,
+            "toDist": 24
           },
           "overlays": [
             {
@@ -135,6 +254,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -144,10 +270,16 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13,
-            "startDeg": 30
-          }
+            "view": "frontierLow"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -161,8 +293,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "hero"
           },
           "overlays": [
             {
@@ -177,6 +308,14 @@
               "sub": "khoảng 1.541 km",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -186,9 +325,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 60
+            "view": "up@emb"
           },
           "overlays": [
             {
@@ -205,6 +342,14 @@
               "from": 8,
               "to": 12
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -214,10 +359,13 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13,
-            "startDeg": 150
-          }
+            "view": "near@portal"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -231,8 +379,7 @@
             0
           ],
           "camera": {
-            "view": "top",
-            "sweep": 14
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -246,6 +393,11 @@
               "from": 1,
               "to": 10
             }
+          ],
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -255,9 +407,7 @@
             0.07
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15,
-            "startDeg": 90
+            "view": "wide"
           },
           "overlays": [
             {
@@ -283,6 +433,11 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -292,9 +447,7 @@
             0.07
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 15,
-            "startDeg": 200
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -308,6 +461,11 @@
               "from": 1,
               "to": 12
             }
+          ],
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         }
       ]
@@ -322,8 +480,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 14
+            "view": "low"
           },
           "overlays": [
             {
@@ -333,6 +490,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -342,8 +507,15 @@
             1
           ],
           "camera": {
-            "view": "chase",
-            "sweep": 14
+            "preset": "zoomDetail",
+            "target": "trainS0:1",
+            "dir": [
+              1,
+              0.12,
+              0.25
+            ],
+            "fromDist": 70,
+            "toDist": 32
           },
           "overlays": [
             {
@@ -353,6 +525,13 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -362,9 +541,15 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14,
-            "startDeg": 120
+            "preset": "zoomDetail",
+            "target": "trainS0:2",
+            "dir": [
+              0.25,
+              1.1,
+              -0.7
+            ],
+            "fromDist": 80,
+            "toDist": 40
           },
           "overlays": [
             {
@@ -374,6 +559,13 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS1",
+            "trainS2"
           ]
         }
       ]
@@ -388,8 +580,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "far@portal"
           },
           "overlays": [
             {
@@ -399,6 +590,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -408,8 +607,7 @@
             1
           ],
           "camera": {
-            "view": "cutVia",
-            "sweep": 14
+            "view": "foot@emb"
           },
           "overlays": [
             {
@@ -419,6 +617,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -428,10 +634,16 @@
             1
           ],
           "camera": {
-            "view": "fly",
-            "sweep": 14,
-            "startDeg": 100
-          }
+            "view": "along"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -445,8 +657,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "fly"
           },
           "overlays": [
             {
@@ -456,6 +667,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -465,10 +684,16 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14,
-            "startDeg": 70
-          }
+            "view": "top"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -477,10 +702,16 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14,
-            "startDeg": 190
-          }
+            "view": "chase"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -494,9 +725,13 @@
             "survey:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 14
-          }
+            "view": "frontierLow"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -505,10 +740,13 @@
             "survey:end"
           ],
           "camera": {
-            "view": "fly",
-            "sweep": 14,
-            "startDeg": 120
-          }
+            "view": "low"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -517,9 +755,7 @@
             "survey:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14,
-            "startDeg": 250
+            "view": "near@portal"
           },
           "overlays": [
             {
@@ -529,6 +765,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         }
       ]
@@ -543,9 +784,21 @@
             "soil:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
-          }
+            "preset": "zoomDetail",
+            "target": "lifeF:0",
+            "dir": [
+              1,
+              0.35,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -555,15 +808,20 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "frontier",
+            "target": "lifeF:4",
             "dir": [
-              1,
-              0.6,
-              1
+              -0.8,
+              0.5,
+              0.6
             ],
-            "fromDist": 80,
-            "toDist": 30
-          }
+            "fromDist": 26,
+            "toDist": 11
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -572,10 +830,13 @@
             "soil:end"
           ],
           "camera": {
-            "view": "fly",
-            "sweep": 14,
-            "startDeg": 160
-          }
+            "view": "foot@emb"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -589,9 +850,13 @@
             "soil:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
-          }
+            "view": "cut"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -600,9 +865,21 @@
             "soil:end"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
-          }
+            "preset": "zoomDetail",
+            "target": "lifeD:0",
+            "dir": [
+              0.9,
+              0.5,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -611,10 +888,13 @@
             "embank"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 13,
-            "startDeg": 20
-          }
+            "view": "frontier"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -628,9 +908,13 @@
             "embank:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "foot@via"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -639,9 +923,13 @@
             "embank:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
-          }
+            "view": "foot@emb2"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -650,10 +938,21 @@
             "embank:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 120
-          }
+            "preset": "zoomDetail",
+            "target": "lifeD:4",
+            "dir": [
+              -1,
+              0.3,
+              -0.5
+            ],
+            "fromDist": 26,
+            "toDist": 11
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -667,9 +966,13 @@
             "piers:end"
           ],
           "camera": {
-            "view": "fly",
-            "sweep": 13
-          }
+            "view": "frontier"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -678,10 +981,13 @@
             "piers:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13,
-            "startDeg": 80
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -690,10 +996,13 @@
             "piers:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 210
-          }
+            "view": "frontierLow"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -707,8 +1016,7 @@
             "girders:end"
           ],
           "camera": {
-            "view": "chase",
-            "sweep": 11
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -718,6 +1026,59 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "girders",
+            "girders:end"
+          ],
+          "camera": {
+            "view": "frontierLow"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "900 tấn",
+              "text": "thiết bị lao lắp ở tuyến tham chiếu",
+              "from": 2,
+              "to": 8
+            }
+          ],
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "girders",
+            "girders:end"
+          ],
+          "camera": {
+            "view": "frontierTop"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.300 dầm",
+              "text": "dự kiến, 5 dây chuyền lao",
+              "from": 2,
+              "to": 8
+            }
+          ],
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -728,56 +1089,20 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "frontier",
+            "target": "lifeD:0",
             "dir": [
-              1,
+              0.9,
               0.5,
               1
             ],
-            "fromDist": 90,
-            "toDist": 35
+            "fromDist": 26,
+            "toDist": 11
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "900 tấn",
-              "text": "thiết bị lao lắp ở tuyến tham chiếu",
-              "from": 2,
-              "to": 8
-            }
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "girders",
-            "girders:end"
-          ],
-          "camera": {
-            "view": "cutVia",
-            "sweep": 11
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "1.300 dầm",
-              "text": "dự kiến, 5 dây chuyền lao",
-              "from": 2,
-              "to": 8
-            }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "girders",
-            "girders:end"
-          ],
-          "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 150
-          }
         }
       ]
     },
@@ -791,29 +1116,12 @@
             "tunnel:end"
           ],
           "camera": {
-            "view": "fly",
-            "sweep": 13,
-            "startDeg": 60
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "tunnel",
-            "tunnel:end"
-          ],
-          "camera": {
-            "view": "cut",
-            "sweep": 13
+            "view": "pass@portal"
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "khoảng 10%",
-              "text": "chiều dài tuyến là hầm, ước tính",
-              "from": 2,
-              "to": 8
-            }
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -823,10 +1131,37 @@
             "tunnel:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13,
-            "startDeg": 240
-          }
+            "view": "top@portal"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "khoảng 10%",
+              "text": "chiều dài tuyến là hầm, ước tính",
+              "from": 2,
+              "to": 8
+            }
+          ],
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "tunnel",
+            "tunnel:end"
+          ],
+          "camera": {
+            "view": "foot@portal"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -840,8 +1175,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14
+            "view": "flyHigh"
           },
           "overlays": [
             {
@@ -849,9 +1183,18 @@
               "label": "Góc tiền bạc",
               "value": "khoảng 67 tỷ USD",
               "note": "khoảng 1,7 triệu tỷ đồng · sơ bộ, kế hoạch",
-              "source": "Bộ GTVT, tiền khả thi",
-              "from": 2
+              "source": "VTV (vốn sơ bộ)",
+              "from": 2,
+              "ref": "S1"
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -861,9 +1204,16 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 14
-          }
+            "view": "far@emb"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -872,10 +1222,16 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14,
-            "startDeg": 160
-          }
+            "view": "near@ramp"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -889,8 +1245,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "far@emb2"
           },
           "overlays": [
             {
@@ -900,6 +1255,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -909,8 +1272,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 14
+            "view": "wide"
           },
           "overlays": [
             {
@@ -920,6 +1282,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -929,10 +1299,16 @@
             1
           ],
           "camera": {
-            "view": "fly",
-            "sweep": 14,
-            "startDeg": 130
-          }
+            "view": "top@portal"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -946,8 +1322,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -957,6 +1332,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -966,8 +1349,7 @@
             1
           ],
           "camera": {
-            "view": "chase",
-            "sweep": 14
+            "view": "far@via"
           },
           "overlays": [
             {
@@ -977,6 +1359,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -986,10 +1376,16 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14,
-            "startDeg": 200
-          }
+            "view": "far@ramp"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -1003,8 +1399,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "over@emb"
           },
           "overlays": [
             {
@@ -1014,6 +1409,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -1023,8 +1426,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
+            "view": "over@emb2"
           },
           "overlays": [
             {
@@ -1034,6 +1436,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -1043,10 +1453,16 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 100
-          }
+            "view": "up@via"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -1060,8 +1476,7 @@
             1
           ],
           "camera": {
-            "view": "chase",
-            "sweep": 12
+            "view": "over@via"
           },
           "overlays": [
             {
@@ -1071,6 +1486,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -1080,9 +1503,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 60
+            "view": "over@ramp"
           },
           "overlays": [
             {
@@ -1092,6 +1513,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -1101,10 +1530,16 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 180
-          }
+            "view": "over@portal"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -1118,35 +1553,12 @@
             "track:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.5,
-              1
-            ],
-            "fromDist": 70,
-            "toDist": 25
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "track",
-            "track:end"
-          ],
-          "camera": {
-            "view": "cutVia",
-            "sweep": 12
+            "view": "frontier"
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "1.435 mm",
-              "text": "khổ ray chuẩn",
-              "from": 2,
-              "to": 8
-            }
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -1156,10 +1568,37 @@
             "track:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 140
-          }
+            "view": "frontierLow"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1.435 mm",
+              "text": "khổ ray chuẩn",
+              "from": 2,
+              "to": 8
+            }
+          ],
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "track",
+            "track:end"
+          ],
+          "camera": {
+            "view": "frontierTop"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -1173,9 +1612,13 @@
             "systems:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "frontier"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -1184,9 +1627,13 @@
             "systems:end"
           ],
           "camera": {
-            "view": "chase",
-            "sweep": 12
-          }
+            "view": "pass@ramp"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         },
         {
           "weight": 1,
@@ -1195,10 +1642,13 @@
             "systems:end"
           ],
           "camera": {
-            "view": "fly",
-            "sweep": 12,
-            "startDeg": 180
-          }
+            "view": "up@portal"
+          },
+          "hide": [
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -1212,8 +1662,7 @@
             1
           ],
           "camera": {
-            "view": "fly",
-            "sweep": 17
+            "view": "cutZ"
           },
           "overlays": [
             {
@@ -1223,6 +1672,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -1232,9 +1689,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 17,
-            "startDeg": 120
+            "view": "near@emb"
           },
           "overlays": [
             {
@@ -1244,6 +1699,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         }
       ]
@@ -1258,8 +1721,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "pass@emb"
           },
           "overlays": [
             {
@@ -1269,6 +1731,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -1278,9 +1748,15 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 50
+            "preset": "zoomDetail",
+            "target": "trainS1:1",
+            "dir": [
+              0.5,
+              0.25,
+              1
+            ],
+            "fromDist": 55,
+            "toDist": 24
           },
           "overlays": [
             {
@@ -1290,6 +1766,13 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS2"
           ]
         },
         {
@@ -1299,10 +1782,16 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 220
-          }
+            "view": "near@emb2"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
         }
       ]
     },
@@ -1316,29 +1805,15 @@
             1
           ],
           "camera": {
-            "view": "chase",
-            "sweep": 10
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "fly",
-            "sweep": 10,
-            "startDeg": 90
+            "view": "foot@via"
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "năm 2035",
-              "text": "mục tiêu cơ bản hoàn thành",
-              "from": 1,
-              "to": 6
-            }
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -1348,9 +1823,34 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 220
+            "view": "top@emb"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "năm 2035",
+              "text": "mục tiêu cơ bản hoàn thành",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "pass@emb2"
           },
           "overlays": [
             {
@@ -1360,6 +1860,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         }
       ]
@@ -1374,9 +1882,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "radiusEnd": 1.6
+            "view": "foot@emb2"
           },
           "overlays": [
             {
@@ -1386,6 +1892,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         },
         {
@@ -1395,11 +1909,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 40,
-            "radiusEnd": 2.2,
-            "heightEnd": 120
+            "view": "near@via"
           },
           "overlays": [
             {
@@ -1408,6 +1918,14 @@
               "text": "Đường sắt cao tốc Bắc – Nam sẽ được xây thế nào?",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY",
+            "trainS0",
+            "trainS1",
+            "trainS2"
           ]
         }
       ]

@@ -108,6 +108,112 @@
       "workers": 10,
       "spread": 7,
       "stacks": 1
+    },
+    {
+      "id": "barsOverrun",
+      "type": "bars",
+      "pos": [
+        0,
+        0,
+        -330
+      ],
+      "height": 60,
+      "items": [
+        {
+          "value": 124,
+          "text": "124 triệu CAD",
+          "label": "dự toán"
+        },
+        {
+          "value": 1500,
+          "text": "~1,5 tỷ CAD",
+          "label": "thực tế"
+        }
+      ]
+    },
+    {
+      "id": "barsMoney",
+      "type": "bars",
+      "pos": [
+        320,
+        0,
+        -260
+      ],
+      "height": 60,
+      "items": [
+        {
+          "value": 200,
+          "text": "200 triệu CAD",
+          "label": "thành phố Montreal"
+        },
+        {
+          "value": 790,
+          "text": "790 triệu CAD",
+          "label": "tỉnh Quebec"
+        }
+      ]
+    },
+    {
+      "id": "barsDiffer",
+      "type": "bars",
+      "pos": [
+        -320,
+        0,
+        -260
+      ],
+      "height": 60,
+      "items": [
+        {
+          "value": 1.47,
+          "text": "1,47 tỷ",
+          "label": "Canadian Press"
+        },
+        {
+          "value": 1.5,
+          "text": "~1,5 tỷ",
+          "label": "CBC"
+        },
+        {
+          "value": 1.7,
+          "text": "1,7 tỷ CAD",
+          "label": "nguồn khác"
+        }
+      ]
+    },
+    {
+      "id": "beam",
+      "type": "tower_block",
+      "pos": [
+        0,
+        0,
+        112
+      ],
+      "size": [
+        24,
+        3,
+        4
+      ],
+      "color": 9078140,
+      "fall": [
+        52,
+        18
+      ],
+      "tilt": 0.5
+    },
+    {
+      "id": "tear",
+      "type": "tower_block",
+      "pos": [
+        25,
+        56.6,
+        0
+      ],
+      "size": [
+        30,
+        0.3,
+        15
+      ],
+      "color": 3157036
     }
   ],
   "shots": [
@@ -124,8 +230,13 @@
             "view": "hero"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -135,7 +246,7 @@
             1
           ],
           "camera": {
-            "view": "towerBase"
+            "view": "towerTop"
           },
           "overlays": [
             {
@@ -147,8 +258,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -169,8 +285,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -202,8 +323,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -225,8 +351,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -237,25 +368,32 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0
           ],
           "camera": {
-            "view": "profile"
+            "view": "aerial",
+            "startDeg": 60
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0
           ],
           "camera": {
-            "view": "topDown"
+            "view": "wide",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -267,8 +405,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -286,8 +429,13 @@
             "view": "roofClose"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -297,11 +445,17 @@
             1
           ],
           "camera": {
-            "view": "towerTop"
+            "view": "roofClose",
+            "startDeg": 250
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -328,7 +482,12 @@
             }
           ],
           "hide": [
-            "lifeTop"
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -341,7 +500,12 @@
             "view": "lifeCar"
           },
           "hide": [
-            "lifeTop"
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -364,7 +528,12 @@
             ]
           },
           "hide": [
-            "lifeTop"
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -378,8 +547,13 @@
             "startDeg": 280
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -397,7 +571,12 @@
             "view": "lifeTop"
           },
           "hide": [
-            "life"
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
+            "life",
+            "tear"
           ]
         },
         {
@@ -410,7 +589,12 @@
             "view": "lifeTop2"
           },
           "hide": [
-            "life"
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
+            "life",
+            "tear"
           ]
         }
       ]
@@ -428,8 +612,13 @@
             "view": "frontier"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -442,8 +631,13 @@
             "view": "consoleClose"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -461,8 +655,13 @@
             "view": "ringClose"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -485,8 +684,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -504,9 +708,15 @@
             "view": "aerial"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
-          ]
+            "lifeTop",
+            "tear"
+          ],
+          "sky": "night"
         },
         {
           "weight": 1,
@@ -518,10 +728,17 @@
             "view": "lifeCar"
           },
           "hide": [
-            "lifeTop"
-          ]
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
+            "lifeTop",
+            "tear"
+          ],
+          "sky": "night"
         }
-      ]
+      ],
+      "sky": "night"
     },
     {
       "id": "tower1976",
@@ -536,8 +753,13 @@
             "view": "tower"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -559,8 +781,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -578,9 +805,14 @@
             "view": "cut"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
+            "city",
             "life",
             "lifeTop",
-            "city"
+            "tear"
           ]
         },
         {
@@ -602,9 +834,14 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
+            "city",
             "life",
             "lifeTop",
-            "city"
+            "tear"
           ]
         }
       ]
@@ -615,12 +852,11 @@
         {
           "weight": 1,
           "progress": [
-            0.6,
+            0,
             0.6
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 300
+            "view": "barsOverrun"
           },
           "overlays": [
             {
@@ -632,18 +868,25 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "beam",
+            "city",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.6,
-            0.6
+            1,
+            1
           ],
           "camera": {
-            "view": "low"
+            "view": "barsOverrun",
+            "startDeg": 20,
+            "radius": 130
           },
           "overlays": [
             {
@@ -655,8 +898,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "beam",
+            "city",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -667,12 +915,11 @@
         {
           "weight": 1,
           "progress": [
-            0.65,
-            0.65
+            0,
+            0.6
           ],
           "camera": {
-            "view": "street",
-            "startDeg": 120
+            "view": "barsMoney"
           },
           "overlays": [
             {
@@ -680,13 +927,19 @@
               "label": "Góc tiền bạc",
               "value": "990 triệu CAD",
               "note": "Montreal gánh 200 triệu CAD, Quebec gánh 790 triệu CAD",
-              "source": "IOC [S1]",
-              "from": 3
+              "source": "Ủy ban Olympic Quốc tế (IOC)",
+              "from": 3,
+              "ref": "S7"
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsOverrun",
+            "beam",
+            "city",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -708,8 +961,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -728,13 +986,19 @@
               "label": "Góc tiền bạc",
               "value": "606 triệu CAD",
               "note": "Doanh thu; vốn xây dựng 1,21 tỷ CAD, chi vận hành 383 triệu CAD",
-              "source": "IOC [S1]",
-              "from": 2
+              "source": "Ủy ban Olympic Quốc tế (IOC)",
+              "from": 2,
+              "ref": "S6"
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -749,8 +1013,9 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 300
+            "view": "barsOverrun",
+            "startDeg": 330,
+            "radius": 150
           },
           "overlays": [
             {
@@ -762,8 +1027,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "beam",
+            "city",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -785,8 +1055,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -797,12 +1072,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 260
+            "view": "barsDiffer"
           },
           "overlays": [
             {
@@ -814,8 +1088,13 @@
             }
           ],
           "hide": [
+            "barsMoney",
+            "barsOverrun",
+            "beam",
+            "city",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -838,8 +1117,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -854,7 +1138,8 @@
             0.84
           ],
           "camera": {
-            "view": "towerBase"
+            "view": "tower",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -866,8 +1151,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -880,8 +1170,13 @@
             "view": "frontier"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -908,8 +1203,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -922,8 +1222,13 @@
             "view": "bowlInside"
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -938,8 +1243,7 @@
             1
           ],
           "camera": {
-            "view": "roofClose",
-            "startDeg": 200
+            "view": "tearView"
           },
           "overlays": [
             {
@@ -951,6 +1255,10 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
             "lifeTop"
           ]
@@ -966,6 +1274,10 @@
             "startDeg": 200
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
             "lifeTop"
           ]
@@ -982,8 +1294,7 @@
             1
           ],
           "camera": {
-            "view": "consoleClose",
-            "startDeg": 100
+            "view": "beamView"
           },
           "overlays": [
             {
@@ -995,8 +1306,12 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -1019,8 +1334,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -1039,8 +1359,13 @@
             "startDeg": 340
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -1054,8 +1379,13 @@
             "startDeg": 30
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -1083,8 +1413,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -1107,8 +1442,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -1136,8 +1476,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -1151,8 +1496,13 @@
             "startDeg": 40
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -1171,8 +1521,13 @@
             "startDeg": 200
           },
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         },
         {
@@ -1195,8 +1550,13 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "tear"
           ]
         }
       ]
@@ -1236,9 +1596,15 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
-          ]
+            "lifeTop",
+            "tear"
+          ],
+          "sky": "golden"
         },
         {
           "weight": 1,
@@ -1259,11 +1625,18 @@
             }
           ],
           "hide": [
+            "barsDiffer",
+            "barsMoney",
+            "barsOverrun",
+            "beam",
             "life",
-            "lifeTop"
-          ]
+            "lifeTop",
+            "tear"
+          ],
+          "sky": "golden"
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ],
   "views": {
@@ -1310,6 +1683,59 @@
       ],
       "fromDist": 32,
       "toDist": 14
+    },
+    "barsOverrun": {
+      "preset": "orbit",
+      "center": "barsOverrun:0",
+      "radius": 156.0,
+      "height": 27.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsMoney": {
+      "preset": "orbit",
+      "center": "barsMoney:0",
+      "radius": 156.0,
+      "height": 27.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsDiffer": {
+      "preset": "orbit",
+      "center": "barsDiffer:0",
+      "radius": 156.0,
+      "height": 27.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "beamView": {
+      "preset": "orbit",
+      "center": [
+        0,
+        35,
+        112
+      ],
+      "radius": 90,
+      "height": 45,
+      "startDeg": 10,
+      "sweep": 15,
+      "fov": 45
+    },
+    "tearView": {
+      "preset": "orbit",
+      "center": [
+        25,
+        56,
+        0
+      ],
+      "radius": 85,
+      "height": 45,
+      "startDeg": 120,
+      "sweep": 20,
+      "fov": 45
     }
   }
 }

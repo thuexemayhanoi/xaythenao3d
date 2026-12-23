@@ -110,6 +110,213 @@
       "workers": 10,
       "spread": 7,
       "stacks": 1
+    },
+    {
+      "id": "barsMoney",
+      "type": "bars",
+      "pos": [
+        -320,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 2,
+          "text": "2 tỷ €",
+          "label": "dự toán đầu"
+        },
+        {
+          "value": 6,
+          "text": "~6 tỷ €",
+          "label": "chi phí xây"
+        },
+        {
+          "value": 7,
+          "text": "~7 tỷ €",
+          "label": "có lãi vay"
+        }
+      ]
+    },
+    {
+      "id": "barsBase",
+      "type": "bars",
+      "pos": [
+        -160,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 2,
+          "text": "2 tỷ €",
+          "label": "mốc 2 tỷ"
+        },
+        {
+          "value": 2.83,
+          "text": "2,83 tỷ €",
+          "label": "mốc 2,83 tỷ"
+        },
+        {
+          "value": 7.3,
+          "text": "7,3 tỷ €",
+          "label": "dự báo cuối",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsForecast",
+      "type": "bars",
+      "pos": [
+        0,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 4.5,
+          "text": "4,5 tỷ €",
+          "label": "dự báo 2012",
+          "ghost": true
+        },
+        {
+          "value": 5.4,
+          "text": "5,4 tỷ €",
+          "label": "dự báo 2014",
+          "ghost": true
+        },
+        {
+          "value": 7.3,
+          "text": "7,3 tỷ €",
+          "label": "dự báo 2018",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsWho",
+      "type": "bars",
+      "pos": [
+        160,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 37,
+          "text": "37%",
+          "label": "Berlin"
+        },
+        {
+          "value": 37,
+          "text": "37%",
+          "label": "Brandenburg"
+        },
+        {
+          "value": 26,
+          "text": "26%",
+          "label": "Liên bang"
+        }
+      ]
+    },
+    {
+      "id": "barsDebt",
+      "type": "bars",
+      "pos": [
+        320,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 4100,
+          "text": "4,1 tỷ €",
+          "label": "nợ cuối 2019"
+        },
+        {
+          "value": 416,
+          "text": "416 triệu €",
+          "label": "doanh thu 2019"
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "type": "tower_hall",
+      "pos": [
+        620,
+        0.4,
+        -620
+      ],
+      "people": 50
+    },
+    {
+      "id": "hallE",
+      "type": "tower_hall",
+      "pos": [
+        -620,
+        0.4,
+        -620
+      ],
+      "people": 0,
+      "seed": 2
+    },
+    {
+      "id": "hallS",
+      "type": "tower_hall",
+      "pos": [
+        0,
+        10,
+        -760
+      ],
+      "people": 0,
+      "smoke": true,
+      "seed": 3
+    },
+    {
+      "id": "hallC",
+      "type": "tower_hall",
+      "pos": [
+        620,
+        0.4,
+        620
+      ],
+      "people": 4,
+      "cables": true,
+      "seed": 4
+    },
+    {
+      "id": "hallD",
+      "type": "tower_hall",
+      "pos": [
+        -620,
+        0.4,
+        620
+      ],
+      "people": 0,
+      "defects": 60,
+      "seed": 5
+    },
+    {
+      "id": "plane",
+      "type": "tower_plane",
+      "from": [
+        -900,
+        70,
+        -250
+      ],
+      "to": [
+        -380,
+        -250
+      ],
+      "roll": 160,
+      "length": 26,
+      "livery": 13382451
     }
   ],
   "shots": [
@@ -134,8 +341,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -145,7 +363,8 @@
             1
           ],
           "camera": {
-            "view": "underRoof"
+            "view": "aerial",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -157,8 +376,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -168,7 +398,7 @@
             1
           ],
           "camera": {
-            "view": "aerial"
+            "view": "hero"
           },
           "overlays": [
             {
@@ -180,8 +410,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -196,7 +437,7 @@
             1
           ],
           "camera": {
-            "view": "low"
+            "view": "wide"
           },
           "overlays": [
             {
@@ -213,18 +454,30 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.3,
+            0.3
           ],
           "camera": {
-            "view": "wide"
+            "view": "aerial",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -239,8 +492,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -251,11 +515,11 @@
         {
           "weight": 1,
           "progress": [
-            0.05,
-            0.12
+            0.06,
+            0.1
           ],
           "camera": {
-            "view": "earth"
+            "view": "lifeCar"
           },
           "overlays": [
             {
@@ -267,8 +531,18 @@
             }
           ],
           "hide": [
-            "life",
-            "lifeTop"
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -295,7 +569,18 @@
             }
           ],
           "hide": [
-            "lifeTop"
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -339,25 +624,44 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.2,
-            0.38
+            0.35
           ],
           "camera": {
-            "view": "lifeCar",
-            "dir": [
-              1.106,
-              0.4,
-              0.516
-            ]
+            "view": "lifeTop"
           },
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "plane"
+          ]
         },
         {
           "weight": 1,
@@ -383,8 +687,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -411,8 +726,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -422,7 +748,7 @@
             0.6
           ],
           "camera": {
-            "view": "lifeTop"
+            "view": "lifeTop2"
           },
           "overlays": [
             {
@@ -439,7 +765,18 @@
             }
           ],
           "hide": [
-            "life"
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "plane"
           ]
         },
         {
@@ -462,8 +799,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -494,18 +842,30 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.55,
+            0.6,
             0.6
           ],
           "camera": {
-            "view": "lifeTop2"
+            "view": "gate",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -532,7 +892,19 @@
             }
           ],
           "hide": [
-            "life"
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -543,25 +915,38 @@
         {
           "weight": 1,
           "progress": [
-            0.7,
-            0.85
+            0.8,
+            0.8
           ],
           "camera": {
-            "view": "roofClose"
+            "view": "hero",
+            "startDeg": 200
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.72,
+            0.85,
             0.85
           ],
           "camera": {
-            "view": "frontier"
+            "view": "hero",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -577,8 +962,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -589,11 +985,11 @@
         {
           "weight": 1,
           "progress": [
-            0.9,
-            0.9
+            1,
+            1
           ],
           "camera": {
-            "view": "airside"
+            "view": "hallSCut"
           },
           "overlays": [
             {
@@ -609,8 +1005,18 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -620,11 +1026,21 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "hallSView"
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -640,7 +1056,7 @@
           ],
           "camera": {
             "view": "hero",
-            "startDeg": 120
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -657,8 +1073,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -685,8 +1112,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -701,7 +1139,8 @@
             1
           ],
           "camera": {
-            "view": "gate"
+            "view": "hallEView",
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -724,8 +1163,18 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -748,8 +1197,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -760,15 +1220,27 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "cutZ"
+            "view": "cutZ",
+            "startDeg": 340
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -778,11 +1250,23 @@
             0.9
           ],
           "camera": {
-            "view": "pier"
+            "view": "cut",
+            "startDeg": 110
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -797,8 +1281,8 @@
             1
           ],
           "camera": {
-            "view": "roofClose",
-            "startDeg": 200
+            "view": "hallCView",
+            "startDeg": 110
           },
           "overlays": [
             {
@@ -815,21 +1299,42 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.9,
-            0.9
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeCar"
+            "view": "hallCCounters"
           },
           "hide": [
-            "lifeTop"
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -840,11 +1345,11 @@
         {
           "weight": 1,
           "progress": [
-            0.9,
-            0.9
+            1,
+            1
           ],
           "camera": {
-            "view": "life"
+            "view": "hallDView"
           },
           "overlays": [
             {
@@ -867,7 +1372,18 @@
             }
           ],
           "hide": [
-            "lifeTop"
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallE",
+            "hallS",
+            "life",
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -877,7 +1393,7 @@
             1
           ],
           "camera": {
-            "view": "pier"
+            "view": "hallDCounters"
           },
           "overlays": [
             {
@@ -889,8 +1405,18 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -901,11 +1427,12 @@
         {
           "weight": 1,
           "progress": [
-            0.9,
-            0.9
+            1,
+            1
           ],
           "camera": {
-            "view": "low"
+            "view": "hallView",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -921,7 +1448,20 @@
               "to": 8
             }
           ],
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "lifeTop",
+            "plane"
+          ]
         },
         {
           "weight": 1,
@@ -930,11 +1470,26 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "hallCounters",
+            "dir": [
+              -1,
+              0.4,
+              0.6
+            ]
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -942,6 +1497,41 @@
     {
       "id": "money",
       "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.6
+          ],
+          "camera": {
+            "view": "barsMoney"
+          },
+          "overlays": [
+            {
+              "type": "money",
+              "label": "Góc tiền bạc",
+              "value": "khoảng gấp 3 lần",
+              "note": "Dự toán khoảng 2 tỷ euro, chi phí xây khoảng 6 tỷ euro",
+              "source": "tính từ số liệu FBB, Khaleej Times",
+              "from": 1,
+              "ref": "S6"
+            }
+          ],
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "lifeTop",
+            "plane"
+          ]
+        },
         {
           "weight": 1,
           "progress": [
@@ -954,30 +1544,6 @@
           },
           "overlays": [
             {
-              "type": "money",
-              "label": "Góc tiền bạc",
-              "value": "khoảng gấp 3 lần",
-              "note": "Dự toán khoảng 2 tỷ euro, chi phí xây khoảng 6 tỷ euro",
-              "source": "Tổng hợp báo chí [S1]",
-              "from": 1
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "underRoof"
-          },
-          "overlays": [
-            {
               "type": "bignum",
               "value": "khoảng 7 tỷ euro",
               "text": "tính cả lãi vay và tiền trả nợ",
@@ -986,8 +1552,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -998,12 +1575,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 60
+            "view": "barsBase",
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -1027,8 +1604,18 @@
             }
           ],
           "hide": [
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -1051,8 +1638,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -1063,12 +1661,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "top",
-            "startDeg": 200
+            "view": "barsForecast",
+            "startDeg": 340
           },
           "overlays": [
             {
@@ -1096,8 +1694,18 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -1120,8 +1728,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -1132,12 +1751,12 @@
         {
           "weight": 1,
           "progress": [
-            0.95,
-            0.95
+            1,
+            1
           ],
           "camera": {
-            "view": "profile",
-            "startDeg": 131
+            "view": "airside",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1154,8 +1773,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -1165,8 +1795,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "startDeg": 179
+            "view": "cutZ",
+            "startDeg": 350
           },
           "overlays": [
             {
@@ -1183,8 +1813,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -1211,8 +1852,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -1220,6 +1872,40 @@
     {
       "id": "money-who",
       "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.6
+          ],
+          "camera": {
+            "view": "barsWho",
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "37%",
+              "text": "bang Berlin và bang Brandenburg, mỗi bên",
+              "from": 1,
+              "to": 8
+            }
+          ],
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "lifeTop",
+            "plane"
+          ]
+        },
         {
           "weight": 1,
           "progress": [
@@ -1233,15 +1919,26 @@
           "overlays": [
             {
               "type": "bignum",
-              "value": "37%",
-              "text": "bang Berlin và bang Brandenburg, mỗi bên",
+              "value": "26%",
+              "text": "chính phủ liên bang",
               "from": 1,
-              "to": 8
+              "to": 7
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -1252,31 +1949,7 @@
           ],
           "camera": {
             "view": "gate",
-            "startDeg": 120
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "26%",
-              "text": "chính phủ liên bang",
-              "from": 1,
-              "to": 7
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "wide",
-            "startDeg": 320
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1288,8 +1961,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -1300,16 +1984,12 @@
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.55
+            0,
+            0.6
           ],
           "camera": {
-            "view": "lifeTop",
-            "dir": [
-              -0.107,
-              0.55,
-              -1.216
-            ]
+            "view": "barsDebt",
+            "startDeg": 350
           },
           "overlays": [
             {
@@ -1331,7 +2011,20 @@
               "to": 7
             }
           ],
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "lifeTop",
+            "plane"
+          ]
         },
         {
           "weight": 1,
@@ -1340,8 +2033,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 30
+            "view": "low",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -1353,8 +2046,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -1377,8 +2081,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -1410,9 +2125,21 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
-          ]
+            "lifeTop",
+            "plane"
+          ],
+          "sky": "night"
         },
         {
           "weight": 1,
@@ -1421,8 +2148,7 @@
             1
           ],
           "camera": {
-            "view": "airside",
-            "startDeg": 200
+            "view": "planeView"
           },
           "overlays": [
             {
@@ -1439,9 +2165,20 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
             "lifeTop"
-          ]
+          ],
+          "sky": "night"
         },
         {
           "weight": 1,
@@ -1450,7 +2187,7 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "pier"
           },
           "overlays": [
             {
@@ -1467,9 +2204,21 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
-          ]
+            "lifeTop",
+            "plane"
+          ],
+          "sky": "night"
         }
       ]
     },
@@ -1507,8 +2256,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -1518,12 +2278,8 @@
             1
           ],
           "camera": {
-            "view": "frontier",
-            "dir": [
-              -1.332,
-              0.45,
-              0.188
-            ]
+            "view": "hallView",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1535,8 +2291,18 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -1551,7 +2317,8 @@
             1
           ],
           "camera": {
-            "view": "pier"
+            "view": "hero",
+            "startDeg": 330
           },
           "overlays": [
             {
@@ -1567,25 +2334,46 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.55
+            1,
+            1
           ],
           "camera": {
-            "view": "life",
-            "dir": [
-              -1.213,
-              0.35,
-              -0.41
-            ]
+            "view": "cutZ",
+            "startDeg": 10
           },
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "lifeTop",
+            "plane"
+          ]
         }
       ]
     },
@@ -1616,8 +2404,19 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
@@ -1627,12 +2426,23 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 200
+            "view": "towerClose",
+            "startDeg": 300
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         }
       ]
@@ -1647,8 +2457,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 330
+            "view": "wide",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -1666,23 +2476,32 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "plane"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.55
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeCar",
-            "dir": [
-              0.316,
-              0.4,
-              -1.179
-            ]
+            "view": "barsMoney",
+            "startDeg": 20,
+            "radius": 200,
+            "height": 70
           },
           "overlays": [
             {
@@ -1693,7 +2512,20 @@
               "to": 7
             }
           ],
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsWho",
+            "hall",
+            "hallC",
+            "hallD",
+            "hallE",
+            "hallS",
+            "life",
+            "lifeTop",
+            "plane"
+          ]
         }
       ]
     }
@@ -1752,6 +2584,217 @@
       ],
       "fromDist": 32,
       "toDist": 14
+    },
+    "barsMoney": {
+      "preset": "orbit",
+      "center": "barsMoney:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsBase": {
+      "preset": "orbit",
+      "center": "barsBase:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsForecast": {
+      "preset": "orbit",
+      "center": "barsForecast:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsWho": {
+      "preset": "orbit",
+      "center": "barsWho:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsDebt": {
+      "preset": "orbit",
+      "center": "barsDebt:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "hallView": {
+      "preset": "orbit",
+      "center": "hall:0",
+      "radius": 22,
+      "height": 2.5,
+      "startDeg": 200,
+      "sweep": 25,
+      "fov": 60
+    },
+    "hallCounters": {
+      "preset": "zoomDetail",
+      "target": "hall:1",
+      "dir": [
+        1,
+        0.4,
+        1
+      ],
+      "fromDist": 26,
+      "toDist": 14,
+      "fovFrom": 55,
+      "fovTo": 48
+    },
+    "hallCut": {
+      "preset": "orbit",
+      "center": "hall:2",
+      "radius": 70,
+      "height": 5,
+      "startDeg": 75,
+      "sweep": 15,
+      "fov": 50
+    },
+    "hallEView": {
+      "preset": "orbit",
+      "center": "hallE:0",
+      "radius": 22,
+      "height": 2.5,
+      "startDeg": 200,
+      "sweep": 25,
+      "fov": 60
+    },
+    "hallECounters": {
+      "preset": "zoomDetail",
+      "target": "hallE:1",
+      "dir": [
+        1,
+        0.4,
+        1
+      ],
+      "fromDist": 26,
+      "toDist": 14,
+      "fovFrom": 55,
+      "fovTo": 48
+    },
+    "hallECut": {
+      "preset": "orbit",
+      "center": "hallE:2",
+      "radius": 70,
+      "height": 5,
+      "startDeg": 75,
+      "sweep": 15,
+      "fov": 50
+    },
+    "hallSView": {
+      "preset": "orbit",
+      "center": "hallS:0",
+      "radius": 22,
+      "height": 2.5,
+      "startDeg": 200,
+      "sweep": 25,
+      "fov": 60
+    },
+    "hallSCounters": {
+      "preset": "zoomDetail",
+      "target": "hallS:1",
+      "dir": [
+        1,
+        0.4,
+        1
+      ],
+      "fromDist": 26,
+      "toDist": 14,
+      "fovFrom": 55,
+      "fovTo": 48
+    },
+    "hallSCut": {
+      "preset": "orbit",
+      "center": "hallS:2",
+      "radius": 70,
+      "height": 5,
+      "startDeg": 75,
+      "sweep": 15,
+      "fov": 50
+    },
+    "hallCView": {
+      "preset": "orbit",
+      "center": "hallC:0",
+      "radius": 22,
+      "height": 2.5,
+      "startDeg": 200,
+      "sweep": 25,
+      "fov": 60
+    },
+    "hallCCounters": {
+      "preset": "zoomDetail",
+      "target": "hallC:1",
+      "dir": [
+        1,
+        0.4,
+        1
+      ],
+      "fromDist": 26,
+      "toDist": 14,
+      "fovFrom": 55,
+      "fovTo": 48
+    },
+    "hallCCut": {
+      "preset": "orbit",
+      "center": "hallC:2",
+      "radius": 70,
+      "height": 5,
+      "startDeg": 75,
+      "sweep": 15,
+      "fov": 50
+    },
+    "hallDView": {
+      "preset": "orbit",
+      "center": "hallD:0",
+      "radius": 22,
+      "height": 2.5,
+      "startDeg": 200,
+      "sweep": 25,
+      "fov": 60
+    },
+    "hallDCounters": {
+      "preset": "zoomDetail",
+      "target": "hallD:1",
+      "dir": [
+        1,
+        0.4,
+        1
+      ],
+      "fromDist": 26,
+      "toDist": 14,
+      "fovFrom": 55,
+      "fovTo": 48
+    },
+    "hallDCut": {
+      "preset": "orbit",
+      "center": "hallD:2",
+      "radius": 70,
+      "height": 5,
+      "startDeg": 75,
+      "sweep": 15,
+      "fov": 50
+    },
+    "planeView": {
+      "preset": "zoomDetail",
+      "target": "plane:0",
+      "dir": [
+        -0.35,
+        0.25,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 55
     }
   }
 }

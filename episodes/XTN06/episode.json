@@ -120,12 +120,12 @@
       "type": "site_life",
       "era": "ancient",
       "pos": [
-        -39.45,
-        0,
-        7.0
+        26,
+        5.6,
+        14
       ],
-      "workers": 10,
-      "spread": 5,
+      "workers": 9,
+      "spread": 4,
       "work": "mix",
       "stacks": 1,
       "seed": 31
@@ -157,6 +157,17 @@
       "scaffold": false,
       "vehicles": [],
       "seed": 41
+    },
+    {
+      "id": "quarry",
+      "type": "giza_kit",
+      "part": "quarry",
+      "pos": [
+        100,
+        26,
+        -190
+      ],
+      "rotY": 0
     }
   ],
   "shots": [
@@ -181,9 +192,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -205,9 +217,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -229,9 +242,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -263,9 +277,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -294,9 +309,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -309,21 +325,32 @@
           "progress": "piers1",
           "camera": {
             "view": "hero"
-          }
+          },
+          "hide": [
+            "quarry"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.02,
+            0.03
           ],
           "camera": {
-            "view": "under"
+            "preset": "zoomDetail",
+            "target": "lifeY:0",
+            "dir": [
+              -0.5,
+              0.4,
+              1
+            ],
+            "fromDist": 34,
+            "toDist": 16
           },
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "quarry"
           ]
         }
       ]
@@ -350,9 +377,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -374,9 +402,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -398,9 +427,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -418,9 +448,10 @@
             "view": "fly"
           },
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -442,9 +473,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -457,9 +489,10 @@
             "view": "top"
           },
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -474,7 +507,16 @@
             1
           ],
           "camera": {
-            "view": "water"
+            "preset": "orbit",
+            "center": [
+              100,
+              32,
+              -175
+            ],
+            "radius": 95,
+            "height": 35,
+            "startDeg": 20,
+            "sweep": 18
           },
           "overlays": [
             {
@@ -486,8 +528,8 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -498,7 +540,15 @@
             1
           ],
           "camera": {
-            "view": "endOn"
+            "preset": "zoomDetail",
+            "target": "quarry:2",
+            "dir": [
+              0.6,
+              0.45,
+              1
+            ],
+            "fromDist": 40,
+            "toDist": 20
           },
           "overlays": [
             {
@@ -517,8 +567,8 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -535,14 +585,14 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "lifeF:0",
+            "target": "lifeY:0",
             "dir": [
               1,
               0.35,
-              1
+              0.8
             ],
-            "fromDist": 26,
-            "toDist": 11
+            "fromDist": 30,
+            "toDist": 14
           },
           "overlays": [
             {
@@ -552,6 +602,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         },
         {
@@ -571,6 +624,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         }
       ]
@@ -583,7 +639,10 @@
           "progress": "piers1",
           "camera": {
             "view": "frontier"
-          }
+          },
+          "hide": [
+            "quarry"
+          ]
         },
         {
           "weight": 1,
@@ -606,6 +665,9 @@
               "from": 6,
               "to": 11
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         }
       ]
@@ -618,7 +680,10 @@
           "progress": "arches1",
           "camera": {
             "view": "frontier"
-          }
+          },
+          "hide": [
+            "quarry"
+          ]
         },
         {
           "weight": 1,
@@ -627,16 +692,24 @@
             "arches1:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeF:4",
-            "dir": [
-              -0.8,
-              0.5,
-              0.6
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 5,
+            "cutTo": 0,
+            "center": [
+              -45.5,
+              9,
+              0
             ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "radius": 55,
+            "height": 6,
+            "startDeg": 8,
+            "sweep": 10,
+            "fov": 42
+          },
+          "hide": [
+            "quarry"
+          ]
         }
       ]
     },
@@ -651,7 +724,10 @@
           ],
           "camera": {
             "view": "frontierLow"
-          }
+          },
+          "hide": [
+            "quarry"
+          ]
         },
         {
           "weight": 1,
@@ -670,6 +746,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         }
       ]
@@ -691,6 +770,9 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         },
         {
@@ -710,6 +792,9 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         }
       ]
@@ -734,6 +819,9 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         },
         {
@@ -753,6 +841,9 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         }
       ]
@@ -775,14 +866,15 @@
               "label": "Góc tiền bạc",
               "value": "Không rõ chi phí",
               "note": "Không còn sổ sách ghi lại",
-              "source": "Wikipedia Pont du Gard [S1]",
+              "source": "Wikipedia (tham khảo)",
               "from": 2
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -804,9 +896,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -819,9 +912,10 @@
             "view": "drive"
           },
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -848,9 +942,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -872,9 +967,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -899,6 +995,9 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         },
         {
@@ -925,6 +1024,9 @@
               "from": 5,
               "to": 9
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         }
       ]
@@ -939,7 +1041,20 @@
             "channel:end"
           ],
           "camera": {
-            "view": "foot@arch"
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 0,
+            "cutTo": -20,
+            "center": [
+              -20,
+              48,
+              0
+            ],
+            "radius": 14,
+            "height": 2,
+            "startDeg": 80,
+            "sweep": 8,
+            "fov": 40
           },
           "overlays": [
             {
@@ -949,6 +1064,9 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "quarry"
           ]
         },
         {
@@ -958,7 +1076,20 @@
             0.97
           ],
           "camera": {
-            "view": "foot@arch2"
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": -60,
+            "cutTo": -80,
+            "center": [
+              -80,
+              48,
+              0
+            ],
+            "radius": 20,
+            "height": 6,
+            "startDeg": 65,
+            "sweep": 10,
+            "fov": 40
           },
           "overlays": [
             {
@@ -970,9 +1101,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -996,9 +1128,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -1017,9 +1150,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -1051,9 +1185,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -1072,9 +1207,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -1101,9 +1237,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -1113,12 +1250,26 @@
             1
           ],
           "camera": {
-            "view": "foot@pierL"
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 60,
+            "cutTo": 40,
+            "center": [
+              40,
+              48,
+              0
+            ],
+            "radius": 14,
+            "height": 2,
+            "startDeg": 80,
+            "sweep": 8,
+            "fov": 40
           },
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -1145,9 +1296,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -1160,9 +1312,10 @@
             "view": "far@pierL"
           },
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]
@@ -1189,9 +1342,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -1201,7 +1355,7 @@
             1
           ],
           "camera": {
-            "view": "over@arch2"
+            "view": "water"
           },
           "overlays": [
             {
@@ -1213,12 +1367,14 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "outro",
@@ -1242,9 +1398,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -1266,9 +1423,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         },
         {
@@ -1289,9 +1447,10 @@
             }
           ],
           "hide": [
-            "lifeF",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "quarry"
           ]
         }
       ]

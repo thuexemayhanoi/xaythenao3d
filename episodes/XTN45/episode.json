@@ -89,7 +89,14 @@
         10
       ]
     ],
-    "note": "Cầu Long Biên (1898–1902, hãng Daydé & Pillé): 19 nhịp dàn thép trên 20 trụ, phần vượt sông ~1,7 km (kể cả cầu dẫn ~2,3 km), đường sắt đơn ở giữa, đường bộ hẹp hai bên ngoài dàn. Nhịp xen kẽ ~78/106 m, biên trên cong (ước lượng). Trụ đá trên giếng chìm hơi ép; dàn lắp từng thanh, tán đinh, vươn hẫng từ trụ. Nguồn tham khảo: Wikipedia \"Cầu Long Biên\". Kích thước dàn là ước lượng cho mô phỏng minh họa. Số liệu trên hình phải lấy từ sources.md."
+    "note": "Cầu Long Biên (1898–1902, hãng Daydé & Pillé): 19 nhịp dàn thép trên 20 trụ, phần vượt sông ~1,7 km (kể cả cầu dẫn ~2,3 km), đường sắt đơn ở giữa, đường bộ hẹp hai bên ngoài dàn. Nhịp xen kẽ ~78/106 m, biên trên cong (ước lượng). Trụ đá trên giếng chìm hơi ép; dàn lắp từng thanh, tán đinh, vươn hẫng từ trụ. Nguồn tham khảo: Wikipedia \"Cầu Long Biên\". Kích thước dàn là ước lượng cho mô phỏng minh họa. Số liệu trên hình phải lấy từ sources.md.",
+    "soilSection": true,
+    "warSpans": [
+      2,
+      5,
+      9,
+      13
+    ]
   },
   "props": [
     {
@@ -109,7 +116,14 @@
         -900
       ],
       "houseH": 12,
-      "corridor": 30
+      "corridor": 30,
+      "clear": [
+        [
+          -1050,
+          140,
+          90
+        ]
+      ]
     },
     {
       "id": "train",
@@ -123,7 +137,7 @@
       "id": "bikes",
       "type": "line_traffic",
       "kind": "cars",
-      "perLane": 40,
+      "perLane": 60,
       "lanes": [
         -6.4,
         6.4
@@ -138,12 +152,12 @@
       "type": "site_life",
       "era": "ancient",
       "pos": [
-        -783,
-        2.5,
-        11.7
+        -890,
+        9.5,
+        30
       ],
       "workers": 10,
-      "spread": 5,
+      "spread": 6,
       "work": "mix",
       "stacks": 1,
       "seed": 31
@@ -175,6 +189,99 @@
       "scaffold": false,
       "vehicles": [],
       "seed": 41
+    },
+    {
+      "id": "barsFranc",
+      "type": "bars",
+      "pos": [
+        -1050,
+        10,
+        140
+      ],
+      "rotY": -25,
+      "height": 35,
+      "items": [
+        {
+          "value": 6.2,
+          "text": "6,2 triệu franc",
+          "label": "chi phí cầu"
+        }
+      ]
+    },
+    {
+      "id": "barsLoan",
+      "type": "bars",
+      "pos": [
+        -1050,
+        10,
+        140
+      ],
+      "rotY": -25,
+      "height": 40,
+      "items": [
+        {
+          "value": 200,
+          "text": "200 triệu franc",
+          "label": "khoản vay đường sắt"
+        },
+        {
+          "value": 6.2,
+          "text": "6,2 triệu franc",
+          "label": "cầu Long Biên"
+        }
+      ]
+    },
+    {
+      "id": "steelBarge",
+      "type": "bridge_landmark",
+      "kind": "steelBarge",
+      "pos": [
+        -450,
+        0.6,
+        45
+      ],
+      "rotY": 10
+    },
+    {
+      "id": "war",
+      "type": "bridge_motion",
+      "collapse": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "id": "trainOld",
+      "type": "line_traffic",
+      "kind": "steam",
+      "cars": 6,
+      "sync": "shot",
+      "syncFrom": 0.25,
+      "showFrom": 0
+    },
+    {
+      "id": "trainNew",
+      "type": "line_traffic",
+      "kind": "vn",
+      "cars": 8,
+      "sync": "shot",
+      "syncFrom": 0.3,
+      "showFrom": 0
+    },
+    {
+      "id": "lifeC",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        -789,
+        -27.6,
+        0.9
+      ],
+      "workers": 4,
+      "spread": 2.5,
+      "work": "stand",
+      "stacks": 0,
+      "seed": 61
     }
   ],
   "shots": [
@@ -188,7 +295,15 @@
             1
           ],
           "camera": {
-            "view": "frontier"
+            "preset": "zoomDetail",
+            "target": "trainOld:2",
+            "dir": [
+              0.6,
+              0.35,
+              1
+            ],
+            "fromDist": 140,
+            "toDist": 90
           },
           "overlays": [
             {
@@ -199,9 +314,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "war"
           ]
         },
         {
@@ -223,9 +344,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -235,12 +363,19 @@
             1
           ],
           "camera": {
-            "view": "foot@pier1"
+            "view": "pass@span"
           },
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -258,11 +393,18 @@
             "view": "hero"
           },
           "hide": [
-            "train",
+            "barsFranc",
+            "barsLoan",
             "bikes",
-            "lifeF",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -275,8 +417,16 @@
             "view": "frontier"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
             "train",
-            "bikes"
+            "trainNew",
+            "trainOld",
+            "war"
           ],
           "overlays": [
             {
@@ -298,11 +448,18 @@
             "view": "wide"
           },
           "hide": [
-            "train",
+            "barsFranc",
+            "barsLoan",
             "bikes",
-            "lifeF",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -320,11 +477,18 @@
             "view": "aerial"
           },
           "hide": [
-            "train",
+            "barsFranc",
+            "barsLoan",
             "bikes",
-            "lifeF",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train",
+            "trainNew",
+            "trainOld",
+            "war"
           ],
           "overlays": [
             {
@@ -346,8 +510,16 @@
             "view": "top"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
             "train",
-            "bikes"
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -365,11 +537,18 @@
             "view": "low"
           },
           "hide": [
-            "train",
+            "barsFranc",
+            "barsLoan",
             "bikes",
-            "lifeF",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train",
+            "trainNew",
+            "trainOld",
+            "war"
           ],
           "overlays": [
             {
@@ -403,8 +582,16 @@
             "view": "frontierLow"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
             "train",
-            "bikes"
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -434,9 +621,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -458,9 +652,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -473,9 +674,16 @@
             "view": "under"
           },
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -506,9 +714,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -543,9 +758,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -567,9 +789,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -597,6 +826,16 @@
               "text": "Dầm hẫng",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -607,7 +846,17 @@
           ],
           "camera": {
             "view": "frontierLow"
-          }
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -621,7 +870,20 @@
             0.15
           ],
           "camera": {
-            "view": "frontierTop"
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 12,
+            "cutTo": 0,
+            "center": [
+              -789,
+              -10,
+              0
+            ],
+            "radius": 75,
+            "height": 6,
+            "startDeg": 10,
+            "sweep": 10,
+            "fov": 44
           },
           "overlays": [
             {
@@ -634,6 +896,16 @@
               "text": "Giếng chìm hơi ép",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -652,7 +924,17 @@
             ],
             "fromDist": 26,
             "toDist": 11
-          }
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -670,7 +952,17 @@
             ],
             "fromDist": 26,
             "toDist": 11
-          }
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -684,7 +976,20 @@
             0.2
           ],
           "camera": {
-            "view": "wide"
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 0.3,
+            "cutTo": 0,
+            "center": [
+              -789,
+              -24,
+              0
+            ],
+            "radius": 32,
+            "height": 1,
+            "startDeg": 8,
+            "sweep": 8,
+            "fov": 44
           },
           "overlays": [
             {
@@ -697,25 +1002,48 @@
               "text": "Ống giếng rộng 1,3 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.2,
-            0.25
+            0.22
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeD:0",
-            "dir": [
-              0.9,
-              0.5,
-              1
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 0.3,
+            "cutTo": 0,
+            "center": [
+              -789,
+              -24,
+              0
             ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "radius": 46,
+            "height": 6,
+            "startDeg": -14,
+            "sweep": 8,
+            "fov": 44
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -725,7 +1053,16 @@
           ],
           "camera": {
             "view": "frontier"
-          }
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -739,8 +1076,30 @@
             0.3
           ],
           "camera": {
-            "view": "frontierLow"
-          }
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 0.3,
+            "cutTo": 0,
+            "center": [
+              -789,
+              -24,
+              0
+            ],
+            "radius": 80,
+            "height": 10,
+            "startDeg": 10,
+            "sweep": 8,
+            "fov": 44
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -749,7 +1108,20 @@
             0.3
           ],
           "camera": {
-            "view": "frontierTop"
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 12,
+            "cutTo": 0,
+            "center": [
+              683,
+              0,
+              0
+            ],
+            "radius": 85,
+            "height": 10,
+            "startDeg": -12,
+            "sweep": 10,
+            "fov": 44
           },
           "overlays": [
             {
@@ -759,6 +1131,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -769,7 +1151,17 @@
           ],
           "camera": {
             "view": "up@pier1"
-          }
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -783,7 +1175,7 @@
             0.2
           ],
           "camera": {
-            "view": "foot@pier1"
+            "view": "near@pier1"
           },
           "overlays": [
             {
@@ -793,6 +1185,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -812,6 +1214,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -830,7 +1242,17 @@
             ],
             "fromDist": 26,
             "toDist": 11
-          }
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -844,7 +1266,7 @@
             1
           ],
           "camera": {
-            "view": "endOn"
+            "view": "far@pier3"
           },
           "overlays": [
             {
@@ -861,9 +1283,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -873,7 +1302,16 @@
             1
           ],
           "camera": {
-            "view": "water"
+            "preset": "orbit",
+            "center": [
+              -1050,
+              22,
+              140
+            ],
+            "radius": 78,
+            "height": 8,
+            "startDeg": -20,
+            "sweep": 10
           },
           "overlays": [
             {
@@ -881,14 +1319,21 @@
               "label": "Góc tiền bạc",
               "value": "6,2 triệu franc",
               "note": "riêng cầu khoảng 5,5 triệu franc",
-              "source": "Cunningham 1902 [S1]",
-              "from": 1
+              "source": "VTV",
+              "from": 1,
+              "ref": "S34"
             }
           ],
           "hide": [
-            "lifeF",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -901,9 +1346,16 @@
             "view": "drive"
           },
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -918,7 +1370,16 @@
             1
           ],
           "camera": {
-            "view": "top"
+            "preset": "orbit",
+            "center": [
+              -1050,
+              25,
+              140
+            ],
+            "radius": 100,
+            "height": 10,
+            "startDeg": -25,
+            "sweep": 6
           },
           "overlays": [
             {
@@ -930,9 +1391,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -942,7 +1409,16 @@
             1
           ],
           "camera": {
-            "view": "far@pier1"
+            "preset": "orbit",
+            "center": [
+              -1050,
+              25,
+              140
+            ],
+            "radius": 115,
+            "height": 10,
+            "startDeg": -19,
+            "sweep": 6
           },
           "overlays": [
             {
@@ -954,9 +1430,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -966,16 +1448,18 @@
             0.53
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeF:0",
-            "dir": [
-              1,
-              0.35,
-              1
-            ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "view": "far@span2"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -989,7 +1473,16 @@
             0.4
           ],
           "camera": {
-            "view": "under"
+            "preset": "orbit",
+            "center": [
+              -450,
+              4,
+              45
+            ],
+            "radius": 70,
+            "height": 22,
+            "startDeg": 40,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -999,6 +1492,15 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1008,8 +1510,26 @@
             0.5
           ],
           "camera": {
-            "view": "frontier"
-          }
+            "preset": "orbit",
+            "center": [
+              -480,
+              10,
+              20
+            ],
+            "radius": 150,
+            "height": 40,
+            "startDeg": -30,
+            "sweep": 14
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -1036,6 +1556,16 @@
               "text": "Dàn vươn hẫng từ trụ",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1046,7 +1576,17 @@
           ],
           "camera": {
             "view": "frontierTop"
-          }
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -1056,7 +1596,17 @@
           ],
           "camera": {
             "view": "pass@end"
-          }
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -1083,6 +1633,16 @@
               "text": "Ghép thanh, tán đinh",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1093,15 +1653,25 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "lifeF:4",
+            "target": "frontier",
             "dir": [
-              -0.8,
-              0.5,
-              0.6
+              0.6,
+              0.4,
+              1
             ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "fromDist": 45,
+            "toDist": 22
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -1133,6 +1703,16 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1145,9 +1725,16 @@
             "view": "pass@pier1"
           },
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1169,9 +1756,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -1199,6 +1793,16 @@
               "text": "Vỉa hè 1,3 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1209,7 +1813,17 @@
           ],
           "camera": {
             "view": "pass@pier3"
-          }
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
+            "lifeD",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
+          ]
         }
       ]
     },
@@ -1238,9 +1852,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1253,9 +1874,16 @@
             "view": "cutZ"
           },
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -1290,9 +1918,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1302,12 +1937,27 @@
             1
           ],
           "camera": {
-            "view": "pass@span"
+            "preset": "zoomDetail",
+            "target": "trainOld:2",
+            "dir": [
+              -0.7,
+              0.3,
+              1
+            ],
+            "fromDist": 90,
+            "toDist": 55
           },
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train",
+            "trainNew",
+            "war"
           ]
         }
       ]
@@ -1338,9 +1988,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1366,9 +2023,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
       ]
@@ -1383,7 +2047,16 @@
             1
           ],
           "camera": {
-            "view": "over@pier1"
+            "preset": "orbit",
+            "center": [
+              -480,
+              8,
+              0
+            ],
+            "radius": 280,
+            "height": 40,
+            "startDeg": 25,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1395,9 +2068,17 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train",
+            "trainNew",
+            "trainOld"
           ]
         },
         {
@@ -1407,7 +2088,16 @@
             1
           ],
           "camera": {
-            "view": "far@end"
+            "preset": "orbit",
+            "center": [
+              -552,
+              10,
+              0
+            ],
+            "radius": 130,
+            "height": 12,
+            "startDeg": 35,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1419,9 +2109,17 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train",
+            "trainNew",
+            "trainOld"
           ]
         },
         {
@@ -1431,12 +2129,20 @@
             1
           ],
           "camera": {
-            "view": "top@pier1"
+            "view": "water"
           },
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train",
+            "trainNew",
+            "trainOld"
           ]
         }
       ]
@@ -1451,12 +2157,26 @@
             1
           ],
           "camera": {
-            "view": "foot@pier2"
+            "preset": "zoomDetail",
+            "target": "trainNew:2",
+            "dir": [
+              0.5,
+              0.25,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 45
           },
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1466,12 +2186,27 @@
             1
           ],
           "camera": {
-            "view": "far@pier2"
+            "preset": "zoomDetail",
+            "target": "bikes:0",
+            "dir": [
+              0.6,
+              0.5,
+              -1
+            ],
+            "fromDist": 45,
+            "toDist": 25
           },
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1481,7 +2216,7 @@
             1
           ],
           "camera": {
-            "view": "far@pier3"
+            "view": "endOn"
           },
           "overlays": [
             {
@@ -1493,12 +2228,20 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "outro",
@@ -1510,7 +2253,15 @@
             1
           ],
           "camera": {
-            "view": "far@span"
+            "preset": "zoomDetail",
+            "target": "trainNew:2",
+            "dir": [
+              0.3,
+              0.6,
+              1
+            ],
+            "fromDist": 180,
+            "toDist": 120
           },
           "overlays": [
             {
@@ -1522,9 +2273,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1546,9 +2303,16 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         },
         {
@@ -1569,12 +2333,20 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsFranc",
+            "barsLoan",
+            "lifeC",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "trainNew",
+            "trainOld",
+            "war"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ]
 }

@@ -16,7 +16,9 @@ export default function waterDike(p) {
   const mk = (x0, x1) => { const g = new THREE.ExtrudeGeometry(sh, { depth: x1 - x0, bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(x0, 0, 0); const m = mesh(g, mat(0x7fb35a)); group.add(m); return m; };
   const gap = storm ? [L * 0.08, L * 0.18] : null;
   if (gap) { mk(-L / 2, gap[0]); mk(gap[1], L / 2); } else mk(-L / 2, L / 2);
-  const road = mesh(new THREE.BoxGeometry(L, 0.3, 6), mat(0x4b4f55)); road.position.y = crest + 0.15; group.add(road);
+  for (const [a, b] of gap ? [[-L / 2, gap[0]], [gap[1], L / 2]] : [[-L / 2, L / 2]]) {  // đường trên mặt đê, đứt ở chỗ vỡ
+    const road = mesh(new THREE.BoxGeometry(b - a, 0.3, 6), mat(0x4b4f55)); road.position.set((a + b) / 2, crest + 0.15, 0); group.add(road);
+  }
   // polder land (+z) and sea floor (-z)
   const land = mesh(new THREE.BoxGeometry(L, 4, 800), mat(0x86b85c)); land.position.set(0, pol - 2, 420); land.receiveShadow = true; group.add(land);
   const ditches = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.2, 1), mat(0x3aa0d8), 12), m4 = new THREE.Matrix4();
@@ -39,7 +41,11 @@ export default function waterDike(p) {
   const flood = makeWater({ rect: [-L / 2, 10, L / 2, 820], depth: 1, color: storm ? 0x46708f : WATER.sea, opacity: 0.88 }); group.add(flood.mesh);
   // sea-level reference line on the land side (country view)
   const ref = mesh(new THREE.BoxGeometry(L, 0.6, 0.6), mat(0x2f7fd6)); ref.position.set(0, 0, 300); ref.visible = !storm && !!p.levelLine; group.add(ref);
-  const jet = mesh(new THREE.BoxGeometry(gap ? gap[1] - gap[0] : 1, 1, 40), mat(0xd8ecf8, { transparent: true, opacity: 0.8 })); group.add(jet); jet.visible = false;
+  // nước tràn qua chỗ vỡ: mặt nước dốc từ biển xuống ruộng, vệt bọt trắng trôi theo dòng
+  const jet = new THREE.Group(), gw = gap ? gap[1] - gap[0] : 1, FOAM = 46; group.add(jet); jet.visible = false;
+  const slab = mesh(new THREE.BoxGeometry(gw, 1.5, 1), mat(0x4f86ab)); jet.add(slab);
+  const foam = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.6, 1), mat(0xeaf5fb), FOAM); foam.frustumCulled = false; jet.add(foam);
+  const foamAt = Array.from({ length: FOAM }, () => [r() - 0.5, r(), 2 + r() * 5]);
   // night dome + rain
   let rain = null;
   if (p.night) {
@@ -59,7 +65,10 @@ export default function waterDike(p) {
       seaW.setSpan(pol - 30, lvl);
       const fl = storm ? THREE.MathUtils.lerp(pol - 1, pol + 3.5 * V, Math.max(0, u - 0.25) / 0.75) : pol - 1;
       flood.setSpan(pol - 6, fl); flood.mesh.visible = storm && u > 0.25;
-      if (gap) { jet.visible = u > 0.25; jet.position.set((gap[0] + gap[1]) / 2, (pol + crest) / 2, 15); jet.scale.y = Math.max(1, crest - pol); jet.rotation.x = 0.6; }
+      if (gap) { jet.visible = u > 0.25; const z0 = -14, z1 = 75, y1 = Math.max(pol, fl) + 0.5, len = Math.hypot(z1 - z0, lvl - y1);
+        jet.position.set((gap[0] + gap[1]) / 2, (lvl + y1) / 2, (z0 + z1) / 2); jet.rotation.x = Math.atan2(lvl - y1, z1 - z0); slab.scale.z = len;
+        for (let i = 0; i < FOAM; i++) { const f = foamAt[i], k = (f[1] + ctx.t * 0.35) % 1; m4.makeScale(f[2] * 0.35, 1, f[2] * (1 + k)); m4.setPosition(f[0] * (gw - 4), 1, (k - 0.5) * len); foam.setMatrixAt(i, m4); }
+        foam.instanceMatrix.needsUpdate = true; }
       if (rain) for (let i = 0; i < 900; i++) { const d = drops[i]; m4.makeTranslation(d[0] * 500, ((d[1] * 200 - ctx.t * 60) % 200 + 200) % 200, d[2] * 400 + 50); rain.setMatrixAt(i, m4); }
       if (rain) rain.instanceMatrix.needsUpdate = true;
     },

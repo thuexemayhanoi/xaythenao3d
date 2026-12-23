@@ -55,6 +55,178 @@
       "type": "megaliths"
     },
     {
+      "id": "quarry",
+      "type": "giza_kit",
+      "part": "quarry",
+      "pos": [
+        -260,
+        0,
+        -120
+      ],
+      "rotY": 0.6
+    },
+    {
+      "id": "walesRoute",
+      "type": "story_ancient",
+      "part": "route",
+      "width": 2.5,
+      "points": [
+        [
+          -260,
+          0,
+          -100
+        ],
+        [
+          -190,
+          0,
+          -60
+        ],
+        [
+          -120,
+          0,
+          -50
+        ],
+        [
+          -60,
+          0,
+          -20
+        ]
+      ]
+    },
+    {
+      "id": "woods",
+      "type": "story_ancient",
+      "part": "forest",
+      "pos": [
+        210,
+        0,
+        -190
+      ],
+      "count": 160,
+      "spread": 55,
+      "seed": 8
+    },
+    {
+      "id": "woodsRoute",
+      "type": "story_ancient",
+      "part": "route",
+      "width": 2,
+      "points": [
+        [
+          190,
+          0,
+          -170
+        ],
+        [
+          120,
+          0,
+          -100
+        ],
+        [
+          50,
+          0,
+          -35
+        ]
+      ]
+    },
+    {
+      "id": "village",
+      "type": "village",
+      "style": "ancient",
+      "pos": [
+        190,
+        0,
+        170
+      ],
+      "houses": 18,
+      "spread": 60,
+      "fields": 4,
+      "trees": 14,
+      "people": 14,
+      "seed": 4
+    },
+    {
+      "id": "villageRoute",
+      "type": "story_ancient",
+      "part": "route",
+      "width": 2,
+      "points": [
+        [
+          170,
+          0,
+          150
+        ],
+        [
+          110,
+          0,
+          90
+        ],
+        [
+          45,
+          0,
+          35
+        ]
+      ]
+    },
+    {
+      "id": "blue",
+      "type": "story_ancient",
+      "part": "scale",
+      "pos": [
+        100,
+        0,
+        40
+      ],
+      "sizes": [
+        [
+          1.2,
+          2.5,
+          1
+        ]
+      ],
+      "color": 7310746
+    },
+    {
+      "id": "sarsen",
+      "type": "story_ancient",
+      "part": "scale",
+      "pos": [
+        104,
+        0,
+        40
+      ],
+      "sizes": [
+        [
+          2.1,
+          7,
+          1.3
+        ]
+      ],
+      "color": 12102036
+    },
+    {
+      "id": "bars",
+      "type": "bars",
+      "pos": [
+        100,
+        0,
+        70
+      ],
+      "height": 20,
+      "items": [
+        {
+          "value": 3,
+          "text": "~2–5 tấn",
+          "label": "đá xanh"
+        },
+        {
+          "value": 25,
+          "text": "~25 tấn",
+          "label": "sarsen"
+        }
+      ]
+    },
+    {
       "id": "life",
       "type": "site_life",
       "era": "ancient",
@@ -331,6 +503,85 @@
       "startDeg": 300,
       "sweep": 25,
       "lookUp": 1
+    },
+    "quarryV": {
+      "preset": "orbit",
+      "center": [
+        -260,
+        4,
+        -120
+      ],
+      "radius": 45,
+      "height": 22,
+      "startDeg": 30,
+      "sweep": 25
+    },
+    "walesV": {
+      "preset": "orbit",
+      "center": [
+        -150,
+        0,
+        -60
+      ],
+      "radius": 170,
+      "height": 150,
+      "startDeg": 200,
+      "sweep": 15
+    },
+    "raftV": {
+      "preset": "zoomDetail",
+      "target": "rafts:1",
+      "dir": [
+        1,
+        0.4,
+        0.3
+      ],
+      "fromDist": 26,
+      "toDist": 14
+    },
+    "woodsV": {
+      "preset": "orbit",
+      "center": [
+        120,
+        0,
+        -110
+      ],
+      "radius": 160,
+      "height": 110,
+      "startDeg": 120,
+      "sweep": 15
+    },
+    "villageV": {
+      "preset": "orbit",
+      "center": [
+        190,
+        3,
+        170
+      ],
+      "radius": 80,
+      "height": 35,
+      "startDeg": 20,
+      "sweep": 25
+    },
+    "scaleV": {
+      "preset": "orbit",
+      "center": [
+        103,
+        2.5,
+        40.5
+      ],
+      "radius": 13,
+      "height": 1.5,
+      "startDeg": 0,
+      "sweep": 25
+    },
+    "barsV": {
+      "preset": "orbit",
+      "center": "bars:0",
+      "radius": 52,
+      "height": 8,
+      "startDeg": -12,
+      "sweep": 20
     }
   },
   "shots": [
@@ -356,8 +607,17 @@
             }
           ],
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -370,8 +630,17 @@
             "view": "centre"
           },
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -384,8 +653,17 @@
             "view": "sideLow"
           },
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -429,8 +707,17 @@
             }
           ],
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -469,8 +756,17 @@
             }
           ],
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -505,6 +801,17 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -516,7 +823,18 @@
           "camera": {
             "view": "sideLow",
             "startDeg": 200
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         },
         {
           "weight": 1,
@@ -527,7 +845,18 @@
           "camera": {
             "view": "hero",
             "startDeg": 250
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -541,15 +870,7 @@
             0.15
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:0",
-            "dir": [
-              0.5,
-              0.2,
-              1
-            ],
-            "fromDist": 26,
-            "toDist": 12
+            "view": "walesV"
           },
           "overlays": [
             {
@@ -564,6 +885,15 @@
               "sub": "Ít nhất 42 viên đá xanh",
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -573,8 +903,20 @@
             0.15
           ],
           "camera": {
-            "view": "aerial"
-          }
+            "view": "walesV",
+            "startDeg": 250,
+            "radius": 220,
+            "height": 200
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -585,15 +927,7 @@
           "weight": 1,
           "progress": "bluestones",
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:5",
-            "dir": [
-              1,
-              0.25,
-              0.2
-            ],
-            "fromDist": 14,
-            "toDist": 6
+            "view": "quarryV"
           },
           "overlays": [
             {
@@ -608,6 +942,16 @@
               "from": 2,
               "to": 14
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -617,16 +961,21 @@
             "bluestones:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:2",
-            "dir": [
-              0.3,
-              0.2,
-              1
-            ],
-            "fromDist": 14,
-            "toDist": 6
-          }
+            "view": "quarryV",
+            "radius": 22,
+            "height": 8,
+            "startDeg": 150
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -637,7 +986,9 @@
           "weight": 1,
           "progress": "bluestones:end",
           "camera": {
-            "view": "bluestone"
+            "view": "scaleV",
+            "startDeg": -30,
+            "radius": 8
           },
           "overlays": [
             {
@@ -652,16 +1003,34 @@
               "from": 1,
               "to": 12
             }
+          ],
+          "hide": [
+            "bars",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
           "weight": 1,
           "progress": "bluestones:end",
           "camera": {
-            "view": "top",
-            "radius": 6,
-            "height": 40
-          }
+            "view": "bluestone"
+          },
+          "hide": [
+            "bars",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -690,6 +1059,17 @@
               "from": 1,
               "to": 11
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -708,7 +1088,18 @@
             ],
             "fromDist": 18,
             "toDist": 8
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -722,7 +1113,15 @@
             "bluestones:end"
           ],
           "camera": {
-            "view": "avenue"
+            "preset": "zoomDetail",
+            "target": "life:6",
+            "dir": [
+              0.3,
+              0.7,
+              1
+            ],
+            "fromDist": 30,
+            "toDist": 15
           },
           "overlays": [
             {
@@ -732,6 +1131,55 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "woods",
+            "woodsRoute"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": "bluestones:end",
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "life:1",
+            "dir": [
+              0.8,
+              0.3,
+              0.4
+            ],
+            "fromDist": 20,
+            "toDist": 9
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                3,
+                0
+              ],
+              "text": "Mô phỏng giả thuyết",
+              "sub": "xe trượt, dây kéo, đường lăn",
+              "from": 1,
+              "to": 9
+            }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -748,28 +1196,16 @@
             "fromDist": 16,
             "toDist": 7
           },
-          "overlays": [
-            {
-              "type": "label",
-              "at": [
-                0,
-                3,
-                0
-              ],
-              "text": "Mô phỏng giả thuyết",
-              "sub": "xe trượt, dây kéo, đường lăn",
-              "from": 1,
-              "to": 9
-            }
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "woods",
+            "woodsRoute"
           ]
-        },
-        {
-          "weight": 1,
-          "progress": "bluestones:end",
-          "camera": {
-            "view": "low",
-            "startDeg": 200
-          }
         }
       ]
     },
@@ -798,6 +1234,17 @@
               "sub": "Giả thuyết, đang tranh luận",
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -809,7 +1256,18 @@
           "camera": {
             "view": "wide",
             "startDeg": 160
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -837,6 +1295,17 @@
               "from": 1,
               "to": 11
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -858,6 +1327,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -872,15 +1352,7 @@
             0.4
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:0",
-            "dir": [
-              -0.8,
-              0.3,
-              0.6
-            ],
-            "fromDist": 30,
-            "toDist": 14
+            "view": "woodsV"
           },
           "overlays": [
             {
@@ -895,6 +1367,15 @@
               "sub": "hạt Wiltshire",
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute"
           ]
         },
         {
@@ -919,6 +1400,15 @@
               "sub": "lõi khoan khớp với West Woods",
               "from": 2
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute"
           ]
         }
       ]
@@ -933,17 +1423,7 @@
             "uprights:end"
           ],
           "camera": {
-            "view": "lintel",
-            "target": [
-              14.3,
-              2,
-              8.25
-            ],
-            "dir": [
-              1,
-              0.15,
-              0.3
-            ]
+            "view": "scaleV"
           },
           "overlays": [
             {
@@ -953,6 +1433,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "quarry",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -977,6 +1466,15 @@
               "from": 1,
               "to": 10
             }
+          ],
+          "hide": [
+            "bars",
+            "quarry",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -1006,6 +1504,17 @@
               "from": 2,
               "to": 12
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1025,6 +1534,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -1048,7 +1568,18 @@
             ],
             "fromDist": 34,
             "toDist": 18
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         },
         {
           "weight": 1,
@@ -1057,7 +1588,15 @@
             "uprights:end"
           ],
           "camera": {
-            "view": "work"
+            "preset": "zoomDetail",
+            "target": "life:0",
+            "dir": [
+              -0.7,
+              0.35,
+              0.6
+            ],
+            "fromDist": 30,
+            "toDist": 16
           },
           "overlays": [
             {
@@ -1065,9 +1604,21 @@
               "label": "Góc tiền bạc",
               "value": "Ít nhất 1.000 người",
               "note": "để kéo một tảng sarsen, không có tiền tệ",
-              "source": "Bảo tàng Anh [S1]",
-              "from": 2
+              "source": "Bảo tàng Anh",
+              "from": 2,
+              "ref": "S23"
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1086,7 +1637,18 @@
             ],
             "fromDist": 12,
             "toDist": 5
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -1100,10 +1662,7 @@
             0.7
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 40,
-            "radius": 200,
-            "height": 70
+            "view": "villageV"
           },
           "overlays": [
             {
@@ -1118,6 +1677,15 @@
               "from": 2,
               "to": 14
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1127,15 +1695,10 @@
             0.7
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life2:4",
-            "dir": [
-              -0.6,
-              0.2,
-              0.8
-            ],
-            "fromDist": 14,
-            "toDist": 6
+            "view": "villageV",
+            "startDeg": 200,
+            "radius": 200,
+            "height": 110
           },
           "overlays": [
             {
@@ -1145,6 +1708,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -1159,7 +1731,19 @@
             "uprights:end"
           ],
           "camera": {
-            "view": "pit"
+            "view": "lintel",
+            "target": [
+              14.3,
+              2.5,
+              8.25
+            ],
+            "dir": [
+              0.6,
+              0.25,
+              1
+            ],
+            "fromDist": 22,
+            "toDist": 12
           },
           "overlays": [
             {
@@ -1174,6 +1758,17 @@
               "from": 2,
               "to": 12
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1194,6 +1789,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -1214,14 +1820,36 @@
               1,
               -10
             ]
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         },
         {
           "weight": 1,
           "progress": "uprights:end",
           "camera": {
             "view": "cutZ"
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -1255,6 +1883,17 @@
               "from": 1,
               "to": 11
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1265,7 +1904,18 @@
           ],
           "camera": {
             "view": "lintel"
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -1298,8 +1948,17 @@
             }
           ],
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1330,8 +1989,17 @@
             }
           ],
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -1359,8 +2027,16 @@
             }
           ],
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1396,8 +2072,16 @@
             }
           ],
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -1413,7 +2097,18 @@
           ],
           "camera": {
             "view": "top"
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         },
         {
           "weight": 1,
@@ -1435,6 +2130,17 @@
               "marks": [],
               "from": 0
             }
+          ],
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1445,7 +2151,18 @@
           ],
           "camera": {
             "view": "low"
-          }
+          },
+          "hide": [
+            "bars",
+            "blue",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
+          ]
         }
       ]
     },
@@ -1459,19 +2176,7 @@
             1
           ],
           "camera": {
-            "view": "bluestone",
-            "target": [
-              -7.05,
-              1,
-              -9.71
-            ],
-            "dir": [
-              0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 16,
-            "toDist": 8
+            "view": "barsV"
           },
           "overlays": [
             {
@@ -1484,7 +2189,13 @@
           ],
           "hide": [
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1494,14 +2205,20 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "radius": 20,
-            "height": 60,
-            "startDeg": 90
+            "view": "scaleV",
+            "startDeg": 60,
+            "radius": 16,
+            "height": 4
           },
           "hide": [
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]
@@ -1530,8 +2247,17 @@
             }
           ],
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1548,8 +2274,17 @@
             "heightEnd": 90
           },
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         },
         {
@@ -1571,8 +2306,17 @@
             }
           ],
           "hide": [
+            "bars",
+            "blue",
             "life",
-            "life2"
+            "life2",
+            "quarry",
+            "sarsen",
+            "village",
+            "villageRoute",
+            "walesRoute",
+            "woods",
+            "woodsRoute"
           ]
         }
       ]

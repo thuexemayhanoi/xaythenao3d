@@ -1,0 +1,68 @@
+# Làm trọn một tập: nhiều máy render song song, rồi một máy ghép, trộn âm, QA, xuất MP4. Được render.yml gọi cho từng tập.
+name: Một tập
+on:
+  workflow_call:
+    inputs:
+      ep: { type: string, required: true }
+      shards: { type: string, required: true } # danh sách JSON [0,1,...]
+      n: { type: string, required: true }
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Render phần ${{ matrix.shard }}
+        timeout-minutes: 330 # dừng trước hạn của job để bước sau vẫn kịp lưu các khúc đã xong
+        env:
+          PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
+        run: |
+          python3 tools/make_film.py --ep ${{ inputs.ep }} --out renders/${{ inputs.ep }}/${{ inputs.ep }}.mp4 \
+            --shard ${{ matrix.shard }}/${{ inputs.n }} --workers 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chunks-${{ inputs.ep }}-${{ matrix.shard }}
+          path: build/${{ inputs.ep }}/script/chunks/*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
+  finish:
+    needs: render
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunks-${{ inputs.ep }}-*
+          path: build/${{ inputs.ep }}/script/chunks
+          merge-multiple: true
+      - name: Ghép, trộn âm, phụ đề, thumbnail, QA
+        env:
+          PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
+        run: python3 tools/make_film.py --ep ${{ inputs.ep }} --out renders/${{ inputs.ep }}/${{ inputs.ep }}.mp4 --workers 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-${{ inputs.ep }}
+          path: renders/${{ inputs.ep }}/
+          retention-days: 90
+      - name: Bản 720p nhẹ để xem duyệt
+        run: |
+          mkdir xem && cp renders/${{ inputs.ep }}/*.md renders/${{ inputs.ep }}/*.jpg renders/${{ inputs.ep }}/*.srt xem/ || true
+          ffmpeg -loglevel error -i renders/${{ inputs.ep }}/${{ inputs.ep }}.mp4 -vf scale=-2:720 -c:v libx264 -preset slow -crf 27 -c:a aac -b:a 112k -movflags +faststart xem/${{ inputs.ep }}_720p.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xem-${{ inputs.ep }}
+          path: xem/
+          retention-days: 90
