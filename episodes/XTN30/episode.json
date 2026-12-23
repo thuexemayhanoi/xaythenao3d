@@ -127,7 +127,9 @@
         180
       ]
     ],
-    "note": "Cầu Cổng Vàng (1937): nhịp chính 1.280 m, nhịp biên 343 m, tháp ~227 m trên mặt nước, tĩnh không ~67 m, mặt cầu ~27,4 m với dàn tăng cứng ~7,6 m, cáp chủ ~0,92 m (vẽ dày hơn để dễ nhìn), dây treo cách ~15,2 m, độ võng ~144 m. Lắp dầm từ hai tháp ra hai phía để cân tải lên cáp. Cầu dẫn rút gọn. Nguồn tham khảo: Wikipedia \"Golden Gate Bridge\", goldengate.org. Số liệu trên hình phải lấy từ sources.md."
+    "note": "Cầu Cổng Vàng (1937): nhịp chính 1.280 m, nhịp biên 343 m, tháp ~227 m trên mặt nước, tĩnh không ~67 m, mặt cầu ~27,4 m với dàn tăng cứng ~7,6 m, cáp chủ ~0,92 m (vẽ dày hơn để dễ nhìn), dây treo cách ~15,2 m, độ võng ~144 m. Lắp dầm từ hai tháp ra hai phía để cân tải lên cáp. Cầu dẫn rút gọn. Nguồn tham khảo: Wikipedia \"Golden Gate Bridge\", goldengate.org. Số liệu trên hình phải lấy từ sources.md.",
+    "fender": true,
+    "safetyNet": true
   },
   "props": [
     {
@@ -170,12 +172,12 @@
       "type": "site_life",
       "era": "modern",
       "pos": [
-        -634,
-        2.5,
-        17.7
+        -626,
+        10.5,
+        12
       ],
-      "workers": 10,
-      "spread": 5,
+      "workers": 8,
+      "spread": 4,
       "work": "mix",
       "stacks": 1,
       "seed": 31
@@ -196,12 +198,12 @@
       "type": "site_life",
       "era": "modern",
       "pos": [
-        -904.55,
-        8.629552,
-        58.7
+        -1020,
+        22.5,
+        60
       ],
       "workers": 14,
-      "spread": 14,
+      "spread": 12,
       "work": "mix",
       "stacks": 3,
       "scaffold": true,
@@ -243,6 +245,76 @@
         }
       ],
       "seed": 41
+    },
+    {
+      "id": "barsBond",
+      "type": "bars",
+      "pos": [
+        -1300,
+        40,
+        160
+      ],
+      "rotY": -20,
+      "height": 45,
+      "items": [
+        {
+          "value": 35,
+          "text": "35 triệu USD",
+          "label": "trái phiếu 1930"
+        }
+      ]
+    },
+    {
+      "id": "barsVote",
+      "type": "bars",
+      "pos": [
+        -1300,
+        40,
+        160
+      ],
+      "rotY": -20,
+      "height": 45,
+      "items": [
+        {
+          "value": 3,
+          "text": "3",
+          "label": "phiếu thuận"
+        },
+        {
+          "value": 1,
+          "text": "1",
+          "label": "phiếu chống"
+        }
+      ]
+    },
+    {
+      "id": "barsCost",
+      "type": "bars",
+      "pos": [
+        -1300,
+        40,
+        160
+      ],
+      "rotY": -20,
+      "height": 50,
+      "items": [
+        {
+          "value": 27,
+          "text": "27 triệu USD",
+          "label": "dự toán Strauss"
+        },
+        {
+          "value": 100,
+          "text": "> 100 triệu USD",
+          "label": "người hoài nghi",
+          "ghost": true
+        },
+        {
+          "value": 35,
+          "text": "~35 triệu USD",
+          "label": "chi phí cuối"
+        }
+      ]
     }
   ],
   "shots": [
@@ -259,8 +331,11 @@
             "view": "near@mid"
           },
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -283,8 +358,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -306,8 +384,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -340,8 +421,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -355,10 +439,13 @@
             "view": "low"
           },
           "hide": [
-            "traffic",
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "traffic"
           ],
           "overlays": [
             {
@@ -397,8 +484,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -417,8 +507,11 @@
             "view": "up@tower1"
           },
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -445,8 +538,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -473,8 +569,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -512,6 +611,11 @@
               "sub": "Cả một nhóm",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -524,8 +628,11 @@
             "view": "near@tower1"
           },
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -539,8 +646,11 @@
             "view": "near@tower2"
           },
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -556,7 +666,16 @@
             0.06
           ],
           "camera": {
-            "view": "frontier"
+            "preset": "orbit",
+            "center": [
+              -1000,
+              30,
+              0
+            ],
+            "radius": 200,
+            "height": 70,
+            "startDeg": 40,
+            "sweep": 18
           },
           "overlays": [
             {
@@ -566,6 +685,11 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -575,9 +699,20 @@
             0.1
           ],
           "camera": {
-            "view": "frontierLow"
+            "preset": "zoomDetail",
+            "target": "lifeY:100",
+            "dir": [
+              1,
+              0.5,
+              0.6
+            ],
+            "fromDist": 40,
+            "toDist": 20
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "traffic"
           ]
         },
@@ -588,7 +723,16 @@
             "found:end"
           ],
           "camera": {
-            "view": "frontierTop"
+            "preset": "orbit",
+            "center": [
+              -983,
+              40,
+              0
+            ],
+            "radius": 130,
+            "height": 25,
+            "startDeg": 120,
+            "sweep": 15
           },
           "overlays": [
             {
@@ -598,6 +742,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         }
       ]
@@ -626,6 +775,11 @@
               "sub": "Tháng 1 đến tháng 6/1933",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -646,6 +800,9 @@
             "toDist": 11
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "traffic"
           ]
         }
@@ -657,7 +814,7 @@
         {
           "weight": 1,
           "progress": [
-            "found",
+            "found:end",
             "found:end"
           ],
           "camera": {
@@ -682,12 +839,17 @@
               "text": "Móng tháp Nam giữa biển",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "found",
+            "found:end",
             "found:end"
           ],
           "camera": {
@@ -702,6 +864,9 @@
             "toDist": 11
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "traffic"
           ],
           "overlays": [
@@ -725,20 +890,26 @@
         {
           "weight": 1,
           "progress": [
-            0.04,
-            0.1
+            0.02,
+            0.06
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeD:4",
-            "dir": [
-              -1,
-              0.3,
-              -0.5
+            "preset": "orbit",
+            "center": [
+              -640,
+              0,
+              0
             ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "radius": 180,
+            "height": 80,
+            "startDeg": 30,
+            "sweep": 20
+          },
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
+          ]
         },
         {
           "weight": 1,
@@ -747,9 +918,21 @@
             0.12
           ],
           "camera": {
-            "view": "aerial"
+            "preset": "orbit",
+            "center": [
+              -640,
+              0,
+              0
+            ],
+            "radius": 120,
+            "height": 140,
+            "startDeg": 80,
+            "sweep": 12
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "traffic"
           ],
           "overlays": [
@@ -789,7 +972,12 @@
             ],
             "fromDist": 26,
             "toDist": 11
-          }
+          },
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
+          ]
         }
       ]
     },
@@ -816,6 +1004,11 @@
               "text": "Tháp thép ghép từng khoang",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -828,6 +1021,9 @@
             "view": "cut"
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "traffic"
           ]
         },
@@ -848,6 +1044,11 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         }
       ]
@@ -863,7 +1064,12 @@
           ],
           "camera": {
             "view": "frontierLow"
-          }
+          },
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
+          ]
         },
         {
           "weight": 1,
@@ -875,6 +1081,9 @@
             "view": "frontierTop"
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "traffic"
           ]
         },
@@ -895,6 +1104,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         }
       ]
@@ -912,6 +1126,9 @@
             "view": "frontier"
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "traffic"
           ],
           "overlays": [
@@ -935,7 +1152,12 @@
           ],
           "camera": {
             "view": "frontierLow"
-          }
+          },
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
+          ]
         }
       ]
     },
@@ -945,37 +1167,44 @@
         {
           "weight": 1,
           "progress": [
-            "towers:end",
-            "catwalk"
+            "catwalk",
+            "catwalk:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeY:0",
-            "dir": [
-              1,
-              0.3,
-              0.8
+            "preset": "orbit",
+            "center": [
+              -640,
+              170,
+              0
             ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "radius": 240,
+            "height": 40,
+            "startDeg": 330,
+            "sweep": 14
+          },
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "catwalk",
-            0.4
+            0.415,
+            0.42
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeD:4",
-            "dir": [
-              -1,
-              0.3,
-              -0.5
+            "preset": "orbit",
+            "center": [
+              -450,
+              140,
+              14
             ],
-            "fromDist": 26,
-            "toDist": 11
+            "radius": 170,
+            "height": 30,
+            "startDeg": 0,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -988,6 +1217,11 @@
               "text": "Cầu tạm cho thợ",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -997,8 +1231,13 @@
             0.42
           ],
           "camera": {
-            "view": "frontierLow"
-          }
+            "view": "pass@tower1"
+          },
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
+          ]
         }
       ]
     },
@@ -1012,7 +1251,16 @@
             1
           ],
           "camera": {
-            "view": "top"
+            "preset": "orbit",
+            "center": [
+              -1300,
+              60.25,
+              160
+            ],
+            "radius": 121.50000000000001,
+            "height": 15.749999999999998,
+            "startDeg": -32,
+            "sweep": 18
           },
           "overlays": [
             {
@@ -1025,8 +1273,10 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -1037,7 +1287,16 @@
             1
           ],
           "camera": {
-            "view": "endOn"
+            "preset": "orbit",
+            "center": [
+              -1300,
+              60.25,
+              160
+            ],
+            "radius": 121.50000000000001,
+            "height": 15.749999999999998,
+            "startDeg": -8,
+            "sweep": 18
           },
           "overlays": [
             {
@@ -1057,8 +1316,10 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -1072,8 +1333,11 @@
             "view": "side"
           },
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -1089,7 +1353,16 @@
             1
           ],
           "camera": {
-            "view": "far@tower1"
+            "preset": "orbit",
+            "center": [
+              -1300,
+              62.5,
+              160
+            ],
+            "radius": 135.0,
+            "height": 17.5,
+            "startDeg": -32,
+            "sweep": 18
           },
           "overlays": [
             {
@@ -1101,8 +1374,10 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -1113,7 +1388,16 @@
             1
           ],
           "camera": {
-            "view": "aerial"
+            "preset": "orbit",
+            "center": [
+              -1300,
+              62.5,
+              160
+            ],
+            "radius": 120,
+            "height": 17.5,
+            "startDeg": -5,
+            "sweep": 18
           },
           "overlays": [
             {
@@ -1128,8 +1412,10 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -1156,8 +1442,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -1173,7 +1462,7 @@
             0.5
           ],
           "camera": {
-            "view": "frontierTop"
+            "view": "up@tower1"
           },
           "overlays": [
             {
@@ -1187,6 +1476,11 @@
               "sub": "6 sợi mỗi lần",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -1206,6 +1500,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -1216,7 +1515,12 @@
           ],
           "camera": {
             "view": "frontier"
-          }
+          },
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
+          ]
         }
       ]
     },
@@ -1233,6 +1537,9 @@
             "view": "frontierLow"
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "traffic"
           ],
           "overlays": [
@@ -1276,6 +1583,11 @@
               "from": 2,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         }
       ]
@@ -1304,6 +1616,11 @@
               "sub": "Cách nhau 15,24 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -1326,6 +1643,11 @@
               "text": "Lắp dầm từ tháp ra",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -1336,7 +1658,12 @@
           ],
           "camera": {
             "view": "frontierLow"
-          }
+          },
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
+          ]
         }
       ]
     },
@@ -1353,6 +1680,9 @@
             "view": "frontier"
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "traffic"
           ],
           "overlays": [
@@ -1385,6 +1715,11 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         }
       ]
@@ -1395,19 +1730,21 @@
         {
           "weight": 1,
           "progress": [
-            0.7,
+            0.78,
             0.8
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeD:0",
-            "dir": [
-              0.9,
-              0.5,
-              1
+            "preset": "orbit",
+            "center": [
+              -430,
+              52,
+              0
             ],
-            "fromDist": 26,
-            "toDist": 11
+            "radius": 70,
+            "height": -14,
+            "startDeg": 20,
+            "sweep": 14,
+            "lookUp": 4
           },
           "overlays": [
             {
@@ -1417,18 +1754,44 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
+            "lifeD"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.8,
-            0.88
+            0.82
           ],
           "camera": {
-            "view": "frontierTop"
+            "preset": "dolly",
+            "from": [
+              -560,
+              46,
+              -40
+            ],
+            "to": [
+              -470,
+              46,
+              -38
+            ],
+            "target": [
+              -380,
+              56,
+              0
+            ],
+            "fov": 46
           },
           "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote",
+            "lifeD",
             "traffic"
           ],
           "overlays": [
@@ -1467,6 +1830,11 @@
               "sub": "11 người",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -1485,7 +1853,12 @@
             ],
             "fromDist": 26,
             "toDist": 11
-          }
+          },
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
+          ]
         }
       ]
     },
@@ -1499,7 +1872,7 @@
             "finish:end"
           ],
           "camera": {
-            "view": "pass@anchor1"
+            "view": "near@mid"
           },
           "overlays": [
             {
@@ -1512,6 +1885,11 @@
               "text": "Nối nhịp 19/4/1937",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBond",
+            "barsCost",
+            "barsVote"
           ]
         },
         {
@@ -1521,7 +1899,7 @@
             "finish:end"
           ],
           "camera": {
-            "view": "pass@anchor2"
+            "view": "fly"
           },
           "overlays": [
             {
@@ -1533,8 +1911,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -1565,8 +1946,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -1580,8 +1964,11 @@
             "view": "pass@tower1"
           },
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -1600,10 +1987,13 @@
             "view": "under"
           },
           "hide": [
-            "traffic",
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "traffic"
           ],
           "overlays": [
             {
@@ -1638,8 +2028,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -1667,8 +2060,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -1679,11 +2075,14 @@
             1
           ],
           "camera": {
-            "view": "pass@approach"
+            "view": "aerial"
           },
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -1711,8 +2110,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -1723,7 +2125,18 @@
             1
           ],
           "camera": {
-            "view": "near@anchor1"
+            "preset": "orbit",
+            "center": [
+              0,
+              90,
+              0
+            ],
+            "radius": 1500,
+            "radiusEnd": 2100,
+            "height": 200,
+            "heightEnd": 380,
+            "startDeg": 235,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1734,8 +2147,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsBond",
+            "barsCost",
+            "barsVote",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
