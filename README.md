@@ -13,7 +13,7 @@ python3 tools/status.py                        # tiến độ cả 55 tập
 python3 tools/api_write.py --all               # nguồn + lời dẫn + SEO cho mọi tập chưa có (Claude API, Batches)
 python3 tools/api_shots.py --all               # lời dẫn → danh sách cảnh 3D cho mọi tập có mô hình (Claude API, Batches)
 python3 tools/status.py --queue 20             # 20 tập sẵn sàng → render-queue.txt
-git add render-queue.txt && git commit -m "Render" && git push   # GitHub Actions render song song, xuất MP4
+git add render-queue.txt && git commit -m "Render" && git push origin HEAD:main   # chỉ main mới render: GitHub Actions chia máy song song, xuất MP4
 ```
 
 Phim **không dùng giọng đọc AI**. Lời dẫn hiện thành chữ ở đáy khung (đủ lâu để đọc, 17 ký tự/giây), kèm nhạc nền và tiếng chuyển cảnh. Có người thật đọc thì thu mỗi cảnh một file `<id cảnh>.wav` rồi thêm `--voice-dir`.

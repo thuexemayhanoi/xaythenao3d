@@ -2,7 +2,7 @@
 """Tiến độ cả 55 tập và hàng đợi render.
 
     python3 tools/status.py                 # bảng: kịch bản / mô hình 3D / cảnh 3D / đã render
-    python3 tools/status.py --queue 10      # đưa 10 tập đủ điều kiện vào render-queue.txt (push lên là GitHub Actions render)
+    python3 tools/status.py --queue 10      # đưa 10 tập đủ điều kiện vào render-queue.txt (push lên main là GitHub Actions render)
 
 Một tập "sẵn sàng render" khi: script.md đã viết, episode.json có building, và mọi "# Cảnh" của kịch bản có shot.
 """
