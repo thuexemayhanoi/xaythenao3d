@@ -19,6 +19,20 @@ Rồi xem bằng mắt: `python3 tools/shot_audit.py <Mã> --sheet previews/v2` 
 4. Không sửa `script.md`, `sources.md`. Không gọi API trả phí.
 5. **Tốc độ:** mỗi khung 1080p dưới khoảng 1 giây trên máy 4 nhân. Tập nào chậm hơn thì bỏ vẽ phần bị che, dùng `InstancedMesh`, giảm số tam giác (mẫu: hàm `draw` trong `builders/layered.js`).
 
+## Dựng đúng dòng "// Hình:"
+
+Mỗi cảnh trong `script.md` có dòng `// Hình: …` tả hình cần có. Đó là chuẩn để chấm bằng mắt. Kho đạo cụ kể chuyện dùng chung:
+
+| type | Dùng cho |
+|---|---|
+| `bars` | Cột tiền, sản lượng, so sánh số: "biểu đồ cột 3D". Cột mờ `ghost` cho số ước tính |
+| `village` | Làng, tái định cư, ruộng lúa, dân cư (`viet`, `modern`, `ancient`) |
+| `site_life` | Tốp thợ, máy xúc, xe bồn, xe ben, giàn giáo |
+| `giza_kit` | `boats` thuyền chở đá, `quarry` mỏ đá, `town` làng thợ có lò bánh |
+| `ship` | Tàu hàng, sà lan, tàu hút cát, cần cẩu nổi |
+
+Lỗi hay gặp khi chấm: thợ hoặc xe đứng trên mặt nước; nói lúc khởi công mà hình là công trình đã xong; mặt tối đen vì quay phía khuất nắng; máy sát quá không nhận ra vật gì; cùng một toàn cảnh quay lại nhiều lần dù khác góc.
+
 ## Giọng
 
 `python3 tools/voice.py <Mã...>` đọc bằng giọng Hải Đăng, ghi `voice/<Mã>/`. Cần cài một lần skill vieneu-tts. Chạy nền trong lúc sửa hình.
