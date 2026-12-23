@@ -10,6 +10,8 @@ Bản render đầu cho thấy khoảng hai phần ba số cảnh gần trùng h
 
 Rồi xem bằng mắt: `python3 tools/shot_audit.py <Mã> --sheet previews/v2` và mở `previews/v2/<Mã>.jpg`. Hình phải đúng ý câu lời dẫn: nói móng thì thấy móng, nói tàu thì thấy tàu. Đạt số mà hình sai ý là chưa xong.
 
+Sửa một đoạn thì xem riêng đoạn đó cho nhanh (vài giây): `python3 tools/shot_audit.py <Mã> --still hook~2 --at 0.5 --out a.png`.
+
 ## Cách làm
 
 1. **Thêm góc máy vào builder** (`api.views`), khoảng 12–18 góc khác hẳn nhau và dùng chung cho mọi tập của builder: toàn cảnh, trung cảnh từng bộ phận, cận chi tiết, từ dưới nhìn lên, từ trên xuống, mặt cắt theo hai trục, dolly bay dọc hoặc xuyên qua. Đổi `startDeg` của một vật tròn xoay hay đối xứng không tạo ra hình mới.
