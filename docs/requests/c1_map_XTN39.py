@@ -1,0 +1,31 @@
+from c1_apply import bars_view
+PROPS = [{"id": "barsMoney", "type": "bars", "pos": [-150, 0, 150], "rotY": 180, "height": 80, "items": [{"value": 1.4, "text": "~1,4 tỷ USD?", "label": "ước tính, chưa kiểm chứng", "ghost": True}]},
+         {"id": "barsHeights", "type": "bars", "pos": [-150, 0, -150], "height": 90, "items": [{"value": 461.2, "text": "461,2 m", "label": "đỉnh kiến trúc"}, {"value": 469.5, "text": "469,5 m", "label": "điểm cao nhất"}]},
+         {"id": "barsCompare", "type": "bars", "pos": [150, 0, -150], "height": 90, "items": [{"value": 461.2, "text": "461,2 m", "label": "Landmark 81"}, {"value": 336, "text": "336 m", "label": "Keangnam Hanoi"}]}]
+VIEWS = {"barsMoney": bars_view("barsMoney", 80, 168), "barsHeights": bars_view("barsHeights", 90, -12), "barsCompare": bars_view("barsCompare", 90, -12)}
+MAP = {
+ "hook": [("riseDolly", 1, 1), ("hero", 1, 1), ("foundation", 1, 1)],
+ "map": [("aerial", 1, 1), ("profile", 1, 1)],
+ "soft-ground": [("foundation", 0, 0, {"startDeg": 60}), ("foundation2", 0, 0, {"startDeg": 20}), ("aerial", 0, 0, {"startDeg": 200})],
+ "bamboo": [("midClose", 0.4, 0.8), ("riseDolly", 0.4, 0.9), ("aerial", 0.9, 1, {"startDeg": 300})],
+ "team": [("hero", 1, 1, {"startDeg": 200}), ("low", 1, 1), ("baseClose", 1, 1)],
+ "why-piles": [("foundation", 0.1, 0.12, {"startDeg": 120}), ("pilesClose", 0.1, 0.12, {"startDeg": 60}), ("foundation2", 0.12, 0.12)],
+ "piles": [("pilesClose", 0.03, 0.08), ("foundation", 0.04, 0.08), ("lifeTop", 0.04, 0.07)],
+ "test": [("pilesClose", 0.08, 0.08, {"startDeg": 100}), ("life", 0.05, 0.08)],
+ "dig": [("lifeCar", 0.08, 0.1), ("raftTop", 0.09, 0.1), ("life", 0.08, 0.1, {"dir": [-1, 0.4, 0.4]})],
+ "raft": [("foundation", 0.11, 0.12, {"startDeg": 100}), ("foundation2", 0.12, 0.12, {"startDeg": 350}), ("topDown", 0.12, 0.12)],
+ "pour": [("lifeCar", 0.11, 0.12, {"dir": [0.4, 0.5, -1]}), ("lifeTop2", 0.11, 0.12), ("life", 0.11, 0.12, {"dir": [0.8, 0.5, 0.6]})],
+ "money": [("barsMoney", 0, 0.6), ("hero", 1, 1, {"startDeg": 120})],
+ "money-who": [("cut", 1, 1), ("cutZ", 1, 1), ("lifeTop2", 0.5, 0.6)],
+ "core": [("frontier", 0.16, 0.38), ("coreClose", 0.2, 0.35)],
+ "cut": [("cut", 0.5, 0.5, {"startDeg": 100}), ("cutTop", 1, 1)],
+ "transfer": [("cutZ", 0.25, 0.25, {"startDeg": 350}), ("midClose", 0.25, 0.3)],
+ "cranes": [("frontier", 0.5, 0.6, {"dir": [-1, 0.45, 0.4]}), ("lifeTop", 0.5, 0.6)],
+ "pace": [("facade", 0.4, 0.7), ("lifeTop2", 0.6, 0.7), ("street", 0.5, 0.8)],
+ "floors": [("midClose", 0.6, 0.8, {"startDeg": 140}), ("crown", 0.7, 0.85), ("baseClose", 0.7, 0.8)],
+ "topout": [("spireUp", 0.9, 1), ("crown", 0.92, 1, {"startDeg": 200}), ("coreClose", 0.85, 0.9)],
+ "two-heights": [("barsHeights", 0, 1), ("spireUp", 1, 1, {"startDeg": 250}), ("top", 1, 1)],
+ "open": [("crown", 1, 1, {"startDeg": 60}), ("wide", 1, 1)],
+ "compare": [("barsCompare", 0, 1), ("barsCompare", 1, 1, {"startDeg": 20, "radius": 180})],
+ "outro": [("wide", 1, 1, {"startDeg": 250}), ("top", 1, 1, {"startDeg": 150}), ("foundation", 1, 1, {"startDeg": 70})],
+}
