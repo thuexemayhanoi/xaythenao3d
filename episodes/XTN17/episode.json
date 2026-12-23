@@ -150,11 +150,11 @@
           "kind": "mixer",
           "from": [
             -4,
-            1.5
+            4.5
           ],
           "to": [
             4,
-            1.5
+            4.5
           ],
           "speed": 1.2
         }
@@ -232,11 +232,11 @@
           "kind": "dump",
           "from": [
             -2,
-            -1.5
+            -4.5
           ],
           "to": [
             12,
-            -1.5
+            -4.5
           ],
           "speed": 1.5
         }
@@ -272,7 +272,7 @@
       "spread": 45,
       "fields": 5,
       "trees": 20,
-      "people": 10,
+      "people": 0,
       "ground": true,
       "seed": 3
     },
@@ -634,7 +634,8 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "cut",
+            "height": 60
           },
           "overlays": [
             {
@@ -804,7 +805,17 @@
             0.02
           ],
           "camera": {
-            "view": "campDam"
+            "view": "campDam",
+            "from": [
+              -640,
+              100,
+              580
+            ],
+            "to": [
+              -560,
+              88,
+              510
+            ]
           },
           "overlays": [],
           "hide": [
@@ -924,7 +935,9 @@
             "cofferdam:end"
           ],
           "camera": {
-            "view": "coffer"
+            "view": "coffer",
+            "fromDist": 420,
+            "toDist": 260
           },
           "overlays": [],
           "hide": [
@@ -1012,8 +1025,8 @@
               0.688,
               -0.924
             ],
-            "fromDist": 228.97,
-            "toDist": 114.48
+            "fromDist": 420,
+            "toDist": 280
           },
           "overlays": [
             {
@@ -1306,7 +1319,9 @@
             0.48
           ],
           "camera": {
-            "view": "liftTop"
+            "view": "frontier",
+            "fromDist": 220,
+            "toDist": 150
           },
           "overlays": [],
           "hide": [
@@ -1448,7 +1463,9 @@
             1
           ],
           "camera": {
-            "view": "spillway"
+            "view": "spillway",
+            "fromDist": 440,
+            "toDist": 340
           },
           "overlays": [
             {
@@ -1479,7 +1496,14 @@
             1
           ],
           "camera": {
-            "view": "spillToe"
+            "view": "spillway",
+            "dir": [
+              -0.3,
+              0.35,
+              1
+            ],
+            "fromDist": 420,
+            "toDist": 340
           },
           "overlays": [],
           "hide": [
@@ -1561,7 +1585,9 @@
             1
           ],
           "camera": {
-            "view": "barsMb"
+            "view": "barsMb",
+            "fromDist": 150,
+            "toDist": 110
           },
           "overlays": [
             {
@@ -1695,7 +1721,9 @@
             1
           ],
           "camera": {
-            "view": "upstreamFace"
+            "view": "upstreamFace",
+            "radius": 450,
+            "height": 300
           },
           "overlays": [
             {
@@ -1726,7 +1754,17 @@
             1
           ],
           "camera": {
-            "view": "flyover"
+            "view": "flyover",
+            "to": [
+              20,
+              215,
+              330
+            ],
+            "targetEnd": [
+              0,
+              45.25,
+              0
+            ]
           },
           "overlays": [
             {
@@ -1905,9 +1943,9 @@
           ],
           "camera": {
             "view": "abutmentL",
-            "startDeg": 5,
-            "radius": 197.74,
-            "height": 130.32
+            "startDeg": -25,
+            "radius": 320,
+            "height": 200
           },
           "overlays": [],
           "hide": [
@@ -2266,10 +2304,14 @@
             1
           ],
           "camera": {
-            "view": "spillToe",
-            "startDeg": 50,
-            "radius": 166.52,
-            "height": -30.24
+            "view": "spillway",
+            "dir": [
+              0.5,
+              0.4,
+              1
+            ],
+            "fromDist": 440,
+            "toDist": 370
           },
           "overlays": [
             {
@@ -2315,7 +2357,7 @@
           "camera": {
             "view": "cut",
             "startDeg": 55,
-            "height": 23.08
+            "height": 60
           },
           "overlays": [
             {
@@ -2371,9 +2413,8 @@
             1
           ],
           "camera": {
-            "view": "cutClose",
-            "startDeg": 121,
-            "height": 20.36
+            "view": "cutSpill",
+            "startDeg": 75
           },
           "overlays": [
             {
@@ -2532,7 +2573,14 @@
             1
           ],
           "camera": {
-            "view": "barsPb"
+            "view": "barsPb",
+            "dir": [
+              -0.3,
+              0.45,
+              1
+            ],
+            "fromDist": 170,
+            "toDist": 130
           },
           "overlays": [
             {
@@ -2709,10 +2757,14 @@
             1
           ],
           "camera": {
-            "view": "spillToe",
-            "startDeg": -72,
-            "radius": 123.08,
-            "height": -21.42
+            "view": "spillway",
+            "dir": [
+              -0.6,
+              0.4,
+              1
+            ],
+            "fromDist": 420,
+            "toDist": 340
           },
           "overlays": [
             {
@@ -2820,9 +2872,9 @@
           ],
           "camera": {
             "view": "tailrace",
-            "startDeg": 73,
-            "radius": 333.04,
-            "height": 19.55
+            "startDeg": 58,
+            "radius": 450,
+            "height": 90
           },
           "overlays": [
             {
@@ -2939,9 +2991,14 @@
               754.33
             ],
             "to": [
-              -73.79,
-              248.88,
-              -121.42
+              -20,
+              240,
+              300
+            ],
+            "targetEnd": [
+              0,
+              45.25,
+              0
             ]
           },
           "overlays": [
