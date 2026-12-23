@@ -17,14 +17,14 @@
 // Tất cả các mốc [from,to] là tiến độ chung 0→1; setProgress(p) thuần.
 // 1 đơn vị = 1 m. Hầm dài hàng chục km: dựng một đoạn điển hình (ghi ở building.note).
 import * as THREE from 'three';
-import { makeGroundSection, profile, samples, SOIL } from '../props/ground_section.js';
+import { makeGroundSection, profile, samples, SOIL, soilGrain } from '../props/ground_section.js';
 
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const win = (p, w) => (w ? clamp01((p - w[0]) / ((w[1] - w[0]) || 1e-6)) : 1);
 const lerp = THREE.MathUtils.lerp;
 
 export const TUNNEL_COLORS = {
-  segA: 0xdcd8cf, segB: 0xbfbab0, shotcrete: 0xa7ab9c, final: 0xeeeae0, box: 0xd6d3ca, deck: 0x5c6168,
+  segA: 0xdcd8cf, segB: 0xbfbab0, shotcrete: 0xbfc2b6, final: 0xd6d2c6, box: 0xd6d3ca, deck: 0x5c6168,
   wall: 0x9aa3ad, slab: 0xcfccc4, pillar: 0xe4e0d6, ring: 0xc8c4ba, portal: 0xd9d5cc, bulkhead: 0xe2552b,
   pontoon: 0xffc21a, bolt: 0xff7a1a, cable: 0x30343a, marking: 0xfff3c4, rail: 0x7d8792,
 };
@@ -373,9 +373,51 @@ export default function buildTunnel(P = {}) {
     }
     if (b.lining.final) {
       const ft = b.lining.finalT ?? t * 1.4, Ri = b.R - t * 0.98;
-      sets.final = mk(alongX(b.shape === 'horseshoe' ? horseshoeShape(Ri, b.hInv - t * 0.98, ft) : circleShape(Ri, ft), seg * 0.985), TUNNEL_COLORS.final, b.lining.finalAlt ?? 0xe2ddd2);
+      sets.final = mk(alongX(b.shape === 'horseshoe' ? horseshoeShape(Ri, b.hInv - t * 0.98, ft) : circleShape(Ri, ft), seg * 0.985), TUNNEL_COLORS.final, b.lining.finalAlt ?? 0xcac5b8);
     }
     if (b.method === 'cutcover') sets.built = mk(alongX(boxShape(b.w, b.h, b.lining.t ?? 1.2, b.cells ?? 2), seg * 0.995), b.color ?? TUNNEL_COLORS.box, b.colorAlt ?? 0xcac6bc);
+    // ống vách đá thô sau mọi đoạn đã đào (không để lòng núi rỗng), đèn trần, ống gió thi công
+    if (b.method === 'natm' || b.method === 'tbm') {
+      const xm = (b.x0 + b.x1) / 2, ym = b.axisY(xm);
+      let kk = NL - 1;
+      for (let k = 0; k < NL; k++) if (layerBot[k](xm, surf(xm)) < ym) { kk = k; break; }
+      const rc = new THREE.Color(layers[kk].color).multiplyScalar(0.92);
+      const rockM = soilGrain(new THREE.MeshStandardMaterial({ color: rc, roughness: 1, side: THREE.DoubleSide, clippingPlanes: clipPlanes, clipShadows: true }));
+      const mkR = geo => { const im = new THREE.InstancedMesh(geo, rockM, n); im.receiveShadow = true; group.add(im); return im; };
+      if (b.shape === 'horseshoe') {
+        sets.rockUp = mkR(alongX(archShape(b.R + 0.4, 0.35), seg * 1.002));
+        sets.rockLo = mkR(alongX(uShape(b.R + 0.4, b.hInv + 0.4, 0.35), seg * 1.002));
+        sets.rockFloor = mkR(new THREE.BoxGeometry(seg * 1.002, 0.3, 2 * b.R + 0.6));
+      } else sets.rockUp = mkR(alongX(circleShape(b.R + 0.4, 0.35), seg * 1.002));
+      b._rockM = rockM;
+      const lampM = new THREE.MeshBasicMaterial({ color: 0xfff1c2, clippingPlanes: clipPlanes, toneMapped: false });
+      sets.lamp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.18, 0.45), lampM, n); group.add(sets.lamp);
+      const dr = Math.max(0.3, b.R * 0.055);
+      sets.duct = new THREE.InstancedMesh(new THREE.CylinderGeometry(dr, dr, seg * 1.002, 14).rotateZ(Math.PI / 2), M(0xffc21a, { roughness: 0.6 }), n);
+      sets.duct.castShadow = true; group.add(sets.duct);
+      // mặt gương đá bịt đầu mỗi mũi đào
+      b._caps = b.drives.map(() => {
+        const hs = new THREE.Shape();
+        if (b.shape === 'horseshoe') { hs.moveTo(b.R + 0.4, 0); hs.absarc(0, 0, b.R + 0.4, 0, Math.PI, false); hs.lineTo(b.R + 0.4, 0); }
+        else hs.absarc(0, 0, b.R + 0.4, 0, Math.PI * 2, false);
+        const head = new THREE.Mesh(new THREE.ShapeGeometry(hs, 24).rotateY(Math.PI / 2), rockM);
+        const bench = b.shape === 'horseshoe' ? new THREE.Mesh(new THREE.PlaneGeometry(2 * b.R + 0.8, b.hInv + 0.4).rotateY(Math.PI / 2), rockM) : null;
+        head.receiveShadow = true; group.add(head);
+        if (bench) { bench.receiveShadow = true; group.add(bench); }
+        return { head, bench };
+      });
+      // ván khuôn thép di động đổ vỏ bê tông cuối
+      if (b.lining.final) b._forms = b.drives.map(() => {
+        const fg = new THREE.Group(), Rf = b.R - b.lining.t * 2.6;
+        const shell = new THREE.Mesh(alongX(b.shape === 'horseshoe' ? archShape(Rf, 0.35) : circleShape(Rf, 0.35), 12), M(0xff8a1c, { metalness: 0.2, roughness: 0.5 }));
+        shell.castShadow = true; fg.add(shell);
+        for (const e of [-1, 1]) for (const xx of [-5, 0, 5]) {
+          const leg = new THREE.Mesh(unitBox, M(0x4b5560)); leg.scale.set(0.5, (b.shape === 'horseshoe' ? b.hInv : b.R * 0.6), 0.5);
+          leg.position.set(xx, -(b.shape === 'horseshoe' ? b.hInv : b.R * 0.6) / 2, e * Rf * 0.92); fg.add(leg);
+        }
+        group.add(fg); return fg;
+      });
+    }
     if (b.deck) {
       const dw = b.deck.w ?? (b.shape === 'box' ? b.w - 3 : b.R * 1.5);
       const dg = new THREE.BoxGeometry(seg * 1.0, b.deck.t ?? 0.4, dw);
@@ -510,6 +552,18 @@ export default function buildTunnel(P = {}) {
         put(sets.lower, inAny(st.lower, x));
         put(sets.final, inAny(st.final, x));
         put(sets.built, inAny(st.built, x));
+        if (sets.rockUp) {
+          const hd = inAny(st.head, x), bn = inAny(st.bench, x);
+          put(sets.rockUp, hd);
+          put(sets.rockLo, bn);
+          put(sets.rockFloor, hd && !bn, -0.15);
+          const finished = p >= (b.ductOff ?? (b.lining.final ? b.lining.final[1] : 0.9));
+          put(sets.duct, hd && !finished && k % 1 === 0, b.shape === 'horseshoe' ? b.R * 0.62 : b.R * 0.6);
+          if (sets.duct && hd && !finished && !skip) { ps.set(x, y + b.R * 0.72, b.z - b.R * 0.62); sc.set(1, 1, 1); m4.compose(ps, q, sc); sets.duct.setMatrixAt(k, m4); }
+          const lampOn = hd && k % 4 === 0 && !skip;
+          if (lampOn) { ps.set(x, y + b.R * 0.8, b.z - b.R * 0.22); sc.set(1, 1, 1); m4.compose(ps, q, sc); sets.lamp.setMatrixAt(k, m4); }
+          else sets.lamp.setMatrixAt(k, zero);
+        }
         if (sets.deck) {
           const g = win(p, b.deck.build), xa = b.deck.from ?? b.x0, xb = b.deck.to ?? b.x1;
           const on = g > 0 && (xa < xb ? x <= xa + (xb - xa) * g : x >= xa + (xb - xa) * g);
@@ -518,6 +572,24 @@ export default function buildTunnel(P = {}) {
       }
       for (const im of Object.values(sets)) im.instanceMatrix.needsUpdate = true;
     });
+    // gương đá
+    bores.forEach((b, bi) => (b._caps || []).forEach((cp, i) => {
+      const ds = S.bores[bi].drives[i];
+      const on = ds && ds.started && !(ds.done && b.drives.some((d2, j) => j !== i && Math.abs(d2.to - b.drives[i].to) < 1 && S.bores[bi].drives[j]?.done));
+      cp.head.visible = !!on;
+      if (cp.bench) cp.bench.visible = !!on && b.method === 'natm';
+      if (!on) return;
+      const hx = b.method === 'natm' ? ds.heading : ds.x;
+      cp.head.position.set(hx + ds.dir * 0.05, b.axisY(hx), b.z);
+      if (cp.bench) { const bx = ds.bench; cp.bench.position.set(bx + ds.dir * 0.05, b.axisY(bx) - (b.hInv + 0.4) / 2, b.z); cp.bench.visible = on && Math.abs(bx - hx) > 0.5; }
+    }));
+    bores.forEach(b => (b._forms || []).forEach((fg, i) => {
+      const g = win(p, b.lining.final), d = b.drives[i];
+      fg.visible = g > 0 && g < 1;
+      if (!fg.visible) return;
+      const dir = Math.sign(d.to - d.from) || 1, x = d.from + (d.to - d.from) * g + dir * 6;
+      fg.position.set(x, b.axisY(x), b.z);
+    }));
     // cổng hầm
     bores.forEach(b => (b._portals || []).forEach(g => { g.visible = p >= g.userData.at; }));
     // đốt hầm dìm
@@ -668,6 +740,54 @@ export default function buildTunnel(P = {}) {
     clipPlane.constant = c.offset + 0.01;
   }
 
+  // Máy quay ở TRONG lòng hầm thì bỏ mặt cắt: hầm kín tròn, không hở ra trời.
+  const sentinel = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, -1e4, 0, 0.01, -1e4, 0, 0, -1e4, 0.01], 3)),
+    new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+  sentinel.frustumCulled = false; sentinel.renderOrder = -1e6;
+  const camInside = cpos => bores.some((b, bi) => {
+    const st = S.bores[bi];
+    if (!st) return false;
+    const dz = cpos.z - b.z, dy = cpos.y - b.axisY(cpos.x);
+    if (b.shape === 'box') return Math.abs(dz) < b.w / 2 && Math.abs(dy) < b.h / 2 && (inAny(st.built, cpos.x) || S.elements.some(e => e.b === b && Math.abs(cpos.x - e.x) < e.len / 2));
+    return Math.hypot(dz, Math.max(0, -dy) * (b.shape === 'horseshoe' ? b.R / Math.max(1, b.hInv) : 1), dy > 0 ? dy : 0) < b.R * 1.02 && inAny(st.head, cpos.x);
+  });
+  let camRef = null;
+  const insideLight = new THREE.AmbientLight(0xffffff, 0);
+  group.add(insideLight);
+  const insideCheck = () => {
+    const inn = camRef && camInside(camRef.position);
+    insideLight.intensity = inn ? (P.insideLight ?? 1.3) : 0;
+    return inn;
+  };
+  sentinel.onBeforeRender = (r, sc2, camera) => { camRef = camera; if (camInside(camera.position)) { clipPlane.normal.set(0, 0, -1); clipPlane.constant = 1e5; } else applyClip(); };
+  group.add(sentinel);
+
+  // ---------- nền đất quanh mô hình: đồng bằng, đồi xa, biển (không để khối đất lơ lửng giữa trời) ----------
+  if (P.world !== false) {
+    const W = P.world || {};
+    const plainM = soilGrain(new THREE.MeshStandardMaterial({ color: W.plain ?? 0x8db86c, roughness: 1 }), { kind: 'top' });
+    const plain = new THREE.Mesh(new THREE.PlaneGeometry(60000, 60000).rotateX(-Math.PI / 2), plainM);
+    plain.position.y = bottom - 0.05; plain.receiveShadow = true;
+    group.add(plain);
+    const Rw = Math.max(L, D) / 2, H0 = Math.max(60, (Math.max(...[0, 0.25, 0.5, 0.75, 1].map(f => surf(X0 + L * f))) - bottom));
+    const rnd = (i => () => { i = (i * 16807) % 2147483647; return i / 2147483647; })(P.seed ?? 7);
+    const hillCol = [0x7fa66a, 0x6f9a63, 0x8aa9a8, 0x7d9aa8];
+    for (let i = 0; i < (W.hills ?? 16); i++) {
+      const a = Math.PI * (0.62 + 0.76 * rnd()) * (rnd() > 0.5 ? 1 : -1) + Math.PI / 2, dist = Rw * (2.4 + rnd() * 2.6);
+      const x = Math.sin(a) * dist, z = -Math.abs(Math.cos(a) * dist) - Rw * 0.6;
+      const h = H0 * (0.22 + rnd() * 0.5), r = h * (1.8 + rnd());
+      const hill = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7, 1), new THREE.MeshStandardMaterial({ color: hillCol[i % 4], roughness: 1, flatShading: true }));
+      hill.position.set(x, bottom + h / 2 - 1, z); hill.rotation.y = rnd() * 3;
+      group.add(hill);
+    }
+    for (const sea of W.sea ? [].concat(W.sea) : []) {
+      const w = sea.x1 - sea.x0, d = sea.z1 - sea.z0;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x2f8fd6, roughness: 0.25, metalness: 0.1 }));
+      m.position.set((sea.x0 + sea.x1) / 2, bottom + (sea.y ?? 0.4), (sea.z0 + sea.z1) / 2); m.receiveShadow = true;
+      group.add(m);
+    }
+  }
+
   // ---------- đặc trưng để camera / ánh sáng ----------
   let topY = -Infinity;
   for (let i = 0; i <= 100; i++) topY = Math.max(topY, surf(X0 + L * i / 100));
@@ -704,6 +824,7 @@ export default function buildTunnel(P = {}) {
       return new THREE.Vector3(ds.x, ds.y, ds.z);
     },
     setCut(c) {
+      insideCheck();
       const same = (c && cut && c.axis === cut.axis && c.offset === cut.offset) || (!c && !cut);
       if (same) return;
       cut = c;
