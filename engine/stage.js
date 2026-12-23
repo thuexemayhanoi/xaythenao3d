@@ -138,9 +138,11 @@ window.renderAt = (shotId, u) => {
   const ctx = { t, u, progress, building };
   if (building) building.setProgress(progress);
   building?.setTime?.(t);
+  // Đoạn ngay trước của cùng phần đã quay đạo cụ này: biểu đồ giữ nguyên, không mọc lại từ đầu.
+  const prev = ep.shots[ep.shots.indexOf(shot) - 1], prevCam = prev && prev.id.split('~')[0] === shotId.split('~')[0] ? JSON.stringify(cameraOf(prev.camera)) : '';
   for (const [id, prop] of Object.entries(props)) {
     prop.group.visible = !(shot.hide || []).includes(id);
-    prop.update(ctx);
+    prop.update({ ...ctx, shown: prevCam.includes(`"${id}:`) });
   }
   const camSpec = { ...cameraOf(shot.camera) };
   for (const k of ['target', 'center']) if (typeof camSpec[k] === 'string') camSpec[k] = anchor(camSpec[k], progress).toArray();

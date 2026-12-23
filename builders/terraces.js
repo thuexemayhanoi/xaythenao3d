@@ -25,7 +25,12 @@ export default function buildTerraces(P = {}) {
   const rand = rng(P.seed ?? 3);
 
   // Natural slope core (back side) and plateau: a lathe scaled into an ellipse.
-  const core = solid(clip, new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(R0 + 6, 0), new THREE.Vector2(Rp, H), new THREE.Vector2(0, H)], 64).scale(ratio, 1, 1), 0x7fa85a, 0x8a7a68);
+  // Core: double-sided, back faces (seen only through a section cut) painted as rock instead of grass.
+  const coreMat = clip.mat(0x7fa85a, { side: THREE.DoubleSide });
+  coreMat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'vec4 diffuseColor = vec4( gl_FrontFacing ? diffuse : vec3(0.6, 0.5, 0.4), opacity );').replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = gl_FrontFacing ? emissive : vec3(0.42, 0.33, 0.24);'); };
+  coreMat.customProgramCacheKey = () => 'terraceCore';
+  const core = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0.3), new THREE.Vector2(R0 + 6, 0.3), new THREE.Vector2(Rp, H), new THREE.Vector2(0, H)], 64).scale(ratio, 1, 1), coreMat);
+  core.castShadow = core.receiveShadow = true;
   group.add(core);
 
   const parts = new Parts(clip, { seed: 7 });
@@ -33,7 +38,10 @@ export default function buildTerraces(P = {}) {
   const sector = new THREE.CylinderGeometry(1, 1, 1, 56, 1, false, Math.PI / 2 - span / 2 + Math.PI / 2 - Math.PI / 2, span).translate(0, 0.5, 0);
   // CylinderGeometry theta is measured from +z toward +x... centre the sector on +z:
   sector.rotateY(-span / 2);
-  parts.geo('stones', sector, { cap: 0x6f6a62 }).geo('gravel', sector, { cap: 0xa9a197 }).geo('sandL', sector, { cap: 0xe6cf97 }).geo('soil', sector, { cap: 0x6b4428 });
+  void sector;
+  const LAYER_CAP = { stones: 0x6f6a62, gravel: 0xa9a197, sandL: 0xe6cf97, soil: 0x6b4428 };
+  // annular sector, outer radius 1, inner radius fi, bottom origin; lathe phi 0 = +z
+  const ringGeo = fi => new THREE.LatheGeometry([new THREE.Vector2(fi, 0), new THREE.Vector2(1, 0), new THREE.Vector2(1, 1), new THREE.Vector2(fi, 1), new THREE.Vector2(fi, 0)], 48, -span / 2, span);
   parts.geo('wall', boxGeo(), { cap: 0x9e988d });
   parts.geo('drain', boxGeo(), { cap: 0x8c8780 });
   parts.geo('house', boxGeo(), { cap: 0x9e988d });
@@ -62,9 +70,18 @@ export default function buildTerraces(P = {}) {
       parts.add('wall', { x, y: y0 + c * h / courses, z, sx: len * 0.98, sy: h / courses * 0.96, sz: 1.1, ry, color: (j + c) % 3 ? granite : 0xa8a398, t0, t1: t0 + dT * 0.08, mode: 'drop', lift: 1.5, jitter: 0.08 });
     }
     let y = y0;
+    // Each terrace's fill is a band only as wide as the step (plus a little under the next wall): full disks stacked
+    // twelve deep cost a lot of overdraw on the CPU renderer. One ring geometry per terrace, shared by its 4 layers.
+    const fi = Math.max(0, 1 - (run + 2.5) / (rb - 0.6));
+    const ringKey = `ring${k}`;
+    layers.forEach(([key], li) => {
+      if (!parts.geos[`${key}${k}`]) parts.geo(`${key}${k}`, ringGeo(fi), { cap: LAYER_CAP[key] });
+      void li;
+    });
+    void ringKey;
     layers.forEach(([key, th, color], li) => {
       const t0 = T0 + dT * (0.45 + li * 0.13);
-      parts.add(key, { x: 0, y, z: 0, sx: (rb - 0.6) * ratio, sy: th, sz: rb - 0.6, color, t0, t1: t0 + dT * 0.12, mode: 'grow', jitter: 0 });
+      parts.add(`${key}${k}`, { x: 0, y, z: 0, sx: (rb - 0.6) * ratio, sy: th, sz: rb - 0.6, color, t0, t1: t0 + dT * 0.12, mode: 'grow', jitter: 0 });
       y += th;
     });
   }

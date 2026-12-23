@@ -98,12 +98,14 @@
       ]
     ],
     "height": 8,
-    "thickBottom": 5,
-    "thickTop": 3.5,
+    "thickBottom": 14,
+    "thickTop": 6,
     "courses": 8,
-    "blockLen": 3.0,
+    "blockLen": 6,
     "color": 10134426,
-    "note": "Thành nhà Hồ (1397): mặt bằng gần vuông ~870 x 880 m; tường ốp đá khối lớn (dài tới ~6-7 m, nặng ~16-26 tấn), lõi đất; cổng Nam 3 lối vòm cuốn, rộng ~34 m, cao ~10 m. Mô hình: tường cao 8 m, cổng prop ancient_gate. Hào rộng ~45 m quanh thành (terrain holes + prop ancient_moat), có đường đắp qua hào trước cổng Nam. Nguồn: UNESCO WHC 1358; Trung tâm Bảo tồn Di sản Thành nhà Hồ."
+    "note": "Thành nhà Hồ (1397): mặt bằng gần vuông ~870 x 880 m; tường ốp đá khối lớn (dài tới ~6-7 m, nặng ~16-26 tấn), lõi đất; cổng Nam 3 lối vòm cuốn, rộng ~34 m, cao ~10 m. Mô hình: tường cao 8 m, cổng prop ancient_gate. Hào rộng ~45 m quanh thành (terrain holes + prop ancient_moat), có đường đắp qua hào trước cổng Nam. Nguồn: UNESCO WHC 1358; Trung tâm Bảo tồn Di sản Thành nhà Hồ.",
+    "skin": 1.8,
+    "coreColor": 11040074
   },
   "props": [
     {
@@ -191,6 +193,120 @@
         ]
       ],
       "lining": 9802906
+    },
+    {
+      "id": "quarry",
+      "type": "giza_kit",
+      "part": "quarry",
+      "pos": [
+        -640,
+        0,
+        160
+      ],
+      "rotY": 90,
+      "seed": 7
+    },
+    {
+      "id": "scale",
+      "type": "story_ancient",
+      "part": "scale",
+      "pos": [
+        -48,
+        0,
+        395
+      ],
+      "color": 10134426,
+      "sizes": [
+        [
+          2.5,
+          1.2,
+          1.4
+        ],
+        [
+          3.5,
+          1.2,
+          1.5
+        ],
+        [
+          4.5,
+          1.3,
+          1.5
+        ],
+        [
+          5.5,
+          1.3,
+          1.5
+        ],
+        [
+          6.5,
+          1.4,
+          1.6
+        ]
+      ]
+    },
+    {
+      "id": "carts",
+      "type": "story_ancient",
+      "part": "oxcarts",
+      "count": 4,
+      "speed": 1.6,
+      "color": 10134426,
+      "path": [
+        [
+          -600,
+          170
+        ],
+        [
+          -560,
+          535
+        ],
+        [
+          -40,
+          535
+        ],
+        [
+          -8,
+          512
+        ]
+      ]
+    },
+    {
+      "id": "eles",
+      "type": "story_ancient",
+      "part": "elephants",
+      "count": 2,
+      "load": "stone",
+      "speed": 1.2,
+      "path": [
+        [
+          -610,
+          260
+        ],
+        [
+          -580,
+          530
+        ],
+        [
+          -200,
+          540
+        ]
+      ]
+    },
+    {
+      "id": "town",
+      "type": "village",
+      "style": "viet",
+      "pos": [
+        0,
+        0,
+        40
+      ],
+      "houses": 40,
+      "spread": 230,
+      "fields": 6,
+      "trees": 40,
+      "people": 16,
+      "seed": 14
     },
     {
       "id": "life",
@@ -510,6 +626,75 @@
       "startDeg": 40,
       "sweep": 20,
       "lookUp": 4
+    },
+    "quarryV": {
+      "preset": "orbit",
+      "center": [
+        -640,
+        8,
+        160
+      ],
+      "radius": 70,
+      "height": 25,
+      "startDeg": 70,
+      "sweep": 25
+    },
+    "scaleV": {
+      "preset": "orbit",
+      "center": [
+        -33,
+        1.2,
+        395
+      ],
+      "radius": 12,
+      "height": 2.5,
+      "startDeg": 10,
+      "sweep": 25
+    },
+    "cartsV": {
+      "preset": "zoomDetail",
+      "target": "carts:1",
+      "dir": [
+        0.7,
+        0.22,
+        1
+      ],
+      "fromDist": 16,
+      "toDist": 9
+    },
+    "elesV": {
+      "preset": "zoomDetail",
+      "target": "eles:1",
+      "dir": [
+        1,
+        0.35,
+        0.4
+      ],
+      "fromDist": 26,
+      "toDist": 13
+    },
+    "town": {
+      "preset": "orbit",
+      "center": [
+        0,
+        4,
+        40
+      ],
+      "radius": 190,
+      "height": 70,
+      "startDeg": 30,
+      "sweep": 25
+    },
+    "townLow": {
+      "preset": "zoomDetail",
+      "target": "town:1",
+      "dir": [
+        0.6,
+        0.35,
+        1
+      ],
+      "fromDist": 45,
+      "toDist": 22
     }
   },
   "shots": [
@@ -534,8 +719,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         },
         {
@@ -557,8 +745,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         },
         {
@@ -571,8 +762,11 @@
             "view": "causeway"
           },
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         }
       ]
@@ -660,8 +854,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         },
         {
@@ -686,8 +883,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         },
         {
@@ -710,8 +910,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         }
       ]
@@ -863,12 +1066,12 @@
         {
           "weight": 1,
           "progress": [
-            0.2,
-            0.3
+            0.1,
+            0.25
           ],
           "camera": {
-            "view": "wallCut",
-            "startDeg": 60
+            "view": "moatLow",
+            "startDeg": 300
           }
         }
       ]
@@ -903,8 +1106,7 @@
             0.4
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 300
+            "view": "quarryV"
           },
           "overlays": [
             {
@@ -923,15 +1125,10 @@
             0.5
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:6",
-            "dir": [
-              1,
-              0.15,
-              0.3
-            ],
-            "fromDist": 14,
-            "toDist": 6
+            "view": "quarryV",
+            "startDeg": 160,
+            "radius": 40,
+            "height": 10
           },
           "overlays": [
             {
@@ -955,7 +1152,7 @@
             0.5
           ],
           "camera": {
-            "view": "blocks"
+            "view": "scaleV"
           },
           "overlays": [
             {
@@ -974,15 +1171,15 @@
             0.6
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:3",
-            "dir": [
-              -0.6,
-              0.2,
-              1
-            ],
-            "fromDist": 14,
-            "toDist": 6
+            "view": "scaleV",
+            "startDeg": 60,
+            "radius": 10,
+            "height": 2,
+            "center": [
+              -20,
+              1.5,
+              395
+            ]
           },
           "overlays": [
             {
@@ -1006,15 +1203,7 @@
             0.5
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:0",
-            "dir": [
-              -0.3,
-              0.6,
-              1
-            ],
-            "fromDist": 30,
-            "toDist": 15
+            "view": "cartsV"
           },
           "overlays": [
             {
@@ -1033,17 +1222,7 @@
             0.6
           ],
           "camera": {
-            "view": "causeway",
-            "from": [
-              -80,
-              3,
-              555
-            ],
-            "to": [
-              -30,
-              3,
-              485
-            ]
+            "view": "elesV"
           }
         }
       ]
@@ -1141,7 +1320,10 @@
             0.6
           ],
           "camera": {
-            "view": "gateCut"
+            "view": "wallCut",
+            "startDeg": 80,
+            "radius": 34,
+            "height": 6
           },
           "overlays": [
             {
@@ -1160,10 +1342,7 @@
             0.85
           ],
           "camera": {
-            "view": "wallCut",
-            "startDeg": 100,
-            "radius": 30,
-            "height": 4
+            "view": "gateCut"
           },
           "overlays": [
             {
@@ -1425,8 +1604,11 @@
             ]
           },
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         }
       ]
@@ -1455,8 +1637,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         },
         {
@@ -1478,8 +1663,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         }
       ]
@@ -1490,8 +1678,8 @@
         {
           "weight": 1,
           "progress": [
-            0.85,
-            1
+            0.45,
+            0.6
           ],
           "camera": {
             "view": "archClose"
@@ -1509,33 +1697,25 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.6,
+            0.75
           ],
           "camera": {
             "view": "gateCut",
             "startDeg": 0,
             "radius": 30,
             "height": 6
-          },
-          "hide": [
-            "life",
-            "life2"
-          ]
+          }
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.8,
+            0.85
           ],
           "camera": {
             "view": "gate"
-          },
-          "hide": [
-            "life",
-            "life2"
-          ]
+          }
         }
       ]
     },
@@ -1592,8 +1772,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         }
       ]
@@ -1631,8 +1814,11 @@
             "startDeg": 340
           },
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         }
       ]
@@ -1647,10 +1833,7 @@
             1
           ],
           "camera": {
-            "view": "inner",
-            "startDeg": 160,
-            "height": 30,
-            "radius": 150
+            "view": "town"
           },
           "overlays": [
             {
@@ -1672,10 +1855,6 @@
               ],
               "from": 1
             }
-          ],
-          "hide": [
-            "life",
-            "life2"
           ]
         },
         {
@@ -1685,13 +1864,8 @@
             1
           ],
           "camera": {
-            "view": "corner",
-            "startDeg": 200
-          },
-          "hide": [
-            "life",
-            "life2"
-          ]
+            "view": "townLow"
+          }
         }
       ]
     },
@@ -1718,8 +1892,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         },
         {
@@ -1742,8 +1919,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         },
         {
@@ -1766,8 +1946,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         }
       ]
@@ -1806,8 +1989,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         },
         {
@@ -1830,8 +2016,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         },
         {
@@ -1854,8 +2043,11 @@
             }
           ],
           "hide": [
+            "carts",
+            "eles",
             "life",
-            "life2"
+            "life2",
+            "town"
           ]
         }
       ]

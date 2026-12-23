@@ -89,7 +89,14 @@
         10
       ]
     ],
-    "note": "Cầu Long Biên (1898–1902, hãng Daydé & Pillé): 19 nhịp dàn thép trên 20 trụ, phần vượt sông ~1,7 km (kể cả cầu dẫn ~2,3 km), đường sắt đơn ở giữa, đường bộ hẹp hai bên ngoài dàn. Nhịp xen kẽ ~78/106 m, biên trên cong (ước lượng). Trụ đá trên giếng chìm hơi ép; dàn lắp từng thanh, tán đinh, vươn hẫng từ trụ. Nguồn tham khảo: Wikipedia \"Cầu Long Biên\". Kích thước dàn là ước lượng cho mô phỏng minh họa. Số liệu trên hình phải lấy từ sources.md."
+    "note": "Cầu Long Biên (1898–1902, hãng Daydé & Pillé): 19 nhịp dàn thép trên 20 trụ, phần vượt sông ~1,7 km (kể cả cầu dẫn ~2,3 km), đường sắt đơn ở giữa, đường bộ hẹp hai bên ngoài dàn. Nhịp xen kẽ ~78/106 m, biên trên cong (ước lượng). Trụ đá trên giếng chìm hơi ép; dàn lắp từng thanh, tán đinh, vươn hẫng từ trụ. Nguồn tham khảo: Wikipedia \"Cầu Long Biên\". Kích thước dàn là ước lượng cho mô phỏng minh họa. Số liệu trên hình phải lấy từ sources.md.",
+    "soilSection": true,
+    "warSpans": [
+      2,
+      5,
+      9,
+      13
+    ]
   },
   "props": [
     {
@@ -132,6 +139,109 @@
       "bikes": 0.92,
       "trucks": 0,
       "showFrom": 0.99
+    },
+    {
+      "id": "lifeF",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        -890,
+        9.5,
+        30
+      ],
+      "workers": 10,
+      "spread": 6,
+      "work": "mix",
+      "stacks": 1,
+      "seed": 31
+    },
+    {
+      "id": "lifeD",
+      "type": "site_life",
+      "era": "ancient",
+      "follow": "frontier",
+      "workers": 8,
+      "spread": 3.5,
+      "work": "mix",
+      "stacks": 0,
+      "seed": 37
+    },
+    {
+      "id": "lifeY",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        -61.674999999999955,
+        2.5405997605965513,
+        52.7
+      ],
+      "workers": 14,
+      "spread": 14,
+      "work": "mix",
+      "stacks": 3,
+      "scaffold": false,
+      "vehicles": [],
+      "seed": 41
+    },
+    {
+      "id": "barsFranc",
+      "type": "bars",
+      "pos": [
+        -1050,
+        10,
+        140
+      ],
+      "rotY": -25,
+      "height": 35,
+      "items": [
+        {
+          "value": 6.2,
+          "text": "6,2 triệu franc",
+          "label": "chi phí cầu"
+        }
+      ]
+    },
+    {
+      "id": "barsLoan",
+      "type": "bars",
+      "pos": [
+        -1050,
+        10,
+        140
+      ],
+      "rotY": -25,
+      "height": 40,
+      "items": [
+        {
+          "value": 200,
+          "text": "200 triệu franc",
+          "label": "khoản vay đường sắt"
+        },
+        {
+          "value": 6.2,
+          "text": "6,2 triệu franc",
+          "label": "cầu Long Biên"
+        }
+      ]
+    },
+    {
+      "id": "steelBarge",
+      "type": "bridge_landmark",
+      "kind": "steelBarge",
+      "pos": [
+        -450,
+        0.6,
+        45
+      ],
+      "rotY": 10
+    },
+    {
+      "id": "war",
+      "type": "bridge_motion",
+      "collapse": [
+        0,
+        0.01
+      ]
     }
   ],
   "shots": [
@@ -145,9 +255,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 200
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -156,6 +264,15 @@
               "text": "Cầu Long Biên: cây cầu thép hơn 120 năm vẫn đứng giữa sông Hồng",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -165,9 +282,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 250
+            "view": "frontierLow"
           },
           "overlays": [
             {
@@ -177,6 +292,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -186,10 +310,17 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 300
-          }
+            "view": "pass@span"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -199,33 +330,41 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 120
+            "view": "hero"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
             "train",
-            "bikes"
+            "war"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            0.04,
+            0.07
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 150
+            "view": "frontier"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "steelBarge",
             "train",
-            "bikes"
+            "war"
           ],
           "overlays": [
             {
@@ -240,17 +379,22 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0.02
+            1,
+            1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 8,
-            "startDeg": 180
+            "view": "wide"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
             "train",
-            "bikes"
+            "war"
           ]
         }
       ]
@@ -261,17 +405,22 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13,
-            "startDeg": 90
+            "view": "aerial"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
             "train",
-            "bikes"
+            "war"
           ],
           "overlays": [
             {
@@ -290,13 +439,16 @@
             0.02
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13,
-            "startDeg": 130
+            "view": "top"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "steelBarge",
             "train",
-            "bikes"
+            "war"
           ]
         }
       ]
@@ -307,17 +459,22 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0.05
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 60
+            "view": "low"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
             "train",
-            "bikes"
+            "war"
           ],
           "overlays": [
             {
@@ -348,13 +505,16 @@
             0.2
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13,
-            "startDeg": 100
+            "view": "frontierLow"
           },
           "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "steelBarge",
             "train",
-            "bikes"
+            "war"
           ]
         }
       ]
@@ -369,9 +529,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9,
-            "startDeg": 0
+            "view": "up@pier1"
           },
           "overlays": [
             {
@@ -384,6 +542,15 @@
               "text": "19 nhịp · 20 trụ",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -393,9 +560,7 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 40
+            "view": "frontierTop"
           },
           "overlays": [
             {
@@ -405,6 +570,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -414,10 +588,17 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 80
-          }
+            "view": "under"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -431,9 +612,7 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 0
+            "view": "side"
           },
           "overlays": [
             {
@@ -447,6 +626,15 @@
               "sub": "hai nhịp đầu",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -456,9 +644,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9,
-            "startDeg": 20
+            "view": "up@span"
           },
           "overlays": [
             {
@@ -481,6 +667,15 @@
               "text": "106,2 m",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -490,9 +685,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 8,
-            "startDeg": 60
+            "view": "fly"
           },
           "overlays": [
             {
@@ -502,6 +695,15 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         }
       ]
@@ -516,9 +718,7 @@
             0.65
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10,
-            "startDeg": 30
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -531,6 +731,13 @@
               "text": "Dầm hẫng",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -540,10 +747,15 @@
             0.75
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 70
-          }
+            "view": "frontierLow"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -557,9 +769,20 @@
             0.15
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9,
-            "startDeg": 0
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 12,
+            "cutTo": 0,
+            "center": [
+              -789,
+              -10,
+              0
+            ],
+            "radius": 75,
+            "height": 6,
+            "startDeg": 10,
+            "sweep": 10,
+            "fov": 44
           },
           "overlays": [
             {
@@ -572,6 +795,13 @@
               "text": "Giếng chìm hơi ép",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -581,10 +811,23 @@
             0.22
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 40
-          }
+            "preset": "zoomDetail",
+            "target": "lifeF:0",
+            "dir": [
+              1,
+              0.35,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -593,10 +836,23 @@
             0.3
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 80
-          }
+            "preset": "zoomDetail",
+            "target": "lifeF:4",
+            "dir": [
+              -0.8,
+              0.5,
+              0.6
+            ],
+            "fromDist": 26,
+            "toDist": 11
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -610,15 +866,20 @@
             0.2
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.5,
-              1
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 12,
+            "cutTo": 0,
+            "center": [
+              -789,
+              -20,
+              0
             ],
-            "fromDist": 80,
-            "toDist": 30
+            "radius": 45,
+            "height": 0,
+            "startDeg": -6,
+            "sweep": 10,
+            "fov": 44
           },
           "overlays": [
             {
@@ -631,19 +892,44 @@
               "text": "Ống giếng rộng 1,3 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.2,
-            0.25
+            0.15,
+            0.2
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 8,
-            "startDeg": 20
-          }
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 12,
+            "cutTo": 0,
+            "center": [
+              53,
+              -14,
+              0
+            ],
+            "radius": 60,
+            "height": 4,
+            "startDeg": 14,
+            "sweep": 10,
+            "fov": 44
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -652,10 +938,15 @@
             0.3
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8,
-            "startDeg": 60
-          }
+            "view": "frontier"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -669,30 +960,27 @@
             0.3
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 8,
-            "startDeg": 0
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.3,
-            0.3
-          ],
-          "camera": {
-            "view": "side",
-            "sweep": 8,
-            "startDeg": 30
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 12,
+            "cutTo": 0,
+            "center": [
+              -789,
+              -4,
+              0
+            ],
+            "radius": 95,
+            "height": 2,
+            "startDeg": 6,
+            "sweep": 10,
+            "fov": 44
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "61 m",
-              "text": "tính từ đáy móng",
-              "from": 1,
-              "to": 6
-            }
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -702,10 +990,54 @@
             0.3
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 60
-          }
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 12,
+            "cutTo": 0,
+            "center": [
+              683,
+              0,
+              0
+            ],
+            "radius": 85,
+            "height": 10,
+            "startDeg": -12,
+            "sweep": 10,
+            "fov": 44
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "61 m",
+              "text": "tính từ đáy móng",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.3
+          ],
+          "camera": {
+            "view": "up@pier1"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -719,9 +1051,7 @@
             0.2
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 0
+            "view": "near@pier1"
           },
           "overlays": [
             {
@@ -731,6 +1061,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -740,9 +1077,7 @@
             0.3
           ],
           "camera": {
-            "view": "side",
-            "sweep": 8,
-            "startDeg": 30
+            "view": "endOn"
           },
           "overlays": [
             {
@@ -752,6 +1087,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -761,10 +1103,23 @@
             0.3
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8,
-            "startDeg": 60
-          }
+            "preset": "zoomDetail",
+            "target": "lifeD:4",
+            "dir": [
+              -1,
+              0.3,
+              -0.5
+            ],
+            "fromDist": 26,
+            "toDist": 11
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -778,9 +1133,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13,
-            "startDeg": 0
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -795,6 +1148,15 @@
               "sub": "cách thủ đô ít nhất 4 km",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -804,9 +1166,16 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 40
+            "preset": "orbit",
+            "center": [
+              -1050,
+              26,
+              140
+            ],
+            "radius": 120,
+            "height": 22,
+            "startDeg": -40,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -817,6 +1186,14 @@
               "source": "Cunningham 1902 [S1]",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -826,10 +1203,17 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 13,
-            "startDeg": 80
-          }
+            "view": "drive"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -843,9 +1227,16 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": 0
+            "preset": "orbit",
+            "center": [
+              -1050,
+              26,
+              140
+            ],
+            "radius": 130,
+            "height": 22,
+            "startDeg": -20,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -855,6 +1246,14 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -864,9 +1263,16 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11,
-            "startDeg": 40
+            "preset": "orbit",
+            "center": [
+              -1050,
+              26,
+              140
+            ],
+            "radius": 110,
+            "height": 22,
+            "startDeg": -55,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -876,19 +1282,32 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.5,
+            0.53
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 80
-          }
+            "view": "far@span2"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -902,9 +1321,16 @@
             0.4
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 0
+            "preset": "orbit",
+            "center": [
+              -450,
+              4,
+              45
+            ],
+            "radius": 70,
+            "height": 22,
+            "startDeg": 40,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -914,6 +1340,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "war"
           ]
         },
         {
@@ -923,10 +1355,23 @@
             0.5
           ],
           "camera": {
-            "view": "side",
-            "sweep": 11,
-            "startDeg": 40
-          }
+            "preset": "orbit",
+            "center": [
+              -480,
+              10,
+              20
+            ],
+            "radius": 150,
+            "height": 40,
+            "startDeg": -30,
+            "sweep": 14
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "war"
+          ]
         }
       ]
     },
@@ -940,9 +1385,7 @@
             0.5
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 8,
-            "startDeg": 0
+            "view": "frontierLow"
           },
           "overlays": [
             {
@@ -955,6 +1398,13 @@
               "text": "Dàn vươn hẫng từ trụ",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -964,10 +1414,15 @@
             0.7
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 40
-          }
+            "view": "frontierTop"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -976,10 +1431,15 @@
             0.84
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8,
-            "startDeg": 80
-          }
+            "view": "pass@end"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -993,15 +1453,7 @@
             0.55
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.4,
-              1
-            ],
-            "fromDist": 40,
-            "toDist": 15
+            "view": "frontierLow"
           },
           "overlays": [
             {
@@ -1014,6 +1466,13 @@
               "text": "Ghép thanh, tán đinh",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -1023,10 +1482,23 @@
             0.7
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 60
-          }
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0.6,
+              0.4,
+              1
+            ],
+            "fromDist": 45,
+            "toDist": 22
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -1040,9 +1512,7 @@
             "erect:end"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 8,
-            "startDeg": 0
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -1060,6 +1530,13 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -1069,10 +1546,17 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 8,
-            "startDeg": 30
-          }
+            "view": "pass@pier1"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -1081,9 +1565,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 7,
-            "startDeg": 70
+            "view": "pass@pier2"
           },
           "overlays": [
             {
@@ -1093,6 +1575,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         }
       ]
@@ -1107,9 +1598,7 @@
             "deck:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11,
-            "startDeg": 0
+            "view": "frontierTop"
           },
           "overlays": [
             {
@@ -1122,6 +1611,13 @@
               "text": "Vỉa hè 1,3 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -1131,10 +1627,15 @@
             0.94
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 40
-          }
+            "view": "pass@pier3"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -1148,9 +1649,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "near@end"
           },
           "overlays": [
             {
@@ -1163,6 +1662,15 @@
               "text": "Đường sắt ở giữa",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -1172,10 +1680,17 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 9,
-            "startDeg": 40
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -1189,9 +1704,15 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 0
+            "preset": "zoomDetail",
+            "target": "lifeD:0",
+            "dir": [
+              0.9,
+              0.5,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "overlays": [
             {
@@ -1201,6 +1722,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -1210,11 +1740,17 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": 40,
-            "radiusEnd": 1.5
-          }
+            "view": "fly"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
+          ]
         }
       ]
     },
@@ -1228,9 +1764,7 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "pass@span2"
           },
           "overlays": [
             {
@@ -1244,6 +1778,15 @@
               "sub": "thêm hai làn xe",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -1253,9 +1796,7 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10,
-            "startDeg": 40
+            "view": "near@pier1"
           },
           "overlays": [
             {
@@ -1269,6 +1810,15 @@
               "sub": "sàn bê tông cốt thép",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         }
       ]
@@ -1283,9 +1833,16 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 0
+            "preset": "orbit",
+            "center": [
+              -480,
+              8,
+              0
+            ],
+            "radius": 280,
+            "height": 40,
+            "startDeg": 25,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1295,6 +1852,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train"
           ]
         },
         {
@@ -1304,9 +1871,16 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 30
+            "preset": "orbit",
+            "center": [
+              -552,
+              10,
+              0
+            ],
+            "radius": 130,
+            "height": 12,
+            "startDeg": 35,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1316,6 +1890,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train"
           ]
         },
         {
@@ -1325,10 +1909,18 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 60
-          }
+            "view": "water"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "bikes",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "train"
+          ]
         }
       ]
     },
@@ -1342,10 +1934,17 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 0
-          }
+            "view": "side"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -1354,10 +1953,17 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 40
-          }
+            "view": "far@pier2"
+          },
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
+          ]
         },
         {
           "weight": 1,
@@ -1366,9 +1972,7 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 8,
-            "startDeg": 80
+            "view": "far@pier3"
           },
           "overlays": [
             {
@@ -1378,6 +1982,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         }
       ]
@@ -1392,9 +2005,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "far@span"
           },
           "overlays": [
             {
@@ -1404,6 +2015,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -1413,9 +2033,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 40
+            "view": "far@span2"
           },
           "overlays": [
             {
@@ -1425,6 +2043,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         },
         {
@@ -1434,10 +2061,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 80,
-            "radiusEnd": 1.8
+            "view": "near@pier2"
           },
           "overlays": [
             {
@@ -1446,6 +2070,15 @@
               "text": "Đăng ký kênh để xem công trình tiếp theo",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsFranc",
+            "barsLoan",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "steelBarge",
+            "war"
           ]
         }
       ]

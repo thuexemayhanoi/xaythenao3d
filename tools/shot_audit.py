@@ -4,6 +4,7 @@
     python3 tools/shot_audit.py XTN01 XTN24          # vài tập
     python3 tools/shot_audit.py --jobs 3             # cả 55 tập
     python3 tools/shot_audit.py XTN24 --sheet DIR    # thêm bảng ảnh mọi cảnh (DIR/XTN24.jpg)
+    python3 tools/shot_audit.py XTN24 --still hook~2 --at 0.5 --out a.png   # chỉ một khung của một đoạn
 
 TRỐNG: công trình + đạo cụ chiếm < 4% khung ở giữa cảnh (tính cả bóng đổ).
 PHẲNG: gần như không có đường nét (mặt đất, mặt tường trơn choán khung).
@@ -25,11 +26,15 @@ def render(*args):
     return subprocess.run(["node", ROOT / "engine/render.mjs", *map(str, args)], cwd=ROOT, capture_output=True, text=True, timeout=900)
 
 
-def audit(code, sheet=None):
+def timed_path(code):
     d, out = ROOT / "episodes" / code, ROOT / "build" / code / "audit"
     out.mkdir(parents=True, exist_ok=True)
     timed, _ = timed_episode(d / "episode.json", text_timeline((d / "script.md").read_text(encoding="utf-8")), out, False)
-    rel = "/" + str(timed.relative_to(ROOT))
+    return "/" + str(timed.relative_to(ROOT))
+
+
+def audit(code, sheet=None):
+    rel = timed_path(code)
     r = render("--json", rel, "--audit", "--w", 640, "--h", 360)
     if r.returncode:
         return code, None, [("", "LỖI", (r.stderr.strip().splitlines() or ["?"])[-1])]
@@ -59,7 +64,13 @@ if __name__ == "__main__":
     ap.add_argument("codes", nargs="*")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--sheet", help="thư mục ghi bảng ảnh")
+    ap.add_argument("--still", help="chỉ render một khung của đoạn này, ví dụ hook~2")
+    ap.add_argument("--at", type=float, default=0.5)
+    ap.add_argument("--out", default="still.png")
     a = ap.parse_args()
+    if a.still:
+        r = render("--json", timed_path(a.codes[0]), "--shot", a.still, "--at", a.at, "--out", Path(a.out).resolve())
+        sys.exit(r.stderr if r.returncode else print(a.out))
     codes = a.codes or sorted(p.name for p in (ROOT / "episodes").glob("XTN*"))
     if a.sheet:
         Path(a.sheet).mkdir(parents=True, exist_ok=True)

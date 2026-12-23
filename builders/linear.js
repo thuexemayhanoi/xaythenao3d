@@ -189,9 +189,9 @@ export default function linear(params = {}) {
   const tun = secs.filter(s => s.kind === 'tunnel');
   const portals = [];
   for (const s of tun) {
-    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(P.hillColor ?? 0x6c9e4c, { flatShading: true }));
+    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(P.hillColor ?? 0x7fb05a, { flatShading: true }));
     const hl = s.len / 2 + 40;
-    hill.scale.set(hl, P.hillHeight ?? 70, P.hillDepth ?? 220);
+    hill.scale.set(hl, (P.hillHeight ?? 70) * 0.75, P.hillDepth ?? 220);
     hill.position.set((s.x0 + s.x1) / 2 + 30, -2, 0);
     hill.receiveShadow = hill.castShadow = true;
     obj(hill);
