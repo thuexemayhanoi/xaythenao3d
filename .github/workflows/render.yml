@@ -40,68 +40,16 @@ jobs:
           print("n=" + str(n))
           PY
 
-  render:
+  film:
     needs: plan
     if: needs.plan.outputs.eps != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 2 # từng đôi phim xong hẳn rồi mới tới đôi sau, để có phim xem sớm
       matrix:
         ep: ${{ fromJSON(needs.plan.outputs.eps) }}
-        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-      - name: Render phần ${{ matrix.shard }}
-        timeout-minutes: 330 # dừng trước hạn của job để bước sau vẫn kịp lưu các khúc đã xong
-        env:
-          PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
-        run: |
-          python3 tools/make_film.py --ep ${{ matrix.ep }} --out renders/${{ matrix.ep }}/${{ matrix.ep }}.mp4 \
-            --shard ${{ matrix.shard }}/${{ needs.plan.outputs.n }} --workers 4
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: chunks-${{ matrix.ep }}-${{ matrix.shard }}
-          path: build/${{ matrix.ep }}/script/chunks/*.mp4
-          retention-days: 3
-          if-no-files-found: ignore
-
-  finish:
-    needs: [plan, render]
-    if: needs.plan.outputs.eps != '[]' && !cancelled()
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      matrix:
-        ep: ${{ fromJSON(needs.plan.outputs.eps) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: chunks-${{ matrix.ep }}-*
-          path: build/${{ matrix.ep }}/script/chunks
-          merge-multiple: true
-      - name: Ghép, trộn âm, phụ đề, thumbnail, QA
-        env:
-          PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
-        run: python3 tools/make_film.py --ep ${{ matrix.ep }} --out renders/${{ matrix.ep }}/${{ matrix.ep }}.mp4 --workers 4
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: film-${{ matrix.ep }}
-          path: renders/${{ matrix.ep }}/
-          retention-days: 90
-      - name: Bản 720p nhẹ để xem duyệt
-        run: |
-          mkdir xem && cp renders/${{ matrix.ep }}/*.md renders/${{ matrix.ep }}/*.jpg renders/${{ matrix.ep }}/*.srt xem/ || true
-          ffmpeg -loglevel error -i renders/${{ matrix.ep }}/${{ matrix.ep }}.mp4 -vf scale=-2:720 -c:v libx264 -preset slow -crf 27 -c:a aac -b:a 112k -movflags +faststart xem/${{ matrix.ep }}_720p.mp4
-      - uses: actions/upload-artifact@v4
-        with:
-          name: xem-${{ matrix.ep }}
-          path: xem/
-          retention-days: 90
+    uses: ./.github/workflows/film.yml
+    with:
+      ep: ${{ matrix.ep }}
+      shards: ${{ needs.plan.outputs.shards }}
+      n: ${{ needs.plan.outputs.n }}
