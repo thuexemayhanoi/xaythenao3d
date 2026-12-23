@@ -1082,12 +1082,14 @@ function trussBridge(B, P) {
     // pneumatic caisson in two halves (the front half disappears in a lengthwise cut) with its lit working chamber
     for (const sz of [-1, 1]) cais.push({ p: V(x, base - 11, sz * (W + 4) / 4), s: V(13, 22, (W + 4) / 2), t0: t, t1: t + 0.02, mode: 'rise', lift: 10, color: 0x9c8b73 });
     cais.push({ p: V(x, base - 20.2, -1.2), s: V(11, 3, 2.6), t0: t, t1: t + 0.02, mode: 'rise', lift: 10, color: 0x7fe0ff, chamber: true });
+    cais.push({ p: V(x + 3, (base - 18.7 + 2) / 2, 0.3), s: V(1.4, 2 - (base - 18.7), 1.4), t0: t + 0.01, t1: t + 0.03, mode: 'grow', color: 0x3d4a56, shaft: true });
     pier.push({ p: V(x, base + h / 2, 0), s: V(6.5, h, 2 * zT + 3), t0: t + 0.01, t1: t + 0.05, mode: 'grow', color: jitter(COL.stone, B.rand, 0.04) });
     for (const s of [-1, 1]) pier.push({ p: V(x, base + h * 0.42, s * (zT + 1.5)), s: V(6.5, h * 0.84, 6.5), t0: t + 0.01, t1: t + 0.05, mode: 'grow', color: jitter(COL.stone, B.rand, 0.04), cyl: true });
   });
   B.add(GEO.box, M(0xffffff), pier.filter(p => !p.cyl));
   B.add(new THREE.CylinderGeometry(0.5, 0.5, 1, 12), M(0xffffff), pier.filter(p => p.cyl));
-  B.add(GEO.box, M(0xffffff), cais.filter(c => !c.chamber));
+  B.add(GEO.box, M(0xffffff), cais.filter(c => !c.chamber && !c.shaft));
+  B.add(GEO.cyl, M(0xffffff), cais.filter(c => c.shaft));
   B.add(GEO.box, M(0xffffff, { emissive: 0x2a9fc0, emissiveIntensity: 0.6 }), cais.filter(c => c.chamber), { shadow: false });
   if (P.soilSection) { // riverbed layers behind the piers, visible in a lengthwise (z) cut
     const soil = strataWall(B.groundAt, { axis: 'z', at: -(W / 2 + 4), a0: -L / 2 - 300, a1: L / 2 + 300, layers: STRATA.river, chunk: 20 });
