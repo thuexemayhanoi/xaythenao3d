@@ -38,6 +38,37 @@ export function profile(v, fallback = 0) {
   };
 }
 
+
+// Vân đất: sỏi, vệt phân lớp, loang màu theo toạ độ thế giới (shader), để mặt cắt không trơn như tờ giấy.
+// kind: 'soil' (mặt cắt) | 'top' (mặt đất trên: cỏ/đá lấm tấm)
+export function soilGrain(material, { kind = 'soil', amount = 1 } = {}) {
+  material.onBeforeCompile = sh => {
+    sh.uniforms.grainAmt = { value: amount };
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGW;')
+      .replace('#include <fog_vertex>', '#include <fog_vertex>\nvGW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vGW; uniform float grainAmt;
+float gh(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float gn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(gh(i), gh(i + vec3(1,0,0)), f.x), mix(gh(i + vec3(0,1,0)), gh(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(gh(i + vec3(0,0,1)), gh(i + vec3(1,0,1)), f.x), mix(gh(i + vec3(0,1,1)), gh(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+{
+  vec3 p = vGW;
+  float big = gn(p * 0.018) - 0.5;
+  float peb = gn(p * 0.55 + 7.0), peb2 = gn(p * 0.17 + 3.0);
+  float k = 1.0 + big * 0.16;
+  ${kind === 'top' ? `k *= 1.0 - 0.16 * smoothstep(0.62, 0.7, peb) + 0.1 * smoothstep(0.7, 0.78, peb2);`
+    : `float strata = sin(p.y * 1.7 + gn(p * vec3(0.03, 0.0, 0.03)) * 9.0 + gn(p * 0.08) * 2.5);
+  k *= 1.0 - 0.22 * smoothstep(0.92, 0.985, strata);
+  k *= 1.0 - 0.28 * smoothstep(0.7, 0.76, peb) + 0.14 * smoothstep(0.74, 0.8, peb2);`}
+  diffuseColor.rgb *= mix(1.0, k, grainAmt);
+}`);
+  };
+  material.customProgramCacheKey = () => 'soilGrain-' + kind;
+  return material;
+}
+
 // [lo,hi] trừ các khoảng lỗ (đã sắp, đã gộp) → danh sách đoạn còn lại
 function subtract(lo, hi, holes, out) {
   out.length = 0;
@@ -85,6 +116,7 @@ export function makeGroundSection(cfg) {
     transparent: !!k.transparent, opacity: k.opacity ?? 1, depthWrite: !k.transparent,
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
   }));
+  mats.forEach((m, k) => { if (!cfg.keys[k].transparent) soilGrain(m); });
   const faceMeshes = mats.map((m, k) => {
     const me = new THREE.Mesh(new THREE.BufferGeometry(), m);
     me.receiveShadow = true;
@@ -93,6 +125,7 @@ export function makeGroundSection(cfg) {
     return me;
   });
   const topMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide });
+  soilGrain(topMat, { kind: 'top' });
   const top = new THREE.Mesh(new THREE.BufferGeometry(), topMat);
   top.receiveShadow = true; top.castShadow = true;
   group.add(top);

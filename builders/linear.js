@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 import { rng } from '../kit/noise.js';
 import { makeDumpTruck } from '../kit/truck.js';
-import { Batch, GEO, boxItem, lineItem, simpleCrane, clamp01, smooth, lerp } from './bridge_parts.js';
+import { focusViews, Batch, GEO, boxItem, lineItem, simpleCrane, clamp01, smooth, lerp } from './bridge_parts.js';
 import { M, COL, deckBatches, roadFinish, splitSpans } from './bridge.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -343,6 +343,21 @@ export default function linear(params = {}) {
     cutVia: { preset: 'sectionCut', axis: 'x', cutFrom: viaX + 60, cutTo: viaX + 6, center: [viaX + 6, 4, 0], radius: 45, height: 4, startDeg: 62, sweep: 12, fov: 40 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.6, 0.55, 1], fromDist: 140, toDist: 55 },
   };
+  Object.assign(api.views, {
+    flyHigh: { preset: 'dolly', from: [x0 + 60, 140, -160], to: [x0 + L * 0.7, 140, -160], target: [x0 + 300, 0, 0], targetEnd: [x0 + L, 0, 0], easing: 'linear', fov: 40 },
+    along: { preset: 'dolly', from: [x0 + 20, api.topY + 2, 0], to: [x0 + L * 0.55, api.topY + 2, 0], target: [x0 + 200, 4, 0], targetEnd: [x0 + L, 4, 0], easing: 'linear', fov: 50 },
+    frontierLow: { preset: 'zoomDetail', target: 'frontier', dir: [-0.7, 0.15, 1], fromDist: 110, toDist: 40 },
+    frontierTop: { preset: 'zoomDetail', target: 'frontier', dir: [0.15, 1.5, -0.5], fromDist: 150, toDist: 60 },
+    cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: W * 1.5, cutTo: 0, center: [viaX - 40, 4, 0], radius: 120, height: 14, startDeg: 15, sweep: 12, fov: 40 },
+    aerial: { preset: 'orbit', center: [0, 0, 0], radius: L * 0.45, height: L * 0.55, startDeg: 300, sweep: 18 },
+  });
+  const foc = [];
+  if (emb[0]) foc.push({ name: 'emb', x: embX, y0: 0, y1: emb[0].lvl, s: 50 });
+  if (emb[1]) foc.push({ name: 'emb2', x: (emb[1].x0 + emb[1].x1) / 2, y0: 0, y1: emb[1].lvl, s: 50 });
+  if (via[0]) foc.push({ name: 'via', x: viaX, y0: 0, y1: via[0].lvl, s: 60 }, { name: 'ramp', x: via[0].x0 - rampLen * 0.5, y0: 0, y1: level(via[0].x0 - rampLen * 0.5), s: 70 });
+  if (tun[0]) foc.push({ name: 'portal', x: tun[0].x0 - 20, y0: 0, y1: 14, s: 60 });
+  api.focus = foc;
+  Object.assign(api.views, focusViews(foc, W));
   update(1);
   return api;
 }

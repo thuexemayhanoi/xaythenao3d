@@ -112,7 +112,7 @@ export function buildLayered(params = {}) {
     cone.rotateY(Math.PI / 4);
     cone.translate(0, H / 2, 0);
     casingMesh = new THREE.Mesh(cone, new THREE.MeshStandardMaterial({
-      color: PALETTE.casing, roughness: 0.55, flatShading: true, clippingPlanes: [casingClip], side: THREE.DoubleSide }));
+      color: PALETTE.casing, roughness: 0.55, flatShading: true, clippingPlanes: [casingClip], clipShadows: true, side: THREE.DoubleSide }));
     casingMesh.castShadow = casingMesh.receiveShadow = true;
     group.add(casingMesh);
   }

@@ -79,6 +79,66 @@
       "type": "tower_soil",
       "size": 90,
       "depth": 30
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        44,
+        0,
+        16.8
+      ],
+      "workers": 16,
+      "spread": 14,
+      "stacks": 3,
+      "vehicles": [
+        {
+          "kind": "excavator",
+          "from": [
+            -6,
+            -10
+          ],
+          "to": [
+            -6,
+            -10
+          ]
+        },
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            24,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ]
+    },
+    {
+      "id": "lifeTop",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 10,
+      "spread": 7,
+      "stacks": 1,
+      "work": "mix"
     }
   ],
   "stages": [
@@ -132,6 +192,50 @@
       "startDeg": 200,
       "sweep": 25,
       "lookUp": 10
+    },
+    "life": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        0.8
+      ],
+      "fromDist": 34,
+      "toDist": 14
+    },
+    "lifeCar": {
+      "preset": "zoomDetail",
+      "target": "life:101",
+      "dir": [
+        -0.7,
+        0.4,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 13
+    },
+    "lifeTop": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:0",
+      "dir": [
+        1,
+        0.55,
+        0.7
+      ],
+      "fromDist": 40,
+      "toDist": 18
+    },
+    "lifeTop2": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:3",
+      "dir": [
+        -0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 32,
+      "toDist": 14
     }
   },
   "shots": [
@@ -145,8 +249,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "hero"
           },
           "overlays": [
             {
@@ -155,6 +258,10 @@
               "text": "Kangbashi: thành phố xây cho cả triệu người rồi bỏ trống?",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -164,8 +271,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "wide"
           },
           "overlays": [
             {
@@ -175,18 +281,25 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 12
-          }
+            "view": "low"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -200,8 +313,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 8
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -216,17 +328,20 @@
               "sub": "Cách Dongsheng khoảng 20–25 km",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "profile"
           },
           "overlays": [
             {
@@ -236,17 +351,20 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
+            "view": "street"
           },
           "overlays": [
             {
@@ -256,6 +374,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -270,8 +392,7 @@
             1
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 8
+            "view": "city"
           },
           "overlays": [
             {
@@ -281,6 +402,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -290,8 +415,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 8
+            "view": "baseClose"
           },
           "overlays": [
             {
@@ -301,6 +425,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -310,8 +438,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "top"
           },
           "overlays": [
             {
@@ -321,6 +448,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -331,12 +462,12 @@
         {
           "weight": 1,
           "progress": [
-            0.12,
-            0.3
+            1,
+            1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "city",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -346,17 +477,20 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 12
+            "view": "topDown"
           },
           "overlays": [
             {
@@ -366,17 +500,20 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "midClose"
           },
           "overlays": [
             {
@@ -386,6 +523,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -396,12 +537,11 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            0.06,
+            0.25
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "life"
           },
           "overlays": [
             {
@@ -420,12 +560,11 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0.02
+            0.25,
+            0.45
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "lifeTop"
           },
           "overlays": [
             {
@@ -440,12 +579,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.06,
+            0.25
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 10
+            "view": "lifeCar"
           }
         }
       ]
@@ -456,12 +594,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.01,
+            0.05
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 10
+            "view": "foundation"
           },
           "overlays": [
             {
@@ -474,28 +611,29 @@
               "text": "Hạ tầng trước, nhà sau",
               "from": 1
             }
+          ],
+          "hide": [
+            "city"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.01,
+            0.05
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "pilesClose"
           }
         },
         {
           "weight": 1,
           "progress": [
-            "core",
-            "core:end"
+            0.05,
+            0.05
           ],
           "camera": {
-            "view": "street",
-            "sweep": 12
+            "view": "raftTop"
           }
         }
       ]
@@ -506,12 +644,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "core:end"
+            0.25,
+            0.45
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "facade"
           },
           "overlays": [
             {
@@ -529,24 +666,25 @@
         {
           "weight": 1,
           "progress": [
-            "core",
-            "floors"
+            0.25,
+            0.45
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "frontier"
           }
         },
         {
           "weight": 1,
           "progress": [
-            "floors",
-            "topout:end"
+            0.45,
+            0.45
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 10
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "city"
+          ]
         }
       ]
     },
@@ -556,23 +694,21 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.45,
+            0.8
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
+            "view": "lifeTop2"
           }
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 15
+            "view": "riseDolly"
           },
           "overlays": [
             {
@@ -582,18 +718,25 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "street",
-            "sweep": 15
-          }
+            "view": "crown"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -603,12 +746,16 @@
         {
           "weight": 1,
           "progress": [
-            "spire",
-            "spire:end"
+            0.079,
+            0.145
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "life",
+            "dir": [
+              0.614,
+              0.35,
+              -1.124
+            ]
           },
           "overlays": [
             {
@@ -623,12 +770,11 @@
         {
           "weight": 1,
           "progress": [
-            "spire",
-            "spire:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "cutWide"
           },
           "overlays": [
             {
@@ -638,17 +784,21 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
+            "view": "spireUp"
           },
           "overlays": [
             {
@@ -658,6 +808,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -672,8 +826,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9
+            "view": "cut"
           },
           "overlays": [
             {
@@ -686,6 +839,11 @@
               "text": "Căn hộ chưa ai ở",
               "from": 1
             }
+          ],
+          "hide": [
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -695,9 +853,13 @@
             1
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 9
-          }
+            "view": "cutTop"
+          },
+          "hide": [
+            "city",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -706,9 +868,13 @@
             1
           ],
           "camera": {
-            "view": "street",
-            "sweep": 9
-          }
+            "view": "cut"
+          },
+          "hide": [
+            "city",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -718,12 +884,12 @@
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            0.485,
+            0.607
           ],
           "camera": {
-            "view": "street",
-            "sweep": 10
+            "view": "crown",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -741,12 +907,12 @@
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            0.82,
+            0.89
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "spireUp",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -761,12 +927,16 @@
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            0.485,
+            0.607
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
+            "view": "lifeTop2",
+            "dir": [
+              -0.881,
+              0.45,
+              0.765
+            ]
           }
         }
       ]
@@ -777,12 +947,12 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "street",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -793,29 +963,11 @@
               "source": "Báo Trung Quốc",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "boom",
-            "boom:end"
-          ],
-          "camera": {
-            "view": "top",
-            "sweep": 10
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "empty",
-            "empty:end"
-          ],
-          "camera": {
-            "view": "city",
-            "sweep": 10
-          }
         },
         {
           "weight": 1,
@@ -824,9 +976,43 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
+            "view": "aerial",
+            "startDeg": 108
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "profile",
+            "startDeg": 108
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "baseClose",
+            "startDeg": 108
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -836,23 +1022,27 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
-          }
+            "view": "wide",
+            "startDeg": 108
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 10
+            "view": "hero",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -862,18 +1052,25 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
+            "view": "low"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -883,12 +1080,12 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
+            "view": "city",
+            "startDeg": 179
           },
           "overlays": [
             {
@@ -898,17 +1095,21 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
             "view": "top",
-            "sweep": 9
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -918,18 +1119,26 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "street",
-            "sweep": 9
-          }
+            "view": "topDown",
+            "startDeg": 108
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -943,8 +1152,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "street",
+            "startDeg": 179
           },
           "overlays": [
             {
@@ -954,17 +1163,21 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "midClose",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -974,6 +1187,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -984,12 +1201,16 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.27,
+            0.34
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9
+            "view": "lifeTop",
+            "dir": [
+              0.516,
+              0.55,
+              -1.106
+            ]
           },
           "overlays": [
             {
@@ -1004,24 +1225,31 @@
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            0.079,
+            0.145
           ],
           "camera": {
-            "view": "street",
-            "sweep": 9
+            "view": "lifeCar",
+            "dir": [
+              1.106,
+              0.4,
+              0.516
+            ]
           }
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
-          }
+            "view": "riseDolly"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1035,8 +1263,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "aerial",
+            "startDeg": 179
           },
           "overlays": [
             {
@@ -1046,18 +1274,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 13
-          }
+            "view": "cutWide"
+          },
+          "hide": [
+            "city",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1067,12 +1303,16 @@
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            0.212,
+            0.25
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
+            "view": "life",
+            "dir": [
+              -1.213,
+              0.35,
+              -0.41
+            ]
           },
           "overlays": [
             {
@@ -1094,19 +1334,26 @@
             1
           ],
           "camera": {
-            "view": "street",
-            "sweep": 10
-          }
+            "view": "facade"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.41,
+            0.45
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "lifeTop",
+            "dir": [
+              -1.179,
+              0.55,
+              -0.316
+            ]
           }
         }
       ]
@@ -1117,12 +1364,16 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.212,
+            0.25
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "lifeCar",
+            "dir": [
+              0.316,
+              0.4,
+              -1.179
+            ]
           },
           "overlays": [
             {
@@ -1157,23 +1408,27 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.73,
+            0.8
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "lifeTop2",
+            "dir": [
+              0.906,
+              0.45,
+              0.734
+            ]
           }
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.212,
+            0.25
           ],
           "camera": {
-            "view": "street",
-            "sweep": 10
+            "view": "baseClose",
+            "startDeg": 179
           },
           "overlays": [
             {
@@ -1197,8 +1452,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "coreClose"
           },
           "overlays": [
             {
@@ -1208,6 +1462,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1218,7 +1476,7 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 10
+            "startDeg": 179
           },
           "overlays": [
             {
@@ -1228,6 +1486,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1237,8 +1499,8 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "hero",
+            "startDeg": 179
           },
           "overlays": [
             {
@@ -1248,6 +1510,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1262,8 +1528,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "city",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1276,6 +1542,10 @@
               "text": "Bài học: xây nhà dễ, giữ người khó",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1285,9 +1555,13 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "top",
+            "startDeg": 179
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -1296,8 +1570,8 @@
             1
           ],
           "camera": {
-            "view": "street",
-            "sweep": 12
+            "view": "topDown",
+            "startDeg": 179
           },
           "overlays": [
             {
@@ -1307,6 +1581,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1321,28 +1599,12 @@
             1
           ],
           "camera": {
-            "view": "crown",
-            "sweep": 10
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "city",
-            "sweep": 10
+            "view": "midClose",
+            "startDeg": 179
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "131.300",
-              "text": "người, khoảng 44% mục tiêu 300.000",
-              "from": 1,
-              "to": 6
-            }
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1352,9 +1614,32 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "radiusEnd": 1800
+            "view": "crown",
+            "startDeg": 179
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "131.300",
+              "text": "người, khoảng 44% mục tiêu 300.000",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1363,6 +1648,10 @@
               "text": "Kangbashi: thành phố xây cho cả triệu người rồi bỏ trống?",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
