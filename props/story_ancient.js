@@ -3,6 +3,9 @@
 //   forest    { count: 60, spread: 80, inner: 0 }                  rừng nhiệt đới / cây rải rác
 //   forest    palm: true → cây cọ (thân mảnh, tán xòe dẹt)
 //   rats      { count: 40, spread: 8 }                             chuột Polynesia gặm hạt cọ trên mặt đất
+//   tools     { }                                                   đục, búa, nêm gỗ cắm trong khe đá, gáo rót nước (giả thuyết tách đá)
+//   rubble    { piles: [[x,z,r],...] }                              các đống đá vụn thải ra quanh hố
+//   footprint { w: 69.5, d: 30.9, cols: [17, 8] }                  mặt bằng đền Hy Lạp (Parthenon): nền + hàng cột thấp, để so tỉ lệ
 //   kiln      { }                                                   lò nung cắt đôi: buồng lửa, tượng bên trong, khói
 //   well      { }                                                   giếng làng giữa ruộng, ống xuống tới đầu tượng dưới đất
 //   coil      { }                                                   tượng cắt dọc: chân đặc, thân rỗng gồm vòng đất cuộn
@@ -82,6 +85,46 @@ function figure(h = 1.85, c = CLAY) {
 }
 
 const PARTS = {
+  tools(g, rand) {
+    const rock = 0x4a4642, wood = PALETTE.wood, iron = 0x5a5f66;
+    g.add(box(6, 1.6, 3, rock, -1.6, 0, 0)); g.add(box(6, 1.6, 3, rock, 1.6, 0, -0.1));   // two halves of a block, split along a crack
+    g.add(box(0.12, 1.2, 3.02, 0x1e1c1a, 0, 0.5, 0));                                   // the crack
+    for (let k = 0; k < 4; k++) g.add(box(0.22, 0.6, 0.35, wood, 0, 1.35, -1.1 + k * 0.75)); // wooden wedges in the crack
+    const chisel = mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.7, 6), mat(iron)); chisel.position.set(2.5, 1.95, 0.6); chisel.rotation.z = 0.3; g.add(chisel);
+    const hammer = new THREE.Group(); hammer.add(box(0.35, 0.25, 0.25, iron, 0, 0.55, 0)); hammer.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.6, 6), mat(wood)));
+    hammer.position.set(2.8, 2.2, 0.6); hammer.rotation.z = -0.6; g.add(hammer);
+    const jug = mesh(new THREE.SphereGeometry(0.3, 10, 8), mat(0xa0583a)); jug.position.set(-0.4, 2.1, 1.4); g.add(jug);
+    const drops = new THREE.Group(); g.add(drops);
+    for (let k = 0; k < 6; k++) drops.add(mesh(new THREE.SphereGeometry(0.06, 6, 5), mat(0x5ab4ec)));
+    const w = person(rand); w.position.set(-1.2, 1.6, 1.6); w.rotation.y = 2.4; g.add(w);
+    const w2 = person(rand); w2.position.set(3.4, 1.6, 0.9); w2.rotation.y = -1.6; g.add(w2);
+    return { update: t => { drops.children.forEach((d, k) => { const u = (t * 1.2 + k / 6) % 1; d.position.set(-0.25 + u * 0.25, 2 - u * 0.6, 1.2 - u * 1.1); }); setWorkerPose(w2, 'pull', t * 0.8); hammer.rotation.z = -0.6 + 0.5 * Math.max(0, Math.sin(t * 5)); }, anchor: () => g.localToWorld(new THREE.Vector3(0, 1.6, 0)) };
+  },
+  rubble(g, rand, { piles = [[0, 0, 8]] }) {
+    const geo = new THREE.DodecahedronGeometry(1, 0);
+    const n = piles.reduce((a, p) => a + Math.round(p[2] * p[2] * 1.2), 0), inst = new THREE.InstancedMesh(geo, mat(0xffffff), n);
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color(); let i = 0;
+    for (const [x, z, r] of piles) {
+      const cnt = Math.round(r * r * 1.2);
+      for (let k = 0; k < cnt; k++) {
+        const a = rand() * 6.283, d = Math.sqrt(rand()) * r, h = (1 - d / r) * r * 0.6, s = 0.4 + rand() * 0.9;
+        m.compose(new THREE.Vector3(x + Math.cos(a) * d, h * rand() + s * 0.4, z + Math.sin(a) * d), q.setFromEuler(e.set(rand() * 3, rand() * 3, 0)), new THREE.Vector3(s, s * 0.8, s));
+        inst.setMatrixAt(i, m); inst.setColorAt(i, c.setHex([0x4a4642, 0x5a5550, 0x3e3a37][k % 3])); i++;
+      }
+    }
+    inst.castShadow = true; g.add(inst);
+    return { update() {}, anchor: i => g.localToWorld(new THREE.Vector3(piles[i % piles.length][0], 2, piles[i % piles.length][1])) };
+  },
+  footprint(g, rand, { w = 69.5, d = 30.9, cols = [17, 8], color = 0xe8e2d4 }) {
+    g.add(box(w, 1.2, d, color, 0, 0, 0));
+    const [nx, nz] = cols, geo = new THREE.CylinderGeometry(0.9, 1, 4, 10), inst = new THREE.InstancedMesh(geo, mat(color), 2 * nx + 2 * (nz - 2));
+    const m = new THREE.Matrix4(); let i = 0;
+    const put = (x, z) => { m.makeTranslation(x, 3.2, z); inst.setMatrixAt(i++, m); };
+    for (let k = 0; k < nx; k++) { const x = -w / 2 + 2 + k * (w - 4) / (nx - 1); put(x, -d / 2 + 2); put(x, d / 2 - 2); }
+    for (let k = 1; k < nz - 1; k++) { const z = -d / 2 + 2 + k * (d - 4) / (nz - 1); put(-w / 2 + 2, z); put(w / 2 - 2, z); }
+    g.add(inst);
+    return { update() {}, anchor: () => g.localToWorld(new THREE.Vector3(0, 3, 0)) };
+  },
   kiln(g) {
     // half of a dome kiln cut on the x = 0 plane, seen from +x: fire box at the front, chamber with figures, chimney
     const brick = 0x9a5a40, inner = 0x5a2e22;
