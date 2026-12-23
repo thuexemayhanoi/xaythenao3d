@@ -1,5 +1,6 @@
 // Máy bay chở khách đơn giản; hạ cánh theo thời gian cảnh (u) xuống một đường băng thẳng trục x.
-// { type: 'tower_plane', id, from: [x, y, z], to: [x, z] (điểm chạm bánh), roll: 120 (m chạy đà sau khi chạm), length: 60, livery }
+// { type: 'tower_plane', id, from: [x, y, z], to: [x, z] (điểm chạm bánh), roll: 120 (m chạy đà sau khi chạm), length: 60, livery,
+//   ground: 0 (cao độ mặt đường băng) }
 // Không có from: đứng yên tại pos. Neo "<id>:0" = thân máy bay.
 import * as THREE from 'three';
 import { mat, mesh } from '../kit/materials.js';
@@ -16,7 +17,7 @@ function plane(L, livery) {
   return g;
 }
 
-export default function towerPlane({ from = null, to = [0, 0], roll = 120, length = 60, livery = 0x1f6fd1 }) {
+export default function towerPlane({ from = null, to = [0, 0], roll = 120, length = 60, livery = 0x1f6fd1, ground = 0 }) {
   const g = new THREE.Group(), p = plane(length, livery);
   p.position.y = length * 0.06; g.add(p);
   return {
@@ -24,8 +25,8 @@ export default function towerPlane({ from = null, to = [0, 0], roll = 120, lengt
     update({ u }) {
       if (!from) return;
       const k = Math.min(1, (u ?? 0) / 0.7), [tx, tz] = to;
-      if (k < 1) { g.position.set(THREE.MathUtils.lerp(from[0], tx, k), THREE.MathUtils.lerp(from[1], 0, k), THREE.MathUtils.lerp(from[2], tz, k)); p.rotation.z = -0.06; }
-      else { const s = ((u - 0.7) / 0.3) * roll * Math.sign(tx - from[0] || 1); g.position.set(tx + s, 0, tz); p.rotation.z = 0; }
+      if (k < 1) { g.position.set(THREE.MathUtils.lerp(from[0], tx, k), THREE.MathUtils.lerp(from[1], ground, k), THREE.MathUtils.lerp(from[2], tz, k)); p.rotation.z = -0.06; }
+      else { const s = ((u - 0.7) / 0.3) * roll * Math.sign(tx - from[0] || 1); g.position.set(tx + s, ground, tz); p.rotation.z = 0; }
       g.rotation.y = Math.atan2(-(tz - from[2]), tx - from[0]);
     },
     anchor: () => p.getWorldPosition(new THREE.Vector3()),
