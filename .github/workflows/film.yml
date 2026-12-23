@@ -6,6 +6,7 @@ on:
       ep: { type: string, required: true }
       shards: { type: string, required: true } # danh sách JSON [0,1,...]
       n: { type: string, required: true }
+      finish: { type: boolean, default: true } # false: chỉ render khúc, ghép ở nơi khác
 
 jobs:
   render:
@@ -31,12 +32,12 @@ jobs:
         with:
           name: chunks-${{ inputs.ep }}-${{ matrix.shard }}
           path: build/${{ inputs.ep }}/script/chunks/*.mp4
-          retention-days: 3
+          retention-days: 30
           if-no-files-found: ignore
 
   finish:
     needs: render
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.finish }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:

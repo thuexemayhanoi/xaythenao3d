@@ -45,7 +45,7 @@ jobs:
     if: needs.plan.outputs.eps != '[]'
     strategy:
       fail-fast: false
-      max-parallel: 3 # ba phim một lúc: đủ kín 20 máy, mà vẫn có phim xem sớm
+      max-parallel: 5
       matrix:
         ep: ${{ fromJSON(needs.plan.outputs.eps) }}
     uses: ./.github/workflows/film.yml
@@ -53,3 +53,5 @@ jobs:
       ep: ${{ matrix.ep }}
       shards: ${{ needs.plan.outputs.shards }}
       n: ${{ needs.plan.outputs.n }}
+      # Lô đẩy bằng render-queue.txt chỉ render khúc: việc ghép có lúc chờ máy hàng giờ và chặn các phim sau.
+      finish: ${{ github.event_name == 'workflow_dispatch' }}

@@ -13,7 +13,7 @@ python3 tools/status.py                        # tiến độ cả 55 tập
 python3 tools/api_write.py --all               # nguồn + lời dẫn + SEO cho mọi tập chưa có (Claude API, Batches)
 python3 tools/api_shots.py --all               # lời dẫn → danh sách cảnh 3D cho mọi tập có mô hình (Claude API, Batches)
 python3 tools/status.py --queue 20             # 20 tập sẵn sàng → render-queue.txt
-git add render-queue.txt && git commit -m "Render" && git push origin HEAD:main   # chỉ main mới render: GitHub Actions chia máy song song, xuất MP4
+git add render-queue.txt && git commit -m "Render" && git push origin HEAD:main   # chỉ main mới render: GitHub Actions chia máy song song, ra các khúc hình (artifact chunks-<Mã>-*)
 ```
 
 Giọng thuyết minh đã chốt: **Hải Đăng** (VieNeu-TTS), không nhắc tên giọng trong phim, xem [docs/GIONG_THUYET_MINH.md](docs/GIONG_THUYET_MINH.md). Đọc giọng bằng `python3 tools/voice.py <Mã>`, `make_film.py` tự lồng vào. Tập chưa có giọng thì lời dẫn hiện thành chữ ở đáy khung (đủ lâu để đọc, 17 ký tự/giây), kèm nhạc nền và tiếng chuyển cảnh. Có người thật đọc thì thu mỗi cảnh một file `<id cảnh>.wav` rồi thêm `--voice-dir`.
@@ -140,7 +140,7 @@ python3 tools/make_film.py --ep XTN01 --out renders/XTN01/XTN01.mp4 --voice-dir 
 
 QA: 1920×1080, 30 fps, thời lượng, −14 LUFS ±1, true peak, phụ đề, không giọng AI, nguồn số liệu. Mã thoát 0 = đạt, 2 = chưa đạt.
 
-Thời gian: khoảng 1 khung/giây trên 4 nhân, tập 13 phút khoảng 6–7 giờ một máy. Trên GitHub Actions mỗi tập chia 10 máy (mặc định), xong trong khoảng 1 giờ; MP4 nằm ở mục Artifacts của lần chạy (giữ 30 ngày).
+Thời gian: khoảng 1 khung/giây trên 4 nhân, tập 13 phút khoảng 6–7 giờ một máy. Trên GitHub Actions mỗi tập chia 10 máy (mặc định), xong trong khoảng 10–20 phút nếu đủ máy. Lô đẩy bằng `render-queue.txt` chỉ render khúc (giữ 30 ngày): tải hết `chunks-<Mã>-*` vào `build/<Mã>/script/chunks/` rồi chạy `tools/make_film.py` để ghép. Muốn GitHub ghép luôn ra MP4 thì dùng Actions → Render phim → Run workflow (MP4 ở mục Artifacts, giữ 90 ngày).
 
 ## Tạo tập mới
 
