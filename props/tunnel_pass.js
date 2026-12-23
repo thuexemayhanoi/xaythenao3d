@@ -25,7 +25,7 @@ function ribbon(pts, width, m, lift = 0.5) {
 }
 
 export default function passProp(p) {
-  const B = p.building, M = clipMat(B?.clipPlanes);
+  const B = p.building, M = clipMat(p.clip ? B?.clipPlanes : null);   // "clip": true để bị cắt cùng mặt cắt
   const group = new THREE.Group();
   const top = (x, z) => (B ? B.topAt(x, z) : 0);
   const anchors = [];
@@ -38,7 +38,7 @@ export default function passProp(p) {
     const pts = [];
     for (let i = 0; i <= N; i++) {
       const s = i / N, x = x0 + (x1 - x0) * s, z = zc + wig * Math.sin(s * Math.PI * turns) * (0.4 + 0.6 * Math.sin(s * Math.PI));
-      pts.push({ x, z, y: top(x, z) });
+      pts.push({ x, z, y: p.y ?? top(x, z) });
     }
     group.add(ribbon(pts, p.width ?? 9, M(0x6b7079, { roughness: 0.9 }), 0.8));
     group.add(ribbon(pts, 0.4, M(0xfff3c4), 0.86));
@@ -130,6 +130,18 @@ export default function passProp(p) {
       cars.instanceMatrix.needsUpdate = true;
     };
     anchors.push(() => new THREE.Vector3((x0 + x1) / 2, y + 3, z));
+  }
+
+  if (p.part === 'muck') {
+    // đống đá đào ra cạnh mô hình kim tự tháp, tỉ lệ thể tích theo ratio (mặc định 4,5 lần)
+    const y = p.y ?? 0, pb = p.pyramidBase ?? 46, ph = pb * 0.637, ratio = p.ratio ?? 4.5, hh = p.pileH ?? 40;
+    const pr = Math.sqrt(ratio * pb * pb * ph / (Math.PI * hh));
+    const pile = new THREE.Mesh(new THREE.ConeGeometry(pr, hh, 18, 3), M(0x8f8378, { flatShading: true, roughness: 1 }));
+    pile.position.set(0, y + hh / 2, 0); pile.castShadow = pile.receiveShadow = true; group.add(pile);
+    const pyr = new THREE.Mesh(new THREE.ConeGeometry(pb / Math.SQRT2, ph, 4, 1).rotateY(Math.PI / 4), M(0xe6c88f, { flatShading: true }));
+    pyr.position.set(pr + pb * 0.9, y + ph / 2, 0); pyr.castShadow = true; group.add(pyr);
+    const belt = new THREE.Mesh(unit, M(0x2b2f35)); belt.scale.set(pr * 1.4, 0.8, 1.6); belt.position.set(-pr * 0.9, y + hh * 0.45, 0); belt.rotation.z = -0.5; group.add(belt);
+    anchors.push(() => group.localToWorld(new THREE.Vector3(pb * 0.6, y + hh * 0.5, 0)));
   }
 
   return { group, update: ctx => update(ctx), anchor: i => (anchors[i] || anchors[0])() };
