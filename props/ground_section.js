@@ -196,17 +196,25 @@ export function makeGroundSection(cfg) {
     const nx = xs.length, nz = zs.length;
     const pos = new Float32Array(nx * nz * 3), col = new Float32Array(nx * nz * 3), wpos = new Float32Array(nx * nz * 3);
     let anyWater = false;
+    const wet = new Uint8Array(nx * nz);
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const o = (j * nx + i) * 3, st = cfg.stack(xs[i], zs[j]);
       pos[o] = xs[i]; pos[o + 1] = st.top; pos[o + 2] = zs[j];
       const c = keyColors[st.topKey] || keyColors[0];
       col[o] = c.r; col[o + 1] = c.g; col[o + 2] = c.b;
       wpos[o] = xs[i]; wpos[o + 2] = zs[j];
-      if (st.water != null) { wpos[o + 1] = st.water; anyWater = true; } else wpos[o + 1] = st.top - 0.6;
+      if (st.water != null) { wpos[o + 1] = st.water; anyWater = true; wet[j * nx + i] = 1; } else wpos[o + 1] = st.top - 0.6;
     }
     const idx = [];
     for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) {
       const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1;
+      // ô vắt ngang mép hố tròn (giếng) trên lưới vuông: bỏ, kẻo thành tam giác dốc như gai. Mép đứng thật (điểm gãy ±eps) vẫn giữ.
+      const ys = [pos[a * 3 + 1], pos[b * 3 + 1], pos[c * 3 + 1], pos[d * 3 + 1]], dy = Math.max(...ys) - Math.min(...ys);
+      if (dy > 6) {
+        const dx = xs[i + 1] - xs[i], dz = zs[j + 1] - zs[j];
+        const wall = (dx < 0.3 && Math.abs(ys[0] - ys[2]) < 1 && Math.abs(ys[1] - ys[3]) < 1) || (dz < 0.3 && Math.abs(ys[0] - ys[1]) < 1 && Math.abs(ys[2] - ys[3]) < 1);
+        if (!wall && dy / Math.min(dx, dz) > 3) continue;
+      }
       idx.push(a, c, b, b, c, d);
     }
     const tg = top.geometry;
@@ -219,7 +227,13 @@ export function makeGroundSection(cfg) {
     if (anyWater) {
       const wg = waterTop.geometry;
       wg.setAttribute('position', new THREE.BufferAttribute(wpos, 3));
-      wg.setIndex(idx);
+      // chỉ dựng ô có nước ở cả 4 đỉnh: ô có đỉnh khô (giếng, đảo, bờ) mà nối vào sẽ thành tam giác dốc như gai
+      const widx = [];
+      for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) {
+        const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1;
+        if (wet[a] && wet[b] && wet[c] && wet[d]) widx.push(a, c, b, b, c, d);
+      }
+      wg.setIndex(widx);
       wg.computeVertexNormals();
       wg.computeBoundingSphere();
     }
