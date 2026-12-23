@@ -104,14 +104,14 @@ export function roadFinish(B, segs, W, lanes, f0, f1, opts = {}) {
   const order = s => clamp01((s.xc - opts.x0) / (opts.x1 - opts.x0 || 1));
   for (const s of segs) {
     const t = lerp(f0, f1 * 0.98 + f0 * 0.02, order(s)), t1 = t + 0.004;
-    asph.push({ p: V(s.xc, s.y + 0.08, 0), s: V(s.len, 0.16, rw), t0: t, t1, mode: 'pop' });
-    for (const z of [-1, 1]) bar.push({ p: V(s.xc, s.y + 0.55, z * (W / 2 - 0.4)), s: V(s.len, 1.0, 0.45), t0: t, t1, mode: 'pop' });
+    asph.push({ p: V(s.xc, s.y + 0.08, 0), s: V(s.len, 0.16, rw), q: s.q, t0: t, t1, mode: 'pop' });
+    for (const z of [-1, 1]) bar.push({ p: V(s.xc, s.y + 0.55, z * (W / 2 - 0.4)), s: V(s.len, 1.0, 0.45), q: s.q, t0: t, t1, mode: 'pop' });
     const per = lanes / 2;
     for (let j = 1; j < lanes; j++) {
       const z = -rw / 2 + j * rw / lanes;
       const solid = j === per;
-      if (solid) { for (const dz of [-0.25, 0.25]) marks.push({ p: V(s.xc, s.y + 0.18, z + dz), s: V(s.len, 0.03, 0.18), t0: t1, t1: t1 + 0.004, mode: 'pop' }); }
-      else marks.push({ p: V(s.xc, s.y + 0.18, z), s: V(s.len * 0.45, 0.03, 0.18), t0: t1, t1: t1 + 0.004, mode: 'pop' });
+      if (solid) { for (const dz of [-0.25, 0.25]) marks.push({ p: V(s.xc, s.y + 0.18, z + dz), s: V(s.len, 0.03, 0.18), q: s.q, t0: t1, t1: t1 + 0.004, mode: 'pop' }); }
+      else marks.push({ p: V(s.xc, s.y + 0.18, z), s: V(s.len * 0.45, 0.03, 0.18), q: s.q, t0: t1, t1: t1 + 0.004, mode: 'pop' });
     }
   }
   const step = opts.lampEvery ?? 48;
@@ -124,8 +124,8 @@ export function roadFinish(B, segs, W, lanes, f0, f1, opts = {}) {
       heads.push({ p: V(s.xc, s.y + 10, z * (W / 2 - 1.4)), s: V(0.6, 0.3, 2), t0: t + 0.004, t1: t + 0.006, mode: 'pop' });
     }
   }
-  B.add(GEO.box, M(COL.asphalt, { roughness: 0.95 }), asph, { shadow: false, receive: false });
-  B.add(GEO.box, M(COL.mark), marks, { shadow: false });
+  B.add(GEO.box, M(COL.asphalt, { roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }), asph, { shadow: false, receive: false });
+  B.add(GEO.box, M(COL.mark, { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -16 }), marks, { shadow: false });
   B.add(GEO.box, M(opts.barrier ?? COL.concrete), bar);
   B.add(GEO.box, M(COL.steel), lamps);
   B.add(GEO.box, M(COL.steelDark), heads, { shadow: false });
