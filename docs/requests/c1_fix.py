@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from shot_audit import audit  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from c1_cameras import ORBIT, ZOOM, rot  # noqa: E402
 
 TOWER = ["midClose", "baseClose", "crown", "coreClose", "lifeTop2", "life", "lifeCar", "lifeTop", "hero", "street", "cutZ", "cut",
          "riseDolly", "facade", "raftTop", "top", "low", "wide", "profile", "aerial", "topDown", "cutTop", "frontier", "spireUp"]
@@ -50,7 +52,12 @@ def run(code, rounds, views):
                 cands = [v for v in cands if v not in ("wide", "profile", "aerial", "topDown", "top", "spireUp")]
             v = min(cands, key=lambda v: (used.get(v, 0), views.index(v)))
             used[v] = used.get(v, 0) + 1
+            n = used[v] - 1
             p["camera"] = {"view": v}
+            if n and v in ORBIT:
+                p["camera"]["startDeg"] = (37 + n * 71 + r * 23) % 360
+            elif n and v in ZOOM:
+                p["camera"]["dir"] = rot(ZOOM[v], n * 100 + r * 30)
             if v.startswith("life"):
                 p["hide"] = [h for h in p.get("hide", []) if not h.startswith("life")]
                 if p["progress"][0] >= 0.99:

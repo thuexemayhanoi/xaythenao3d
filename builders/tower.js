@@ -404,7 +404,7 @@ export default function buildTower(params = {}) {
   // Bóng ma thiết kế (phần chưa xây) cho tháp dở dang.
   let ghost = null;
   if (P.ghost) {
-    const gm = reg(new THREE.MeshStandardMaterial({ color: 0xdff1ff, transparent: true, opacity: 0.11, depthWrite: false, roughness: 0.4 }));
+    const gm = reg(new THREE.MeshStandardMaterial({ color: 0xdff1ff, transparent: true, opacity: 0.07, depthWrite: false, roughness: 0.4 }));
     const items = [];
     floors.forEach((fl, f) => fl.fp.forEach(pc => items.push({ pc, f })));
     ghost = { items, ims: {} };
