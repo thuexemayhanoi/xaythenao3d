@@ -561,7 +561,7 @@ export default function buildDam(params = {}) {
       }
       // before / after the pour the 'frontier' is where the work is: river bank, cofferdam crest, dry pit, powerhouse
       if (p < st.concrete[0]) {
-        if (p < st.diversion[1]) { if (chanX != null) frontierV.set(chanX, cofH, (zcU + zcD) / 2); else frontierV.set(w0 + 25 * S, groundAtDam(w0 + 25 * S) + 0.5, zcU - 30 * S); }
+        if (p < st.diversion[1]) { if (chanX != null) frontierV.set(chanX, cofH, (zcU + zcD) / 2); else { const xb = w0 + Math.max(60 * S, H * 0.35); frontierV.set(xb, groundAtDam(xb) + 0.5, zcU - 30 * S); } }
         else if (p < st.cofferdam[1]) frontierV.set(-cofSpan * 0.3, cofH - 2 * S, zcU);
         else frontierV.set(w0 * 0.3, 0.6 * S, (zu(0) + T(0)) * 0.5);
       } else if (p > cw1 + 0.004 && houses[0]) frontierV.set((houses[0].x0 + houses[0].x1) / 2, phH * eq + 2.5 * S, houses[0].z0 + phD / 2);
