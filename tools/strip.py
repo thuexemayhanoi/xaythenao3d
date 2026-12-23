@@ -15,7 +15,7 @@ AT, ROWS = ('0.05', '0.5', '0.95'), 8
 def main():
     ep, want = sys.argv[1], sys.argv[2:]
     shots = json.load(open(f'{ROOT}/episodes/{ep}/episode.json'))['shots']
-    ids = want or [f"{s['id']}~{i + 1}" for s in shots for i in range(len(s['parts']))]
+    ids = want or [f"{s['id']}~{i + 1}" for s in shots if 'parts' in s for i in range(len(s['parts']))]  # cảnh không có parts không lên phim
     out = f'{ROOT}/build/{ep}/strip'
     shutil.rmtree(out, ignore_errors=True); os.makedirs(f'{out}/f')
 
