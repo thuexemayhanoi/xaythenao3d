@@ -130,6 +130,10 @@ def timed_episode(ep_path, tl, out, burn):
                 if t:
                     o["from"] = round(max(0.3, min(t - a - 0.3, b - a - 3.5)), 2)  # hiện ít nhất khoảng 3 giây
                     o["to"] = round(min(b - a, o["from"] + 7), 2)
+            nums = sorted((o for o in shot["overlays"] if o["type"] == "bignum"), key=lambda o: o.get("from", 0))
+            for o, nxt in zip(nums, nums[1:]):  # hai số to cùng chỗ: số sau hiện thì số trước tắt
+                nxt["from"] = max(nxt.get("from", 0), o.get("from", 0) + 2)
+                o["to"] = min(o.get("to", b - a), nxt["from"])
             if burn:
                 shot["overlays"] = shot.get("overlays", []) + [
                     {"type": "caption", "text": c["text"], "from": max(0, c["start"] - a), "to": min(b - a, c["end"] - a), "fade": 0.2}
