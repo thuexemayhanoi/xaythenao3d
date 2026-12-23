@@ -361,16 +361,17 @@ export default function buildReclaim(params = {}) {
       // sand gets lighter as it dries / is compacted
       sandMat.color.set(COL.sandWet).lerp(new THREE.Color(COL.sandFill), shape === 'palm' ? smooth(p, st.compaction[0], st.compaction[1]) * 0.7 + 0.3 : smooth(p, st.fill[1] - 0.05, st.settle[1]));
       if (shape === 'rect') {
+        sandMat.color.lerp(new THREE.Color(0x9cb57a), 0.7 * smooth(p, st.airport[0], st.airport[0] + 0.1)); // grass sown between runway and apron
         extra.mat.visible = p > st.drains[0] + 0.01;
         const a = smooth(p, st.airport[0], st.airport[1]);
-        const yOff = -settle;
+        const yOff = crest - top - settle; // deck rides on the settled fill surface (crest - settle)
         extra.runway.visible = extra.stripes.visible = a > 0.25; extra.taxi.visible = a > 0.35;
         extra.runway.position.y = top + 0.15 + yOff; extra.taxi.position.y = top + 0.12 + yOff;
         extra.stripes.position.set(0, top + 0.35 + yOff, extra.runway.position.z);
         extra.terminal.visible = a > 0.45; extra.terminal.scale.y = clamp01((a - 0.45) / 0.4) + 0.001; extra.terminal.position.y = top + yOff;
         extra.tower.visible = a > 0.7; extra.tower.position.y = top + yOff + 43 * S;
         extra.air.visible = a > 0.55; extra.air.position.y = top + yOff;
-        { const sw = smooth(p, st.seawall[0], st.seawall[1]); extra.armour.visible = sw > 0.6; extra.armour.position.y = THREE.MathUtils.lerp(sea, top, sw) - (p > st.fill[0] ? settle : 0) - 1.5 * S; }
+        { const sw = smooth(p, st.seawall[0], st.seawall[1]); extra.armour.visible = sw > 0.6; extra.armour.position.y = THREE.MathUtils.lerp(sea, crest, sw) - (p > st.fill[0] ? settle : 0) - 1.5 * S; }
         { const f = smooth(p, st.fill[0], st.fill[1]); extra.piles.visible = f > 0.6 && a < 0.4; extra.piles.position.y = sea + (crest - sea) * f - settle; }
         extra.bridge.visible = a > 0.15; extra.bridge.scale.z = clamp01((a - 0.15) / 0.5) + 0.001;
         if (p > st.airport[0] && a < 1) frontierV.set(0, top, extra.runway.position.z);
