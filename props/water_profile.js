@@ -36,6 +36,17 @@ export default function waterProfile(p) {
     tops.push(new THREE.Vector3(x + len / 2, y + 4, 0));
     x += len;
   });
+  if (p.fill) { // nền đất kín khung bên dưới và biển kéo dài hai đầu, để sơ đồ không lơ lửng giữa trời
+    const F = p.fill, L = total + F * 6, top = -13 * V;
+    [[F * 0.18, 0x8a5a35], [F * 0.3, 0x74492b], [F, 0x5c3a24]].reduce((y, [h, c]) => {
+      const m = mesh(new THREE.BoxGeometry(L, h, wd * 1.6 + 2), mat(c)); m.position.set(0, y - h / 2, 0); group.add(m); return y - h;
+    }, base);
+    for (const s of [-1, 1]) {
+      const xe = s * (total / 2 + F * 1.5), g = mesh(new THREE.BoxGeometry(F * 3, top - base, wd * 1.6), mat(0x9c6b42)); g.position.set(xe, (top + base) / 2, 0); group.add(g);
+      const w = makeWater({ rect: [xe - F * 1.5, -wd / 2, xe + F * 1.5, wd / 2], depth: 1, color: WATER.sea, opacity: 0.92 }); w.setSpan(top, 0); group.add(w.mesh);
+      const b = mesh(new THREE.BoxGeometry(F * 3, 16 * V, wd * 0.3), mat(0x7cb35a)); b.position.set(xe, top + 8 * V, -wd * 0.65); group.add(b);
+    }
+  }
   (p.marks || []).forEach(m => {
     const tp = tops[m.at] || tops[0], hgt = m.height ?? 60;
     const pole = mesh(new THREE.CylinderGeometry(0.8, 0.8, hgt, 8), mat(0xe8473d)); pole.position.set(tp.x, tp.y + hgt / 2, wd * 0.2); group.add(pole);
