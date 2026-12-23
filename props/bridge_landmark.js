@@ -69,7 +69,18 @@ function ferry() {
   return g;
 }
 
+function steelBarge() {
+  const g = new THREE.Group();
+  box(g, M(0x3d4a56), 50, 3, 14, 0, 0.5, 0);
+  box(g, M(0x8c5a3c), 50.2, 0.6, 14.2, 0, -0.6, 0);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) box(g, M(c % 2 ? 0x5a6470 : 0x4b5560), 18, 0.7, 0.9, r % 2 ? 10 : -10, 2.4 + Math.floor(c / 3) * 0.8, -5 + (c % 3) * 2.2 + r * 0.3);
+  box(g, M(0xf3f0e6), 6, 4, 6, -20, 4, 0);
+  box(g, M(0x2b2f36), 1, 5, 1, -20, 8, 0);
+  return g;
+}
+
 export default function bridgeLandmark(p) {
+  if (p.kind === 'steelBarge') { const group = steelBarge(); return { group, update() {}, anchor: () => group.localToWorld(new THREE.Vector3(0, 3, 0)) }; }
   if (p.kind === 'ferry') {
     const group = new THREE.Group(), f = ferry(); group.add(f);
     const L = p.cross ?? 1000, v = p.speed ?? 3;

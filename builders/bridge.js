@@ -1050,18 +1050,30 @@ function trussBridge(B, P) {
     const g = B.groundAt(x), base = Math.min(g, -1), t = lerp(S.piers[0], S.piers[1] - 0.04, i / xb.length);
     const h = top - 0.8 - base;
     if (g > top - 3) { pier.push({ p: V(x, (g + top) / 2 - 1, 0), s: V(10, top - g + 1, W + 2), t0: t, t1: t + 0.03, mode: 'grow', color: COL.stone }); return; }
-    cais.push({ p: V(x, base - 11, 0), s: V(13, 22, W + 4), t0: t, t1: t + 0.02, mode: 'rise', lift: 10, color: 0x9c8b73 });
+    // pneumatic caisson in two halves (the front half disappears in a lengthwise cut) with its lit working chamber
+    for (const sz of [-1, 1]) cais.push({ p: V(x, base - 11, sz * (W + 4) / 4), s: V(13, 22, (W + 4) / 2), t0: t, t1: t + 0.02, mode: 'rise', lift: 10, color: 0x9c8b73 });
+    cais.push({ p: V(x, base - 20.2, -1.2), s: V(11, 3, 2.6), t0: t, t1: t + 0.02, mode: 'rise', lift: 10, color: 0x7fe0ff, chamber: true });
     pier.push({ p: V(x, base + h / 2, 0), s: V(6.5, h, 2 * zT + 3), t0: t + 0.01, t1: t + 0.05, mode: 'grow', color: jitter(COL.stone, B.rand, 0.04) });
     for (const s of [-1, 1]) pier.push({ p: V(x, base + h * 0.42, s * (zT + 1.5)), s: V(6.5, h * 0.84, 6.5), t0: t + 0.01, t1: t + 0.05, mode: 'grow', color: jitter(COL.stone, B.rand, 0.04), cyl: true });
   });
   B.add(GEO.box, M(0xffffff), pier.filter(p => !p.cyl));
   B.add(new THREE.CylinderGeometry(0.5, 0.5, 1, 12), M(0xffffff), pier.filter(p => p.cyl));
-  B.add(GEO.box, M(0xffffff), cais);
+  B.add(GEO.box, M(0xffffff), cais.filter(c => !c.chamber));
+  B.add(GEO.box, M(0xffffff, { emissive: 0x2a9fc0, emissiveIntensity: 0.6 }), cais.filter(c => c.chamber), { shadow: false });
+  if (P.soilSection) { // riverbed layers behind the piers, visible in a lengthwise (z) cut
+    const soil = new THREE.Group(), zb = -(W / 2 + 4);
+    for (const [a, b, c] of [[0, 8, 0x8f7f63], [8, 20, 0xa58a5c], [20, 40, 0xc2a46a]]) {
+      const o = new THREE.Mesh(GEO.box, M(c, { roughness: 1 })); o.scale.set(L + 200, b - a, 2); o.position.set(0, -8 - (a + b) / 2, zb); soil.add(o);
+    }
+    const wat = new THREE.Mesh(GEO.box, M(0x5aa7c8, { transparent: true, opacity: 0.55 })); wat.scale.set(L + 200, 8, 2); wat.position.set(0, -4, zb); soil.add(wat);
+    B.obj(soil); B.updaters.push(() => { soil.visible = !!(B.cut && B.cut.axis === 'z'); });
+  }
   // truss members
   const mem = [], lat = [];
   const [E0, E1] = S.erect, nS = spans.length, dur = (E1 - E0) * 0.22;
   const hAt = (x, a, b) => { const t = (x - a) / (b - a); return hE + (hM - hE) * Math.sin(Math.PI * t); };
   spans.forEach((sl, si) => {
+    const m0 = mem.length, l0 = lat.length;
     const a = xb[si], b = xb[si + 1], nP = Math.max(4, Math.round(sl / 7.8)), st = E0 + (E1 - E0 - dur) * si / Math.max(1, nS - 1);
     const node = j => a + (b - a) * j / nP;
     const tOf = x => st + dur * (Math.min(x - a, b - x) / (sl / 2)) * 0.97;
@@ -1084,9 +1096,27 @@ function trussBridge(B, P) {
       if (h > 7.5) lat.push(beamItem(V(x, top + h, -zT), V(x, top + h, zT), 0.45, t, t + 0.004));
       if (j < nP) { const x1 = node(j + 1), h1 = hAt(x1, a, b); if (h > 7.5 && h1 > 7.5) lat.push(beamItem(V(x, top + h, -zT), V(x1, top + h1, zT), 0.25, t, t + 0.004)); }
     }
+    for (let k = m0; k < mem.length; k++) mem[k].si = si;
+    for (let k = l0; k < lat.length; k++) lat[k].si = si;
   });
-  B.add(GEO.box, M(P.color ?? COL.truss, { roughness: 0.6 }), mem);
-  B.add(GEO.box, M(P.color ?? COL.truss, { roughness: 0.6 }), lat);
+  const memB = B.add(GEO.box, M(P.color ?? COL.truss, { roughness: 0.6 }), mem);
+  const latB = B.add(GEO.box, M(P.color ?? COL.truss, { roughness: 0.6 }), lat);
+  // war damage (bridge_motion collapse): listed spans drop one end into the river
+  const broken = new Set(P.warSpans ?? [2, 5, 9, 13]);
+  B.motion = ({ collapse = 0, p = 1 }) => {
+    if (!collapse) return;
+    const T = new THREE.Matrix4(), m = new THREE.Matrix4();
+    for (const b of [memB, latB]) {
+      b.items.forEach((it, k) => {
+        if (!broken.has(it.si)) return;
+        const end = it.si % 2 ? xb[it.si + 1] : xb[it.si], dir = it.si % 2 ? 1 : -1;
+        const ang = 0.5 * collapse * dir;
+        T.makeTranslation(end, top, 0).multiply(m.makeRotationZ(ang)).multiply(new THREE.Matrix4().makeTranslation(-end, -top - 10 * collapse, 0));
+        b.mesh.setMatrixAt(k, b.matrixOf(it, Batch.k(it, p)).clone().premultiply(T));
+      });
+      b.mesh.instanceMatrix.needsUpdate = true;
+    }
+  };
   // derricks riding the cantilever tips while erecting
   const der = [0, 1].map(() => { const g = new THREE.Group(); const m = M(COL.rust); const mast = new THREE.Mesh(GEO.box, m); mast.scale.set(0.5, 12, 0.5); mast.position.y = 6; g.add(mast); const boom = new THREE.Mesh(GEO.box, m); boom.scale.set(0.4, 14, 0.4); boom.position.set(5, 7, 0); boom.rotation.z = -1.0; g.add(boom); B.obj(g); return g; });
   // deck: rail track in the middle, road lanes on brackets outside the trusses
