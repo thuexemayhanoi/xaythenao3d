@@ -56,7 +56,9 @@ export default function lineGround(p) {
     const snow = new THREE.Mesh(new THREE.ConeGeometry(420, 330, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0xf6f8fb, roughness: 1, fog: false }));
     snow.position.set(fx, 420 + 335, fz); group.add(snow);
   }
-  const keep = (x, z) => Math.abs(z) > corridor + 10 && heightAt(x, z) > -0.3 && heightAt(x, z) < 20;
+  const clear = p.clear ?? []; // [[x, z, r]] zones without houses or trees (for charts and props)
+  const free = (x, z) => !clear.some(([cx, cz, r]) => (x - cx) ** 2 + (z - cz) ** 2 < r * r);
+  const keep = (x, z) => free(x, z) && Math.abs(z) > corridor + 10 && heightAt(x, z) > -0.3 && heightAt(x, z) < 20;
   if (p.houses) {
     const list = [];
     let tries = 0;
@@ -85,7 +87,7 @@ export default function lineGround(p) {
     while (list.length < p.trees && tries++ < p.trees * 30) {
       const x = (rand() - 0.5) * size * 0.9, z = (rand() - 0.5) * depth * 0.9;
       const y = heightAt(x, z);
-      if (Math.abs(z) < corridor + 8 || y < 0 || y > 300) continue;
+      if (Math.abs(z) < corridor + 8 || y < 0 || y > 300 || !free(x, z)) continue;
       list.push([x, y, z, 4 + rand() * 5]);
     }
     const cr = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true }), list.length);

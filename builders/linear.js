@@ -91,6 +91,8 @@ export default function linear(params = {}) {
   // route level: embankment height, viaduct deck level, tunnel at grade; 90 m ramps between
   let xa = x0;
   const secs = sections.map(s => { const o = { ...s, x0: xa, x1: xa + s.len }; xa += s.len; o.lvl = s.kind === 'viaduct' ? (s.height ?? K.pier) + K.depth : s.kind === 'tunnel' ? 0.3 : (s.height ?? K.embH); return o; });
+  // a tunnel keeps the level of the section before it: the line runs straight into the hill
+  secs.forEach((o, i) => { if (o.kind === 'tunnel' && i > 0) o.lvl = Math.max(0.3, secs[i - 1].lvl); });
   const secAt = x => secs.find(s => x >= s.x0 && x < s.x1) ?? secs[secs.length - 1];
   const rampLen = P.ramp ?? 90;
   const level = x => {
@@ -190,19 +192,26 @@ export default function linear(params = {}) {
   const portals = [];
   for (const s of tun) {
     const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(P.hillColor ?? 0x7fb05a, { flatShading: true }));
-    const hl = s.len / 2 + 40;
+    const hl = s.len / 2 + 22;
     hill.scale.set(hl, (P.hillHeight ?? 70) * 0.75, P.hillDepth ?? 220);
-    hill.position.set((s.x0 + s.x1) / 2 + 30, -2, 0);
+    hill.position.set((s.x0 + s.x1) / 2 + 8, -2, 0);
     hill.receiveShadow = hill.castShadow = true;
     obj(hill);
     for (const [x, d] of [[s.x0, -1]]) {
+      const y0 = s.lvl - 0.3;
       const tp = lerp(S.tunnel[0], S.tunnel[1], 0.4);
-      portals.push(boxItem(x + 4, 6, 0, 10, 13, W + 6, tp, tp + 0.02, 'grow', { color: COL.concrete }));
-      portals.push(boxItem(x - 0.4, 4.6, 0, 1, 9, W - 1, tp + 0.02, tp + 0.025, 'pop', { color: 0x1b1f24 }));
-      for (const z of [-1, 1]) portals.push(boxItem(x - 8, 3, z * (W / 2 + 2.5), 18, 6, 1.2, tp + 0.02, tp + 0.03, 'grow', { color: COL.concrete }));
+      portals.push(boxItem(x + 4, y0 + 6, 0, 10, 13, W + 6, tp, tp + 0.02, 'grow', { color: COL.concrete }));
+      portals.push(boxItem(x + 0.2, y0 + 4.6, 0, 1, 9, W - 1, tp + 0.02, tp + 0.025, 'pop', { color: 0x1b1f24 }));
+      if (y0 < 1) for (const z of [-1, 1]) portals.push(boxItem(x - 8, y0 + 3, z * (W / 2 + 2.5), 18, 6, 1.2, tp + 0.02, tp + 0.03, 'grow', { color: COL.concrete }));
     }
   }
   B.add(GEO.box, M(0xffffff), portals);
+  for (const s of tun) {
+    const hood = new THREE.Mesh(new THREE.CylinderGeometry(W / 2 + 1.5, W / 2 + 1.5, 16, 24, 1, true, -Math.PI / 2, Math.PI), M(COL.concrete, { side: THREE.DoubleSide }));
+    hood.rotation.z = -Math.PI / 2; hood.position.set(s.x0 - 8, s.lvl + 0.1, 0); hood.castShadow = true;
+    const tp = lerp(S.tunnel[0], S.tunnel[1], 0.4) + 0.03;
+    obj(hood); B.updaters = B.updaters || []; hood.userData.tp = tp; (B.hoods ||= []).push(hood);
+  }
 
   // ---- track / pavement, systems
   const segs = splitSpans(x0, [L], 12).map(s => ({ ...s, y: level(s.xc) }));
@@ -264,6 +273,7 @@ export default function linear(params = {}) {
   const update = p => {
     lastP = p;
     for (const b of B.batches) { b.cut = cut; b.update(p); }
+    for (const h of B.hoods || []) h.visible = p >= h.userData.tp && !(cut && cut.axis === 'x' && h.position.x > cut.offset);
     const cx = cut ? cut.offset : Infinity;
     for (const { m, d } of layers) {
       const st = d.st, a = S[st][0] + (d.lag ?? 0) * (S[st][1] - S[st][0]), b = S[st][1];
@@ -358,7 +368,7 @@ export default function linear(params = {}) {
   if (emb[0]) foc.push({ name: 'emb', x: embX, y0: 0, y1: emb[0].lvl, s: 50 });
   if (emb[1]) foc.push({ name: 'emb2', x: (emb[1].x0 + emb[1].x1) / 2, y0: 0, y1: emb[1].lvl, s: 50 });
   if (via[0]) foc.push({ name: 'via', x: viaX, y0: 0, y1: via[0].lvl, s: 60 }, { name: 'ramp', x: via[0].x0 - rampLen * 0.5, y0: 0, y1: level(via[0].x0 - rampLen * 0.5), s: 70 });
-  if (tun[0]) foc.push({ name: 'portal', x: tun[0].x0 - 20, y0: 0, y1: 14, s: 60 });
+  if (tun[0]) foc.push({ name: 'portal', x: tun[0].x0 - 50, y0: 0, y1: tun[0].lvl + 12, s: 70 });
   api.focus = foc;
   Object.assign(api.views, focusViews(foc, W));
   update(1);
