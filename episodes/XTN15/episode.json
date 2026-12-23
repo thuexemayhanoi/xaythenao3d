@@ -321,6 +321,7 @@
             }
           ],
           "hide": [
+            "life",
             "crowd",
             "slip",
             "grain",
@@ -431,11 +432,11 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0.3
+            "transit",
+            "transit:end"
           ],
           "camera": {
-            "view": "sideLow"
+            "view": "approach"
           },
           "overlays": [
             {
@@ -532,7 +533,9 @@
             0.6
           ],
           "camera": {
-            "view": "wallClose"
+            "view": "wallClose",
+            "fromDist": 90,
+            "toDist": 60
           },
           "hide": [
             "crowd",
@@ -914,6 +917,7 @@
             }
           ],
           "hide": [
+            "life",
             "crowd",
             "slip",
             "grain",
@@ -1096,10 +1100,7 @@
             "transit"
           ],
           "camera": {
-            "view": "stepView",
-            "startDeg": -10,
-            "radius": 161.0,
-            "height": 21.6
+            "view": "chamber"
           },
           "hide": [
             "crowd",
@@ -1383,7 +1384,9 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "barsMb"
+            "view": "barsMb",
+            "fromDist": 80,
+            "toDist": 60
           },
           "overlays": [
             {
@@ -1652,7 +1655,9 @@
             "transit:end"
           ],
           "camera": {
-            "view": "todayLow"
+            "view": "todayLow",
+            "fromDist": 52,
+            "toDist": 36
           },
           "overlays": [
             {
