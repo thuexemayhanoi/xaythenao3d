@@ -40,7 +40,8 @@ function boats(g, rand, { count = 4, speed = 2.2, span = 420 }) {
   }, anchor: i => at(list[i % count], 0, 3, 0) };
 }
 
-function quarry(g, rand) {
+function quarry(g, rand, { pad } = {}) {
+  if (pad) g.add(box(104, pad, 122, 0xcfae74, 0, -pad, 17));   // nền mỏ phẳng cho chỗ đất dốc
   // Vách bậc quay về +z, khối đã tách nằm trước vách.
   for (let s = 0; s < 4; s++) g.add(box(90 - s * 8, 5, 14, s % 2 ? PALETTE.limestone : 0xd8b57a, 0, s * 5, -s * 9));
   for (let i = 0; i < 26; i++) g.add(box(0.12, 4.6, 0.3, DARK, -42 + i * 3.4, 0.1, 7));

@@ -39,7 +39,7 @@ export function makeWorker({ shirt = PALETTE.shirtWhite, pants = 0xe9dfc8, skin 
   body.add(legL, legR, armL, armR);
 
   g.scale.setScalar(s);
-  g.userData = { body, legL, legR, armL, armR, pose: 'stand' };
+  g.userData = { worker: s, body, legL, legR, armL, armR, pose: 'stand' };
   return g;
 }
 

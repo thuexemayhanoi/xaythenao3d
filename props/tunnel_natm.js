@@ -95,6 +95,9 @@ export default function natmProp(p) {
     // gương hiện tại: sau nổ, gương đã lùi thêm một round so với vị trí máy vừa khoan
     const blasted = phi >= 0.35;
     const faceLocal = 0;
+    // mặt đứng: trên bậc còn chưa đào, hoặc dưới đáy hầm ở đoạn bậc đã đào xong
+    const dug = bore.drives.map((_, i) => B.driveState(p.bore, i, ctx.progress)).filter(d => d?.started);
+    const floorAt = lx => bore.shape === 'horseshoe' && dug.some(d => d.dir * (x + ds.dir * lx - d.bench) < 0) ? -bore.hInv : 0;
     // jumbo
     let jx;
     if (phi < 0.3) jx = faceLocal - 0.6;
@@ -135,7 +138,8 @@ export default function natmProp(p) {
     loader.visible = mucking;
     loader.position.set(-r - 3 - Math.abs(Math.sin(t * 0.8)) * 5, 0, -0.4);
     truck.visible = mucking || (phi >= 0.38 && phi < 0.8);
-    truck.position.set(-r - 16 - (phi > 0.7 ? (phi - 0.7) * 300 : 0), 0, -0.6);
+    const tx = -r - 16 - (phi > 0.7 ? (phi - 0.7) * 300 : 0);
+    truck.position.set(tx, floorAt(tx), -0.6);
     // phun bê tông
     const shot = phi >= 0.7 && phi < 0.86;
     robot.visible = shot;
@@ -149,12 +153,13 @@ export default function natmProp(p) {
       const atFace = i < 2 ? (phi >= 0.25 && phi < 0.34) || phi >= 0.86 : false;
       w.visible = i < 2 ? atFace || phi < 0.25 || phi >= 0.72 : true;
       if (atFace) w.position.set(-1.2 - i * 1.5, 0, -1.2 + i * 0.6);
-      else w.position.set(-r - 9 - i * 3.2, 0, -2.2 + (i % 3) * 1.4);
+      else { const wx = -r - 9 - i * 3.2; w.position.set(wx, floorAt(wx), -2.2 + (i % 3) * 1.4); }
       setWorkerPose(w, 'stand', t + i);
     });
     void blasted;
   }
 
+  group.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   return {
     group, update,
     anchor() {

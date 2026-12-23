@@ -163,11 +163,12 @@
       "type": "giza_kit",
       "part": "quarry",
       "pos": [
-        100,
-        26,
+        117,
+        27,
         -190
       ],
-      "rotY": 0
+      "rotY": 0,
+      "pad": 16
     }
   ],
   "shots": [
@@ -327,6 +328,7 @@
             "view": "hero"
           },
           "hide": [
+            "lifeD",
             "quarry"
           ]
         },
@@ -509,8 +511,8 @@
           "camera": {
             "preset": "orbit",
             "center": [
-              100,
-              32,
+              117,
+              33,
               -175
             ],
             "radius": 95,
@@ -604,6 +606,7 @@
             }
           ],
           "hide": [
+            "lifeD",
             "quarry"
           ]
         },
@@ -626,6 +629,7 @@
             }
           ],
           "hide": [
+            "lifeD",
             "quarry"
           ]
         }
@@ -638,7 +642,12 @@
           "weight": 1,
           "progress": "piers1",
           "camera": {
-            "view": "frontier"
+            "view": "frontier",
+            "dir": [
+              -0.35,
+              0.5,
+              1
+            ]
           },
           "hide": [
             "quarry"
@@ -831,7 +840,12 @@
             "tier2:end"
           ],
           "camera": {
-            "view": "frontierLow"
+            "view": "frontierLow",
+            "dir": [
+              0.15,
+              0.14,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1007,7 +1021,12 @@
             "channel:end"
           ],
           "camera": {
-            "view": "frontierLow"
+            "view": "frontierLow",
+            "dir": [
+              0.15,
+              0.14,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1066,6 +1085,7 @@
             }
           ],
           "hide": [
+            "lifeD",
             "quarry"
           ]
         },
@@ -1455,5 +1475,18 @@
         }
       ]
     }
-  ]
+  ],
+  "views": {
+    "frontierLow": {
+      "preset": "zoomDetail",
+      "target": "frontier",
+      "dir": [
+        -0.7,
+        0.14,
+        1
+      ],
+      "fromDist": 64,
+      "toDist": 28
+    }
+  }
 }

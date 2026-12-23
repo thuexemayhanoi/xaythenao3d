@@ -423,7 +423,7 @@ export default function buildDam(params = {}) {
     }
     inst.instanceMatrix.needsUpdate = true;
     if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
-    if (last) { blockCenter(last, frontierV); frontierV.y = last.y1; }
+    if (last) { blockCenter(last, frontierV); frontierV.y = last.y0 + (last.y1 - last.y0) * clamp01((p - last.tau) / 0.006); }  // mặt bê tông lúc này, không phải lúc đổ xong
     return last;
   }
 
@@ -508,6 +508,7 @@ export default function buildDam(params = {}) {
     }
   }
 
+  const crestAt = c => Math.max(riverL, -2 * S + c.g.scale.y * (cofH + 2 * S));  // đỉnh đê quai đang đắp
   const api = {
     group, radius: Math.max(L * 0.6, H * 2.2) + 80 * S, topY: H, blocks,
     params: { L, H, B, T, zu, pool, riverL },
@@ -561,8 +562,8 @@ export default function buildDam(params = {}) {
       }
       // before / after the pour the 'frontier' is where the work is: river bank, cofferdam crest, dry pit, powerhouse
       if (p < st.concrete[0]) {
-        if (p < st.diversion[1]) { if (chanX != null) frontierV.set(chanX, cofH, (zcU + zcD) / 2); else { const xb = w0 + Math.max(60 * S, H * 0.35); frontierV.set(xb, groundAtDam(xb) + 0.5, zcU - 30 * S); } }
-        else if (p < st.cofferdam[1]) frontierV.set(-cofSpan * 0.3, cofH - 2 * S, zcU);
+        if (p < st.diversion[1]) { if (chanX != null) frontierV.set(chanX, crestAt(coffers[2]), (zcU + zcD) / 2); else { const xb = w0 + Math.max(60 * S, H * 0.35); frontierV.set(xb, groundAtDam(xb) + 0.5, zcU - 30 * S); } }
+        else if (p < st.cofferdam[1]) frontierV.set(-cofSpan * 0.3, crestAt(coffers[0]), zcU);
         else frontierV.set(w0 * 0.3, 0.6 * S, (zu(0) + T(0)) * 0.5);
       } else if (p > cw1 + 0.004 && houses[0]) frontierV.set((houses[0].x0 + houses[0].x1) / 2, phH * eq + 2.5 * S, houses[0].z0 + phD / 2);
       // cableway follows the pour

@@ -190,7 +190,7 @@
         "cz": 0,
         "rIn": 52,
         "rOut": 96,
-        "y0": -28,
+        "y0": -29,
         "y1": 3,
         "build": [
           0.03,
@@ -200,7 +200,8 @@
       }
     ],
     "gridX": 240,
-    "gridZ": 60
+    "gridZ": 60,
+    "world": false
   },
   "props": [
     {
@@ -254,7 +255,7 @@
         -1.8,
         -5.2
       ],
-      "dy": -3.2
+      "dy": -4.4
     },
     {
       "id": "lifeA",
@@ -476,6 +477,32 @@
           "value": 2073,
           "text": "2.073 lần tắc",
           "label": "năm 2022"
+        }
+      ]
+    },
+    {
+      "id": "bores",
+      "type": "bridge_bores",
+      "x0": -560,
+      "x1": 690,
+      "from": 0.9,
+      "items": [
+        {
+          "bore": "south",
+          "kind": "car",
+          "speed": 20,
+          "cars": 40,
+          "lane": -1.8,
+          "noTrack": true
+        },
+        {
+          "bore": "south",
+          "kind": "car",
+          "speed": 24,
+          "cars": 40,
+          "lane": -5.2,
+          "noTrack": true,
+          "offset": 60
         }
       ]
     }
@@ -820,7 +847,7 @@
         {
           "weight": 1.2,
           "progress": [
-            0.1,
+            0.13,
             0.16
           ],
           "camera": {
@@ -1045,7 +1072,8 @@
             0.52
           ],
           "camera": {
-            "view": "behind"
+            "view": "mid",
+            "startDeg": 40
           },
           "overlays": [
             {
@@ -1204,14 +1232,9 @@
             0.6
           ],
           "camera": {
-            "view": "inside",
-            "dir": [
-              -0.784,
-              0.06,
-              0.632
-            ],
-            "fromDist": 50.9,
-            "toDist": 19.8
+            "view": "cut",
+            "startDeg": 20,
+            "radius": 300
           },
           "hide": [
             "barsCar",
@@ -1305,14 +1328,8 @@
             0.7
           ],
           "camera": {
-            "view": "frontier",
-            "dir": [
-              0.742,
-              0.27,
-              0.716
-            ],
-            "fromDist": 79.2,
-            "toDist": 28.3
+            "view": "crossWide",
+            "startDeg": 40
           },
           "hide": [
             "barsCar",
@@ -1364,14 +1381,9 @@
             0.76
           ],
           "camera": {
-            "view": "behind",
-            "dir": [
-              0.647,
-              0.5,
-              0.819
-            ],
-            "fromDist": 29.7,
-            "toDist": 19.8
+            "view": "mid",
+            "startDeg": -45,
+            "sweep": 10
           },
           "overlays": [
             {
@@ -1397,14 +1409,9 @@
             "meet:end"
           ],
           "camera": {
-            "view": "behind",
-            "dir": [
-              0.276,
-              0.375,
-              1.007
-            ],
-            "fromDist": 33.9,
-            "toDist": 22.6
+            "view": "cut",
+            "startDeg": -30,
+            "radius": 500
           },
           "overlays": [
             {
@@ -1641,14 +1648,8 @@
             0.5
           ],
           "camera": {
-            "view": "face",
-            "dir": [
-              -0.996,
-              0.154,
-              0.557
-            ],
-            "fromDist": 59.4,
-            "toDist": 27.1
+            "view": "mid",
+            "startDeg": 60
           },
           "hide": [
             "barsCar",
@@ -2266,14 +2267,15 @@
             1
           ],
           "camera": {
-            "view": "face",
-            "dir": [
-              0.504,
-              0.44,
-              1.024
-            ],
-            "fromDist": 34.6,
-            "toDist": 15.8
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 15.3,
+            "cutTo": 15,
+            "center": "bores:0",
+            "radius": 30,
+            "height": 3,
+            "startDeg": 15,
+            "sweep": 6
           },
           "hide": [
             "barsCar",
