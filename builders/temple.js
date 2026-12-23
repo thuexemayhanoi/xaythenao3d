@@ -222,6 +222,20 @@ export default function buildTemple(P = {}) {
     causeway: { preset: 'dolly', from: [18, 6, outerZ + 60], to: [10, 9, innerZ + 140], target: [0, 20, 0] },
     cut: { preset: 'sectionCut', axis: 'x', cutFrom: 150, cutTo: 0, center: [0, 8, 0], radius: 210, height: 150, startDeg: 62, sweep: 14 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [1, 0.6, 1.2], fromDist: 140, toDist: 60 },
+    aerial: { preset: 'orbit', center: [0, 0, 0], radius: 520, height: 900, startDeg: 200, sweep: 20 },
+    approach: { preset: 'dolly', from: [12, 5, innerZ + 260], to: [12, 5, innerZ + 60], target: [0, 30, 0] },
+    towerTop: { preset: 'zoomDetail', target: [0, towerTop - 10, 0], dir: [0.7, 0.35, 1], fromDist: 80, toDist: 38 },
+    quincunx: { preset: 'orbit', center: [0, top1 + 15, 0], radius: 70, height: 35, startDeg: 45, sweep: 30 },
+    stairs: { preset: 'zoomDetail', target: [0, (levels[1][2] + top1) / 2, D1 / 2 + 8], dir: [0.5, 0.25, 1], fromDist: 70, toDist: 32 },
+    gallery: { preset: 'dolly', from: [-levels[0][0] / 2 + 10, levels[0][2] + 14, levels[0][1] / 2 + 25], to: [levels[0][0] / 2 - 10, levels[0][2] + 14, levels[0][1] / 2 + 25], target: [0, levels[0][2] + 4, levels[0][1] / 2 - 5] },
+    corner: { preset: 'zoomDetail', target: [levels[1][0] / 2 - 4, levels[1][2] + 6, levels[1][1] / 2 - 4], dir: [1, 0.5, 0.7], fromDist: 60, toDist: 28 },
+    terrace: { preset: 'zoomDetail', target: [levels[0][0] / 4, 2, levels[0][1] / 2], dir: [0.4, 0.3, 1], fromDist: 40, toDist: 16 },
+    court: { preset: 'orbit', center: [0, levels[0][2] + 3, -(levels[0][1] + levels[1][1]) / 4], radius: 30, height: 4, startDeg: 160, sweep: 40, lookUp: 12, fov: 55 },
+    enclosure: { preset: 'zoomDetail', target: [0, 6, ED / 2], dir: [0.6, 0.4, 1], fromDist: 160, toDist: 70 },
+    moatEdge: { preset: 'dolly', from: [-200, 2, outerZ + 20], to: [200, 2, outerZ + 20], target: [0, -2, outerZ - moatW / 2] },
+    back: { preset: 'orbit', center: [0, 15, 0], radius: 300, height: 40, startDeg: 170, sweep: 25 },
+    cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: 120, cutTo: 0, center: [0, 8, 0], radius: 220, height: 120, startDeg: 20, sweep: 14 },
+    section: { preset: 'sectionCut', axis: 'x', cutFrom: 0, cutTo: 0, center: [0, 20, 20], radius: 110, height: 25, startDeg: 80, sweep: 12 },
   });
   api.setProgress(1);
   return api;

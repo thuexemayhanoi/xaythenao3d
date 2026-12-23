@@ -24,9 +24,9 @@
   "world": {
     "sky": "day",
     "sun": [
-      0.55,
-      0.8,
-      0.35
+      0.3,
+      0.95,
+      0.2
     ],
     "fogNear": 1500,
     "fogFar": 4200
@@ -85,7 +85,10 @@
     "cableway": true,
     "rockColor": 10117704,
     "topColor": 12886122,
-    "note": "Đập vòm-trọng lực: cao 221 m, đỉnh dài 379 m, dày 14 m ở đỉnh và 200 m ở đáy; 4 đường hầm dẫn dòng Ø15 m qua vách hẻm Black Canyon; bê tông đổ thành các cột khối xen kẽ (lớp 1,5 m thật, ở đây 9 m), có ống nước làm nguội; 4 tháp lấy nước, nhà máy hình chữ U ở chân đập (17 tổ máy). Bán kính vòm 300 m là xấp xỉ. Đập tràn hai bên bờ chưa dựng. Nguồn: U.S. Bureau of Reclamation 'Hoover Dam – Facts and Figures'."
+    "note": "Đập vòm-trọng lực: cao 221 m, đỉnh dài 379 m, dày 14 m ở đỉnh và 200 m ở đáy; 4 đường hầm dẫn dòng Ø15 m qua vách hẻm Black Canyon; bê tông đổ thành các cột khối xen kẽ (lớp 1,5 m thật, ở đây 9 m), có ống nước làm nguội; 4 tháp lấy nước, nhà máy hình chữ U ở chân đập (17 tổ máy). Bán kính vòm 300 m là xấp xỉ. Đập tràn hai bên bờ chưa dựng. Nguồn: U.S. Bureau of Reclamation 'Hoover Dam – Facts and Figures'.",
+    "trees": 250,
+    "treeColor": 9080650,
+    "treeScale": 0.5
   },
   "props": [
     {
@@ -121,6 +124,29 @@
         ],
         "loop": true
       }
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "workers": 9,
+      "spread": 6,
+      "stacks": 2,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -9,
+            7
+          ],
+          "to": [
+            9,
+            7
+          ],
+          "speed": 2
+        }
+      ],
+      "follow": "frontier"
     }
   ],
   "shots": [
@@ -134,8 +160,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "hero"
           },
           "overlays": [
             {
@@ -151,6 +176,9 @@
               "from": 4,
               "to": 9
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -160,8 +188,7 @@
             1
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 11
+            "view": "wide"
           },
           "overlays": [
             {
@@ -171,6 +198,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -180,9 +210,11 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "upstream"
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -196,7 +228,7 @@
             0
           ],
           "camera": {
-            "view": "top"
+            "view": "valley"
           },
           "overlays": [
             {
@@ -211,6 +243,9 @@
               "sub": "Gần ranh giới Nevada và Arizona",
               "from": 1
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -220,8 +255,7 @@
             0
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
+            "view": "river"
           },
           "overlays": [
             {
@@ -231,6 +265,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -245,28 +282,10 @@
             0
           ],
           "camera": {
-            "view": "river",
-            "sweep": 12
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "upstream",
-            "sweep": 12
+            "view": "abutmentL"
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "2 năm",
-              "text": "lượng nước trung bình của sông",
-              "from": 2,
-              "to": 7
-            }
+          "hide": [
+            "life"
           ]
         },
         {
@@ -276,9 +295,33 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "low"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2 năm",
+              "text": "lượng nước trung bình của sông",
+              "from": 2,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crest"
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -292,7 +335,7 @@
             0
           ],
           "camera": {
-            "view": "top"
+            "view": "riverLow"
           },
           "overlays": [
             {
@@ -309,6 +352,9 @@
               "from": 8,
               "to": 13
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -318,8 +364,7 @@
             0.02
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
+            "view": "top"
           },
           "overlays": [
             {
@@ -329,6 +374,9 @@
               "from": 5,
               "to": 10
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -343,7 +391,10 @@
             0
           ],
           "camera": {
-            "view": "top"
+            "view": "wide",
+            "startDeg": 210,
+            "radius": 975.94,
+            "height": 848.64
           },
           "overlays": [
             {
@@ -353,6 +404,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -362,8 +416,7 @@
             0.03
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "life4"
           },
           "overlays": [
             {
@@ -373,7 +426,8 @@
               "from": 2,
               "to": 7
             }
-          ]
+          ],
+          "hide": []
         }
       ]
     },
@@ -397,6 +451,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -406,9 +463,11 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "river",
-            "sweep": 12
-          }
+            "view": "frontier"
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -422,7 +481,7 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "cut"
+            "view": "cutSpill"
           },
           "overlays": [
             {
@@ -432,6 +491,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -441,8 +503,7 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "life1"
           }
         }
       ]
@@ -457,9 +518,11 @@
             "cofferdam:end"
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 12
-          }
+            "view": "coffer"
+          },
+          "hide": [
+            "life"
+          ]
         },
         {
           "weight": 1,
@@ -468,8 +531,7 @@
             "cofferdam:end"
           ],
           "camera": {
-            "view": "river",
-            "sweep": 12
+            "view": "pit"
           },
           "overlays": [
             {
@@ -479,6 +541,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -493,8 +558,7 @@
             "foundation:end"
           ],
           "camera": {
-            "view": "river",
-            "sweep": 13
+            "view": "pitLow"
           },
           "overlays": [
             {
@@ -504,6 +568,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -513,8 +580,11 @@
             "foundation:end"
           ],
           "camera": {
-            "view": "cut"
-          }
+            "view": "cutClose"
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -528,7 +598,9 @@
             "concrete:end"
           ],
           "camera": {
-            "view": "cut"
+            "view": "cut",
+            "startDeg": 105,
+            "height": 106.08
           },
           "overlays": [
             {
@@ -538,6 +610,9 @@
               "from": 6,
               "to": 10
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -547,8 +622,7 @@
             "concrete:end"
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 13
+            "view": "powerhouse"
           },
           "overlays": [
             {
@@ -558,6 +632,9 @@
               "from": 0,
               "to": 4
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -572,7 +649,7 @@
             0.4
           ],
           "camera": {
-            "view": "top"
+            "view": "lift"
           },
           "overlays": [
             {
@@ -582,6 +659,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -591,9 +671,11 @@
             0.55
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 13
-          }
+            "view": "liftTop"
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -607,7 +689,9 @@
             0.5
           ],
           "camera": {
-            "view": "cut"
+            "view": "cutSpill",
+            "startDeg": 87,
+            "height": 318.24
           },
           "overlays": [
             {
@@ -617,6 +701,9 @@
               "from": 9,
               "to": 14
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -626,9 +713,11 @@
             0.55
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
-          }
+            "view": "upstreamFace"
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -642,8 +731,7 @@
             0.62
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
+            "view": "life2"
           }
         },
         {
@@ -653,8 +741,7 @@
             0.68
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "life3"
           }
         }
       ]
@@ -669,7 +756,9 @@
             0.66
           ],
           "camera": {
-            "view": "cut"
+            "view": "cutClose",
+            "startDeg": 121,
+            "height": 53.04
           },
           "overlays": [
             {
@@ -679,6 +768,9 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -688,8 +780,7 @@
             0.72
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 14
+            "view": "life4"
           }
         }
       ]
@@ -704,7 +795,7 @@
             0.65
           ],
           "camera": {
-            "view": "top"
+            "view": "life5"
           },
           "overlays": [
             {
@@ -723,8 +814,14 @@
             0.72
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 18
+            "view": "lift",
+            "dir": [
+              0.97,
+              0.75,
+              0.287
+            ],
+            "fromDist": 207.0,
+            "toDist": 97.75
           },
           "overlays": [
             {
@@ -735,6 +832,9 @@
               "source": "Cục Khai hoang Mỹ",
               "from": 1
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -749,8 +849,7 @@
             0.74
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 16
+            "view": "penstocks"
           },
           "overlays": [
             {
@@ -760,6 +859,9 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -769,8 +871,7 @@
             0.78
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "spillway"
           },
           "overlays": [
             {
@@ -780,6 +881,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -794,9 +898,11 @@
             0.76
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
-          }
+            "view": "tailrace"
+          },
+          "hide": [
+            "life"
+          ]
         },
         {
           "weight": 1,
@@ -805,8 +911,7 @@
             0.8
           ],
           "camera": {
-            "view": "river",
-            "sweep": 13
+            "view": "spillToe"
           },
           "overlays": [
             {
@@ -816,6 +921,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -830,8 +938,17 @@
             0.78
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 12
+            "view": "crest",
+            "from": [
+              -192.42,
+              345.31,
+              36.43
+            ],
+            "to": [
+              -44.9,
+              325.97,
+              14.42
+            ]
           },
           "overlays": [
             {
@@ -841,6 +958,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -850,9 +970,18 @@
             0.84
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
-          }
+            "view": "powerhouse",
+            "dir": [
+              1.139,
+              0.688,
+              -0.076
+            ],
+            "fromDist": 381.22,
+            "toDist": 190.61
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -866,8 +995,14 @@
             0.55
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "liftTop",
+            "dir": [
+              0.402,
+              1.25,
+              -0.033
+            ],
+            "fromDist": 228.73,
+            "toDist": 114.37
           },
           "overlays": [
             {
@@ -877,6 +1012,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -886,9 +1024,18 @@
             0.8
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
-          }
+            "view": "frontier",
+            "dir": [
+              1.287,
+              0.75,
+              -0.393
+            ],
+            "fromDist": 406.64,
+            "toDist": 139.78
+          },
+          "hide": [
+            "life"
+          ]
         },
         {
           "weight": 1,
@@ -897,9 +1044,21 @@
             0.8
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9
-          }
+            "view": "penstocks",
+            "from": [
+              -117.97,
+              124.31,
+              467.54
+            ],
+            "to": [
+              -71.53,
+              110.5,
+              408.96
+            ]
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -913,7 +1072,9 @@
             "closure:end"
           ],
           "camera": {
-            "view": "cut"
+            "view": "cut",
+            "startDeg": 55,
+            "height": 33.15
           },
           "overlays": [
             {
@@ -923,6 +1084,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -932,9 +1096,18 @@
             "closure:end"
           ],
           "camera": {
-            "view": "river",
-            "sweep": 11
-          }
+            "view": "coffer",
+            "dir": [
+              -0.562,
+              0.688,
+              -0.924
+            ],
+            "fromDist": 559.13,
+            "toDist": 279.56
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -948,8 +1121,7 @@
             0.96
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 11
+            "view": "reservoir"
           },
           "overlays": [
             {
@@ -959,6 +1131,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -968,8 +1143,14 @@
             1
           ],
           "camera": {
-            "view": "top"
-          }
+            "view": "upstream",
+            "startDeg": 265,
+            "radius": 508.3,
+            "height": 636.48
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -983,8 +1164,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
+            "view": "flyover"
           },
           "overlays": [
             {
@@ -994,6 +1174,9 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -1003,8 +1186,10 @@
             1
           ],
           "camera": {
-            "view": "river",
-            "sweep": 14
+            "view": "hero",
+            "startDeg": 93,
+            "radius": 508.3,
+            "height": 318.24
           },
           "overlays": [
             {
@@ -1014,6 +1199,9 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -1028,7 +1216,9 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "cutSpill",
+            "startDeg": 37,
+            "height": 99.45
           },
           "overlays": [
             {
@@ -1038,6 +1228,9 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -1047,8 +1240,10 @@
             1
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 9
+            "view": "low",
+            "startDeg": 80,
+            "radius": 426.97,
+            "height": 39.78
           },
           "overlays": [
             {
@@ -1058,6 +1253,9 @@
               "from": 2,
               "to": 6
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -1072,8 +1270,14 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "spillway",
+            "dir": [
+              0.97,
+              0.562,
+              0.287
+            ],
+            "fromDist": 559.13,
+            "toDist": 304.98
           },
           "overlays": [
             {
@@ -1095,6 +1299,9 @@
               ],
               "from": 0
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -1104,8 +1311,10 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
+            "view": "tailrace",
+            "startDeg": 73,
+            "radius": 813.28,
+            "height": 47.74
           },
           "overlays": [
             {
@@ -1115,6 +1324,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
@@ -1129,8 +1341,10 @@
             1
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 14
+            "view": "abutment",
+            "startDeg": 85,
+            "radius": 299.0,
+            "height": 264.0
           },
           "overlays": [
             {
@@ -1140,6 +1354,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -1149,8 +1366,10 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14
+            "view": "abutmentL",
+            "startDeg": 45,
+            "radius": 299.0,
+            "height": 288.0
           },
           "overlays": [
             {
@@ -1160,6 +1379,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life"
           ]
         },
         {
@@ -1169,9 +1391,17 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 1,
-            "radiusEnd": 1.6
+            "view": "reservoir",
+            "from": [
+              -228.62,
+              552.5,
+              -431.26
+            ],
+            "to": [
+              -108.62,
+              469.62,
+              -273.41
+            ]
           },
           "overlays": [
             {
@@ -1180,9 +1410,139 @@
               "text": "Đập Hoover",
               "from": 2
             }
+          ],
+          "hide": [
+            "life"
           ]
         }
       ]
     }
-  ]
+  ],
+  "views": {
+    "life1": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        1
+      ],
+      "fromDist": 32,
+      "toDist": 14
+    },
+    "life2": {
+      "preset": "zoomDetail",
+      "target": "life:3",
+      "dir": [
+        -1,
+        0.45,
+        0.4
+      ],
+      "fromDist": 16,
+      "toDist": 7
+    },
+    "life3": {
+      "preset": "zoomDetail",
+      "target": "life:100",
+      "dir": [
+        0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 26,
+      "toDist": 12
+    },
+    "life4": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        -0.3,
+        1,
+        0.6
+      ],
+      "fromDist": 55,
+      "toDist": 28
+    },
+    "life5": {
+      "preset": "zoomDetail",
+      "target": "life:101",
+      "dir": [
+        -1,
+        0.3,
+        -0.6
+      ],
+      "fromDist": 24,
+      "toDist": 11
+    },
+    "ship1": {
+      "preset": "zoomDetail",
+      "target": "boat:0",
+      "dir": [
+        0.6,
+        0.5,
+        1
+      ],
+      "fromDist": 96.0,
+      "toDist": 52.0
+    },
+    "ship2": {
+      "preset": "zoomDetail",
+      "target": "boat:0",
+      "dir": [
+        -1,
+        0.3,
+        -0.5
+      ],
+      "fromDist": 96.0,
+      "toDist": 52.0
+    },
+    "lift": {
+      "preset": "zoomDetail",
+      "target": "frontier",
+      "dir": [
+        0.15,
+        0.6,
+        1
+      ],
+      "fromDist": 180,
+      "toDist": 85
+    },
+    "abutment": {
+      "preset": "orbit",
+      "center": [
+        120,
+        200,
+        100
+      ],
+      "radius": 260,
+      "height": 220,
+      "startDeg": 20,
+      "sweep": 20
+    },
+    "abutmentL": {
+      "preset": "orbit",
+      "center": [
+        -120,
+        200,
+        100
+      ],
+      "radius": 260,
+      "height": 240,
+      "startDeg": -20,
+      "sweep": -20
+    },
+    "pitLow": {
+      "preset": "orbit",
+      "center": [
+        0,
+        10,
+        90
+      ],
+      "radius": 180,
+      "height": 40,
+      "startDeg": 0,
+      "sweep": 14,
+      "lookUp": 30
+    }
+  }
 }

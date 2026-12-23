@@ -374,6 +374,45 @@ export default function buildReclaim(params = {}) {
     cut: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.6, cutTo: cutX, center: [cutX, sea * 0.5, shape === 'palm' ? -400 * S : 0],
       radius: R * 0.42, height: 20 * S, startDeg: 80, sweep: 12 },
   };
+  // wave 2: more distinct angles
+  if (shape === 'palm') {
+    const tl = P.trunkLength * S, z0 = 2000 * S - 50 * S, z1 = z0 - tl, Rc = P.crescentRadius * S, czc = z1 + 900 * S;
+    const fr = els.filter(e => e.frond), f0 = fr[0], f5 = fr[Math.min(9, fr.length - 1)];
+    const mid = e => [(e.a[0] + e.b[0]) / 2, top, (e.a[1] + e.b[1]) / 2];
+    Object.assign(api.views, {
+      crescent: { preset: 'orbit', center: [Rc * 0.5, top, czc - Rc * 0.85], radius: 260 * S, height: 50 * S, startDeg: 200, sweep: 22 },
+      crescentLow: { preset: 'dolly', from: [-Rc * 0.75, 12 * S, czc - Rc * 1.0], to: [-Rc * 0.35, 10 * S, czc - Rc * 1.12], target: [Rc * 0.4, top, czc - Rc * 0.95] },
+      trunk: { preset: 'dolly', from: [0, 60 * S, z0 + 300 * S], to: [0, 45 * S, z0 - tl * 0.15], target: [0, top, z1] },
+      frond: { preset: 'zoomDetail', target: mid(f0), dir: [0.3, 0.45, 1], fromDist: 420 * S, toDist: 230 * S },
+      frondTip: { preset: 'zoomDetail', target: [f5.b[0], top, f5.b[1]], dir: [-0.6, 0.35, -0.8], fromDist: 360 * S, toDist: 200 * S },
+      villas: { preset: 'zoomDetail', target: mid(fr[Math.min(4, fr.length - 1)]), dir: [-0.5, 0.6, 0.8], fromDist: 200 * S, toDist: 110 * S },
+      hotel: { preset: 'zoomDetail', target: [0, top + 50 * S, czc - Rc], dir: [0.1, 0.25, 1], fromDist: 520 * S, toDist: 300 * S },
+      shore: { preset: 'orbit', center: [0, 0, z1 + tl * 0.3], radius: tl * 0.9, height: 70 * S, startDeg: 15, sweep: 18 },
+      lagoon: { preset: 'orbit', center: [Rc * 0.55, top, czc - Rc * 0.3], radius: 480 * S, height: 110 * S, startDeg: 260, sweep: 20 },
+      spray: { preset: 'zoomDetail', target: 'frontier', dir: [0.8, 0.55, -0.6], fromDist: 520 * S, toDist: 260 * S },
+      sprayLow: { preset: 'zoomDetail', target: 'frontier', dir: [-0.9, 0.18, 0.5], fromDist: 420 * S, toDist: 220 * S },
+      fan: { preset: 'orbit', center: [0, 0, z1 + tl * 0.35], radius: 380 * S, height: 900 * S, startDeg: 180, sweep: 15 },
+      cutFrond: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.5, cutTo: f0.b[0] * 0.55, center: [f0.b[0] * 0.55, sea * 0.4, f0.a[1] - 200 * S], radius: R * 0.32, height: 60 * S, startDeg: 70, sweep: 12 },
+    });
+  } else {
+    const IL = P.islandLength * S / 2, IW = P.islandWidth * S / 2;
+    Object.assign(api.views, {
+      seawall: { preset: 'zoomDetail', target: [IL * 0.55, top, -IW], dir: [0.35, 0.4, -1], fromDist: 320 * S, toDist: 160 * S },
+      corner: { preset: 'orbit', center: [IL, top, -IW], radius: 300 * S, height: 60 * S, startDeg: 135, sweep: 22 },
+      cornerFar: { preset: 'orbit', center: [-IL, top, IW], radius: 380 * S, height: 110 * S, startDeg: 300, sweep: 20 },
+      runway: { preset: 'dolly', from: [-IL * 1.1, top + 40 * S, -IW * 0.45], to: [-IL * 0.4, top + 25 * S, -IW * 0.45], target: [IL, top, -IW * 0.45] },
+      terminal: { preset: 'zoomDetail', target: [0, top + 10 * V, IW * 0.42], dir: [0.4, 0.35, 1], fromDist: 700 * S, toDist: 380 * S },
+      tower: { preset: 'zoomDetail', target: [IL * 0.55, top + 60 * S, IW * 0.05], dir: [-0.7, 0.2, 1], fromDist: 420 * S, toDist: 230 * S },
+      bridge: { preset: 'dolly', from: [IL * 0.7 + 140 * S, top + 30 * S, shoreZ - 100 * S], to: [IL * 0.7 + 90 * S, top + 26 * S, IW + 400 * S], target: [0, top, 0] },
+      seaLevel: { preset: 'orbit', center: [0, top, 0], radius: IL * 1.5, height: 4 * S, startDeg: 190, sweep: 16, lookUp: 0 },
+      fillFront: { preset: 'zoomDetail', target: 'frontier', dir: [0.5, 0.5, -1], fromDist: 520 * S, toDist: 260 * S },
+      barges: { preset: 'zoomDetail', target: 'frontier', dir: [-0.9, 0.3, -0.4], fromDist: 380 * S, toDist: 200 * S },
+      drains: { preset: 'orbit', center: [-IL * 0.4, sea, 0], radius: 360 * S, height: 120 * S - sea, startDeg: 230, sweep: 16 },
+      mainland: { preset: 'orbit', center: [0, 0, IW + (shoreZ - IW) * 0.5], radius: 900 * S, height: 220 * S, startDeg: 290, sweep: 18 },
+      cutEnd: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.6, cutTo: IL * 0.85, center: [IL * 0.85, sea * 0.5, -IW * 0.7], radius: R * 0.28, height: 15 * S, startDeg: 75, sweep: 10 },
+      cutHigh: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.6, cutTo: -IL * 0.3, center: [-IL * 0.3, sea * 0.5, 0], radius: R * 0.5, height: 160 * S, startDeg: 60, sweep: 12 },
+    });
+  }
   api.setProgress(1);
   return api;
 }

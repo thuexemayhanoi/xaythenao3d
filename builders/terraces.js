@@ -51,8 +51,8 @@ export default function buildTerraces(P = {}) {
     const y0 = k * h, rb = Rp + (N - k) * run;      // outer short radius of terrace k
     const T0 = lerp(st.terraces, k / N), T1 = lerp(st.terraces, (k + 1) / N), dT = T1 - T0;
     // wall courses: granite blocks along the arc
-    const courses = 3;
-    const arcN = Math.max(10, Math.round(span * rb * 1.3 / 2.4));
+    const courses = 2;
+    const arcN = Math.max(10, Math.round(span * rb * 1.3 / 4.2));
     for (let c = 0; c < courses; c++) for (let j = 0; j < arcN; j++) {
       const a = -span / 2 + (j + 0.5) / arcN * span;
       const x = Math.sin(a) * rb * ratio, z = Math.cos(a) * rb;
@@ -122,6 +122,18 @@ export default function buildTerraces(P = {}) {
     city: { preset: 'orbit', center: [0, H + 2, 0], radius: 70, height: 38, startDeg: 30, sweep: 30 },
     cut: { preset: 'sectionCut', axis: 'x', cutFrom: R0 * ratio, cutTo: 0, center: [0, H * 0.5, R0 * 0.3], radius: R0 * 1.6, height: H * 1.1, startDeg: 62, sweep: 12 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.6, 0.6, 1], fromDist: 60, toDist: 24 },
+    aerial: { preset: 'orbit', center: [0, H * 0.5, 0], radius: R0 * 1.2, height: H * 6, startDeg: 200, sweep: 25 },
+    below: { preset: 'orbit', center: [0, H * 0.5, R0 * 0.6], radius: R0 * 0.9, height: -H * 0.4, startDeg: 10, sweep: 20, lookUp: H * 0.3, fov: 50 },
+    steps: { preset: 'dolly', from: [-R0 * 0.9, h * 6 + 2, R0 * 0.55], to: [R0 * 0.9, h * 6 + 2, R0 * 0.55], target: [0, h * 5, Rp + N * run * 0.4] },
+    wallClose: { preset: 'zoomDetail', target: [8, h * 3 + 1.5, Rp + (N - 3) * run], dir: [0.3, 0.15, 1], fromDist: 22, toDist: 9 },
+    side: { preset: 'orbit', center: [0, H * 0.4, 0], radius: R0 * 2.2, height: H * 0.4, startDeg: 90, sweep: 20 },
+    plaza: { preset: 'orbit', center: [0, H + 1.7, 0], radius: 8, height: 0.5, startDeg: 0, sweep: 50, fov: 60 },
+    house: { preset: 'zoomDetail', target: [13, H + 3, 6.5], dir: [0.6, 0.4, 1], fromDist: 26, toDist: 12 },
+    sunTemple: { preset: 'zoomDetail', target: [-Rp * ratio * 0.7, H + 3, 8], dir: [-0.5, 0.45, 1], fromDist: 34, toDist: 16 },
+    rooftops: { preset: 'dolly', from: [-50, H + 14, 30], to: [50, H + 14, 30], target: [0, H + 2, 0] },
+    cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: R0, cutTo: R0 * 0.25, center: [0, H * 0.5, 0], radius: R0 * 2.2, height: H * 1.2, startDeg: 15, sweep: 12 },
+    layers: { preset: 'sectionCut', axis: 'x', cutFrom: 0, cutTo: 0, center: [0, h * 4, Rp + (N - 4) * run], radius: 40, height: 6, startDeg: 85, sweep: 10 },
+    drainCut: { preset: 'sectionCut', axis: 'x', cutFrom: 0, cutTo: 0, center: [0, H - 5, 0], radius: 60, height: 12, startDeg: 80, sweep: 12 },
   });
   api.setProgress(1);
   return api;

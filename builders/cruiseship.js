@@ -141,6 +141,21 @@ export default function buildCruiseShip(params = {}) {
     top: { preset: 'orbit', center: [0, 0, 0], radius: L * 0.15, height: L * 1.4, startDeg: 0, sweep: 20 },
     cut: { preset: 'sectionCut', axis: 'z', cutFrom: B * 0.6, cutTo: 0, center: [0, topY * 0.45, 0], radius: L * 0.75, height: topY * 0.9, startDeg: 10, sweep: 14 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.7, 0.6, 1], fromDist: 320, toDist: 170 },
+    // wave 2: more distinct angles
+    bow: { preset: 'zoomDetail', target: [L * 0.45, P.hullH * 0.7, 0], dir: [1, 0.3, 0.55], fromDist: B * 3.2, toDist: B * 1.8 },
+    stern: { preset: 'zoomDetail', target: [-L * 0.47, P.hullH * 0.9, 0], dir: [-1, 0.35, -0.5], fromDist: B * 3.2, toDist: B * 1.8 },
+    side: { preset: 'dolly', from: [-L * 0.45, P.hullH * 0.5, dockW * 0.5 + B * 1.6], to: [L * 0.15, P.hullH * 0.6, dockW * 0.5 + B * 1.4], target: [L * 0.1, P.hullH, 0], targetEnd: [L * 0.5, P.hullH, 0] },
+    dockFloor: { preset: 'orbit', center: [0, P.hullH * 0.3, 0], radius: B * 1.5, height: -P.hullH * 0.15, startDeg: 80, sweep: 14, lookUp: P.hullH * 0.5 },
+    gantry: { preset: 'zoomDetail', target: 'frontier', dir: [-0.4, 0.9, 0.5], fromDist: 160, toDist: 90 },
+    blockLift: { preset: 'zoomDetail', target: 'frontier', dir: [0.9, 0.25, -0.6], fromDist: 130, toDist: 70 },
+    deckTop: { preset: 'orbit', center: [L * 0.05, topY, 0], radius: B * 1.2, height: B * 0.9, startDeg: 160, sweep: 22 },
+    funnel: { preset: 'zoomDetail', target: [-L * 0.2, topY + 6, 0], dir: [0.3, 0.5, 1], fromDist: B * 2.4, toDist: B * 1.3 },
+    pools: { preset: 'zoomDetail', target: [0, topY, 0], dir: [-0.5, 1, 0.3], fromDist: B * 2.2, toDist: B * 1.2 },
+    dockWall: { preset: 'dolly', from: [-dockL * 0.5, dockH + 4, dockW * 0.5 + 2], to: [-dockL * 0.1, dockH + 3, dockW * 0.5 + 2], target: [L * 0.3, P.hullH, 0] },
+    flood: { preset: 'orbit', center: [L * 0.2, P.hullH * 0.3, 0], radius: B * 2.4, height: P.hullH * 0.6, startDeg: 300, sweep: 18 },
+    aerial: { preset: 'dolly', from: [-L * 1.0, L * 0.7, -L * 0.6], to: [-L * 0.6, L * 0.5, -L * 0.25], target: [0, P.hullH, 0] },
+    cutX: { preset: 'sectionCut', axis: 'x', cutFrom: L * 0.55, cutTo: L * 0.05, center: [L * 0.05, topY * 0.45, 0], radius: B * 3.2, height: topY * 0.6, startDeg: 80, sweep: 12 },
+    cutLow: { preset: 'sectionCut', axis: 'z', cutFrom: B * 0.6, cutTo: 0, center: [-L * 0.15, topY * 0.35, 0], radius: L * 0.4, height: P.hullH * 0.4, startDeg: -20, sweep: 10 },
   };
   api.setProgress(1);
   return api;

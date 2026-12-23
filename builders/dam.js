@@ -97,11 +97,29 @@ export default function buildDam(params = {}) {
       c.lerp(topC, smooth(y, H * (P.rim - 0.1), H * P.rim + 10 * S) * (1 - smooth(slope, 0.25, 0.5)));
       const n = fbm(x / (50 * S), z / (50 * S), P.seed + 7, 2);
       c.multiplyScalar(0.9 + n * 0.2);
+      if (slope > 0.3) c.multiplyScalar(0.88 + 0.12 * Math.sign(Math.sin(y / (H * 0.035) + n * 3)));
       return c;
     },
   });
   const terrain = addMesh(group, terrGeo, M(0xffffff, { vertexColors: true, roughness: 0.95 }), { shadow: false });
   terrain.receiveShadow = true;
+  // trees / shrubs on the slopes and the rim (detail for wide shots), kept off the dam band and below-pool slopes stay bare
+  {
+    const n = P.trees ?? 1400, tr = rng(P.seed + 31);
+    const tg = new THREE.ConeGeometry(1, 1, 6); tg.translate(0, 0.5, 0);
+    const ti = new THREE.InstancedMesh(tg, M(0xffffff, { roughness: 0.9 }), n);
+    const tm = new THREE.Matrix4(), tc = new THREE.Color();
+    let k = 0;
+    for (let tries = 0; tries < n * 6 && k < n; tries++) {
+      const x = (tr() * 2 - 1) * X, z = Zup + tr() * (Zdn - Zup);
+      const y = ground(x, z);
+      if (y < pool + 6 * S || (z > bandZ0 - 40 * S && z < bandZ1 + 40 * S && Math.abs(x) < halfRim + 60 * S)) continue;
+      const h = (8 + tr() * 10) * S * (P.treeScale ?? 1);
+      tm.makeScale(h * 0.35, h, h * 0.35); tm.setPosition(x, y - 0.5 * S, z);
+      ti.setMatrixAt(k, tm); ti.setColorAt(k, tc.set(P.treeColor ?? 0x3d7a37).offsetHSL((tr() - 0.5) * 0.05, 0, (tr() - 0.5) * 0.12)); k++;
+    }
+    ti.count = k; ti.castShadow = true; group.add(ti);
+  }
 
   // ---------- columns (monolith lifts) ----------
   const cols = [];
@@ -538,6 +556,12 @@ export default function buildDam(params = {}) {
         t.t.scale.y = hgt; t.t.position.set(t.x, t.yb + hgt / 2, t.z);
         t.cap.position.set(t.x, t.yb + hgt + 3 * S, t.z); t.cap.visible = eq > 0.95;
       }
+      // before / after the pour the 'frontier' is where the work is: river bank, cofferdam crest, dry pit, powerhouse
+      if (p < st.concrete[0]) {
+        if (p < st.diversion[1]) { if (chanX != null) frontierV.set(chanX, cofH, (zcU + zcD) / 2); else frontierV.set(w0 + 25 * S, groundAtDam(w0 + 25 * S) + 0.5, zcU - 30 * S); }
+        else if (p < st.cofferdam[1]) frontierV.set(-cofSpan * 0.3, cofH - 2 * S, zcU);
+        else frontierV.set(w0 * 0.3, 0.6 * S, (zu(0) + T(0)) * 0.5);
+      } else if (p > cw1 + 0.004 && houses[0]) frontierV.set((houses[0].x0 + houses[0].x1) / 2, phH * eq + 2.5 * S, houses[0].z0 + phD / 2);
       // cableway follows the pour
       if (P.cableway) {
         cable.visible = p > st.foundation[1] - 0.02 && p < st.equipment[1];
@@ -582,6 +606,39 @@ export default function buildDam(params = {}) {
       radius: Math.max(H * 1.15, B + phD) * 2.6, height: H * 0.3, startDeg: 80, sweep: 12 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.9, 0.6, 1.0], fromDist: H * 1.6, toDist: H * 0.55 },
   };
+  // More distinct angles (wave 2): each part of the dam on its own, from different heights and sides.
+  {
+    const toe = zu(0) + T(0), sx = spill ? (spill.x0 + spill.x1) / 2 : 0, h0 = houses[0], hx = h0 ? (h0.x0 + h0.x1) / 2 : L * 0.25;
+    const hz = h0 ? h0.z0 + phD / 2 : toe + 30 * S, abX = L * 0.42, abY = groundAtDam(abX) * 0.6 + H * 0.4;
+    const k = Math.max(H, 60 * S), sw = spill ? spill.x1 - spill.x0 : L * 0.2, hw = h0 ? h0.x1 - h0.x0 : L * 0.3;
+    Object.assign(api.views, {
+      crest: { preset: 'dolly', from: [-L * 0.48, H + k * 0.25, -cw * 2], to: [-L * 0.1, H + k * 0.18, -cw], target: [L * 0.2, H, cw], targetEnd: [L * 0.45, H * 0.9, cw] },
+      spillway: { preset: 'zoomDetail', target: [sx, H * 0.7, toe * 0.5], dir: [0.15, 0.45, 1], fromDist: Math.max(k * 2.2, sw * 1.5), toDist: Math.max(k * 1.2, sw * 0.95) },
+      spillToe: { preset: 'orbit', center: [sx, H * 0.4, toe * 0.4], radius: k * 1.6, height: riverL + 12 * S - H * 0.4, startDeg: -15, sweep: 18, lookUp: H * 0.25 },
+      powerhouse: { preset: 'zoomDetail', target: [hx, phH * 0.6, hz], dir: [0.55, 0.55, 1], fromDist: Math.max(k * 1.5, hw * 1.1), toDist: Math.max(k * 0.75, hw * 0.6) },
+      penstocks: { preset: 'dolly', from: [hx - hw * 0.75, H * 0.45, toe + Math.max(k * 1.1, hw * 0.45)], to: [hx - hw * 0.25, H * 0.4, toe + Math.max(k * 0.9, hw * 0.38)], target: [hx + hw * 0.1, H * 0.3, toe] },
+      tailrace: { preset: 'orbit', center: [hx * 0.6, 0, hz], radius: k * 3.2, height: k * 0.18, startDeg: 8, sweep: 14, lookUp: H * 0.35 },
+      abutment: { preset: 'orbit', center: [abX, abY, toe * 0.5], radius: k * 1.8, height: k * 1.1, startDeg: 55, sweep: 22 },
+      abutmentL: { preset: 'orbit', center: [-abX, abY, toe * 0.5], radius: k * 1.9, height: k * 1.2, startDeg: -60, sweep: -20 },
+      reservoir: { preset: 'dolly', from: [-L * 0.3, H * 2.0, -Rv * 1.3], to: [-L * 0.1, H * 1.7, -Rv * 0.8], target: [0, H * 0.7, 0] },
+      flyover: { preset: 'dolly', from: [L * 0.1, H * 2.6, toe + Rv * 1.1], to: [-L * 0.05, H * 2.2, -Rv * 0.2], target: [0, H * 0.5, 0], targetEnd: [0, H * 0.6, -Rv * 0.6] },
+      riverLow: { preset: 'dolly', from: [w0 * 0.3, riverL + 6 * S, toe + Rv * 1.4], to: [w0 * 0.1, riverL + 10 * S, toe + Rv * 0.7], target: [0, H * 0.45, toe * 0.5] },
+      divert: chanX != null
+        ? { preset: 'zoomDetail', target: [chanX, cofH, (zcU + zcD) / 2], dir: [chanSide * 0.8, 0.6, 0.7], fromDist: Math.max(k * 3, (zcD - zcU) * 0.9), toDist: Math.max(k * 2, (zcD - zcU) * 0.6) }
+        : { preset: 'zoomDetail', target: [w0 + 10 * S, groundAtDam(w0 + 10 * S) + 8 * S, zcU - 40 * S], dir: [-0.7, 0.35, -0.6], fromDist: k * 1.4, toDist: k * 0.7 },
+      valley: { preset: 'dolly', from: [-w0 * 0.2, H * 1.25, toe + Rv * 1.6], to: [w0 * 0.1, H * 1.0, toe + Rv * 1.0], target: [0, H * 0.5, 0], targetEnd: [0, H * 0.4, -Rv * 0.5] },
+      coffer: { preset: 'zoomDetail', target: [0, cofH * 0.7, zcU], dir: [0.6, 0.55, -0.9], fromDist: k * 2.2, toDist: k * 1.1 },
+      pit: { preset: 'orbit', center: [0, 0, (zcU + zcD) / 2], radius: k * 0.6, height: Math.max(k * 3.2, (zcD - zcU) * 1.3), startDeg: 100, sweep: 20 },
+      pitLow: { preset: 'orbit', center: [w0 * 0.3, 4 * S, toe * 0.4], radius: k * 1.1, height: k * 0.25, startDeg: 130, sweep: 16, lookUp: H * 0.1 },
+      upstreamFace: { preset: 'orbit', center: [L * 0.1, H * 0.5, 0], radius: k * 1.6, height: H * 0.9, startDeg: 215, sweep: 16 },
+      lift: { preset: 'zoomDetail', target: 'frontier', dir: [0.75, 0.5, 1], fromDist: k * 0.8, toDist: k * 0.38 },
+      liftTop: { preset: 'zoomDetail', target: 'frontier', dir: [0.2, 1, 0.35], fromDist: k * 0.9, toDist: k * 0.45 },
+      cutSpill: { preset: 'sectionCut', axis: 'x', cutFrom: L / 2 + 20 * S, cutTo: sx, center: [sx, H * 0.45, cz],
+        radius: Math.max(H * 1.15, B + phD) * 2.2, height: H * 0.9, startDeg: 62, sweep: 14 },
+      cutClose: { preset: 'sectionCut', axis: 'x', cutFrom: cutX + L * 0.08, cutTo: cutX, center: [cutX, H * 0.3, zu(cutX) + T(0) * 0.45],
+        radius: Math.max(H, B) * 1.25, height: H * 0.15, startDeg: 96, sweep: 10 },
+    });
+  }
   api.setProgress(1);
   return api;
 }
