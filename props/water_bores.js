@@ -32,19 +32,24 @@ export default function waterBores(p) {
   // cross passages (lit yellow so they read from the gap)
   for (let i = 0; i < np; i++) { const z = -40 - i * (L - 60) / np; const c = mesh(new THREE.BoxGeometry(G - 2 * R, 4, 4), E(0xffc21a, 0.6)); c.position.set(0, -R * 0.3, z); group.add(c); }
   const trains = tubes.map((x, i) => { const t = new THREE.Group(); for (let k = 0; k < 6; k++) { const car = mesh(new THREE.BoxGeometry(3, 3.6, 24), E(i ? 0xe8473d : 0xf3f0e6, 0.45)); car.position.set(0, 0, -k * 25); t.add(car); } t.position.x = x; group.add(t); return t; });
-  // lining close-up layers on the east tube wall near the face
+  // lining close-up on the east tube wall: layers stepped along the tunnel so all show at once
+  // (bare rock near the face → shotcrete → steel mesh → rock bolts → final concrete lining further in)
   const layers = new THREE.Group(); group.add(layers);
-  const mk = (r, c, e) => { const m = mesh(new THREE.CylinderGeometry(r, r, 30, 40, 1, true, -0.6, 1.2), E(c, e)); m.material.side = THREE.DoubleSide; m.rotation.x = Math.PI / 2; m.position.set(-G / 2, 0, -15); layers.add(m); return m; };
-  const shot = mk(R + 0.5, 0xa7ab9c, 0.3), mesh1 = mk(R + 0.35, 0x5f6a73, 0.2), fin = mk(R + 0.1, 0xeeeae0, 0.35);
-  const bolts = []; for (let i = 0; i < 10; i++) { const b = mesh(new THREE.CylinderGeometry(0.12, 0.12, 4, 6), mat(PALETTE.truckOrange)); const a = -0.5 + (i % 5) * 0.25; b.rotation.z = Math.PI / 2 - a; b.position.set(-G / 2 + Math.cos(a) * (R + 2), Math.sin(a) * (R + 2), -4 - Math.floor(i / 5) * 12); layers.add(b); bolts.push(b); }
-  const A = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(-G / 2, 0, 0), new THREE.Vector3(G / 2, 0, 0), new THREE.Vector3(0, -R * 0.3, -40), new THREE.Vector3(-G / 2 + R * 0.6, 0, -12)];
+  const arc = (r, z0, z1, m) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, z1 - z0, 48, 1, true, Math.PI / 2 - 1.1, 2.2), m); o.material.side = THREE.DoubleSide; o.rotation.x = Math.PI / 2; o.position.set(-G / 2, 0, -(z0 + z1) / 2); layers.add(o); return o; };
+  const rockW = arc(R + 0.55, 0, 40, E(0x5e574e, 0.25));
+  const shot = arc(R + 0.4, 6, 40, E(0xa7ab9c, 0.3));
+  const mesh1 = arc(R + 0.25, 13, 40, new THREE.MeshBasicMaterial({ color: 0x2b2f35, wireframe: true }));
+  mesh1.geometry = new THREE.CylinderGeometry(R + 0.25, R + 0.25, 27, 60, 14, true, Math.PI / 2 - 1.1, 2.2);
+  const fin = arc(R + 0.05, 26, 40, E(0xeeeae0, 0.35));
+  const bolts = []; for (let i = 0; i < 12; i++) { const b = mesh(new THREE.CylinderGeometry(0.15, 0.15, 3, 6), mat(PALETTE.truckOrange, { emissive: 0xff7a1a, emissiveIntensity: 0.4 })); const a2 = -0.8 + (i % 4) * 0.53; b.rotation.z = Math.PI / 2 + a2; b.position.set(-G / 2 + Math.cos(a2) * (R + 0.9), Math.sin(a2) * (R + 0.9), -16 - Math.floor(i / 4) * 3.5); layers.add(b); bolts.push(b); }
+  const A = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(-G / 2, 0, 0), new THREE.Vector3(G / 2, 0, 0), new THREE.Vector3(0, -R * 0.3, -40), new THREE.Vector3(-G / 2 + R * 0.8, 0, -16)];
   return {
     group,
     update(ctx) {
       const t = ctx.t, lin = p.mode === 'lining', u = clamp01((ctx.u ?? 0) * 1.1);
       trains.forEach((tr, i) => { tr.visible = p.train !== false && !lin; tr.position.z = i ? -((t * 18) % (L + 150)) + 150 : -L + ((t * 18 + 300) % (L + 150)); tr.position.y = -R * 0.62 + 2.6; tr.children.forEach(c => (c.visible = tr.position.z + c.position.z < -14)); });
       layers.visible = lin;
-      if (lin) { shot.visible = true; mesh1.visible = u > 0.25; bolts.forEach((b, i) => (b.visible = u > 0.4 + i * 0.02)); fin.visible = u > 0.7; }
+      if (lin) { shot.visible = u > 0.05; mesh1.visible = u > 0.25; bolts.forEach((b, i) => (b.visible = u > 0.4 + i * 0.02)); fin.visible = u > 0.65; }
     },
     anchor(i) { group.updateMatrixWorld(true); return (A[i] || A[0]).clone().applyMatrix4(group.matrixWorld); },
   };
