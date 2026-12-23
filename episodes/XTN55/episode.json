@@ -51,6 +51,63 @@
       "density": 0.6,
       "seed": 55,
       "heightScale": 0.6
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "pos": [
+        30,
+        0,
+        175
+      ],
+      "workers": 16,
+      "spread": 14,
+      "stacks": 3,
+      "vehicles": [
+        {
+          "kind": "excavator",
+          "from": [
+            -6,
+            -10
+          ],
+          "to": [
+            -6,
+            -10
+          ]
+        },
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            24,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ]
+    },
+    {
+      "id": "lifeTop",
+      "type": "site_life",
+      "follow": "frontier",
+      "workers": 10,
+      "spread": 7,
+      "stacks": 1
     }
   ],
   "shots": [
@@ -64,29 +121,11 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "heightEnd": 60
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "hero"
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "1,5 tỷ CAD",
-              "text": "số nợ",
-              "from": 2,
-              "to": 7
-            }
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -96,8 +135,30 @@
             1
           ],
           "camera": {
-            "view": "tower",
-            "sweep": 11
+            "view": "towerBase"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "1,5 tỷ CAD",
+              "text": "số nợ",
+              "from": 2,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -106,6 +167,10 @@
               "text": "Sân vận động Olympic Montreal: món nợ 30 năm mới trả xong",
               "from": 4
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -120,8 +185,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "wide"
           },
           "overlays": [
             {
@@ -136,6 +200,10 @@
               "sub": "Montreal, Quebec",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -145,8 +213,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14
+            "view": "street"
           },
           "overlays": [
             {
@@ -156,6 +223,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -166,23 +237,25 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
-          }
+            "view": "profile"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 15
+            "view": "topDown"
           },
           "overlays": [
             {
@@ -192,6 +265,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -206,9 +283,12 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14
-          }
+            "view": "roofClose"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -217,9 +297,12 @@
             1
           ],
           "camera": {
-            "view": "tower",
-            "sweep": 15
-          }
+            "view": "towerTop"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -229,12 +312,11 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0.03
+            0.01,
+            0.04
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "life"
           },
           "overlays": [
             {
@@ -244,18 +326,23 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.03,
-            0.08
+            0.02,
+            0.05
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
-          }
+            "view": "lifeCar"
+          },
+          "hide": [
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -265,24 +352,33 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.07,
+            0.08
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 15
-          }
+            "view": "topDown",
+            "startDeg": 300
+          },
+          "hide": [
+            "life",
+            "lifeTop",
+            "city"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.09,
+            0.13
           ],
           "camera": {
-            "view": "low",
-            "sweep": 15
-          }
+            "view": "consoleClose",
+            "startDeg": 280
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -292,24 +388,28 @@
         {
           "weight": 1,
           "progress": [
-            0.1,
-            0.2
+            0.2,
+            0.25
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
-          }
+            "view": "lifeTop"
+          },
+          "hide": [
+            "life"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.2,
+            0.25,
             0.3
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 14
-          }
+            "view": "lifeTop2"
+          },
+          "hide": [
+            "life"
+          ]
         }
       ]
     },
@@ -319,24 +419,30 @@
         {
           "weight": 1,
           "progress": [
-            "consoles",
-            0.25
+            0.12,
+            0.38
           ],
           "camera": {
-            "view": "low",
-            "sweep": 15
-          }
+            "view": "frontier"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.25,
-            "consoles:end"
+            0.2,
+            0.4
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 16
-          }
+            "view": "consoleClose"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -346,23 +452,26 @@
         {
           "weight": 1,
           "progress": [
-            "ring",
-            "ring:end"
+            0.42,
+            0.5
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 15
-          }
+            "view": "ringClose"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "ring",
-            "ring:end"
+            0.45,
+            0.5
           ],
           "camera": {
-            "view": "top",
-            "sweep": 15
+            "view": "hero",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -372,6 +481,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -382,24 +495,29 @@
         {
           "weight": 1,
           "progress": [
-            "ring",
-            "tower1976"
+            0.3,
+            0.5
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 15
-          }
+            "view": "aerial"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "tower1976",
-            "tower1976:end"
+            0.45,
+            0.5
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
-          }
+            "view": "lifeCar"
+          },
+          "hide": [
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -409,23 +527,25 @@
         {
           "weight": 1,
           "progress": [
-            "tower1976",
-            "tower1976:end"
+            0.55,
+            0.6
           ],
           "camera": {
-            "view": "tower",
-            "sweep": 13
-          }
+            "view": "tower"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "tower1976",
-            "tower1976:end"
+            0.6,
+            0.6
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "bowlInside"
           },
           "overlays": [
             {
@@ -435,6 +555,10 @@
               "from": 6,
               "to": 12
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -449,9 +573,13 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 14
-          }
+            "view": "cut"
+          },
+          "hide": [
+            "life",
+            "lifeTop",
+            "city"
+          ]
         },
         {
           "weight": 1,
@@ -460,8 +588,7 @@
             1
           ],
           "camera": {
-            "view": "tower",
-            "sweep": 15
+            "view": "cutX"
           },
           "overlays": [
             {
@@ -471,6 +598,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop",
+            "city"
           ]
         }
       ]
@@ -481,12 +613,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.6,
+            0.6
           ],
           "camera": {
             "view": "wide",
-            "sweep": 15
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -496,17 +628,20 @@
               "from": 4,
               "to": 10
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.6,
+            0.6
           ],
           "camera": {
-            "view": "top",
-            "sweep": 15
+            "view": "low"
           },
           "overlays": [
             {
@@ -516,6 +651,10 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -526,12 +665,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.65,
+            0.65
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "street",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -542,17 +681,20 @@
               "source": "IOC [S1]",
               "from": 3
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.65,
+            0.65
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
+            "view": "topDown"
           },
           "overlays": [
             {
@@ -562,17 +704,21 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.65,
+            0.65
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "profile",
+            "startDeg": 90
           },
           "overlays": [
             {
@@ -583,6 +729,10 @@
               "source": "IOC [S1]",
               "from": 2
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -597,8 +747,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 16
+            "view": "aerial",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -608,6 +758,10 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -617,8 +771,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 16
+            "view": "funi"
           },
           "overlays": [
             {
@@ -628,6 +781,10 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -642,8 +799,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 16
+            "view": "hero",
+            "startDeg": 260
           },
           "overlays": [
             {
@@ -653,6 +810,10 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -662,8 +823,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 17
+            "view": "roofClose",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -673,6 +834,10 @@
               "from": 5,
               "to": 11
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -683,12 +848,11 @@
         {
           "weight": 1,
           "progress": [
-            "tower1987",
-            0.76
+            0.7,
+            0.84
           ],
           "camera": {
-            "view": "tower",
-            "sweep": 13
+            "view": "towerBase"
           },
           "overlays": [
             {
@@ -698,18 +862,25 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.76,
-            "tower1987:end"
+            0.72,
+            0.82
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 14
-          }
+            "view": "frontier"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -719,12 +890,11 @@
         {
           "weight": 1,
           "progress": [
-            "roof",
-            0.92
+            0.85,
+            1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "towerTop"
           },
           "overlays": [
             {
@@ -734,18 +904,25 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.92,
-            "roof:end"
+            0.9,
+            1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
-          }
+            "view": "bowlInside"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -759,8 +936,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "roofClose",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -770,6 +947,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -779,9 +960,13 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
-          }
+            "view": "topDown",
+            "startDeg": 200
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -795,8 +980,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "consoleClose",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -806,6 +991,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -815,8 +1004,8 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "ringClose",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -826,6 +1015,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -841,43 +1034,11 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 12
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "wide",
-            "sweep": 12
-          }
-        }
-      ]
-    },
-    {
-      "id": "newroof",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "top",
-            "sweep": 12
+            "startDeg": 340
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "870 triệu CAD",
-              "text": "ngân sách mái thép mới",
-              "from": 3,
-              "to": 9
-            }
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -887,8 +1048,52 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "towerTop",
+            "startDeg": 30
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "newroof",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            1
+          ],
+          "camera": {
+            "view": "roofClose",
+            "startDeg": 30
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "870 triệu CAD",
+              "text": "ngân sách mái thép mới",
+              "from": 3,
+              "to": 9
+            }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "aerial",
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -898,6 +1103,10 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -912,8 +1121,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
+            "view": "street",
+            "startDeg": 40
           },
           "overlays": [
             {
@@ -923,6 +1132,10 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -932,9 +1145,13 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
-          }
+            "view": "low",
+            "startDeg": 40
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -948,9 +1165,13 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
-          }
+            "view": "wide",
+            "startDeg": 200
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -959,8 +1180,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "profile",
+            "startDeg": 180
           },
           "overlays": [
             {
@@ -970,6 +1191,10 @@
               "from": 4,
               "to": 10
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -984,8 +1209,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "hero",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -1007,6 +1232,10 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1017,8 +1246,7 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 13,
-            "radiusEnd": 1.6
+            "startDeg": 80
           },
           "overlays": [
             {
@@ -1027,9 +1255,59 @@
               "text": "Sân vận động Olympic Montreal: món nợ 30 năm mới trả xong",
               "from": 3
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
     }
-  ]
+  ],
+  "views": {
+    "life": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        0.8
+      ],
+      "fromDist": 34,
+      "toDist": 14
+    },
+    "lifeCar": {
+      "preset": "zoomDetail",
+      "target": "life:101",
+      "dir": [
+        -0.7,
+        0.4,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 13
+    },
+    "lifeTop": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:0",
+      "dir": [
+        1,
+        0.55,
+        0.7
+      ],
+      "fromDist": 40,
+      "toDist": 18
+    },
+    "lifeTop2": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:3",
+      "dir": [
+        -0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 32,
+      "toDist": 14
+    }
+  }
 }
