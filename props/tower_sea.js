@@ -2,11 +2,12 @@
 // Tham số: size (cạnh mặt biển, m), level (mặt nước, m), color,
 //   islands: [{x, z, rx, rz, h, color}] đảo hình elip có bờ thoải,
 //   lands: [{x, z, w, d, h, color}] dải đất liền (khối hộp phẳng),
-//   rocks: số tảng đá chắn sóng quanh đảo đầu tiên.
+//   rocks: số tảng đá chắn sóng quanh đảo đầu tiên,
+//   causeways: [{from: [x,z], to: [x,z], width}] đê đắp nối đảo với đất liền (Heptastadion).
 import * as THREE from 'three';
 import { rng } from '../kit/noise.js';
 
-export default function islandSea({ size = 7000, level = -0.8, color = 0x2f9bd8, islands = [], lands = [], rocks = 0, seed = 3 }) {
+export default function islandSea({ size = 7000, level = -0.8, color = 0x2f9bd8, islands = [], lands = [], rocks = 0, causeways = [], seed = 3 }) {
   const group = new THREE.Group();
   const water = new THREE.Mesh(new THREE.PlaneGeometry(size, size, 1, 1).rotateX(-Math.PI / 2),
     new THREE.MeshStandardMaterial({ color, roughness: 0.22, metalness: 0.05 }));
@@ -33,6 +34,12 @@ export default function islandSea({ size = 7000, level = -0.8, color = 0x2f9bd8,
     m.position.set(l.x, level - 0.4 + h / 2, l.z);
     m.receiveShadow = true;
     group.add(m);
+  }
+  for (const c of causeways) {
+    const [x0, z0] = c.from, [x1, z1] = c.to, len = Math.hypot(x1 - x0, z1 - z0);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(c.width ?? 18, 3, len), new THREE.MeshStandardMaterial({ color: 0xd8bf88, roughness: 0.95 }));
+    m.position.set((x0 + x1) / 2, level + 0.6, (z0 + z1) / 2); m.rotation.y = Math.atan2(x1 - x0, z1 - z0);
+    m.receiveShadow = true; group.add(m);
   }
   if (rocks && islands[0]) {
     const r = rng(seed), is = islands[0];

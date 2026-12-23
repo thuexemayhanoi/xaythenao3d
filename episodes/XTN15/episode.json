@@ -91,6 +91,183 @@
         0.8,
         1
       ]
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "ancient",
+      "workers": 16,
+      "spread": 14,
+      "stacks": 2,
+      "follow": "frontier"
+    },
+    {
+      "id": "crowd",
+      "type": "site_life",
+      "era": "ancient",
+      "workers": 40,
+      "spread": 40,
+      "work": "carry",
+      "stacks": 3,
+      "follow": "frontier"
+    },
+    {
+      "id": "slip",
+      "type": "water_slipway",
+      "pos": [
+        3000,
+        0,
+        0
+      ],
+      "lift": 4,
+      "width": 60
+    },
+    {
+      "id": "grain",
+      "type": "water_grain",
+      "pos": [
+        3000,
+        0,
+        1500
+      ],
+      "boats": 8
+    },
+    {
+      "id": "today",
+      "type": "water_grain",
+      "pos": [
+        3000,
+        0,
+        3000
+      ],
+      "boats": 6,
+      "modern": true,
+      "length": 520,
+      "width": 44
+    },
+    {
+      "id": "prof",
+      "type": "water_profile",
+      "pos": [
+        -3000,
+        0,
+        0
+      ],
+      "vScale": 9,
+      "width": 80,
+      "base": -14,
+      "steps": [
+        [
+          300,
+          2
+        ],
+        [
+          250,
+          8
+        ],
+        [
+          200,
+          18
+        ],
+        [
+          150,
+          30
+        ],
+        [
+          140,
+          42
+        ],
+        [
+          150,
+          36
+        ],
+        [
+          200,
+          28
+        ],
+        [
+          250,
+          20
+        ],
+        [
+          180,
+          12
+        ]
+      ],
+      "marks": [
+        {
+          "at": 4,
+          "text": "Nam Vượng · ~42 m",
+          "height": 70,
+          "size": 30
+        },
+        {
+          "at": 0,
+          "text": "Hàng Châu",
+          "height": 40,
+          "size": 22
+        },
+        {
+          "at": 8,
+          "text": "Bắc Kinh",
+          "height": 40,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "barsM",
+      "type": "bars",
+      "pos": [
+        2880,
+        1.5,
+        -95
+      ],
+      "height": 30,
+      "items": [
+        {
+          "value": 5.5,
+          "text": "5,5 triệu người",
+          "label": "sử ghi (thời Tùy)",
+          "color": 15222589
+        },
+        {
+          "value": 1,
+          "text": "~1 triệu người",
+          "label": "ước tính hiện đại",
+          "color": 3112918
+        }
+      ]
+    },
+    {
+      "id": "barsS",
+      "type": "bars",
+      "pos": [
+        2850,
+        1.5,
+        1390
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 1794,
+          "text": "1.794 km",
+          "label": "Đại Vận Hà",
+          "color": 16761370
+        },
+        {
+          "value": 193.3,
+          "text": "193,3 km",
+          "label": "kênh Suez",
+          "color": 3112918
+        },
+        {
+          "value": 81.3,
+          "text": "81,3 km",
+          "label": "kênh Panama",
+          "color": 3844182
+        }
+      ]
     }
   ],
   "shots": [
@@ -104,8 +281,7 @@
             0.9
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "ship1"
           },
           "overlays": [
             {
@@ -115,6 +291,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -124,8 +309,7 @@
             0.9
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "ship2"
           },
           "overlays": [
             {
@@ -135,6 +319,15 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -144,8 +337,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "chamber"
           },
           "overlays": [
             {
@@ -154,6 +346,15 @@
               "text": "Đại Vận Hà: con kênh đào nhân tạo dài nhất thế giới cổ đại",
               "from": 2
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         }
       ]
@@ -168,8 +369,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 15
+            "view": "hero"
           },
           "overlays": [
             {
@@ -184,6 +384,15 @@
               "sub": "Bắc Kinh–Hàng Châu dài khoảng 1.794 km",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -193,8 +402,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
+            "view": "wide"
           },
           "overlays": [
             {
@@ -204,6 +412,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         }
       ]
@@ -218,8 +435,7 @@
             0.3
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "sideLow"
           },
           "overlays": [
             {
@@ -234,6 +450,15 @@
               "sub": "Năm 486 trước Công nguyên",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -243,9 +468,17 @@
             "transit:end"
           ],
           "camera": {
-            "view": "follow",
-            "sweep": 14
-          }
+            "view": "gate"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -259,8 +492,7 @@
             0.3
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "stepView"
           },
           "overlays": [
             {
@@ -282,6 +514,15 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -291,9 +532,17 @@
             0.6
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
+            "view": "wallClose"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         },
         {
           "weight": 1,
@@ -302,9 +551,17 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
-          }
+            "view": "approach"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -318,8 +575,7 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "crowdW"
           },
           "overlays": [
             {
@@ -332,6 +588,14 @@
               "text": "Đào bằng tay",
               "from": 1
             }
+          ],
+          "hide": [
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -341,9 +605,16 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
-          }
+            "view": "cut"
+          },
+          "hide": [
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         },
         {
           "weight": 1,
@@ -352,8 +623,7 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9
+            "view": "crowdC"
           },
           "overlays": [
             {
@@ -363,6 +633,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         }
       ]
@@ -377,8 +655,7 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "prof"
           },
           "overlays": [
             {
@@ -391,6 +668,14 @@
               "text": "Nước không chảy lên dốc",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -400,8 +685,7 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "profTop"
           },
           "overlays": [
             {
@@ -411,6 +695,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "barsM",
+            "barsS"
           ]
         }
       ]
@@ -425,8 +717,7 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "slip"
           },
           "overlays": [
             {
@@ -435,6 +726,14 @@
               "text": "Dốc trượt: nguy hiểm",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -444,9 +743,16 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "follow",
-            "sweep": 12
-          }
+            "view": "slipHaul"
+          },
+          "hide": [
+            "crowd",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -460,8 +766,7 @@
             "walls:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "low"
           },
           "overlays": [
             {
@@ -474,6 +779,15 @@
               "text": "Tường âu bằng đá",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -483,9 +797,17 @@
             "walls:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
-          }
+            "view": "wallTop"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -499,16 +821,17 @@
             "walls:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.4,
-              1
-            ],
-            "fromDist": 40,
-            "toDist": 15
-          }
+            "view": "life5"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         },
         {
           "weight": 1,
@@ -517,9 +840,17 @@
             "walls:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
+            "view": "lockTop"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -533,8 +864,7 @@
             "gates:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "gateLow"
           },
           "overlays": [
             {
@@ -547,6 +877,15 @@
               "text": "Cửa phai gỗ",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -556,8 +895,14 @@
             "gates:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "gate",
+            "dir": [
+              0.698,
+              0.688,
+              -0.668
+            ],
+            "fromDist": 101.2,
+            "toDist": 50.6
           },
           "overlays": [
             {
@@ -567,6 +912,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -576,16 +930,27 @@
             "gates:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.5,
-              1
+            "view": "chamber",
+            "from": [
+              -57.0,
+              12.75,
+              15.96
             ],
-            "fromDist": 50,
-            "toDist": 25
-          }
+            "to": [
+              -26.6,
+              12.38,
+              12.31
+            ]
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -599,9 +964,17 @@
             "flood:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "lake"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         },
         {
           "weight": 1,
@@ -610,9 +983,27 @@
             "flood:end"
           ],
           "camera": {
-            "view": "follow",
-            "sweep": 11
-          }
+            "view": "approach",
+            "from": [
+              -352.16,
+              22.5,
+              21.6
+            ],
+            "to": [
+              -171.44,
+              17.5,
+              6.0
+            ]
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -626,8 +1017,7 @@
             "transit:end"
           ],
           "camera": {
-            "view": "follow",
-            "sweep": 12
+            "view": "ship3"
           },
           "overlays": [
             {
@@ -636,6 +1026,15 @@
               "text": "Nước dâng từng nấc",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -645,9 +1044,24 @@
             "transit:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
-          }
+            "view": "ship1",
+            "dir": [
+              1.244,
+              0.625,
+              -0.302
+            ],
+            "fromDist": 49.68,
+            "toDist": 26.91
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -657,12 +1071,23 @@
         {
           "weight": 1,
           "progress": [
-            "flood",
+            "flood:end",
             "flood:end"
           ],
           "camera": {
-            "view": "cut"
-          }
+            "view": "cutHigh",
+            "startDeg": 38,
+            "sweep": -14
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         },
         {
           "weight": 1,
@@ -671,9 +1096,20 @@
             "transit"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 7
-          }
+            "view": "stepView",
+            "startDeg": -10,
+            "radius": 161.0,
+            "height": 21.6
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         },
         {
           "weight": 1,
@@ -682,8 +1118,17 @@
             "transit:end"
           ],
           "camera": {
-            "view": "cut"
-          }
+            "view": "cutHigh"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -697,8 +1142,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "top"
           },
           "overlays": [
             {
@@ -713,6 +1157,15 @@
               "sub": "từ năm 1281 đến 1293",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -723,7 +1176,9 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 13
+            "startDeg": 210,
+            "radius": 156.4,
+            "height": 57.6
           },
           "overlays": [
             {
@@ -733,6 +1188,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         }
       ]
@@ -747,8 +1211,9 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "cut",
+            "startDeg": 25,
+            "height": 16.0
           },
           "overlays": [
             {
@@ -758,6 +1223,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -768,8 +1242,19 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 11
-          }
+            "startDeg": 265,
+            "radius": 368.0,
+            "height": 153.6
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -783,8 +1268,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
+            "view": "profSum"
           },
           "overlays": [
             {
@@ -797,6 +1281,14 @@
               "text": "Thời Minh · điều tiết nước ở Nam Vượng",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -806,9 +1298,24 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "gateLow",
+            "dir": [
+              -0.196,
+              0.438,
+              1.012
+            ],
+            "fromDist": 92.0,
+            "toDist": 50.6
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -822,8 +1329,7 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
+            "view": "crowdH"
           },
           "overlays": [
             {
@@ -834,6 +1340,14 @@
               "source": "UNESCO",
               "from": 2
             }
+          ],
+          "hide": [
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -843,8 +1357,7 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "barsM"
           },
           "overlays": [
             {
@@ -854,6 +1367,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "grain",
+            "today",
+            "prof",
+            "barsS"
           ]
         },
         {
@@ -863,8 +1383,7 @@
             "excavate:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "barsMb"
           },
           "overlays": [
             {
@@ -874,6 +1393,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "grain",
+            "today",
+            "prof",
+            "barsS"
           ]
         }
       ]
@@ -888,8 +1414,7 @@
             "transit:end"
           ],
           "camera": {
-            "view": "follow",
-            "sweep": 12
+            "view": "grain"
           },
           "overlays": [
             {
@@ -899,6 +1424,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -908,9 +1441,16 @@
             "transit:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
-          }
+            "view": "grainQ"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         },
         {
           "weight": 1,
@@ -919,9 +1459,16 @@
             "transit:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
-          }
+            "view": "grainBoat"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -936,7 +1483,9 @@
           ],
           "camera": {
             "view": "top",
-            "sweep": 12
+            "startDeg": 155,
+            "radius": 36.8,
+            "height": 307.2
           },
           "overlays": [
             {
@@ -951,6 +1500,15 @@
               "sub": "Năm 1396",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -960,8 +1518,10 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "lake",
+            "startDeg": 135,
+            "radius": 161.0,
+            "height": 26.4
           },
           "overlays": [
             {
@@ -971,6 +1531,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         }
       ]
@@ -985,8 +1554,14 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "ship3",
+            "dir": [
+              -0.737,
+              0.75,
+              -0.785
+            ],
+            "fromDist": 38.64,
+            "toDist": 20.93
           },
           "overlays": [
             {
@@ -996,6 +1571,15 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -1006,7 +1590,9 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 13
+            "startDeg": 80,
+            "radius": 115.6,
+            "height": 40.8
           },
           "overlays": [
             {
@@ -1016,6 +1602,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         }
       ]
@@ -1030,8 +1625,7 @@
             "transit:end"
           ],
           "camera": {
-            "view": "follow",
-            "sweep": 13
+            "view": "today"
           },
           "overlays": [
             {
@@ -1041,6 +1635,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -1050,8 +1652,7 @@
             "transit:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
+            "view": "todayLow"
           },
           "overlays": [
             {
@@ -1061,6 +1662,14 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         }
       ]
@@ -1075,35 +1684,64 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 7
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "hero",
-            "sweep": 8,
-            "radius": 200,
-            "radiusEnd": 350
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
             "view": "wide",
-            "sweep": 8,
-            "radius": 350,
-            "radiusEnd": 600
-          }
+            "startDeg": 135,
+            "radius": 272.0,
+            "height": 108.8
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "startDeg": 55,
+            "radius": 68.0,
+            "height": 21.76
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top",
+            "startDeg": 25,
+            "radius": 27.2,
+            "height": 217.6
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
+          ]
         }
       ]
     },
@@ -1117,8 +1755,14 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8
+            "view": "gate",
+            "dir": [
+              0.063,
+              0.468,
+              0.964
+            ],
+            "fromDist": 114.4,
+            "toDist": 57.2
           },
           "overlays": [
             {
@@ -1128,6 +1772,15 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "grain",
+            "today",
+            "prof",
+            "barsM",
+            "barsS"
           ]
         },
         {
@@ -1137,9 +1790,15 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 8
-          }
+            "view": "barsS"
+          },
+          "hide": [
+            "crowd",
+            "slip",
+            "today",
+            "prof",
+            "barsM"
+          ]
         },
         {
           "weight": 1,
@@ -1148,10 +1807,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 8,
-            "radius": 250,
-            "radiusEnd": 600
+            "view": "barsSb"
           },
           "overlays": [
             {
@@ -1160,9 +1816,289 @@
               "text": "Đại Vận Hà: con kênh đào nhân tạo dài nhất thế giới cổ đại",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "slip",
+            "today",
+            "prof",
+            "barsM"
           ]
         }
       ]
     }
-  ]
+  ],
+  "views": {
+    "life1": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        1
+      ],
+      "fromDist": 32,
+      "toDist": 14
+    },
+    "life2": {
+      "preset": "zoomDetail",
+      "target": "life:3",
+      "dir": [
+        -1,
+        0.45,
+        0.4
+      ],
+      "fromDist": 16,
+      "toDist": 7
+    },
+    "life3": {
+      "preset": "zoomDetail",
+      "target": "life:4",
+      "dir": [
+        0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 26,
+      "toDist": 12
+    },
+    "life4": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        -0.3,
+        1,
+        0.6
+      ],
+      "fromDist": 55,
+      "toDist": 28
+    },
+    "life5": {
+      "preset": "zoomDetail",
+      "target": "life:7",
+      "dir": [
+        -1,
+        0.3,
+        -0.6
+      ],
+      "fromDist": 24,
+      "toDist": 11
+    },
+    "ship1": {
+      "preset": "zoomDetail",
+      "target": "ship:0",
+      "dir": [
+        0.8,
+        0.5,
+        1
+      ],
+      "fromDist": 43.199999999999996,
+      "toDist": 23.400000000000002
+    },
+    "ship2": {
+      "preset": "zoomDetail",
+      "target": "ship:0",
+      "dir": [
+        -1,
+        0.3,
+        -0.4
+      ],
+      "fromDist": 43.199999999999996,
+      "toDist": 23.400000000000002
+    },
+    "ship3": {
+      "preset": "zoomDetail",
+      "target": "boat2:0",
+      "dir": [
+        0.4,
+        0.6,
+        -1
+      ],
+      "fromDist": 33.6,
+      "toDist": 18.2
+    },
+    "crowdW": {
+      "preset": "zoomDetail",
+      "target": "crowd:0",
+      "dir": [
+        0.8,
+        0.7,
+        1
+      ],
+      "fromDist": 80,
+      "toDist": 50
+    },
+    "crowdC": {
+      "preset": "zoomDetail",
+      "target": "crowd:5",
+      "dir": [
+        -0.7,
+        0.4,
+        0.8
+      ],
+      "fromDist": 22,
+      "toDist": 11
+    },
+    "crowdH": {
+      "preset": "zoomDetail",
+      "target": "crowd:0",
+      "dir": [
+        0.3,
+        1.4,
+        0.6
+      ],
+      "fromDist": 110,
+      "toDist": 75
+    },
+    "prof": {
+      "preset": "orbit",
+      "center": "prof:4",
+      "radius": 760,
+      "height": 280,
+      "startDeg": 0,
+      "sweep": 14
+    },
+    "profTop": {
+      "preset": "zoomDetail",
+      "target": "prof:4",
+      "dir": [
+        0.3,
+        0.45,
+        1
+      ],
+      "fromDist": 760,
+      "toDist": 540
+    },
+    "profSum": {
+      "preset": "zoomDetail",
+      "target": "prof:4",
+      "dir": [
+        0.4,
+        1.2,
+        0.8
+      ],
+      "fromDist": 560,
+      "toDist": 400
+    },
+    "slip": {
+      "preset": "orbit",
+      "center": "slip:0",
+      "radius": 110,
+      "height": 45,
+      "startDeg": 20,
+      "sweep": 18
+    },
+    "slipHaul": {
+      "preset": "zoomDetail",
+      "target": "slip:1",
+      "dir": [
+        0.3,
+        0.45,
+        1
+      ],
+      "fromDist": 40,
+      "toDist": 22
+    },
+    "slipWreck": {
+      "preset": "zoomDetail",
+      "target": "slip:3",
+      "dir": [
+        0.6,
+        0.5,
+        -1
+      ],
+      "fromDist": 45,
+      "toDist": 26
+    },
+    "grain": {
+      "preset": "zoomDetail",
+      "target": "grain:4",
+      "dir": [
+        0.6,
+        0.45,
+        1
+      ],
+      "fromDist": 130,
+      "toDist": 85
+    },
+    "grainQ": {
+      "preset": "zoomDetail",
+      "target": "grain:3",
+      "dir": [
+        0.4,
+        0.45,
+        -1
+      ],
+      "fromDist": 70,
+      "toDist": 40
+    },
+    "grainBoat": {
+      "preset": "zoomDetail",
+      "target": "grain:1",
+      "dir": [
+        0.5,
+        0.35,
+        1
+      ],
+      "fromDist": 40,
+      "toDist": 22
+    },
+    "today": {
+      "preset": "orbit",
+      "center": "today:0",
+      "radius": 150,
+      "height": 210,
+      "startDeg": 20,
+      "sweep": 18
+    },
+    "todayLow": {
+      "preset": "zoomDetail",
+      "target": "today:1",
+      "dir": [
+        0.6,
+        0.2,
+        0.8
+      ],
+      "fromDist": 70,
+      "toDist": 40
+    },
+    "barsM": {
+      "preset": "orbit",
+      "center": "barsM:0",
+      "radius": 80,
+      "height": 14,
+      "startDeg": -10,
+      "sweep": 18
+    },
+    "barsMb": {
+      "preset": "zoomDetail",
+      "target": "barsM:2",
+      "dir": [
+        0.3,
+        0.2,
+        1
+      ],
+      "fromDist": 55,
+      "toDist": 34
+    },
+    "barsS": {
+      "preset": "orbit",
+      "center": "barsS:0",
+      "radius": 110,
+      "height": 18,
+      "startDeg": 10,
+      "sweep": -18
+    },
+    "barsSb": {
+      "preset": "zoomDetail",
+      "target": "barsS:2",
+      "dir": [
+        0.3,
+        0.2,
+        1
+      ],
+      "fromDist": 60,
+      "toDist": 38
+    }
+  }
 }

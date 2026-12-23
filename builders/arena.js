@@ -439,10 +439,41 @@ export default function buildArena(params = {}) {
     api.views.inside = { preset: 'orbit', center: [0, 30, 0], radius: 12, height: -22, startDeg: 0, sweep: 40, lookUp: 6, fov: 70 };
     api.views.cut = { preset: 'sectionCut', axis: 'x', cutFrom: 32, cutTo: 0, center: [0, 22, 0], radius: 120, height: 25, startDeg: 80, sweep: 14 };
     api.views.frontier = { preset: 'zoomDetail', target: 'frontier', dir: [1, 0.7, 0.9], fromDist: 70, toDist: 34 };
+    Object.assign(api.views, {
+      aerial: { preset: 'orbit', center: [0, 25, 10], radius: 70, height: 110, startDeg: 200, sweep: 30 },
+      piazza: { preset: 'dolly', from: [6, 1.7, 115], to: [3, 1.7, 78], target: [0, 16, 30] },
+      portico: { preset: 'dolly', from: [-13, 2, 50], to: [13, 2, 50], target: [0, 8, 32] },
+      columns: { preset: 'zoomDetail', target: [-9, 8, 44], dir: [-1, 0.15, 0.6], fromDist: 30, toDist: 14 },
+      oculus: { preset: 'orbit', center: [0, 44, 0], radius: 3, height: -41, startDeg: 0, sweep: 60, fov: 75 },
+      door: { preset: 'dolly', from: [0, 2, 24], to: [0, 2, 12], target: [0, 26, -18], fov: 60 },
+      domeTop: { preset: 'orbit', center: [0, 40, 0], radius: 38, height: 22, startDeg: 300, sweep: 35 },
+      drum: { preset: 'zoomDetail', target: [-20, 14, -20], dir: [-1, 0.2, -0.8], fromDist: 45, toDist: 20 },
+      back: { preset: 'orbit', center: [0, 18, 0], radius: 85, height: 6, startDeg: 160, sweep: 30, lookUp: 6 },
+      cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: 30, cutTo: 0, center: [0, 22, 0], radius: 110, height: 30, startDeg: 15, sweep: 14 },
+      shell: { preset: 'sectionCut', axis: 'x', cutFrom: 0, cutTo: 0, center: [0, 38, -12], radius: 40, height: 6, startDeg: 90, sweep: 10 },
+      centering: { preset: 'orbit', center: [0, 30, 0], radius: 14, height: -18, startDeg: 40, sweep: 40, fov: 70 },
+    });
   } else {
     api.views.cut = { preset: 'sectionCut', axis: 'x', cutFrom: radius * 1.05, cutTo: 0, center: [0, 10, 0], radius: 200, height: 95, startDeg: 78, sweep: 14 };
     api.views.inside = { preset: 'orbit', center: [0, 20, 0], radius: 70, height: 18, startDeg: 160, sweep: 30, fov: 55 };
     api.views.frontier = { preset: 'zoomDetail', target: 'frontier', dir: [1, 0.55, 0.9], fromDist: 120, toDist: 50 };
+    const Bo = 78, Ao = radius;  // outer half-axes (z, x)
+    Object.assign(api.views, {
+      aerial: { preset: 'orbit', center: [0, 5, 0], radius: 280, height: 150, startDeg: 300, sweep: 25 },
+      street: { preset: 'dolly', from: [70, 1.7, Bo + 45], to: [-30, 1.7, Bo + 30], target: [0, 24, Bo - 5] },
+      facade: { preset: 'zoomDetail', target: [0, 20, Bo], dir: [0.25, 0.1, 1], fromDist: 70, toDist: 38 },
+      bay: { preset: 'zoomDetail', target: [Ao * 0.7, 6, Bo * 0.72], dir: [0.8, 0.25, 1], fromDist: 30, toDist: 14 },
+      corridor: { preset: 'dolly', from: [Ao - 3.5, 3, -24], to: [Ao - 3.5, 3, 24], target: [Ao - 6, 3, 60], fov: 60 },
+      upperArc: { preset: 'zoomDetail', target: [-Ao * 0.6, 34, Bo * 0.8], dir: [-0.6, 0.45, 1], fromDist: 60, toDist: 30 },
+      attic: { preset: 'zoomDetail', target: [Ao * 0.5, 44, -Bo * 0.86], dir: [0.4, 0.3, -1], fromDist: 55, toDist: 26 },
+      seats: { preset: 'dolly', from: [0, 30, Bo - 22], to: [12, 26, Bo - 30], target: [0, 0, -10], fov: 50 },
+      arenaFloor: { preset: 'orbit', center: [0, 9, 0], radius: 16, height: -7, startDeg: 90, sweep: 40, fov: 65 },
+      hypogeum: { preset: 'orbit', center: [0, -5, 0], radius: 34, height: 26, startDeg: 300, sweep: 30 },
+      radial: { preset: 'dolly', from: [10, 38, 52], to: [-10, 38, 52], target: [0, 8, 20], fov: 50 },
+      cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: Bo * 1.05, cutTo: 0, center: [0, 10, 0], radius: 210, height: 80, startDeg: 12, sweep: 14 },
+      section: { preset: 'sectionCut', axis: 'x', cutFrom: 0, cutTo: 0, center: [0, 14, Bo - 25], radius: 70, height: 10, startDeg: 90, sweep: 12 },
+      foundationCut: { preset: 'sectionCut', axis: 'z', cutFrom: 0, cutTo: 0, center: [Ao - 26, -4, 0], radius: 60, height: 8, startDeg: 0, sweep: 14 },
+    });
   }
   api.setProgress(1);
   return api;

@@ -79,6 +79,217 @@
       "type": "tower_soil",
       "size": 90,
       "depth": 30
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        44,
+        0,
+        16.8
+      ],
+      "workers": 16,
+      "spread": 14,
+      "stacks": 3,
+      "vehicles": [
+        {
+          "kind": "excavator",
+          "from": [
+            -6,
+            -10
+          ],
+          "to": [
+            -6,
+            -10
+          ]
+        },
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            24,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ]
+    },
+    {
+      "id": "lifeTop",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 10,
+      "spread": 7,
+      "stacks": 1,
+      "work": "mix"
+    },
+    {
+      "id": "village",
+      "type": "village",
+      "style": "modern",
+      "pos": [
+        1750,
+        0,
+        250
+      ],
+      "houses": 14,
+      "spread": 60,
+      "fields": 6,
+      "people": 8,
+      "seed": 53
+    },
+    {
+      "id": "barsCoal",
+      "type": "bars",
+      "pos": [
+        -80,
+        0,
+        60
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 240578,
+          "text": "240.578 NDT",
+          "label": "GDP/người Ordos 2012"
+        },
+        {
+          "value": 115000,
+          "text": "chưa tới một nửa",
+          "label": "Bắc Kinh, Thượng Hải",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsPrice",
+      "type": "bars",
+      "pos": [
+        80,
+        0,
+        60
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 20000,
+          "text": "~20.000 NDT/m²",
+          "label": "2011"
+        },
+        {
+          "value": 4500,
+          "text": "4.000–5.000",
+          "label": "sau khi vỡ"
+        }
+      ]
+    },
+    {
+      "id": "barsDebt",
+      "type": "bars",
+      "pos": [
+        -80,
+        0,
+        -60
+      ],
+      "rotY": 180,
+      "height": 40,
+      "items": [
+        {
+          "value": 300,
+          "text": "~300 tỷ NDT",
+          "label": "nợ Ordos (ước tính)",
+          "ghost": true
+        },
+        {
+          "value": 100,
+          "text": "~1/3",
+          "label": "phần Kangbashi",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsPop",
+      "type": "bars",
+      "pos": [
+        80,
+        0,
+        -60
+      ],
+      "rotY": 180,
+      "height": 40,
+      "items": [
+        {
+          "value": 30000,
+          "text": "~30.000",
+          "label": "2009–2010"
+        },
+        {
+          "value": 118796,
+          "text": "118.796",
+          "label": "2020"
+        },
+        {
+          "value": 124500,
+          "text": "124.500",
+          "label": "2022"
+        },
+        {
+          "value": 126900,
+          "text": "126.900",
+          "label": "2023"
+        },
+        {
+          "value": 131300,
+          "text": "131.300",
+          "label": "2025"
+        }
+      ]
+    },
+    {
+      "id": "barsRatio",
+      "type": "bars",
+      "pos": [
+        0,
+        0,
+        95
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 1000000,
+          "text": "1 triệu",
+          "label": "mốc lõi đô thị",
+          "ghost": true
+        },
+        {
+          "value": 300000,
+          "text": "300.000",
+          "label": "quy hoạch 2020"
+        },
+        {
+          "value": 131300,
+          "text": "131.300",
+          "label": "2025 (44%)"
+        }
+      ]
     }
   ],
   "stages": [
@@ -132,6 +343,106 @@
       "startDeg": 200,
       "sweep": 25,
       "lookUp": 10
+    },
+    "life": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        0.8
+      ],
+      "fromDist": 34,
+      "toDist": 14
+    },
+    "lifeCar": {
+      "preset": "zoomDetail",
+      "target": "life:101",
+      "dir": [
+        -0.7,
+        0.4,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 13
+    },
+    "lifeTop": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:0",
+      "dir": [
+        1,
+        0.55,
+        0.7
+      ],
+      "fromDist": 40,
+      "toDist": 18
+    },
+    "lifeTop2": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:3",
+      "dir": [
+        -0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 32,
+      "toDist": 14
+    },
+    "barsCoal": {
+      "preset": "orbit",
+      "center": "barsCoal:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsPrice": {
+      "preset": "orbit",
+      "center": "barsPrice:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsDebt": {
+      "preset": "orbit",
+      "center": "barsDebt:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": 168,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsPop": {
+      "preset": "orbit",
+      "center": "barsPop:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": 168,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsRatio": {
+      "preset": "orbit",
+      "center": "barsRatio:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "villageView": {
+      "preset": "zoomDetail",
+      "target": "village:0",
+      "dir": [
+        -1,
+        0.6,
+        0.6
+      ],
+      "fromDist": 140,
+      "toDist": 80
     }
   },
   "shots": [
@@ -145,8 +456,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "hero"
           },
           "overlays": [
             {
@@ -155,6 +465,15 @@
               "text": "Kangbashi: thành phố xây cho cả triệu người rồi bỏ trống?",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -164,8 +483,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "city"
           },
           "overlays": [
             {
@@ -175,18 +493,35 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 12
-          }
+            "view": "aerial"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -200,8 +535,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 8
+            "view": "aerial",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -216,17 +551,26 @@
               "sub": "Cách Dongsheng khoảng 20–25 km",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "city",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -236,17 +580,25 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
+            "view": "profile"
           },
           "overlays": [
             {
@@ -256,6 +608,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -266,12 +627,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 8
+            "view": "barsCoal"
           },
           "overlays": [
             {
@@ -281,6 +641,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -290,8 +659,9 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 8
+            "view": "barsCoal",
+            "startDeg": 20,
+            "radius": 85
           },
           "overlays": [
             {
@@ -301,17 +671,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "foundation2",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -321,6 +700,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -332,11 +721,10 @@
           "weight": 1,
           "progress": [
             0.12,
-            0.3
+            0.12
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "topDown"
           },
           "overlays": [
             {
@@ -346,17 +734,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.3,
+            0.3
           ],
           "camera": {
             "view": "city",
-            "sweep": 12
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -366,17 +763,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.3,
+            0.3
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "aerial",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -386,6 +792,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -400,8 +815,7 @@
             0
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "villageView"
           },
           "overlays": [
             {
@@ -415,6 +829,15 @@
               "sub": "Xây dựng khởi động",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -424,8 +847,7 @@
             0.02
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "lifeCar"
           },
           "overlays": [
             {
@@ -435,18 +857,33 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.01,
+            0.03
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 10
-          }
+            "view": "life"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -456,12 +893,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.03,
+            0.05
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 10
+            "view": "foundation"
           },
           "overlays": [
             {
@@ -474,29 +910,60 @@
               "text": "Hạ tầng trước, nhà sau",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.04,
+            0.05
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
-          }
+            "view": "pilesClose"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "core",
-            "core:end"
+            0.05,
+            0.05
           ],
           "camera": {
-            "view": "street",
-            "sweep": 12
-          }
+            "view": "life",
+            "dir": [
+              0.3,
+              0.5,
+              1
+            ]
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -506,12 +973,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "core:end"
+            0.1,
+            0.4
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -524,29 +990,55 @@
               "text": "Khung bê tông lên từng tầng",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "core",
-            "floors"
+            0.2,
+            0.4
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
-          }
+            "view": "coreClose"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "floors",
-            "topout:end"
+            0.3,
+            0.3
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 10
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -556,23 +1048,32 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.15,
+            0.8
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
-          }
+            "view": "city",
+            "startDeg": 30
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.3,
+            0.7
           ],
           "camera": {
-            "view": "top",
-            "sweep": 15
+            "view": "aerial",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -582,18 +1083,35 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.4,
+            0.8
           ],
           "camera": {
-            "view": "street",
-            "sweep": 15
-          }
+            "view": "street"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -603,12 +1121,11 @@
         {
           "weight": 1,
           "progress": [
-            "spire",
-            "spire:end"
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "baseClose"
           },
           "overlays": [
             {
@@ -618,17 +1135,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "spire",
-            "spire:end"
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "hero",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -638,17 +1164,25 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
+            "view": "low"
           },
           "overlays": [
             {
@@ -658,6 +1192,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -672,8 +1215,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9
+            "view": "cut"
           },
           "overlays": [
             {
@@ -686,6 +1228,16 @@
               "text": "Căn hộ chưa ai ở",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -695,9 +1247,19 @@
             1
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 9
-          }
+            "view": "cutZ",
+            "startDeg": 20
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -706,9 +1268,18 @@
             1
           ],
           "camera": {
-            "view": "street",
-            "sweep": 9
-          }
+            "view": "cutWide"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -718,12 +1289,12 @@
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
             "view": "street",
-            "sweep": 10
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -736,17 +1307,26 @@
               "text": "Đèn không sáng",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
             "view": "low",
-            "sweep": 10
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -756,18 +1336,35 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
-          }
+            "view": "midClose"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -777,12 +1374,12 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "city",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -790,32 +1387,20 @@
               "label": "Góc tiền bạc",
               "value": "Hơn 5 tỷ nhân dân tệ",
               "note": "Đầu tư vào khu mới, 2004–2010",
-              "source": "Báo Trung Quốc",
-              "from": 1
+              "source": "nguồn thứ cấp, xem phần mô tả",
+              "from": 1,
+              "ref": "S15"
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "boom",
-            "boom:end"
-          ],
-          "camera": {
-            "view": "top",
-            "sweep": 10
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "empty",
-            "empty:end"
-          ],
-          "camera": {
-            "view": "city",
-            "sweep": 10
-          }
         },
         {
           "weight": 1,
@@ -824,9 +1409,55 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
+            "view": "profile",
+            "startDeg": 100
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.4
+          ],
+          "camera": {
+            "view": "lifeTop2"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -836,23 +1467,32 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.6,
+            0.6
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
-          }
+            "view": "aerial",
+            "startDeg": 220
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.6,
+            0.6
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 10
+            "view": "city",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -862,18 +1502,36 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0.6,
+            0.6
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
+            "view": "baseClose",
+            "startDeg": 60
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -883,12 +1541,11 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            0,
+            0.6
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
+            "view": "barsPrice"
           },
           "overlays": [
             {
@@ -898,17 +1555,27 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
+            "view": "barsPrice",
+            "startDeg": 20,
+            "radius": 85
           },
           "overlays": [
             {
@@ -918,18 +1585,35 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            0.7,
+            0.7
           ],
           "camera": {
-            "view": "street",
-            "sweep": 9
-          }
+            "view": "crown"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -939,12 +1623,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.85,
+            0.85
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "midClose",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -954,17 +1638,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            0.85,
+            0.85
           ],
           "camera": {
             "view": "low",
-            "sweep": 12
+            "startDeg": 330
           },
           "overlays": [
             {
@@ -974,6 +1667,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -984,12 +1686,11 @@
         {
           "weight": 1,
           "progress": [
-            "boom",
-            "boom:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9
+            "view": "cutTop"
           },
           "overlays": [
             {
@@ -999,29 +1700,57 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            0.9,
+            0.9
           ],
           "camera": {
             "view": "street",
-            "sweep": 9
-          }
+            "startDeg": 250
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
-          }
+            "view": "aerial",
+            "startDeg": 330
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1031,12 +1760,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "barsDebt"
           },
           "overlays": [
             {
@@ -1046,18 +1774,37 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 13
-          }
+            "view": "barsDebt",
+            "startDeg": 200,
+            "radius": 85
+          },
+          "hide": [
+            "barsCoal",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1067,12 +1814,12 @@
         {
           "weight": 1,
           "progress": [
-            "empty",
-            "empty:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "city",
-            "sweep": 10
+            "view": "street",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -1085,6 +1832,15 @@
               "text": "Thành phố ma, hay chưa đầy?",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1094,9 +1850,18 @@
             1
           ],
           "camera": {
-            "view": "street",
-            "sweep": 10
-          }
+            "view": "baseClose",
+            "startDeg": 200
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -1105,9 +1870,18 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
+            "view": "hero",
+            "startDeg": 100
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1117,12 +1891,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
+            0,
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "barsPop"
           },
           "overlays": [
             {
@@ -1152,6 +1925,15 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1161,9 +1943,19 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
-          }
+            "view": "barsPop",
+            "startDeg": 200,
+            "radius": 85
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPrice",
+            "barsRatio",
+            "city",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -1172,8 +1964,8 @@
             1
           ],
           "camera": {
-            "view": "street",
-            "sweep": 10
+            "view": "top",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -1183,6 +1975,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1193,12 +1994,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "barsRatio"
           },
           "overlays": [
             {
@@ -1208,6 +2008,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1217,8 +2026,9 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "barsRatio",
+            "startDeg": 20,
+            "radius": 85
           },
           "overlays": [
             {
@@ -1228,6 +2038,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1237,8 +2056,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "wide"
           },
           "overlays": [
             {
@@ -1248,6 +2066,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1262,8 +2089,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "riseDolly"
           },
           "overlays": [
             {
@@ -1276,6 +2102,34 @@
               "text": "Bài học: xây nhà dễ, giữ người khó",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "facade"
+          },
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1286,18 +2140,7 @@
           ],
           "camera": {
             "view": "low",
-            "sweep": 12
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "street",
-            "sweep": 12
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1307,6 +2150,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1321,28 +2173,17 @@
             1
           ],
           "camera": {
-            "view": "crown",
-            "sweep": 10
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
             "view": "city",
-            "sweep": 10
+            "startDeg": 120
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "131.300",
-              "text": "người, khoảng 44% mục tiêu 300.000",
-              "from": 1,
-              "to": 6
-            }
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1353,8 +2194,36 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 12,
-            "radiusEnd": 1800
+            "startDeg": 250
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "131.300",
+              "text": "người, khoảng 44% mục tiêu 300.000",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "aerial",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1363,9 +2232,19 @@
               "text": "Kangbashi: thành phố xây cho cả triệu người rồi bỏ trống?",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCoal",
+            "barsDebt",
+            "barsPop",
+            "barsPrice",
+            "barsRatio",
+            "life",
+            "lifeTop"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ]
 }

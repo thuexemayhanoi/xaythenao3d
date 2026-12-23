@@ -48,6 +48,128 @@
       "kind": "craneship",
       "length": 90,
       "slot": 0
+    },
+    {
+      "id": "taklift",
+      "type": "ship",
+      "kind": "craneship",
+      "length": 70,
+      "color": 13780283,
+      "slot": 1
+    },
+    {
+      "id": "macoma",
+      "type": "ship",
+      "kind": "dredger",
+      "length": 70,
+      "pos": [
+        380,
+        0,
+        120
+      ],
+      "rotY": 20
+    },
+    {
+      "id": "mytilus",
+      "type": "ship",
+      "kind": "tug",
+      "length": 40,
+      "pos": [
+        450,
+        0,
+        60
+      ],
+      "rotY": -10
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        60,
+        9,
+        740
+      ],
+      "workers": 12,
+      "spread": 12,
+      "stacks": 2,
+      "vehicles": [
+        {
+          "kind": "dump",
+          "from": [
+            -20,
+            6
+          ],
+          "to": [
+            20,
+            6
+          ],
+          "speed": 3
+        }
+      ]
+    },
+    {
+      "id": "dikeN",
+      "type": "water_dike",
+      "pos": [
+        -4000,
+        0,
+        0
+      ],
+      "night": true,
+      "storm": true
+    },
+    {
+      "id": "dikeC",
+      "type": "water_dike",
+      "pos": [
+        -4000,
+        0,
+        3000
+      ],
+      "levelLine": true
+    },
+    {
+      "id": "cast",
+      "type": "water_casting",
+      "pos": [
+        650,
+        0,
+        420
+      ]
+    },
+    {
+      "id": "msl",
+      "type": "water_maeslant",
+      "pos": [
+        4000,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bars",
+      "type": "bars",
+      "pos": [
+        650,
+        6,
+        597
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 5,
+          "text": "5 tỷ guilder",
+          "label": "dự toán 1976",
+          "color": 3112918
+        },
+        {
+          "value": 7.7,
+          "text": "7,7 tỷ guilder",
+          "label": "6/1983",
+          "color": 15222589
+        }
+      ]
     }
   ],
   "shots": [
@@ -61,8 +183,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "low"
           },
           "overlays": [
             {
@@ -72,6 +193,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -81,9 +212,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 40
+            "view": "hero"
           },
           "overlays": [
             {
@@ -93,6 +222,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -102,9 +241,18 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
-          }
+            "view": "pier"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         },
         {
           "weight": 1,
@@ -113,9 +261,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 200
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -124,6 +270,16 @@
               "text": "Hà Lan chống biển: hệ thống đê đập Delta Works",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
       ]
@@ -138,8 +294,7 @@
             "storm:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "night"
           },
           "overlays": [
             {
@@ -149,6 +304,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -158,9 +322,7 @@
             "storm:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 120
+            "view": "breach"
           },
           "overlays": [
             {
@@ -170,6 +332,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -179,9 +350,7 @@
             "storm:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 240
+            "view": "flood"
           },
           "overlays": [
             {
@@ -191,9 +360,19 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "life",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
-      ]
+      ],
+      "sky": "night"
     },
     {
       "id": "aftermath",
@@ -205,8 +384,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "nightWide"
           },
           "overlays": [
             {
@@ -216,7 +394,17 @@
               "from": 1,
               "to": 7
             }
-          ]
+          ],
+          "hide": [
+            "life",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ],
+          "sky": "night"
         },
         {
           "weight": 1,
@@ -225,9 +413,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 90
+            "view": "country"
           },
           "overlays": [
             {
@@ -237,6 +423,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -246,9 +441,12 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14,
-            "startDeg": 200
+            "view": "flood",
+            "dir": [
+              0.7,
+              0.8,
+              -0.3
+            ]
           },
           "overlays": [
             {
@@ -258,7 +456,17 @@
               "from": 4,
               "to": 10
             }
-          ]
+          ],
+          "hide": [
+            "life",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ],
+          "sky": "night"
         }
       ]
     },
@@ -272,8 +480,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 13
+            "view": "countryLow"
           },
           "overlays": [
             {
@@ -283,6 +490,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -292,9 +508,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 60
+            "view": "country",
+            "startDeg": 160
           },
           "overlays": [
             {
@@ -304,6 +519,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -313,9 +537,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 13,
-            "startDeg": 20
+            "view": "dike"
           },
           "overlays": [
             {
@@ -325,6 +547,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
       ]
@@ -339,8 +571,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "wide"
           },
           "overlays": [
             {
@@ -355,6 +586,16 @@
               "sub": "13 hạng mục",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -364,9 +605,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": 60
+            "view": "top"
           },
           "overlays": [
             {
@@ -388,6 +627,16 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -397,9 +646,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 150
+            "view": "estuary"
           },
           "overlays": [
             {
@@ -409,6 +656,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -418,10 +675,18 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 250
-          }
+            "view": "seaSide"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         }
       ]
     },
@@ -435,8 +700,7 @@
             0.03
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "island"
           },
           "overlays": [
             {
@@ -446,18 +710,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
-            0.05
+            0.03,
+            0.06
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12,
-            "startDeg": 80
+            "view": "island",
+            "startDeg": 220
           },
           "overlays": [
             {
@@ -467,18 +739,25 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
-            0.08
+            0.06,
+            0.09
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 180
+            "view": "cast"
           },
           "overlays": [
             {
@@ -488,6 +767,15 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
       ]
@@ -502,8 +790,7 @@
             0.24
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "ships"
           },
           "overlays": [
             {
@@ -513,6 +800,13 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars"
           ]
         },
         {
@@ -522,15 +816,7 @@
             0.3
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "ostrea:1",
-            "dir": [
-              1,
-              0.5,
-              1
-            ],
-            "fromDist": 80,
-            "toDist": 30
+            "view": "ostrea"
           },
           "overlays": [
             {
@@ -540,6 +826,15 @@
               "sub": "đặt các trụ xuống đáy",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -549,10 +844,15 @@
             0.34
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 100
-          }
+            "view": "macoma"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars"
+          ]
         }
       ]
     },
@@ -562,24 +862,42 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0.05
+            0.04,
+            0.07
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 13
-          }
+            "view": "underwater"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.05,
+            0.07,
             0.1
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
-          }
+            "view": "cut"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         },
         {
           "weight": 1,
@@ -588,10 +906,19 @@
             0.14
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13,
-            "startDeg": 30
-          }
+            "view": "underwater",
+            "startDeg": 120
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         }
       ]
     },
@@ -605,8 +932,10 @@
             0.25
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
+            "view": "cast",
+            "startDeg": 125,
+            "radius": 414.0,
+            "height": 204.0
           },
           "overlays": [
             {
@@ -616,6 +945,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -625,9 +963,7 @@
             0.35
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 90
+            "view": "castPier"
           },
           "overlays": [
             {
@@ -637,18 +973,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.35,
-            0.45
+            0.42,
+            0.48
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13,
-            "startDeg": 10
+            "view": "cast",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -658,6 +1002,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
       ]
@@ -668,19 +1021,11 @@
         {
           "weight": 1,
           "progress": [
-            0.14,
-            0.28
+            0.2,
+            0.22
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "ostrea:1",
-            "dir": [
-              1,
-              0.4,
-              1
-            ],
-            "fromDist": 80,
-            "toDist": 30
+            "view": "carry"
           },
           "overlays": [
             {
@@ -690,30 +1035,53 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.28,
-            0.42
+            0.3,
+            0.32
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 50
-          }
+            "view": "ostrea",
+            "dir": [
+              -0.882,
+              0.562,
+              0.471
+            ],
+            "fromDist": 230.0,
+            "toDist": 126.5
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.42,
-            0.56
+            0.45,
+            0.47
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13,
-            "startDeg": 200
+            "view": "placing"
           },
           "overlays": [
             {
@@ -723,6 +1091,16 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
       ]
@@ -733,31 +1111,24 @@
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.56
-          ],
-          "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.4,
-              1
-            ],
-            "fromDist": 80,
-            "toDist": 30
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
             0.56,
             0.56
           ],
           "camera": {
             "view": "cut",
-            "sweep": 10
-          }
+            "startDeg": 47,
+            "height": 45.0
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         },
         {
           "weight": 1,
@@ -766,10 +1137,45 @@
             0.56
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 120
-          }
+            "view": "pier",
+            "dir": [
+              -0.015,
+              0.375,
+              1.096
+            ],
+            "fromDist": 184.0,
+            "toDist": 97.75
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.56,
+            0.56
+          ],
+          "camera": {
+            "view": "pierEst"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         }
       ]
     },
@@ -783,8 +1189,7 @@
             "storm:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 15
+            "view": "bars"
           },
           "overlays": [
             {
@@ -793,8 +1198,17 @@
               "value": "7 tỷ guilder",
               "note": "Đập Oosterschelde; nguồn khác ghi 5,5 tỷ guilder",
               "source": "Infrasite",
-              "from": 2
+              "from": 2,
+              "ref": "S36"
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -804,9 +1218,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15,
-            "startDeg": 60
+            "view": "barsB"
           },
           "overlays": [
             {
@@ -816,6 +1228,14 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -825,9 +1245,10 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 15,
-            "startDeg": 10
+            "view": "island",
+            "startDeg": 55,
+            "radius": 646.0,
+            "height": 238.0
           },
           "overlays": [
             {
@@ -836,8 +1257,18 @@
               "value": "1,25 tỷ euro mỗi năm",
               "note": "Trung bình đến năm 2032",
               "source": "Chính phủ Hà Lan",
-              "from": 2
+              "from": 2,
+              "ref": "S50"
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -847,9 +1278,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14,
-            "startDeg": 150
+            "view": "life1"
           },
           "overlays": [
             {
@@ -859,6 +1288,15 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
       ]
@@ -869,13 +1307,22 @@
         {
           "weight": 1,
           "progress": [
-            0.54,
-            0.58
+            0.56,
+            0.6
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
-          }
+            "view": "underwaterRock"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         },
         {
           "weight": 1,
@@ -884,9 +1331,12 @@
             0.62
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 70
+            "view": "pier",
+            "dir": [
+              -1,
+              0.5,
+              -0.3
+            ]
           },
           "overlays": [
             {
@@ -896,6 +1346,16 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -905,9 +1365,20 @@
             0.66
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 11
-          }
+            "view": "cut",
+            "startDeg": -3,
+            "height": 25.5
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         }
       ]
     },
@@ -921,9 +1392,18 @@
             0.69
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
-          }
+            "view": "frontier"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         },
         {
           "weight": 1,
@@ -932,10 +1412,25 @@
             0.74
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11,
-            "startDeg": 40
-          }
+            "view": "pierEst",
+            "dir": [
+              -0.031,
+              0.312,
+              -1.118
+            ],
+            "fromDist": 195.5,
+            "toDist": 109.25
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         },
         {
           "weight": 1,
@@ -944,10 +1439,18 @@
             0.78
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": 130
-          }
+            "view": "road"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         }
       ]
     },
@@ -957,12 +1460,11 @@
         {
           "weight": 1,
           "progress": [
-            0.78,
+            0.8,
             0.8
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "traffic"
           },
           "overlays": [
             {
@@ -972,6 +1474,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -981,9 +1493,17 @@
             0.8
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 90
+            "view": "road",
+            "from": [
+              -114.6,
+              22.5,
+              -536.08
+            ],
+            "to": [
+              -62.28,
+              21.25,
+              -100.08
+            ]
           },
           "overlays": [
             {
@@ -993,6 +1513,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1002,9 +1532,7 @@
             0.8
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 200
+            "view": "life3"
           },
           "overlays": [
             {
@@ -1014,6 +1542,15 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
       ]
@@ -1024,19 +1561,11 @@
         {
           "weight": 1,
           "progress": [
-            0.76,
+            0.78,
             0.82
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.5,
-              1
-            ],
-            "fromDist": 80,
-            "toDist": 30
+            "view": "taklift"
           },
           "overlays": [
             {
@@ -1046,6 +1575,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1055,8 +1594,7 @@
             0.86
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "gate"
           },
           "overlays": [
             {
@@ -1066,6 +1604,16 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1075,10 +1623,23 @@
             0.88
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": 160
-          }
+            "view": "taklift",
+            "dir": [
+              0.7,
+              0.5,
+              0.8
+            ]
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         }
       ]
     },
@@ -1092,8 +1653,7 @@
             0.88
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "cutLong"
           },
           "overlays": [
             {
@@ -1103,27 +1663,16 @@
               "from": 2,
               "to": 8
             }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.88,
-            0.88
           ],
-          "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 100
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "9 km",
-              "text": "cả công trình",
-              "from": 2,
-              "to": 8
-            }
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1134,9 +1683,48 @@
           ],
           "camera": {
             "view": "cut",
-            "sweep": 10,
-            "startDeg": 30
-          }
+            "startDeg": 72,
+            "height": 45.0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "9 km",
+              "text": "cả công trình",
+              "from": 2,
+              "to": 8
+            }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.88
+          ],
+          "camera": {
+            "view": "cutWide"
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         }
       ]
     },
@@ -1150,8 +1738,10 @@
             0.94
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "seaSide",
+            "startDeg": 327,
+            "radius": 626.17,
+            "height": 7.2
           },
           "overlays": [
             {
@@ -1161,6 +1751,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1170,8 +1770,14 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "gate",
+            "dir": [
+              -0.241,
+              0.188,
+              0.991
+            ],
+            "fromDist": 126.5,
+            "toDist": 63.25
           },
           "overlays": [
             {
@@ -1181,6 +1787,16 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1190,10 +1806,21 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 200
-          }
+            "view": "estuary",
+            "startDeg": 145,
+            "radius": 740.02,
+            "height": 48.0
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         }
       ]
     },
@@ -1207,8 +1834,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "msl"
           },
           "overlays": [
             {
@@ -1225,6 +1851,15 @@
               "from": 7,
               "to": 9
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1234,9 +1869,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10,
-            "startDeg": 50
+            "view": "mslLow"
           },
           "overlays": [
             {
@@ -1246,6 +1879,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1255,9 +1897,9 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 150
+            "view": "msl",
+            "startDeg": 20,
+            "radius": 420
           },
           "overlays": [
             {
@@ -1267,6 +1909,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
       ]
@@ -1281,8 +1932,10 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "hero",
+            "startDeg": 300,
+            "radius": 885.5,
+            "height": 378.0
           },
           "overlays": [
             {
@@ -1292,6 +1945,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1301,9 +1964,17 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 80
+            "view": "aerial",
+            "from": [
+              -997.92,
+              618.75,
+              -586.08
+            ],
+            "to": [
+              -542.52,
+              470.25,
+              -138.6
+            ]
           },
           "overlays": [
             {
@@ -1313,6 +1984,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1322,9 +2003,10 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11,
-            "startDeg": 10
+            "view": "wide",
+            "startDeg": 365,
+            "radius": 1368.5,
+            "height": 840.0
           },
           "overlays": [
             {
@@ -1334,6 +2016,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1343,10 +2035,25 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 200
-          }
+            "view": "pierEst",
+            "dir": [
+              0.876,
+              0.212,
+              0.695
+            ],
+            "fromDist": 221.0,
+            "toDist": 123.5
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         }
       ]
     },
@@ -1360,8 +2067,10 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "seaSide",
+            "startDeg": 197,
+            "radius": 462.82,
+            "height": 5.1
           },
           "overlays": [
             {
@@ -1371,6 +2080,16 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         },
         {
@@ -1380,10 +2099,21 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 90
-          }
+            "view": "dike",
+            "startDeg": 365,
+            "radius": 299.0,
+            "height": 84.0
+          },
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
+          ]
         },
         {
           "weight": 1,
@@ -1392,9 +2122,10 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 180
+            "view": "top",
+            "startDeg": 335,
+            "radius": 241.5,
+            "height": 1680.0
           },
           "overlays": [
             {
@@ -1403,9 +2134,269 @@
               "text": "Hà Lan chống biển: hệ thống đê đập Delta Works",
               "from": 2
             }
+          ],
+          "hide": [
+            "life",
+            "dikeN",
+            "dikeC",
+            "cast",
+            "msl",
+            "bars",
+            "macoma",
+            "mytilus"
           ]
         }
       ]
     }
-  ]
+  ],
+  "views": {
+    "life1": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        1
+      ],
+      "fromDist": 32,
+      "toDist": 14
+    },
+    "life2": {
+      "preset": "zoomDetail",
+      "target": "life:3",
+      "dir": [
+        -1,
+        0.45,
+        0.4
+      ],
+      "fromDist": 16,
+      "toDist": 7
+    },
+    "life3": {
+      "preset": "zoomDetail",
+      "target": "life:100",
+      "dir": [
+        0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 26,
+      "toDist": 12
+    },
+    "life4": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        -0.3,
+        1,
+        0.6
+      ],
+      "fromDist": 55,
+      "toDist": 28
+    },
+    "life5": {
+      "preset": "zoomDetail",
+      "target": "life:101",
+      "dir": [
+        -1,
+        0.3,
+        -0.6
+      ],
+      "fromDist": 24,
+      "toDist": 11
+    },
+    "ship1": {
+      "preset": "zoomDetail",
+      "target": "ostrea:0",
+      "dir": [
+        0.7,
+        0.5,
+        1
+      ],
+      "fromDist": 216.0,
+      "toDist": 117.0
+    },
+    "ship2": {
+      "preset": "zoomDetail",
+      "target": "ostrea:1",
+      "dir": [
+        -0.8,
+        0.4,
+        -0.6
+      ],
+      "fromDist": 168.0,
+      "toDist": 91.0
+    },
+    "night": {
+      "preset": "orbit",
+      "center": "dikeN:0",
+      "radius": 420,
+      "height": 60,
+      "startDeg": 200,
+      "sweep": 16
+    },
+    "breach": {
+      "preset": "zoomDetail",
+      "target": "dikeN:1",
+      "dir": [
+        0.75,
+        0.42,
+        1
+      ],
+      "fromDist": 250,
+      "toDist": 170
+    },
+    "flood": {
+      "preset": "zoomDetail",
+      "target": "dikeN:2",
+      "dir": [
+        -0.6,
+        0.6,
+        1
+      ],
+      "fromDist": 260,
+      "toDist": 150
+    },
+    "nightWide": {
+      "preset": "orbit",
+      "center": "dikeN:2",
+      "radius": 650,
+      "height": 230,
+      "startDeg": 150,
+      "sweep": 14
+    },
+    "country": {
+      "preset": "orbit",
+      "center": "dikeC:2",
+      "radius": 560,
+      "height": 140,
+      "startDeg": 70,
+      "sweep": 16
+    },
+    "countryLow": {
+      "preset": "dolly",
+      "from": [
+        -3480,
+        4,
+        2880
+      ],
+      "to": [
+        -3580,
+        6,
+        2940
+      ],
+      "target": [
+        -4100,
+        0,
+        3150
+      ]
+    },
+    "island": {
+      "preset": "orbit",
+      "center": "cast:0",
+      "radius": 760,
+      "height": 280,
+      "startDeg": 120,
+      "sweep": 18
+    },
+    "cast": {
+      "preset": "orbit",
+      "center": "cast:0",
+      "radius": 360,
+      "height": 170,
+      "startDeg": 60,
+      "sweep": 16
+    },
+    "castPier": {
+      "preset": "zoomDetail",
+      "target": "cast:1",
+      "dir": [
+        0.6,
+        0.5,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 50
+    },
+    "ships": {
+      "preset": "orbit",
+      "center": [
+        420,
+        5,
+        120
+      ],
+      "radius": 260,
+      "height": 70,
+      "startDeg": 150,
+      "sweep": 18
+    },
+    "macoma": {
+      "preset": "zoomDetail",
+      "target": "macoma:0",
+      "dir": [
+        0.7,
+        0.4,
+        1
+      ],
+      "fromDist": 160,
+      "toDist": 90
+    },
+    "ostrea": {
+      "preset": "zoomDetail",
+      "target": "ostrea:1",
+      "dir": [
+        -0.8,
+        0.45,
+        -0.6
+      ],
+      "fromDist": 200,
+      "toDist": 110
+    },
+    "taklift": {
+      "preset": "zoomDetail",
+      "target": "taklift:1",
+      "dir": [
+        -0.8,
+        0.4,
+        0.7
+      ],
+      "fromDist": 160,
+      "toDist": 90
+    },
+    "msl": {
+      "preset": "orbit",
+      "center": "msl:0",
+      "radius": 620,
+      "height": 220,
+      "startDeg": 160,
+      "sweep": 16
+    },
+    "mslLow": {
+      "preset": "orbit",
+      "center": "msl:1",
+      "radius": 380,
+      "height": 40,
+      "startDeg": 120,
+      "sweep": 14
+    },
+    "bars": {
+      "preset": "orbit",
+      "center": "bars:0",
+      "radius": 140,
+      "height": 25,
+      "startDeg": -10,
+      "sweep": 18
+    },
+    "barsB": {
+      "preset": "zoomDetail",
+      "target": "bars:2",
+      "dir": [
+        0.3,
+        0.15,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 55
+    }
+  }
 }

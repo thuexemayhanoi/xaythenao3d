@@ -213,6 +213,18 @@ export default function buildStadium(params = {}) {
     cut: { preset: 'sectionCut', axis: 'z', cutFrom: P.outerB * 1.1, cutTo: 0, center: [40, 40, 0], radius: A * 2.6, height: 90, startDeg: 12, sweep: 14 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [-0.4, 0.5, 1], fromDist: 460, toDist: 290 },
     tower: { preset: 'orbit', center: [P.towerBase - 70, 90, 0], radius: 330, height: 20, startDeg: 30, sweep: 25, lookUp: 0 },
+    cutX: { preset: 'sectionCut', axis: 'x', cutFrom: A * 1.1, cutTo: 0, center: [0, 30, 0], radius: A * 2.4, height: 70, startDeg: 70, sweep: 12 },
+    towerTop: { preset: 'orbit', center: [P.towerTopX, P.towerH * 0.75, 0], radius: 120, height: 70, startDeg: 250, sweep: 25, lookUp: -40, fov: 50 },
+    roofClose: { preset: 'orbit', center: [0, P.ringY, 0], radius: A * 1.3, height: 30, startDeg: 300, sweep: 25, fov: 45 },
+    bowlInside: { preset: 'orbit', center: [0, 25, 0], radius: P.openA * 0.55, height: -22, startDeg: 200, sweep: 30, lookUp: 15, fov: 60 },
+    consoleClose: { preset: 'orbit', center: [0, 20, P.outerB], radius: 70, height: 6, startDeg: 330, sweep: 30, lookUp: 15, fov: 50 },
+    ringClose: { preset: 'orbit', center: [0, P.ringY, P.openB], radius: 60, height: 20, startDeg: 20, sweep: 25, fov: 48 },
+    aerial: { preset: 'orbit', center: [0, 0, 0], radius: A * 2.5, height: A * 4, startDeg: 120, sweep: 25, fov: 45 },
+    street: { preset: 'orbit', center: [40, 40, 0], radius: A * 5, height: -38, startDeg: 300, sweep: 10, fov: 30 },
+    towerBase: { preset: 'orbit', center: [P.towerBase, 2, 0], radius: 70, height: 0, startDeg: 80, sweep: 20, lookUp: 70, fov: 58 },
+    profile: { preset: 'orbit', center: [40, 60, 0], radius: A * 6, height: -40, startDeg: 0, sweep: 4, fov: 18 },
+    topDown: { preset: 'orbit', center: [0, 0, 0], radius: 20, height: A * 4.5, startDeg: 90, sweep: 30, fov: 40 },
+    funi: { preset: 'orbit', center: [P.towerBase - 70, 95, 0], radius: 110, height: 10, startDeg: 160, sweep: 20, fov: 45 },
   };
   api.setProgress(1);
   return api;

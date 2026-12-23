@@ -72,7 +72,6 @@
       "type": "ship",
       "kind": "barge",
       "length": 40,
-      "level": 5,
       "pos": [
         0,
         0,
@@ -95,7 +94,236 @@
           50
         ],
         "loop": true
-      }
+      },
+      "ride": true
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 9,
+      "spread": 5,
+      "stacks": 2,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -6,
+            6
+          ],
+          "to": [
+            6,
+            6
+          ],
+          "speed": 2
+        }
+      ]
+    },
+    {
+      "id": "dig",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 10,
+      "spread": 10,
+      "stacks": 1,
+      "vehicles": [
+        {
+          "kind": "excavator",
+          "from": [
+            -6,
+            -4
+          ],
+          "to": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            -20,
+            6
+          ],
+          "to": [
+            20,
+            6
+          ],
+          "speed": 4
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            3
+          ],
+          "to": [
+            8,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rcc",
+      "type": "water_rcc",
+      "pos": [
+        2600,
+        0,
+        0
+      ],
+      "compare": true
+    },
+    {
+      "id": "turb",
+      "type": "water_turbine",
+      "pos": [
+        2600,
+        24,
+        900
+      ],
+      "units": 3,
+      "lower": [
+        0.7,
+        0.86
+      ]
+    },
+    {
+      "id": "casc",
+      "type": "water_profile",
+      "pos": [
+        0,
+        0,
+        -3600
+      ],
+      "vScale": 1,
+      "width": 80,
+      "base": -30,
+      "steps": [
+        [
+          600,
+          275
+        ],
+        [
+          700,
+          195
+        ],
+        [
+          700,
+          97
+        ],
+        [
+          500,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "vold",
+      "type": "village",
+      "style": "viet",
+      "pos": [
+        -560,
+        55,
+        -760
+      ],
+      "houses": 16,
+      "spread": 45,
+      "fields": 6,
+      "trees": 20,
+      "people": 10,
+      "ground": true,
+      "seed": 3
+    },
+    {
+      "id": "vnew",
+      "type": "village",
+      "style": "viet",
+      "pos": [
+        -700,
+        208,
+        300
+      ],
+      "houses": 14,
+      "spread": 40,
+      "fields": 6,
+      "trees": 16,
+      "people": 12,
+      "ground": true,
+      "seed": 7
+    },
+    {
+      "id": "barsM",
+      "type": "bars",
+      "pos": [
+        2440,
+        0,
+        190
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 36552,
+          "text": "mức dự kiến",
+          "label": "ban đầu",
+          "color": 3112918,
+          "ghost": true
+        },
+        {
+          "value": 58483,
+          "text": "58.483 tỷ đồng",
+          "label": "quyết toán",
+          "color": 15222589
+        }
+      ]
+    },
+    {
+      "id": "barsR",
+      "type": "bars",
+      "pos": [
+        2720,
+        0,
+        190
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 10.246,
+          "text": "10,246 tỷ kWh",
+          "label": "thiết kế mỗi năm"
+        },
+        {
+          "value": 8.5,
+          "text": "8,5 tỷ kWh",
+          "label": "năm đầu thực tế",
+          "color": 3844182
+        }
+      ]
+    },
+    {
+      "id": "barsP",
+      "type": "bars",
+      "pos": [
+        2580,
+        0,
+        190
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 60196,
+          "text": "~60.000 tỷ đồng",
+          "label": "tổng mức đầu tư",
+          "color": 15222589
+        },
+        {
+          "value": 60196,
+          "text": "~4,3 năm",
+          "label": "doanh thu, chưa trừ chi phí",
+          "color": 16761370
+        }
+      ]
     }
   ],
   "shots": [
@@ -109,8 +337,7 @@
             1
           ],
           "camera": {
-            "view": "river",
-            "sweep": 11
+            "view": "riverLow"
           },
           "overlays": [
             {
@@ -120,6 +347,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -129,8 +368,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "hero"
           },
           "overlays": [
             {
@@ -140,6 +378,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -149,8 +399,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "wide"
           },
           "overlays": [
             {
@@ -159,6 +408,18 @@
               "text": "Thủy điện Sơn La: chặn sông Đà bằng đập bê tông khổng lồ",
               "from": 2
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -173,8 +434,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 20
+            "view": "valley"
           },
           "overlays": [
             {
@@ -189,6 +449,18 @@
               "sub": "Cách Hà Nội khoảng 300 km",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -198,8 +470,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "reservoir"
           },
           "overlays": [
             {
@@ -209,18 +480,41 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "river",
-            "sweep": 10
-          }
+            "view": "crest"
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         }
       ]
     },
@@ -234,8 +528,7 @@
             1
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 10
+            "view": "casc"
           },
           "overlays": [
             {
@@ -245,6 +538,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -254,8 +558,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "cascLow"
           },
           "overlays": [
             {
@@ -265,6 +568,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -274,8 +588,9 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "casc",
+            "startDeg": -30,
+            "radius": 1100
           },
           "overlays": [
             {
@@ -285,6 +600,17 @@
               "from": 4,
               "to": 9
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -299,9 +625,20 @@
             "impound:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
-          }
+            "view": "upstream"
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         },
         {
           "weight": 1,
@@ -310,9 +647,20 @@
             1
           ],
           "camera": {
-            "view": "river",
-            "sweep": 10
-          }
+            "view": "spillway"
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         },
         {
           "weight": 1,
@@ -321,8 +669,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "powerhouse"
           },
           "overlays": [
             {
@@ -332,6 +679,18 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -346,8 +705,17 @@
             0
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "valley",
+            "from": [
+              92.14,
+              215.78,
+              953.85
+            ],
+            "to": [
+              87.07,
+              172.62,
+              632.56
+            ]
           },
           "overlays": [
             {
@@ -361,6 +729,18 @@
               "sub": "Mô phỏng minh họa, dẫn dòng vẽ đơn giản",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -370,9 +750,19 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 11
-          }
+            "view": "digB"
+          },
+          "hide": [
+            "life",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         },
         {
           "weight": 1,
@@ -381,8 +771,7 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "river",
-            "sweep": 11
+            "view": "digA"
           },
           "overlays": [
             {
@@ -392,6 +781,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -406,8 +806,7 @@
             "cofferdam:end"
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 15
+            "view": "coffer"
           },
           "overlays": [
             {
@@ -420,6 +819,18 @@
               "text": "Đê quây thượng lưu và hạ lưu",
               "from": 2
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -429,8 +840,7 @@
             0.2
           ],
           "camera": {
-            "view": "top",
-            "sweep": 15
+            "view": "pit"
           },
           "overlays": [
             {
@@ -440,6 +850,18 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -454,8 +876,14 @@
             "foundation:end"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 10
+            "view": "digB",
+            "dir": [
+              0.206,
+              0.625,
+              0.979
+            ],
+            "fromDist": 46.0,
+            "toDist": 20.7
           },
           "overlays": [
             {
@@ -465,6 +893,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -474,9 +913,19 @@
             "foundation:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
+            "view": "pitLow"
+          },
+          "hide": [
+            "life",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         },
         {
           "weight": 1,
@@ -485,8 +934,14 @@
             "foundation:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "digA",
+            "dir": [
+              1.202,
+              0.562,
+              -0.212
+            ],
+            "fromDist": 34.5,
+            "toDist": 16.1
           },
           "overlays": [
             {
@@ -496,6 +951,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -510,8 +976,7 @@
             "concrete:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "cutHi"
           },
           "overlays": [
             {
@@ -521,6 +986,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -530,9 +1007,20 @@
             "concrete:end"
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 10
-          }
+            "view": "cutSpill"
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         },
         {
           "weight": 1,
@@ -541,8 +1029,7 @@
             "concrete:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 13
+            "view": "cutClose"
           },
           "overlays": [
             {
@@ -552,6 +1039,18 @@
               "from": 6,
               "to": 12
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -566,9 +1065,19 @@
             0.5
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
-          }
+            "view": "rccCmp"
+          },
+          "hide": [
+            "life",
+            "dig",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         },
         {
           "weight": 1,
@@ -577,8 +1086,7 @@
             0.65
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 11
+            "view": "rcc"
           },
           "overlays": [
             {
@@ -591,6 +1099,17 @@
               "text": "Bê tông đầm lăn (RCC)",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -600,8 +1119,7 @@
             0.75
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "rccRoller"
           },
           "overlays": [
             {
@@ -611,6 +1129,17 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -625,8 +1154,10 @@
             0.45
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
+            "view": "hero",
+            "startDeg": 93,
+            "radius": 760.27,
+            "height": 314.87
           },
           "overlays": [
             {
@@ -639,6 +1170,18 @@
               "text": "Bê tông đầm lăn (RCC)",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -648,9 +1191,19 @@
             0.7
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "rccTruck"
+          },
+          "hide": [
+            "life",
+            "dig",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         }
       ]
     },
@@ -664,15 +1217,7 @@
             0.55
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.6,
-              1
-            ],
-            "fromDist": 60,
-            "toDist": 25
+            "view": "rccEdge"
           },
           "overlays": [
             {
@@ -685,6 +1230,17 @@
               "text": "Mỗi lớp dày khoảng 30 cm",
               "from": 2
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -694,9 +1250,26 @@
             0.6
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 14
-          }
+            "view": "rccRoller",
+            "dir": [
+              1.202,
+              0.5,
+              -0.212
+            ],
+            "fromDist": 34.5,
+            "toDist": 17.25
+          },
+          "hide": [
+            "life",
+            "dig",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         }
       ]
     },
@@ -710,8 +1283,7 @@
             0.55
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 14
+            "view": "rccConv"
           },
           "overlays": [
             {
@@ -721,6 +1293,17 @@
               "from": 6,
               "to": 12
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -730,8 +1313,7 @@
             0.65
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
+            "view": "life1"
           },
           "overlays": [
             {
@@ -741,6 +1323,17 @@
               "from": 6,
               "to": 12
             }
+          ],
+          "hide": [
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -755,8 +1348,7 @@
             0.5
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "abutment"
           },
           "overlays": [
             {
@@ -766,18 +1358,42 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.5,
+            0.6,
             0.7
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
-          }
+            "view": "abutment",
+            "startDeg": -50
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         },
         {
           "weight": 1,
@@ -786,8 +1402,7 @@
             0.8
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "abutmentL"
           },
           "overlays": [
             {
@@ -797,6 +1412,18 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -811,8 +1438,7 @@
             "concrete:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 11
+            "view": "barsM"
           },
           "overlays": [
             {
@@ -820,9 +1446,18 @@
               "label": "Góc tiền bạc",
               "value": "58.483 tỷ đồng",
               "note": "EVN gần 43.306 tỷ đồng, khoảng 72%. Ngân sách gần 16.900 tỷ đồng, khoảng 28%",
-              "source": "EVN [S1]",
-              "from": 1
+              "source": "VTC News",
+              "from": 1,
+              "ref": "S40"
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "casc",
+            "vold",
+            "vnew",
+            "barsP"
           ]
         },
         {
@@ -832,8 +1467,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "barsMb"
           },
           "overlays": [
             {
@@ -843,6 +1477,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "casc",
+            "vold",
+            "vnew",
+            "barsP"
           ]
         },
         {
@@ -852,9 +1494,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "cut"
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         }
       ]
     },
@@ -868,8 +1521,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "barsR"
           },
           "overlays": [
             {
@@ -879,6 +1531,14 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "casc",
+            "vold",
+            "vnew",
+            "barsP"
           ]
         },
         {
@@ -888,8 +1548,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "spillToe"
           },
           "overlays": [
             {
@@ -899,6 +1558,18 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -908,8 +1579,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "tailrace"
           },
           "overlays": [
             {
@@ -919,6 +1589,18 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -933,8 +1615,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "barsP"
           },
           "overlays": [
             {
@@ -944,6 +1625,16 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsMb",
+            "barsR"
           ]
         },
         {
@@ -953,9 +1644,19 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
-          }
+            "view": "barsP",
+            "startDeg": -40
+          },
+          "hide": [
+            "life",
+            "dig",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsMb",
+            "barsR"
+          ]
         },
         {
           "weight": 1,
@@ -964,8 +1665,7 @@
             1
           ],
           "camera": {
-            "view": "river",
-            "sweep": 11
+            "view": "penstocks"
           },
           "overlays": [
             {
@@ -975,6 +1675,18 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -985,12 +1697,11 @@
         {
           "weight": 1,
           "progress": [
-            "impound",
-            "impound:end"
+            0.88,
+            0.9
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "vold"
           },
           "overlays": [
             {
@@ -1000,17 +1711,27 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "impound",
-            "impound:end"
+            0.89,
+            0.91
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "voldLow"
           },
           "overlays": [
             {
@@ -1020,6 +1741,17 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1029,9 +1761,19 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "vnew"
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         }
       ]
     },
@@ -1045,8 +1787,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "vnewLow"
           },
           "overlays": [
             {
@@ -1068,6 +1809,17 @@
               ],
               "from": 4
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1077,8 +1829,8 @@
             1
           ],
           "camera": {
-            "view": "river",
-            "sweep": 13
+            "view": "vnew",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1098,6 +1850,17 @@
               "text": "báo cáo tổng kết",
               "from": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1107,8 +1870,12 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "vnewLow",
+            "dir": [
+              0.8,
+              0.5,
+              -0.4
+            ]
           },
           "overlays": [
             {
@@ -1118,6 +1885,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -1128,12 +1906,18 @@
         {
           "weight": 1,
           "progress": [
-            "equipment",
-            "equipment:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 10
+            "view": "spillway",
+            "dir": [
+              0.97,
+              0.562,
+              0.287
+            ],
+            "fromDist": 349.39,
+            "toDist": 196.65
           },
           "overlays": [
             {
@@ -1143,6 +1927,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1152,8 +1948,12 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "spillway",
+            "dir": [
+              -0.5,
+              0.35,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1174,6 +1974,18 @@
               "sub": "hình vẽ rút gọn số trụ pin",
               "from": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1183,9 +1995,22 @@
             1
           ],
           "camera": {
-            "view": "river",
-            "sweep": 10
-          }
+            "view": "cutSpill",
+            "startDeg": 87,
+            "height": 186.44
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         }
       ]
     },
@@ -1199,8 +2024,7 @@
             "equipment:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "turb"
           },
           "overlays": [
             {
@@ -1214,6 +2038,16 @@
               "sub": "mỗi tổ 400 MW",
               "from": 2
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1223,8 +2057,7 @@
             "equipment:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 13
+            "view": "turbRotor"
           },
           "overlays": [
             {
@@ -1234,6 +2067,16 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -1248,8 +2091,7 @@
             "closure:end"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 11
+            "view": "river"
           },
           "overlays": [
             {
@@ -1259,6 +2101,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1268,8 +2122,7 @@
             "impound"
           ],
           "camera": {
-            "view": "river",
-            "sweep": 12
+            "view": "upstreamFace"
           },
           "overlays": [
             {
@@ -1279,6 +2132,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -1293,8 +2158,17 @@
             "impound:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
+            "view": "reservoir",
+            "from": [
+              -370.99,
+              345.25,
+              -652.93
+            ],
+            "to": [
+              -146.93,
+              293.46,
+              -411.56
+            ]
           },
           "overlays": [
             {
@@ -1314,6 +2188,18 @@
               "text": "Mực nước chết 175 m",
               "from": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1323,8 +2209,10 @@
             "impound:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "upstream",
+            "startDeg": 265,
+            "radius": 760.27,
+            "height": 397.73
           },
           "overlays": [
             {
@@ -1334,6 +2222,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -1348,8 +2248,14 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "powerhouse",
+            "dir": [
+              1.139,
+              0.688,
+              -0.076
+            ],
+            "fromDist": 265.65,
+            "toDist": 144.9
           },
           "overlays": [
             {
@@ -1375,6 +2281,18 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1384,9 +2302,23 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "tailrace",
+            "startDeg": 73,
+            "radius": 508.21,
+            "height": 29.83
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         }
       ]
     },
@@ -1400,8 +2332,10 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "hero",
+            "startDeg": -37,
+            "radius": 561.94,
+            "height": 223.03
           },
           "overlays": [
             {
@@ -1416,6 +2350,18 @@
               "sub": "Sơn La và Bakun",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1425,8 +2371,17 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "crest",
+            "from": [
+              -465.17,
+              215.78,
+              58.47
+            ],
+            "to": [
+              -98.56,
+              203.7,
+              24.62
+            ]
           },
           "overlays": [
             {
@@ -1436,6 +2391,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1445,8 +2412,7 @@
             1
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 12
+            "view": "flyover"
           },
           "overlays": [
             {
@@ -1456,6 +2422,18 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
       ]
@@ -1470,8 +2448,10 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "wide",
+            "startDeg": 210,
+            "radius": 1459.71,
+            "height": 530.3
           },
           "overlays": [
             {
@@ -1481,6 +2461,18 @@
               "from": 6,
               "to": 11
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1490,9 +2482,23 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
-          }
+            "view": "abutmentL",
+            "startDeg": 5,
+            "radius": 301.75,
+            "height": 198.86
+          },
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
+          ]
         }
       ]
     },
@@ -1506,8 +2512,17 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "riverLow",
+            "from": [
+              128.15,
+              17.86,
+              841.47
+            ],
+            "to": [
+              61.73,
+              22.86,
+              473.9
+            ]
           },
           "overlays": [
             {
@@ -1517,6 +2532,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         },
         {
@@ -1526,8 +2553,10 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "hero",
+            "startDeg": 158,
+            "radius": 760.27,
+            "height": 262.39
           },
           "overlays": [
             {
@@ -1536,9 +2565,320 @@
               "text": "Thủy điện Sơn La: chặn sông Đà bằng đập bê tông khổng lồ",
               "from": 3
             }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "rcc",
+            "turb",
+            "casc",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsR",
+            "barsP"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
-  ]
+  ],
+  "views": {
+    "life1": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        1
+      ],
+      "fromDist": 32,
+      "toDist": 14
+    },
+    "life2": {
+      "preset": "zoomDetail",
+      "target": "life:3",
+      "dir": [
+        -1,
+        0.45,
+        0.4
+      ],
+      "fromDist": 16,
+      "toDist": 7
+    },
+    "life3": {
+      "preset": "zoomDetail",
+      "target": "life:100",
+      "dir": [
+        0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 26,
+      "toDist": 12
+    },
+    "life4": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        -0.3,
+        1,
+        0.6
+      ],
+      "fromDist": 55,
+      "toDist": 28
+    },
+    "life5": {
+      "preset": "zoomDetail",
+      "target": "life:101",
+      "dir": [
+        -1,
+        0.3,
+        -0.6
+      ],
+      "fromDist": 24,
+      "toDist": 11
+    },
+    "ship1": {
+      "preset": "zoomDetail",
+      "target": "barge:0",
+      "dir": [
+        0.6,
+        0.4,
+        1
+      ],
+      "fromDist": 96.0,
+      "toDist": 52.0
+    },
+    "ship2": {
+      "preset": "zoomDetail",
+      "target": "barge:0",
+      "dir": [
+        -1,
+        0.3,
+        -0.3
+      ],
+      "fromDist": 96.0,
+      "toDist": 52.0
+    },
+    "rcc": {
+      "preset": "orbit",
+      "center": "rcc:0",
+      "radius": 110,
+      "height": 45,
+      "startDeg": 30,
+      "sweep": 18
+    },
+    "rccRoller": {
+      "preset": "zoomDetail",
+      "target": "rcc:1",
+      "dir": [
+        0.7,
+        0.4,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 15
+    },
+    "rccTruck": {
+      "preset": "zoomDetail",
+      "target": "rcc:2",
+      "dir": [
+        -0.6,
+        0.5,
+        1
+      ],
+      "fromDist": 34,
+      "toDist": 17
+    },
+    "rccConv": {
+      "preset": "zoomDetail",
+      "target": "rcc:3",
+      "dir": [
+        0.3,
+        0.4,
+        1
+      ],
+      "fromDist": 70,
+      "toDist": 40
+    },
+    "rccCmp": {
+      "preset": "orbit",
+      "center": [
+        2520,
+        8,
+        0
+      ],
+      "radius": 230,
+      "height": 70,
+      "startDeg": 20,
+      "sweep": 16
+    },
+    "rccEdge": {
+      "preset": "zoomDetail",
+      "target": "rcc:5",
+      "dir": [
+        0.4,
+        0.15,
+        1
+      ],
+      "fromDist": 40,
+      "toDist": 22
+    },
+    "turb": {
+      "preset": "orbit",
+      "center": "turb:2",
+      "radius": 150,
+      "height": 35,
+      "startDeg": 15,
+      "sweep": 16
+    },
+    "turbRotor": {
+      "preset": "zoomDetail",
+      "target": "turb:0",
+      "dir": [
+        0.35,
+        0.35,
+        1
+      ],
+      "fromDist": 70,
+      "toDist": 40
+    },
+    "casc": {
+      "preset": "orbit",
+      "center": "casc:1",
+      "radius": 1500,
+      "height": 380,
+      "startDeg": 20,
+      "sweep": 12
+    },
+    "cascLow": {
+      "preset": "dolly",
+      "from": [
+        -1300,
+        300,
+        -3000
+      ],
+      "to": [
+        -500,
+        250,
+        -3100
+      ],
+      "target": [
+        200,
+        150,
+        -3600
+      ]
+    },
+    "vold": {
+      "preset": "orbit",
+      "center": "vold:0",
+      "radius": 230,
+      "height": 85,
+      "startDeg": 30,
+      "sweep": 18
+    },
+    "voldLow": {
+      "preset": "zoomDetail",
+      "target": "vold:1",
+      "dir": [
+        0.8,
+        0.35,
+        0.6
+      ],
+      "fromDist": 70,
+      "toDist": 38
+    },
+    "vnew": {
+      "preset": "orbit",
+      "center": "vnew:0",
+      "radius": 200,
+      "height": 75,
+      "startDeg": 200,
+      "sweep": 18
+    },
+    "vnewLow": {
+      "preset": "zoomDetail",
+      "target": "vnew:1",
+      "dir": [
+        -0.6,
+        0.4,
+        1
+      ],
+      "fromDist": 60,
+      "toDist": 32
+    },
+    "barsM": {
+      "preset": "orbit",
+      "center": "barsM:0",
+      "radius": 150,
+      "height": 25,
+      "startDeg": -10,
+      "sweep": 18
+    },
+    "barsMb": {
+      "preset": "zoomDetail",
+      "target": "barsM:2",
+      "dir": [
+        0.3,
+        0.15,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 55
+    },
+    "barsR": {
+      "preset": "orbit",
+      "center": "barsR:0",
+      "radius": 140,
+      "height": 25,
+      "startDeg": 10,
+      "sweep": -16
+    },
+    "barsP": {
+      "preset": "orbit",
+      "center": "barsP:0",
+      "radius": 140,
+      "height": 25,
+      "startDeg": 20,
+      "sweep": 16
+    },
+    "digA": {
+      "preset": "zoomDetail",
+      "target": "dig:100",
+      "dir": [
+        0.7,
+        0.45,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 14
+    },
+    "digB": {
+      "preset": "zoomDetail",
+      "target": "dig:0",
+      "dir": [
+        -0.8,
+        0.5,
+        0.6
+      ],
+      "fromDist": 40,
+      "toDist": 18
+    },
+    "cutHi": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 520,
+      "cutTo": 0,
+      "center": [
+        0,
+        80,
+        60
+      ],
+      "radius": 520,
+      "height": 110,
+      "startDeg": 80,
+      "sweep": 12
+    }
+  }
 }

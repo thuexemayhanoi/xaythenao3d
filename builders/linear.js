@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 import { rng } from '../kit/noise.js';
 import { makeDumpTruck } from '../kit/truck.js';
-import { Batch, GEO, boxItem, lineItem, simpleCrane, clamp01, smooth, lerp } from './bridge_parts.js';
+import { strataWall, STRATA, focusViews, Batch, GEO, boxItem, lineItem, simpleCrane, clamp01, smooth, lerp } from './bridge_parts.js';
 import { M, COL, deckBatches, roadFinish, splitSpans } from './bridge.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -31,16 +31,16 @@ const KINDS = {
 function prismStrip(chunks, color) {
   const pos = [];
   for (const c of chunks) {
-    const P = c.poly, n = P.length;
+    const P = c.poly, E = c.end ?? P, n = P.length; // end: cross-section at x1 when it differs (ramps)
     const q = (x, [z, y]) => [x, y, z];
     for (let i = 0; i < n; i++) {
       const a = P[i], b = P[(i + 1) % n];
-      const A0 = q(c.x0, a), B0 = q(c.x0, b), A1 = q(c.x1, a), B1 = q(c.x1, b);
+      const A0 = q(c.x0, a), B0 = q(c.x0, b), A1 = q(c.x1, E[i]), B1 = q(c.x1, E[(i + 1) % n]);
       pos.push(...A0, ...B0, ...B1, ...A0, ...B1, ...A1);
     }
     for (let i = 1; i < n - 1; i++) {
       pos.push(...q(c.x0, P[0]), ...q(c.x0, P[i + 1]), ...q(c.x0, P[i]));
-      pos.push(...q(c.x1, P[0]), ...q(c.x1, P[i]), ...q(c.x1, P[i + 1]));
+      pos.push(...q(c.x1, E[0]), ...q(c.x1, E[i]), ...q(c.x1, E[i + 1]));
     }
   }
   const g = new THREE.BufferGeometry();
@@ -83,16 +83,25 @@ export default function linear(params = {}) {
   const P = params, kind = P.kind ?? 'hsr', K = { ...KINDS[kind], ...P };
   const L = P.length ?? 1600, x0 = -L / 2, W = K.width, rand = rng(P.seed ?? 8);
   const group = new THREE.Group();
-  const B = { group, batches: [], updaters: [], sectionMats: [], roadFns: [], add(geo, mat, items, opt) { if (!items.length) return null; const b = new Batch(geo, mat, items, opt); group.add(b.mesh); B.batches.push(b); return b; } };
+  const B = { group, batches: [], updaters: [], sectionMats: [], roadFns: [], add(geo, mat, items, opt) { if (!items.length) return null; items.forEach(lean); const b = new Batch(geo, mat, items, opt); group.add(b.mesh); B.batches.push(b); return b; } };
+  // on the ramps, long pieces lying on the route (track, rails, walls, wires, asphalt) follow the slope instead of making steps
+  const lean = it => {
+    if (it.q || !it.p || !it.s || it.s.x < 4 || it.s.y > 3 || it.p.y < 0.3) return;
+    const x = it.p.x, h = it.s.x / 2, a = Math.atan((level(x + h) - level(x - h)) / (2 * h));
+    if (Math.abs(a) < 1e-3) return;
+    it.q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), a); it.s.x /= Math.cos(a);
+  };
   const obj = o => { group.add(o); return o; };
   const sections = P.sections ?? (kind === 'expressway'
     ? [{ kind: 'embankment', len: 700 }, { kind: 'viaduct', len: 330, height: 9 }, { kind: 'embankment', len: 570 }]
     : [{ kind: 'embankment', len: 380 }, { kind: 'viaduct', len: 640, height: K.pier }, { kind: 'embankment', len: 260 }, { kind: 'tunnel', len: 320 }]);
-  // route level: embankment height, viaduct deck level, tunnel at grade; 90 m ramps between
+  // route level: embankment height, viaduct deck level, tunnel at grade; 120 m ramps between
   let xa = x0;
   const secs = sections.map(s => { const o = { ...s, x0: xa, x1: xa + s.len }; xa += s.len; o.lvl = s.kind === 'viaduct' ? (s.height ?? K.pier) + K.depth : s.kind === 'tunnel' ? 0.3 : (s.height ?? K.embH); return o; });
+  // a tunnel keeps the level of the section before it: the line runs straight into the hill
+  secs.forEach((o, i) => { if (o.kind === 'tunnel' && i > 0) o.lvl = Math.max(0.3, secs[i - 1].lvl); });
   const secAt = x => secs.find(s => x >= s.x0 && x < s.x1) ?? secs[secs.length - 1];
-  const rampLen = P.ramp ?? 90;
+  const rampLen = P.ramp ?? 120;
   const level = x => {
     const s = secAt(x);
     let y = s.lvl;
@@ -118,23 +127,24 @@ export default function linear(params = {}) {
   const emb = secs.filter(s => s.kind === 'embankment');
   const chunkLen = 10, slope = 1.6, Wt = W + 2;
   const chunks = [];
-  for (const s of emb) for (let x = s.x0; x < s.x1 - 0.1; x += chunkLen) chunks.push({ x0: x, x1: Math.min(s.x1, x + chunkLen), h: level(Math.min(s.x1, x + chunkLen / 2)) });
+  for (const s of emb) for (let x = s.x0; x < s.x1 - 0.1; x += chunkLen) chunks.push({ x0: x, x1: Math.min(s.x1, x + chunkLen), h: level(x + 1e-3), h1: level(Math.min(s.x1, x + chunkLen) - 1e-3) });
   const hw = (h, y) => Wt / 2 + slope * (h - y);
   const layerDefs = [];
-  if (P.softSoil !== false) layerDefs.push({ y0: -0.6, y1: 0, color: LAYER_COL[0], st: 'soil', k: 0.99, name: 'sand' });
+  if (P.softSoil !== false) layerDefs.push({ y0: -0.6, y1: 0.06, color: LAYER_COL[0], st: 'soil', k: 0.99, name: 'sand' });
   for (let k = 0; k < 4; k++) layerDefs.push({ f0: k / 5, f1: (k + 1) / 5, color: LAYER_COL[1 + k], st: 'embank', lag: k * 0.03 });
   layerDefs.push({ f0: 0.8, f1: 1, color: LAYER_COL[5], st: 'embank', lag: 0.12 });
   const layers = layerDefs.map(d => {
     const ch = chunks.map(c => {
-      const ya = d.y0 ?? c.h * d.f0, yb = d.y1 ?? c.h * d.f1;
-      const h = Math.max(c.h, 0.01);
-      return { x0: c.x0, x1: c.x1, poly: [[-hw(h, ya) - (d.name ? 3 : 0), ya], [hw(h, ya) + (d.name ? 3 : 0), ya], [hw(h, yb) + (d.name ? 3 : 0), yb], [-hw(h, yb) - (d.name ? 3 : 0), yb]].map(([z, y]) => [z, y]) };
+      const e = d.name ? 3 : 0;
+      const poly = h0 => { const ya = d.y0 ?? h0 * d.f0, yb = d.y1 ?? h0 * d.f1, h = Math.max(h0, 0.01); return [[-hw(h, ya) - e, ya], [hw(h, ya) + e, ya], [hw(h, yb) + e, yb], [-hw(h, yb) - e, yb]]; };
+      return { x0: c.x0, x1: c.x1, poly: poly(c.h), end: poly(c.h1) };
     });
     const m = prismStrip(ch, d.color); obj(m);
     return { m, d };
   });
   // surcharge (gia tải): extra fill on top, later removed
-  const sur = prismStrip(chunks.map(c => ({ x0: c.x0, x1: c.x1, poly: [[-Wt / 2, c.h], [Wt / 2, c.h], [Wt / 2 - 3, c.h + 2.6], [-Wt / 2 + 3, c.h + 2.6]] })), 0xd0a46a);
+  const surPoly = h => [[-Wt / 2, h], [Wt / 2, h], [Wt / 2 - 3, h + 2.6], [-Wt / 2 + 3, h + 2.6]];
+  const sur = prismStrip(chunks.map(c => ({ x0: c.x0, x1: c.x1, poly: surPoly(c.h), end: surPoly(c.h1) })), 0xd0a46a);
   obj(sur);
   const surOn = x => fr('embank', x) + 0.05, surOff = x => lerp(0.55, 0.64, clamp01((x - x0) / L));
   // prefabricated vertical drains under the embankment footprint (visible as stubs, and in the section cut)
@@ -189,20 +199,27 @@ export default function linear(params = {}) {
   const tun = secs.filter(s => s.kind === 'tunnel');
   const portals = [];
   for (const s of tun) {
-    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(P.hillColor ?? 0x6c9e4c, { flatShading: true }));
-    const hl = s.len / 2 + 40;
-    hill.scale.set(hl, P.hillHeight ?? 70, P.hillDepth ?? 220);
-    hill.position.set((s.x0 + s.x1) / 2 + 30, -2, 0);
+    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(P.hillColor ?? 0x7fb05a, { flatShading: true }));
+    const hl = s.len / 2 + 22;
+    hill.scale.set(hl, (P.hillHeight ?? 70) * 0.75, P.hillDepth ?? 220);
+    hill.position.set((s.x0 + s.x1) / 2 + 8, -2, 0);
     hill.receiveShadow = hill.castShadow = true;
     obj(hill);
     for (const [x, d] of [[s.x0, -1]]) {
+      const y0 = s.lvl - 0.3;
       const tp = lerp(S.tunnel[0], S.tunnel[1], 0.4);
-      portals.push(boxItem(x + 4, 6, 0, 10, 13, W + 6, tp, tp + 0.02, 'grow', { color: COL.concrete }));
-      portals.push(boxItem(x - 0.4, 4.6, 0, 1, 9, W - 1, tp + 0.02, tp + 0.025, 'pop', { color: 0x1b1f24 }));
-      for (const z of [-1, 1]) portals.push(boxItem(x - 8, 3, z * (W / 2 + 2.5), 18, 6, 1.2, tp + 0.02, tp + 0.03, 'grow', { color: COL.concrete }));
+      portals.push(boxItem(x + 4, y0 + 6, 0, 10, 13, W + 6, tp, tp + 0.02, 'grow', { color: COL.concrete }));
+      portals.push(boxItem(x + 0.2, y0 + 4.6, 0, 1, 9, W - 1, tp + 0.02, tp + 0.025, 'pop', { color: 0x1b1f24 }));
+      if (y0 < 1) for (const z of [-1, 1]) portals.push(boxItem(x - 8, y0 + 3, z * (W / 2 + 2.5), 18, 6, 1.2, tp + 0.02, tp + 0.03, 'grow', { color: COL.concrete }));
     }
   }
   B.add(GEO.box, M(0xffffff), portals);
+  for (const s of tun) {
+    const hood = new THREE.Mesh(new THREE.CylinderGeometry(W / 2 + 1.5, W / 2 + 1.5, 16, 24, 1, true, -Math.PI / 2, Math.PI), M(COL.concrete, { side: THREE.DoubleSide }));
+    hood.rotation.z = -Math.PI / 2; hood.position.set(s.x0 - 8, s.lvl + 0.1, 0); hood.castShadow = true;
+    const tp = lerp(S.tunnel[0], S.tunnel[1], 0.4) + 0.03;
+    obj(hood); B.updaters = B.updaters || []; hood.userData.tp = tp; (B.hoods ||= []).push(hood);
+  }
 
   // ---- track / pavement, systems
   const segs = splitSpans(x0, [L], 12).map(s => ({ ...s, y: level(s.xc) }));
@@ -264,6 +281,7 @@ export default function linear(params = {}) {
   const update = p => {
     lastP = p;
     for (const b of B.batches) { b.cut = cut; b.update(p); }
+    for (const h of B.hoods || []) h.visible = p >= h.userData.tp && !(cut && cut.axis === 'x' && h.position.x > cut.offset);
     const cx = cut ? cut.offset : Infinity;
     for (const { m, d } of layers) {
       const st = d.st, a = S[st][0] + (d.lag ?? 0) * (S[st][1] - S[st][0]), b = S[st][1];
@@ -291,10 +309,12 @@ export default function linear(params = {}) {
     }
     pc.userData.setHook(0.5 + 0.4 * Math.sin(p * 200), 8 + 6 * Math.sin(p * 150));
   };
-  // soil section wall shown only in cuts (sits just behind the cut so the drains in the slice stay visible)
-  const wall = new THREE.Mesh(GEO.box, M(0x8a6a48, { roughness: 1 }));
-  wall.scale.set(0.5, 24, P.cutWallZ ?? 140);
-  obj(wall); wall.visible = false;
+  // soil layers shown only in section cuts: a yz wall just behind an x cut (drains in the slice stay in front),
+  // and an xy wall behind the corridor for a lengthwise z cut
+  const flat = () => 0;
+  const wallZ = strataWall(flat, { axis: 'z', at: -(W / 2 + 22), a0: x0 - 300, a1: x0 + L + 300, layers: STRATA.plain, chunk: 50 });
+  obj(wallZ); wallZ.visible = false;
+  let wallX = null;
   const clipTargets = [];
   const api = {
     group, radius: L / 2, topY: Math.max(...secs.map(s => s.lvl)) + 10, length: L, xMin: x0, xMax: x0 + L, width: W,
@@ -321,8 +341,9 @@ export default function linear(params = {}) {
       if (same) return;
       cut = c;
       for (const m of B.sectionMats) m.setCutLook(!!c);
-      wall.visible = !!c && c.axis === 'x';
-      if (c) wall.position.set(c.offset - 5, -12, 0);
+      if (wallX) { group.remove(wallX); wallX = null; }
+      if (c && c.axis === 'x') { wallX = strataWall(flat, { axis: 'x', at: c.offset - 5, a0: -500, a1: 500, layers: STRATA.plain, chunk: 100 }); obj(wallX); }
+      wallZ.visible = !!c && c.axis === 'z';
       const planes = c ? [new THREE.Plane(new THREE.Vector3(c.axis === 'x' ? -1 : 0, 0, c.axis === 'z' ? -1 : 0), c.offset)] : [];
       for (const m of clipTargets) { m.clippingPlanes = planes; m.needsUpdate = true; }
       update(lastP);
@@ -343,6 +364,21 @@ export default function linear(params = {}) {
     cutVia: { preset: 'sectionCut', axis: 'x', cutFrom: viaX + 60, cutTo: viaX + 6, center: [viaX + 6, 4, 0], radius: 45, height: 4, startDeg: 62, sweep: 12, fov: 40 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.6, 0.55, 1], fromDist: 140, toDist: 55 },
   };
+  Object.assign(api.views, {
+    flyHigh: { preset: 'dolly', from: [x0 + 60, 140, -160], to: [x0 + L * 0.7, 140, -160], target: [x0 + 300, 0, 0], targetEnd: [x0 + L, 0, 0], easing: 'linear', fov: 40 },
+    along: { preset: 'dolly', from: [x0 + 20, api.topY + 2, 0], to: [x0 + L * 0.55, api.topY + 2, 0], target: [x0 + 200, 4, 0], targetEnd: [x0 + L, 4, 0], easing: 'linear', fov: 50 },
+    frontierLow: { preset: 'zoomDetail', target: 'frontier', dir: [-0.7, 0.15, 1], fromDist: 110, toDist: 40 },
+    frontierTop: { preset: 'zoomDetail', target: 'frontier', dir: [0.15, 1.5, -0.5], fromDist: 150, toDist: 60 },
+    cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: W * 1.5, cutTo: 0, center: [viaX - 40, 4, 0], radius: 120, height: 14, startDeg: 15, sweep: 12, fov: 40 },
+    aerial: { preset: 'orbit', center: [0, 0, 0], radius: L * 0.45, height: L * 0.55, startDeg: 300, sweep: 18 },
+  });
+  const foc = [];
+  if (emb[0]) foc.push({ name: 'emb', x: embX, y0: 0, y1: emb[0].lvl, s: 50 });
+  if (emb[1]) foc.push({ name: 'emb2', x: (emb[1].x0 + emb[1].x1) / 2, y0: 0, y1: emb[1].lvl, s: 50 });
+  if (via[0]) foc.push({ name: 'via', x: viaX, y0: 0, y1: via[0].lvl, s: 60 }, { name: 'ramp', x: via[0].x0 - rampLen * 0.5, y0: 0, y1: level(via[0].x0 - rampLen * 0.5), s: 70 });
+  if (tun[0]) foc.push({ name: 'portal', x: tun[0].x0 - 50, y0: 0, y1: tun[0].lvl + 12, s: 70 });
+  api.focus = foc;
+  Object.assign(api.views, focusViews(foc, W));
   update(1);
   return api;
 }

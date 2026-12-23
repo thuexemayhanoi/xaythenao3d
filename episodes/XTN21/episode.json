@@ -190,6 +190,118 @@
       ],
       "speed": 30,
       "showFrom": 0.99
+    },
+    {
+      "id": "lifeF",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -1020,
+        168.95320471938774,
+        20.0
+      ],
+      "workers": 10,
+      "spread": 5,
+      "work": "mix",
+      "stacks": 1,
+      "seed": 31
+    },
+    {
+      "id": "lifeD",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 8,
+      "spread": 3.5,
+      "work": "mix",
+      "stacks": 0,
+      "seed": 37
+    },
+    {
+      "id": "lifeY",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -70.75,
+        110.57244529818848,
+        61.0
+      ],
+      "workers": 14,
+      "spread": 14,
+      "work": "mix",
+      "stacks": 3,
+      "scaffold": true,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            20,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            -6
+          ],
+          "to": [
+            8,
+            -6
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "id": "eiffel",
+      "type": "bridge_landmark",
+      "kind": "eiffel",
+      "pos": [
+        -600,
+        24,
+        -170
+      ],
+      "height": 330
+    },
+    {
+      "id": "ruler",
+      "type": "bridge_landmark",
+      "kind": "ruler",
+      "pos": [
+        -684,
+        20,
+        -30
+      ],
+      "height": 343
+    },
+    {
+      "id": "toll",
+      "type": "bridge_landmark",
+      "kind": "toll",
+      "pos": [
+        -1400,
+        270.2,
+        0
+      ],
+      "lanes": 8
     }
   ],
   "shots": [
@@ -203,33 +315,16 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 200
+            "view": "up@pylon1"
           },
-          "overlays": []
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 30,
-            "height": 330,
-            "heightEnd": 380
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "343 m",
-              "text": "so với tháp Eiffel 330 m",
-              "from": 1,
-              "to": 7
-            }
+          "overlays": [],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -239,9 +334,34 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 120
+            "view": "up@pier1"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "343 m",
+              "text": "so với tháp Eiffel 330 m",
+              "from": 1,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "near@pylon1"
           },
           "overlays": [
             {
@@ -250,6 +370,14 @@
               "text": "Cầu Millau: cây cầu cao hơn tháp Eiffel",
               "from": 1
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
       ]
@@ -260,17 +388,19 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 10,
-            "height": 700,
-            "heightEnd": 350
+            "view": "frontier"
           },
           "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -291,15 +421,19 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 80
+            "view": "drive"
           },
           "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -307,15 +441,19 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 0
+            "view": "frontierLow"
           },
           "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -340,8 +478,17 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
+            "preset": "orbit",
+            "center": [
+              -640,
+              160,
+              -100
+            ],
+            "radius": 820,
+            "height": 10,
+            "startDeg": 205,
+            "sweep": 10,
+            "fov": 40
           },
           "overlays": [
             {
@@ -351,6 +498,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "toll"
           ]
         },
         {
@@ -360,9 +513,18 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 12,
-            "startDeg": 20
+            "preset": "orbit",
+            "center": [
+              -640,
+              170,
+              -100
+            ],
+            "radius": 760,
+            "height": -60,
+            "startDeg": 255,
+            "sweep": 8,
+            "lookUp": 20,
+            "fov": 42
           },
           "overlays": [
             {
@@ -372,6 +534,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "toll"
           ]
         }
       ]
@@ -382,14 +550,19 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "aerial"
           },
           "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -421,11 +594,12 @@
             0.06
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14,
-            "startDeg": 40
+            "view": "wide"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -438,13 +612,19 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.5,
+            0.53
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 0
+            "preset": "zoomDetail",
+            "target": "lifeF:0",
+            "dir": [
+              1,
+              0.35,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "overlays": [
             {
@@ -469,6 +649,11 @@
               "sub": "Kiến trúc sư",
               "from": 2
             }
+          ],
+          "hide": [
+            "eiffel",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -478,11 +663,17 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10,
-            "startDeg": 10
+            "view": "frontierTop"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
+          ]
         },
         {
           "weight": 1,
@@ -491,11 +682,17 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 150
+            "view": "top@pylon1"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
+          ]
         }
       ]
     },
@@ -509,8 +706,7 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10
+            "view": "hero"
           },
           "overlays": [
             {
@@ -533,6 +729,14 @@
               "text": "342 m",
               "from": 3
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -542,8 +746,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "side"
           },
           "overlays": [
             {
@@ -553,6 +756,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -562,11 +773,17 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 60
+            "view": "near@pylon4"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
+          ]
         }
       ]
     },
@@ -580,11 +797,12 @@
             0.12
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 250
+            "view": "frontier"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -607,17 +825,12 @@
             0.32
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.3,
-              0.7
-            ],
-            "fromDist": 120,
-            "toDist": 60
+            "view": "frontierLow"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -637,11 +850,12 @@
             "piers:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8,
-            "startDeg": 330
+            "view": "frontierTop"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -658,10 +872,12 @@
             0.32
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 13
+            "view": "frontier"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -681,11 +897,12 @@
             "piers:end"
           ],
           "camera": {
-            "view": "side",
-            "sweep": 13,
-            "startDeg": 15
+            "view": "frontierLow"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -710,11 +927,19 @@
             "temp:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 200
+            "view": "frontier",
+            "dir": [
+              0.6,
+              0.35,
+              1
+            ],
+            "fromDist": 260,
+            "toDist": 150
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -726,10 +951,21 @@
             "temp:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9
+            "preset": "orbit",
+            "center": [
+              -513,
+              140,
+              0
+            ],
+            "radius": 420,
+            "height": 30,
+            "startDeg": 40,
+            "sweep": 16
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -749,11 +985,23 @@
             "temp:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 100
+            "preset": "orbit",
+            "center": [
+              171,
+              150,
+              0
+            ],
+            "radius": 260,
+            "height": -80,
+            "startDeg": 20,
+            "sweep": 12,
+            "lookUp": 40,
+            "fov": 46
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -770,11 +1018,20 @@
             0.4
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 300
+            "preset": "zoomDetail",
+            "target": "lifeD:0",
+            "dir": [
+              0.9,
+              0.5,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -786,10 +1043,12 @@
             0.46
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 9
+            "view": "frontierLow"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -801,11 +1060,12 @@
             0.5
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 330
+            "view": "frontier"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -830,11 +1090,12 @@
             0.5
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 0
+            "view": "frontierTop"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -854,10 +1115,12 @@
             0.62
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
+            "view": "frontier"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -877,11 +1140,12 @@
             0.72
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 120
+            "view": "frontierLow"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -898,17 +1162,12 @@
             0.55
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.3,
-              0.6
-            ],
-            "fromDist": 80,
-            "toDist": 30
+            "view": "frontierTop"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -920,11 +1179,12 @@
             0.6
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 350
+            "view": "up@pier3"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -936,10 +1196,12 @@
             0.64
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 9
+            "view": "frontierTop"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -956,17 +1218,12 @@
             0.58
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              0.8,
-              -0.2,
-              1
-            ],
-            "fromDist": 60,
-            "toDist": 25
+            "view": "frontierLow"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -986,11 +1243,20 @@
             0.64
           ],
           "camera": {
-            "view": "side",
-            "sweep": 12,
-            "startDeg": 20
+            "preset": "zoomDetail",
+            "target": "lifeD:4",
+            "dir": [
+              -1,
+              0.3,
+              -0.5
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -1015,9 +1281,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 200
+            "view": "top"
           },
           "overlays": [
             {
@@ -1025,9 +1289,18 @@
               "label": "Góc tiền bạc",
               "value": "Khoảng 400 triệu EUR",
               "note": "Tính cả trạm thu phí",
-              "source": "Eiffage [S1]",
-              "from": 1
+              "source": "Bloomberg",
+              "from": 1,
+              "ref": "S36"
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -1037,9 +1310,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14,
-            "startDeg": 50
+            "view": "endOn"
           },
           "overlays": [
             {
@@ -1049,6 +1320,14 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
       ]
@@ -1063,8 +1342,16 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 9
+            "preset": "orbit",
+            "center": [
+              -1400,
+              276,
+              0
+            ],
+            "radius": 95,
+            "height": 28,
+            "startDeg": 60,
+            "sweep": 18
           },
           "overlays": [
             {
@@ -1072,9 +1359,17 @@
               "label": "Phí xe con",
               "value": "10,90 EUR",
               "note": "Năm 2024, ngoài mùa hè",
-              "source": "Eiffage [S1]",
-              "from": 1
+              "source": "Eiffage Viaduc de Millau, giá năm 2024",
+              "from": 1,
+              "ref": "S41"
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler"
           ]
         },
         {
@@ -1084,9 +1379,19 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 30
+            "preset": "zoomDetail",
+            "target": [
+              -1400,
+              274,
+              0
+            ],
+            "dir": [
+              -1,
+              0.25,
+              0.5
+            ],
+            "fromDist": 70,
+            "toDist": 38
           },
           "overlays": [
             {
@@ -1096,6 +1401,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler"
           ]
         },
         {
@@ -1105,9 +1417,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 200
+            "view": "pass@mid"
           },
           "overlays": [
             {
@@ -1117,6 +1427,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
       ]
@@ -1131,11 +1449,12 @@
             0.55
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 90
+            "view": "low"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -1155,10 +1474,20 @@
             0.7
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 9
+            "preset": "zoomDetail",
+            "target": "lifeF:4",
+            "dir": [
+              -0.8,
+              0.5,
+              0.6
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -1170,9 +1499,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 250
+            "view": "far@pylon1"
           },
           "overlays": [
             {
@@ -1182,6 +1509,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
       ]
@@ -1192,15 +1527,25 @@
         {
           "weight": 1,
           "progress": [
-            0.6,
-            0.68
+            0.66,
+            0.71
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 20
+            "preset": "orbit",
+            "center": [
+              0,
+              268,
+              0
+            ],
+            "radius": 320,
+            "height": 70,
+            "startDeg": 25,
+            "sweep": 14
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -1212,10 +1557,12 @@
             0.72
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
+            "view": "frontier"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -1235,11 +1582,12 @@
             "launch:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 160
+            "view": "frontierTop"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -1264,11 +1612,12 @@
             "pylons:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 0
+            "view": "frontier"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": []
@@ -1280,11 +1629,12 @@
             "pylons:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 200
+            "view": "frontierTop"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -1304,11 +1654,12 @@
             "pylons:end"
           ],
           "camera": {
-            "view": "side",
-            "sweep": 8,
-            "startDeg": 340
+            "view": "up@pier2"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -1333,17 +1684,12 @@
             0.86
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.2,
-              0.8
-            ],
-            "fromDist": 150,
-            "toDist": 70
+            "view": "frontierLow"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -1363,11 +1709,12 @@
             0.93
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 100
+            "view": "top@pylon2"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -1387,11 +1734,12 @@
             "stays:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 250
+            "view": "top@pylon3"
           },
           "hide": [
+            "eiffel",
+            "ruler",
+            "toll",
             "traffic"
           ],
           "overlays": [
@@ -1416,8 +1764,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9
+            "view": "near@mid"
           },
           "overlays": [
             {
@@ -1427,6 +1774,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -1436,9 +1791,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9,
-            "startDeg": 30
+            "view": "cutZ"
           },
           "overlays": [
             {
@@ -1448,6 +1801,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
       ]
@@ -1462,9 +1823,15 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 120
+            "preset": "zoomDetail",
+            "target": "lifeD:0",
+            "dir": [
+              0.9,
+              0.5,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "overlays": [
             {
@@ -1474,6 +1841,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -1483,8 +1858,7 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 11
+            "view": "pass@pylon1"
           },
           "overlays": [
             {
@@ -1498,6 +1872,14 @@
               "sub": "Hai bên mặt đường",
               "from": 1
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
       ]
@@ -1512,9 +1894,7 @@
             "finish:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 8,
-            "startDeg": 330
+            "view": "pass@pylon2"
           },
           "overlays": [
             {
@@ -1524,6 +1904,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -1533,8 +1921,7 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 8
+            "view": "pass@pylon3"
           },
           "overlays": [
             {
@@ -1544,6 +1931,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -1553,9 +1948,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 60
+            "view": "over@pylon1"
           },
           "overlays": [
             {
@@ -1565,6 +1958,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
       ]
@@ -1579,9 +1980,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 180
+            "view": "foot@pylon1"
           },
           "overlays": [
             {
@@ -1591,6 +1990,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -1600,15 +2007,7 @@
             1
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "traffic:1",
-            "dir": [
-              1,
-              0.4,
-              1
-            ],
-            "fromDist": 90,
-            "toDist": 40
+            "view": "low"
           },
           "overlays": [
             {
@@ -1618,6 +2017,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -1627,9 +2034,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 20
+            "view": "far@pylon2"
           },
           "overlays": [
             {
@@ -1639,6 +2044,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
       ]
@@ -1653,31 +2066,16 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9,
-            "startDeg": 350
+            "view": "far@pylon3"
           },
-          "overlays": []
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 90
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "270 m",
-              "text": "độ cao mặt đường",
-              "from": 1,
-              "to": 6
-            }
+          "overlays": [],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -1687,9 +2085,34 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 220
+            "view": "wide"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "270 m",
+              "text": "độ cao mặt đường",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "near@pylon5"
           },
           "overlays": [
             {
@@ -1699,6 +2122,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
       ]
@@ -1713,9 +2144,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 0
+            "view": "far@mid"
           },
           "overlays": [
             {
@@ -1725,6 +2154,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         },
         {
@@ -1734,13 +2171,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 120,
-            "radius": 1400,
-            "radiusEnd": 2600,
-            "height": 500,
-            "heightEnd": 900
+            "view": "over@pylon2"
           },
           "overlays": [
             {
@@ -1749,9 +2180,18 @@
               "text": "Đăng ký kênh để xem công trình tiếp theo",
               "from": 3
             }
+          ],
+          "hide": [
+            "eiffel",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "ruler",
+            "toll"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ]
 }

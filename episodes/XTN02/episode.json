@@ -24,8 +24,8 @@
   "world": {
     "sky": "day",
     "sun": [
-      0.55,
-      0.7,
+      0.35,
+      0.85,
       0.45
     ],
     "terrain": {
@@ -213,7 +213,9 @@
           114.16
         ]
       ]
-    ]
+    ],
+    "skin": 1.4,
+    "coreColor": 10518090
   },
   "props": [
     {
@@ -412,6 +414,241 @@
           1.4
         ]
       ]
+    },
+    {
+      "id": "route",
+      "type": "story_ancient",
+      "part": "route",
+      "width": 2.5,
+      "points": [
+        [
+          -372,
+          115.75999999999999,
+          4
+        ],
+        [
+          -348,
+          103.72999999999999,
+          6
+        ],
+        [
+          -324,
+          91.89,
+          -2
+        ],
+        [
+          -300,
+          79.64999999999999,
+          -10
+        ],
+        [
+          -276,
+          67.83,
+          -6
+        ],
+        [
+          -252,
+          55.84,
+          6
+        ],
+        [
+          -228,
+          43.690000000000005,
+          12
+        ],
+        [
+          -204,
+          31.880000000000003,
+          4
+        ],
+        [
+          -180,
+          19.790000000000003,
+          -10
+        ],
+        [
+          -156,
+          7.75,
+          -12
+        ],
+        [
+          -132,
+          1.6,
+          0
+        ],
+        [
+          -108,
+          1.6,
+          14
+        ],
+        [
+          -84,
+          1.6,
+          10
+        ],
+        [
+          -60,
+          1.6,
+          -6
+        ],
+        [
+          -36,
+          1.6,
+          -14
+        ],
+        [
+          -12,
+          1.6,
+          0
+        ],
+        [
+          0,
+          1.6,
+          0
+        ],
+        [
+          12,
+          1.6,
+          0
+        ],
+        [
+          36,
+          1.6,
+          -14
+        ],
+        [
+          60,
+          1.6,
+          -6
+        ],
+        [
+          84,
+          1.6,
+          10
+        ],
+        [
+          108,
+          1.6,
+          14
+        ],
+        [
+          132,
+          1.6,
+          0
+        ],
+        [
+          156,
+          7.75,
+          -12
+        ],
+        [
+          180,
+          19.790000000000003,
+          -10
+        ],
+        [
+          204,
+          31.880000000000003,
+          4
+        ],
+        [
+          228,
+          43.690000000000005,
+          12
+        ],
+        [
+          252,
+          55.84,
+          6
+        ],
+        [
+          276,
+          67.83,
+          -6
+        ],
+        [
+          300,
+          79.64999999999999,
+          -10
+        ],
+        [
+          324,
+          91.89,
+          -2
+        ],
+        [
+          348,
+          103.72999999999999,
+          6
+        ],
+        [
+          372,
+          115.75999999999999,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mortarKit",
+      "type": "story_ancient",
+      "part": "mortar",
+      "pos": [
+        78,
+        0,
+        -52
+      ]
+    },
+    {
+      "id": "bricks",
+      "type": "story_ancient",
+      "part": "bricks",
+      "pos": [
+        70,
+        0,
+        -28
+      ]
+    },
+    {
+      "id": "crystal",
+      "type": "story_ancient",
+      "part": "crystal",
+      "pos": [
+        150,
+        1,
+        -130
+      ],
+      "size": 6
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        96,
+        0,
+        -32
+      ],
+      "workers": 16,
+      "spread": 10,
+      "work": "mix",
+      "stacks": 4,
+      "scaffold": true,
+      "seed": 41
+    },
+    {
+      "id": "life2",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        236,
+        46,
+        34
+      ],
+      "workers": 12,
+      "spread": 8,
+      "work": "carry",
+      "stacks": 2,
+      "seed": 43
     }
   ],
   "views": {
@@ -476,6 +713,277 @@
       "height": 18,
       "startDeg": 70,
       "sweep": 12
+    },
+    "walkTop": {
+      "preset": "dolly",
+      "from": [
+        84,
+        9.6,
+        10
+      ],
+      "to": [
+        126,
+        9.6,
+        2
+      ],
+      "target": [
+        200,
+        30,
+        0
+      ],
+      "fov": 55
+    },
+    "climb": {
+      "preset": "orbit",
+      "center": [
+        250,
+        55,
+        0
+      ],
+      "radius": 140,
+      "height": -30,
+      "startDeg": 150,
+      "sweep": 20,
+      "lookUp": 10
+    },
+    "face": {
+      "preset": "zoomDetail",
+      "target": [
+        108,
+        4,
+        17.3
+      ],
+      "dir": [
+        0.1,
+        0.05,
+        1
+      ],
+      "fromDist": 16,
+      "toDist": 7
+    },
+    "crenel": {
+      "preset": "zoomDetail",
+      "target": [
+        84,
+        8.6,
+        13
+      ],
+      "dir": [
+        0.3,
+        0.6,
+        1
+      ],
+      "fromDist": 11,
+      "toDist": 5
+    },
+    "towerLow": {
+      "preset": "orbit",
+      "center": [
+        60,
+        6,
+        -6
+      ],
+      "radius": 22,
+      "height": 0,
+      "startDeg": 200,
+      "sweep": 30,
+      "lookUp": 4
+    },
+    "towerHigh": {
+      "preset": "zoomDetail",
+      "target": "t5:0",
+      "dir": [
+        -0.5,
+        0.4,
+        -1
+      ],
+      "fromDist": 70,
+      "toDist": 34
+    },
+    "gateThrough": {
+      "preset": "dolly",
+      "from": [
+        0,
+        2.2,
+        40
+      ],
+      "to": [
+        0,
+        2.2,
+        -12
+      ],
+      "target": [
+        0,
+        3,
+        -90
+      ],
+      "fov": 55
+    },
+    "gateTop": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        10,
+        0
+      ],
+      "dir": [
+        0.5,
+        1,
+        0.6
+      ],
+      "fromDist": 40,
+      "toDist": 20
+    },
+    "valley": {
+      "preset": "orbit",
+      "center": [
+        0,
+        15,
+        0
+      ],
+      "radius": 70,
+      "height": 2,
+      "startDeg": 90,
+      "sweep": 30,
+      "lookUp": 10
+    },
+    "aerial": {
+      "preset": "orbit",
+      "center": [
+        0,
+        40,
+        0
+      ],
+      "radius": 300,
+      "height": 520,
+      "startDeg": 200,
+      "sweep": 20
+    },
+    "top": {
+      "preset": "orbit",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 2,
+      "height": 420,
+      "startDeg": 0,
+      "sweep": 10
+    },
+    "ridge": {
+      "preset": "orbit",
+      "center": [
+        -300,
+        78,
+        -10
+      ],
+      "radius": 120,
+      "height": 40,
+      "startDeg": 60,
+      "sweep": 25
+    },
+    "slopeCut": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 250,
+      "cutTo": 228,
+      "center": [
+        228,
+        46,
+        12
+      ],
+      "radius": 45,
+      "height": 10,
+      "startDeg": 75,
+      "sweep": 12
+    },
+    "low": {
+      "preset": "orbit",
+      "center": [
+        100,
+        4,
+        0
+      ],
+      "radius": 60,
+      "height": 1,
+      "startDeg": 170,
+      "sweep": 25,
+      "lookUp": 3
+    },
+    "frontier": {
+      "preset": "zoomDetail",
+      "target": "frontier",
+      "dir": [
+        0.4,
+        0.5,
+        1
+      ],
+      "fromDist": 50,
+      "toDist": 22
+    },
+    "mortarV": {
+      "preset": "orbit",
+      "center": [
+        78,
+        1.5,
+        -52
+      ],
+      "radius": 13,
+      "height": 6,
+      "startDeg": 20,
+      "sweep": 30
+    },
+    "potV": {
+      "preset": "zoomDetail",
+      "target": [
+        81,
+        2.2,
+        -52
+      ],
+      "dir": [
+        0.4,
+        0.8,
+        1
+      ],
+      "fromDist": 9,
+      "toDist": 5
+    },
+    "bricksV": {
+      "preset": "orbit",
+      "center": [
+        70,
+        1,
+        -28
+      ],
+      "radius": 9,
+      "height": 1.5,
+      "startDeg": 0,
+      "sweep": 25
+    },
+    "crystalV": {
+      "preset": "orbit",
+      "center": [
+        150,
+        4,
+        -130
+      ],
+      "radius": 13,
+      "height": 4,
+      "startDeg": 0,
+      "sweep": 40
+    },
+    "routeV": {
+      "preset": "orbit",
+      "center": [
+        0,
+        40,
+        0
+      ],
+      "radius": 420,
+      "height": 230,
+      "startDeg": 10,
+      "sweep": 25
     }
   },
   "shots": [
@@ -489,9 +997,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "walkTop"
           },
           "overlays": [
             {
@@ -500,6 +1006,14 @@
               "text": "Vạn Lý Trường Thành được xây bằng gì mà đứng vững hàng trăm năm?",
               "from": 1
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -509,9 +1023,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 40
+            "view": "hero",
+            "startDeg": 15
           },
           "overlays": [
             {
@@ -521,6 +1034,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -530,16 +1051,16 @@
             1
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "gate:0",
-            "dir": [
-              0,
-              0.3,
-              1
-            ],
-            "fromDist": 80,
-            "toDist": 20
-          }
+            "view": "crenel"
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -553,9 +1074,7 @@
             0.35
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "wide"
           },
           "overlays": [
             {
@@ -569,6 +1088,12 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -579,9 +1104,14 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 10,
-            "startDeg": 60
-          }
+            "startDeg": 200
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -590,10 +1120,15 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10,
+            "view": "aerial",
             "startDeg": 120
-          }
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -607,9 +1142,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": 0
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -624,6 +1157,14 @@
               "sub": "Khảo sát công bố năm 2012",
               "from": 0.5
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -633,9 +1174,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11,
-            "startDeg": 50
+            "view": "top"
           },
           "overlays": [
             {
@@ -645,6 +1184,14 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -654,9 +1201,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 100
+            "view": "ridge",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -666,6 +1212,14 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         }
       ]
@@ -681,8 +1235,7 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 10,
-            "startDeg": 0
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -692,6 +1245,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -701,10 +1260,14 @@
             0.22
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 50
-          }
+            "view": "low"
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -713,10 +1276,14 @@
             0.3
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11,
-            "startDeg": 110
-          }
+            "view": "valley"
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -731,8 +1298,7 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 10,
-            "startDeg": 0,
+            "startDeg": 20,
             "height": 60,
             "heightEnd": 140
           },
@@ -756,6 +1322,14 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -765,10 +1339,21 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 50
-          }
+            "view": "towerHigh",
+            "dir": [
+              -0.5,
+              0.4,
+              1
+            ]
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -777,9 +1362,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10,
-            "startDeg": 100
+            "view": "ridge"
           },
           "overlays": [
             {
@@ -789,6 +1372,14 @@
               "from": 0.5,
               "to": 5.5
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         }
       ]
@@ -803,9 +1394,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 7,
-            "startDeg": 0
+            "view": "climb",
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -815,6 +1405,14 @@
               "from": 0.5,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -825,8 +1423,8 @@
           ],
           "camera": {
             "view": "top",
-            "sweep": 7,
-            "startDeg": 30
+            "radius": 100,
+            "height": 260
           },
           "overlays": [
             {
@@ -836,6 +1434,14 @@
               "from": 0.5,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -845,9 +1451,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 7,
-            "startDeg": 60
+            "view": "wide",
+            "startDeg": 160
           },
           "overlays": [
             {
@@ -857,6 +1462,14 @@
               "from": 0.5,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -866,9 +1479,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 7,
-            "startDeg": 90
+            "view": "towerLow",
+            "startDeg": 340
           },
           "overlays": [
             {
@@ -878,6 +1490,14 @@
               "from": 0.5,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         }
       ]
@@ -892,9 +1512,9 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 7,
-            "startDeg": 0
+            "view": "aerial",
+            "startDeg": 300,
+            "height": 300
           },
           "overlays": [
             {
@@ -904,6 +1524,14 @@
               "from": 0.5,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -913,9 +1541,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 7,
-            "startDeg": 30
+            "view": "valley",
+            "startDeg": 270
           },
           "overlays": [
             {
@@ -925,6 +1552,14 @@
               "from": 0.5,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -935,8 +1570,7 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 7,
-            "startDeg": 60
+            "startDeg": 330
           },
           "overlays": [
             {
@@ -946,6 +1580,14 @@
               "from": 0.5,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -955,9 +1597,9 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 7,
-            "startDeg": 90
+            "view": "climb",
+            "startDeg": 220,
+            "radius": 90
           },
           "overlays": [
             {
@@ -967,6 +1609,14 @@
               "from": 0.5,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         }
       ]
@@ -981,9 +1631,7 @@
             0
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "routeV"
           },
           "overlays": [
             {
@@ -998,6 +1646,11 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit"
           ]
         },
         {
@@ -1007,10 +1660,14 @@
             0
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 50
-          }
+            "view": "valley",
+            "startDeg": 0
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit"
+          ]
         },
         {
           "weight": 1,
@@ -1019,10 +1676,14 @@
             0
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11,
-            "startDeg": 100
-          }
+            "view": "ridge",
+            "startDeg": 30
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit"
+          ]
         }
       ]
     },
@@ -1037,8 +1698,8 @@
           ],
           "camera": {
             "view": "cut",
-            "sweep": 10,
-            "startDeg": 0
+            "startDeg": 60,
+            "height": 8
           },
           "overlays": [
             {
@@ -1052,6 +1713,12 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1061,10 +1728,22 @@
             "base:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 40
-          }
+            "preset": "zoomDetail",
+            "target": "life:0",
+            "dir": [
+              0.5,
+              0.25,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 12
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1073,10 +1752,22 @@
             "base:end"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 9,
-            "startDeg": 80
-          }
+            "preset": "zoomDetail",
+            "target": "life:5",
+            "dir": [
+              0.2,
+              0.4,
+              1
+            ],
+            "fromDist": 16,
+            "toDist": 7
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1090,9 +1781,7 @@
             0.55
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9,
-            "startDeg": 0
+            "view": "cut"
           },
           "overlays": [
             {
@@ -1106,6 +1795,12 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1116,9 +1811,18 @@
           ],
           "camera": {
             "view": "frontier",
-            "sweep": 9,
-            "startDeg": 40
-          }
+            "dir": [
+              -0.6,
+              0.6,
+              1
+            ]
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1127,10 +1831,22 @@
             "body:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8,
-            "startDeg": 80
-          }
+            "preset": "zoomDetail",
+            "target": "life2:0",
+            "dir": [
+              -0.6,
+              0.35,
+              1
+            ],
+            "fromDist": 24,
+            "toDist": 11
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1144,9 +1860,17 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14,
-            "startDeg": 0
+            "view": "face",
+            "target": [
+              -108,
+              4,
+              14
+            ],
+            "dir": [
+              -0.2,
+              0.1,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1160,6 +1884,14 @@
               "from": 1,
               "to": 10
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1169,10 +1901,22 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14,
-            "startDeg": 60
-          }
+            "view": "low",
+            "center": [
+              -100,
+              4,
+              0
+            ],
+            "startDeg": 0
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1186,9 +1930,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 14,
-            "startDeg": 0
+            "view": "bricksV"
           },
           "overlays": [
             {
@@ -1202,6 +1944,13 @@
               "from": 1,
               "to": 10
             }
+          ],
+          "hide": [
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1211,10 +1960,18 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14,
-            "startDeg": 60
-          }
+            "view": "bricksV",
+            "startDeg": 40,
+            "radius": 5,
+            "height": 2.5
+          },
+          "hide": [
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1228,9 +1985,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "mortarV"
           },
           "overlays": [
             {
@@ -1244,6 +1999,13 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "route"
           ]
         },
         {
@@ -1253,10 +2015,15 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 50
-          }
+            "view": "potV"
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1265,9 +2032,10 @@
             1
           ],
           "camera": {
-            "view": "tower",
-            "sweep": 10,
-            "startDeg": 100
+            "view": "mortarV",
+            "startDeg": 300,
+            "radius": 20,
+            "height": 9
           },
           "overlays": [
             {
@@ -1277,6 +2045,13 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "route"
           ]
         }
       ]
@@ -1291,9 +2066,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9,
-            "startDeg": 0
+            "view": "crystalV"
           },
           "overlays": [
             {
@@ -1307,6 +2080,13 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "bricks",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1316,10 +2096,18 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 40
-          }
+            "view": "crystalV",
+            "radius": 8,
+            "height": 1,
+            "startDeg": 90
+          },
+          "hide": [
+            "bricks",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1328,9 +2116,9 @@
             1
           ],
           "camera": {
-            "view": "tower",
-            "sweep": 9,
-            "startDeg": 80
+            "view": "face",
+            "fromDist": 6,
+            "toDist": 3
           },
           "overlays": [
             {
@@ -1340,6 +2128,13 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bricks",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1349,10 +2144,16 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9,
-            "startDeg": 120
-          }
+            "view": "slopeCut",
+            "startDeg": 60
+          },
+          "hide": [
+            "bricks",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1366,9 +2167,8 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 11,
-            "startDeg": 0
+            "view": "slopeCut",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -1382,6 +2182,14 @@
               "from": 1,
               "to": 10
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1391,10 +2199,17 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 50
-          }
+            "view": "ridge",
+            "startDeg": 100
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1404,10 +2219,17 @@
           ],
           "camera": {
             "view": "cut",
-            "sweep": 11,
             "startDeg": 100,
             "radiusEnd": 60
-          }
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1421,10 +2243,21 @@
             "body:end"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 9,
-            "startDeg": 0
-          }
+            "preset": "zoomDetail",
+            "target": "life2:3",
+            "dir": [
+              0.3,
+              0.3,
+              1
+            ],
+            "fromDist": 16,
+            "toDist": 7
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1434,8 +2267,7 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 9,
-            "startDeg": 50
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1445,6 +2277,11 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "route"
           ]
         },
         {
@@ -1454,10 +2291,13 @@
             1
           ],
           "camera": {
-            "view": "gate",
-            "sweep": 9,
-            "startDeg": 100
-          }
+            "view": "gate"
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1467,7 +2307,6 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 9,
             "startDeg": 150
           },
           "overlays": [
@@ -1479,6 +2318,13 @@
               "source": "Britannica, World Archaeology",
               "from": 0.5
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "route"
           ]
         }
       ]
@@ -1494,7 +2340,6 @@
           ],
           "camera": {
             "view": "gate",
-            "sweep": 10,
             "startDeg": 0
           },
           "overlays": [
@@ -1505,6 +2350,12 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1514,16 +2365,17 @@
             0.9
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "gate:0",
-            "dir": [
-              0,
-              0.3,
-              1
-            ],
-            "fromDist": 70,
-            "toDist": 30
-          }
+            "view": "gate",
+            "startDeg": 60,
+            "radius": 30,
+            "height": 12
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1532,10 +2384,14 @@
             0.95
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 60
-          }
+            "view": "gateThrough"
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1549,9 +2405,17 @@
             0.92
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9,
-            "startDeg": 0
+            "view": "crenel",
+            "target": [
+              -84,
+              8.6,
+              13
+            ],
+            "dir": [
+              -0.3,
+              0.6,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1565,6 +2429,12 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1574,10 +2444,29 @@
             "top:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 40
-          }
+            "view": "walkTop",
+            "from": [
+              -126,
+              9.6,
+              -2
+            ],
+            "to": [
+              -84,
+              9.6,
+              -10
+            ],
+            "target": [
+              -200,
+              30,
+              0
+            ]
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1587,9 +2476,14 @@
           ],
           "camera": {
             "view": "cut",
-            "sweep": 9,
             "startDeg": 80
-          }
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1603,9 +2497,7 @@
             1
           ],
           "camera": {
-            "view": "tower",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "tower"
           },
           "overlays": [
             {
@@ -1615,6 +2507,14 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1624,10 +2524,17 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10,
-            "startDeg": 50
-          }
+            "view": "towerLow",
+            "startDeg": 60
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1636,10 +2543,21 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 100
-          }
+            "view": "towerHigh",
+            "dir": [
+              0.6,
+              0.3,
+              1
+            ]
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1654,8 +2572,8 @@
           ],
           "camera": {
             "view": "cut",
-            "sweep": 12,
-            "startDeg": 0
+            "startDeg": 70,
+            "height": 30
           },
           "overlays": [
             {
@@ -1670,6 +2588,14 @@
               "from": 1,
               "to": 10
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1679,11 +2605,18 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12,
-            "startDeg": 30,
-            "radiusEnd": 50
-          }
+            "view": "slopeCut",
+            "startDeg": 95,
+            "radius": 30
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1697,9 +2630,17 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "face",
+            "target": [
+              228,
+              46,
+              16
+            ],
+            "dir": [
+              0.3,
+              0.1,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1713,6 +2654,14 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1722,10 +2671,17 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 50
-          }
+            "view": "valley",
+            "startDeg": 20
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1734,10 +2690,18 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10,
-            "startDeg": 100
-          }
+            "view": "aerial",
+            "startDeg": 60,
+            "height": 220
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1747,8 +2711,7 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 10,
-            "startDeg": 150
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1762,6 +2725,14 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         }
       ]
@@ -1776,9 +2747,9 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "crenel",
+            "fromDist": 18,
+            "toDist": 9
           },
           "overlays": [
             {
@@ -1792,6 +2763,14 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1801,10 +2780,18 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10,
-            "startDeg": 50
-          }
+            "view": "slopeCut",
+            "startDeg": 50,
+            "height": 25
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1813,10 +2800,22 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 100
-          }
+            "view": "towerLow",
+            "center": [
+              -60,
+              6,
+              -6
+            ],
+            "startDeg": 20
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1831,7 +2830,6 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 9,
             "startDeg": 0
           },
           "overlays": [
@@ -1846,6 +2844,14 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1855,10 +2861,18 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 50
-          }
+            "view": "climb",
+            "startDeg": 340,
+            "height": 0
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -1867,10 +2881,17 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 8,
-            "startDeg": 100
-          }
+            "view": "ridge",
+            "startDeg": 300
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1884,9 +2905,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13,
-            "startDeg": 0,
+            "view": "valley",
+            "startDeg": 220,
             "radiusEnd": 200
           },
           "overlays": [
@@ -1897,6 +2917,14 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1906,10 +2934,17 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 60
-          }
+            "view": "aerial",
+            "startDeg": 260
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         }
       ]
     },
@@ -1924,8 +2959,7 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 14,
-            "startDeg": 0
+            "startDeg": 260
           },
           "overlays": [
             {
@@ -1935,6 +2969,14 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1944,9 +2986,12 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14,
-            "startDeg": 70
+            "view": "towerHigh",
+            "dir": [
+              -0.2,
+              0.6,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1960,6 +3005,14 @@
               "from": 1,
               "to": 12
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         }
       ]
@@ -1975,7 +3028,6 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 10,
             "startDeg": 0
           },
           "overlays": [
@@ -1986,6 +3038,14 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         },
         {
@@ -1996,9 +3056,16 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 10,
-            "startDeg": 60
-          }
+            "startDeg": 150
+          },
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
+          ]
         },
         {
           "weight": 1,
@@ -2008,11 +3075,11 @@
           ],
           "camera": {
             "view": "top",
-            "sweep": 10,
             "startDeg": 120,
             "height": 120,
             "heightEnd": 260,
-            "radiusEnd": 500
+            "radius": 60,
+            "radiusEnd": 200
           },
           "overlays": [
             {
@@ -2021,9 +3088,18 @@
               "text": "Vạn Lý Trường Thành được xây bằng gì mà đứng vững hàng trăm năm?",
               "from": 1
             }
+          ],
+          "hide": [
+            "bricks",
+            "crystal",
+            "life",
+            "life2",
+            "mortarKit",
+            "route"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ]
 }

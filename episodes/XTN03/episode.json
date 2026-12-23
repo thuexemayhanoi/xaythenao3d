@@ -35,7 +35,280 @@
     "builder": "temple",
     "note": "Angkor Wat (~1113-1150): hào 1500 x 1300 m, rộng ~190 m; tường bao đá ong 1025 x 800 m; hành lang 3: 215 x 187 m, hành lang 2: 115 x 100 m, hành lang 1: 60 x 60 m; tháp trung tâm cao ~65 m. Lõi cát + đá ong, ốp sa thạch từ núi Kulen (~40 km) chở bằng kênh. Nguồn: Britannica 'Angkor Wat'; UNESCO WHC 668; Uchida et al. 2007; Evans et al. 2007."
   },
-  "props": [],
+  "props": [
+    {
+      "id": "forest",
+      "type": "story_ancient",
+      "part": "forest",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "count": 1100,
+      "spread": 560,
+      "inner": 180,
+      "seed": 5
+    },
+    {
+      "id": "outline",
+      "type": "story_ancient",
+      "part": "route",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "width": 4,
+      "points": [
+        [
+          -512,
+          0,
+          -400
+        ],
+        [
+          512,
+          0,
+          -400
+        ],
+        [
+          512,
+          0,
+          400
+        ],
+        [
+          -512,
+          0,
+          400
+        ],
+        [
+          -512,
+          0,
+          -400
+        ]
+      ]
+    },
+    {
+      "id": "kulen",
+      "type": "ancient_hills",
+      "seed": 9,
+      "peaks": [
+        [
+          -1500,
+          -700,
+          420,
+          260,
+          1.3
+        ],
+        [
+          -1150,
+          -1000,
+          300,
+          180,
+          1.4
+        ]
+      ]
+    },
+    {
+      "id": "quarry",
+      "type": "giza_kit",
+      "part": "quarry",
+      "pos": [
+        -1150,
+        0,
+        -330
+      ],
+      "rotY": 45,
+      "seed": 3
+    },
+    {
+      "id": "canal",
+      "type": "story_ancient",
+      "part": "canal",
+      "width": 16,
+      "y": 0.05,
+      "path": [
+        [
+          -1080,
+          -260
+        ],
+        [
+          -920,
+          -420
+        ],
+        [
+          -770,
+          -560
+        ]
+      ]
+    },
+    {
+      "id": "canalRoute",
+      "type": "story_ancient",
+      "part": "route",
+      "width": 0.6,
+      "points": [
+        [
+          -1080,
+          5,
+          -260
+        ],
+        [
+          -920,
+          5,
+          -420
+        ],
+        [
+          -770,
+          5,
+          -560
+        ]
+      ]
+    },
+    {
+      "id": "rafts",
+      "type": "story_ancient",
+      "part": "rafts",
+      "count": 5,
+      "speed": 2.5,
+      "y": 0.3,
+      "path": [
+        [
+          -1075,
+          -265
+        ],
+        [
+          -920,
+          -420
+        ],
+        [
+          -775,
+          -555
+        ]
+      ]
+    },
+    {
+      "id": "landing",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        -795,
+        0,
+        -515
+      ],
+      "workers": 12,
+      "spread": 9,
+      "work": "carry",
+      "stacks": 5,
+      "seed": 71
+    },
+    {
+      "id": "eles",
+      "type": "story_ancient",
+      "part": "elephants",
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "count": 3,
+      "load": "stone",
+      "speed": 1.3,
+      "path": [
+        [
+          1.5,
+          760
+        ],
+        [
+          1.5,
+          470
+        ]
+      ]
+    },
+    {
+      "id": "village",
+      "type": "village",
+      "style": "ancient",
+      "pos": [
+        980,
+        0,
+        420
+      ],
+      "houses": 26,
+      "spread": 140,
+      "fields": 12,
+      "trees": 30,
+      "people": 18,
+      "seed": 3
+    },
+    {
+      "id": "bars",
+      "type": "bars",
+      "pos": [
+        140,
+        0,
+        430
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 48,
+          "text": "~48 triệu USD",
+          "label": "2024"
+        },
+        {
+          "value": 44.7,
+          "text": "44,7 triệu USD",
+          "label": "2025"
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        40,
+        0,
+        120
+      ],
+      "workers": 16,
+      "spread": 14,
+      "work": "mix",
+      "stacks": 4,
+      "seed": 3
+    },
+    {
+      "id": "life2",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        220,
+        0,
+        450
+      ],
+      "workers": 15,
+      "spread": 14,
+      "work": "carry",
+      "stacks": 2,
+      "seed": 8
+    },
+    {
+      "id": "life3",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        -30,
+        0,
+        380
+      ],
+      "workers": 12,
+      "spread": 10,
+      "work": "haul",
+      "stacks": 4,
+      "seed": 12
+    }
+  ],
   "shots": [
     {
       "id": "hook",
@@ -47,8 +320,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "moatEdge"
           },
           "overlays": [
             {
@@ -57,6 +329,18 @@
               "text": "Angkor Wat: hàng triệu khối đá sa thạch được chở qua rừng bằng cách nào?",
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         },
         {
@@ -66,9 +350,20 @@
             1
           ],
           "camera": {
-            "view": "moat",
-            "sweep": 11
-          }
+            "view": "approach"
+          },
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -77,8 +372,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "towerTop"
           },
           "overlays": [
             {
@@ -88,6 +382,18 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         }
       ]
@@ -102,8 +408,7 @@
             0.38
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "wide"
           },
           "overlays": [
             {
@@ -125,6 +430,12 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -134,8 +445,7 @@
             0.82
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "hero"
           },
           "overlays": [
             {
@@ -150,6 +460,12 @@
               "sub": "Vua Suryavarman II",
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -159,9 +475,14 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "low"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         }
       ]
     },
@@ -175,8 +496,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -191,6 +511,16 @@
               "sub": "thế kỷ 9 đến thế kỷ 15",
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts"
           ]
         },
         {
@@ -201,7 +531,9 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 13
+            "startDeg": 160,
+            "radius": 1500,
+            "height": 900
           },
           "overlays": [
             {
@@ -211,6 +543,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts"
           ]
         },
         {
@@ -220,8 +562,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "back",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -231,6 +573,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts"
           ]
         }
       ]
@@ -245,8 +597,7 @@
             0
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "forestV"
           },
           "overlays": [
             {
@@ -256,29 +607,41 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "village"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0,
-            0.05
+            0
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
-          }
+            "view": "aerial",
+            "startDeg": 40,
+            "height": 700
+          },
+          "hide": [
+            "bars",
+            "village"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "moat",
-            0.12
+            0.02,
+            0.1
           ],
           "camera": {
-            "view": "moat",
-            "sweep": 11
-          }
+            "view": "moat"
+          },
+          "hide": [
+            "bars",
+            "village"
+          ]
         }
       ]
     },
@@ -292,28 +655,23 @@
             "platform:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "terrace",
+            "dir": [
+              -0.4,
+              0.2,
+              1
+            ],
+            "target": [
+              -50,
+              2,
+              93.5
+            ]
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "5–10 triệu khối",
-              "text": "ước tính, chưa có số đo chính xác",
-              "from": 1,
-              "to": 7
-            }
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -323,9 +681,45 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
-          }
+            "view": "terrace"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "5–10 triệu khối",
+              "text": "ước tính, chưa có số đo chính xác",
+              "from": 1,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "corner"
+          },
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
+          ]
         }
       ]
     },
@@ -339,8 +733,9 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "quincunx",
+            "startDeg": 160,
+            "radius": 110
           },
           "overlays": [
             {
@@ -350,6 +745,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         },
         {
@@ -359,8 +766,9 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "stairs",
+            "fromDist": 110,
+            "toDist": 70
           },
           "overlays": [
             {
@@ -370,6 +778,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         },
         {
@@ -379,8 +799,9 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
+            "view": "corner",
+            "fromDist": 110,
+            "toDist": 70
           },
           "overlays": [
             {
@@ -390,6 +811,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         }
       ]
@@ -404,9 +837,14 @@
             "platform:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
-          }
+            "view": "section"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -415,9 +853,14 @@
             "towers:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -426,9 +869,20 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
-          }
+            "view": "cut"
+          },
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
+          ]
         }
       ]
     },
@@ -442,8 +896,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "quarryV"
           },
           "overlays": [
             {
@@ -458,6 +911,18 @@
               "sub": "Núi Kulen",
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         },
         {
@@ -467,8 +932,10 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "quarryV",
+            "startDeg": 150,
+            "radius": 45,
+            "height": 12
           },
           "overlays": [
             {
@@ -478,6 +945,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         },
         {
@@ -487,8 +966,10 @@
             1
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 11
+            "view": "canalV",
+            "startDeg": 300,
+            "radius": 500,
+            "height": 300
           },
           "overlays": [
             {
@@ -498,6 +979,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         }
       ]
@@ -513,15 +1006,21 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "frontier",
+            "target": "life:0",
             "dir": [
               1,
-              0.5,
-              1
+              0.4,
+              0.5
             ],
-            "fromDist": 80,
-            "toDist": 30
-          }
+            "fromDist": 22,
+            "toDist": 9
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -530,8 +1029,15 @@
             0.38
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "preset": "zoomDetail",
+            "target": "life:5",
+            "dir": [
+              -0.3,
+              0.4,
+              1
+            ],
+            "fromDist": 16,
+            "toDist": 7
           },
           "overlays": [
             {
@@ -541,6 +1047,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -550,8 +1062,8 @@
             0.5
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
+            "view": "quincunx",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -561,6 +1073,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         }
       ]
@@ -575,8 +1093,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
+            "view": "canalV"
           },
           "overlays": [
             {
@@ -586,6 +1103,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -595,9 +1118,14 @@
             "enclosure:end"
           ],
           "camera": {
-            "view": "causeway",
-            "sweep": 12
-          }
+            "view": "raftV"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -606,9 +1134,21 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
-          }
+            "view": "raftV",
+            "dir": [
+              -0.3,
+              0.6,
+              -1
+            ],
+            "fromDist": 45,
+            "toDist": 28
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         }
       ]
     },
@@ -622,16 +1162,14 @@
             0.92
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.4,
-              0.8
-            ],
-            "fromDist": 70,
-            "toDist": 30
-          }
+            "view": "landingV"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -640,9 +1178,22 @@
             0.92
           ],
           "camera": {
-            "view": "causeway",
-            "sweep": 11
-          }
+            "preset": "zoomDetail",
+            "target": "landing:3",
+            "dir": [
+              0.4,
+              0.25,
+              1
+            ],
+            "fromDist": 16,
+            "toDist": 7
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -651,9 +1202,23 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
-          }
+            "view": "hero",
+            "startDeg": 300,
+            "height": 60,
+            "radius": 250
+          },
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
+          ]
         }
       ]
     },
@@ -667,8 +1232,15 @@
             0.06
           ],
           "camera": {
-            "view": "moat",
-            "sweep": 12
+            "preset": "zoomDetail",
+            "target": "life2:3",
+            "dir": [
+              0.5,
+              0.15,
+              -1
+            ],
+            "fromDist": 18,
+            "toDist": 8
           },
           "overlays": [
             {
@@ -678,6 +1250,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -687,8 +1265,8 @@
             "moat:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
+            "view": "moat",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -698,6 +1276,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -707,9 +1291,17 @@
             0.25
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
-          }
+            "view": "moat",
+            "startDeg": 220,
+            "radius": 300,
+            "height": 120
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         }
       ]
     },
@@ -723,9 +1315,23 @@
             "water:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 11
-          }
+            "view": "cutZ",
+            "center": [
+              0,
+              -2,
+              520
+            ],
+            "radius": 200,
+            "height": 60,
+            "cutFrom": 520,
+            "cutTo": 520
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -734,9 +1340,24 @@
             "water:end"
           ],
           "camera": {
-            "view": "moat",
-            "sweep": 11
-          }
+            "view": "moatEdge",
+            "from": [
+              200,
+              3,
+              655
+            ],
+            "to": [
+              -200,
+              3,
+              655
+            ]
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -746,8 +1367,21 @@
           ],
           "camera": {
             "view": "top",
-            "sweep": 11
-          }
+            "radius": 60,
+            "height": 1600
+          },
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
+          ]
         }
       ]
     },
@@ -761,9 +1395,16 @@
             0.82
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
-          }
+            "view": "villageV",
+            "startDeg": 120,
+            "radius": 260,
+            "height": 140
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline"
+          ]
         },
         {
           "weight": 1,
@@ -772,8 +1413,15 @@
             0.92
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "preset": "zoomDetail",
+            "target": "life2:0",
+            "dir": [
+              -1,
+              0.3,
+              0.6
+            ],
+            "fromDist": 22,
+            "toDist": 10
           },
           "overlays": [
             {
@@ -784,6 +1432,11 @@
               "source": "Suy luận từ cách nhà nước Khmer vận hành",
               "from": 1
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline"
           ]
         },
         {
@@ -793,9 +1446,22 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
-          }
+            "view": "aerial",
+            "startDeg": 120,
+            "radius": 900,
+            "height": 900
+          },
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts"
+          ]
         }
       ]
     },
@@ -809,8 +1475,7 @@
             0.92
           ],
           "camera": {
-            "view": "causeway",
-            "sweep": 12
+            "view": "elesV"
           },
           "overlays": [
             {
@@ -820,6 +1485,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -829,8 +1500,14 @@
             0.82
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
+            "view": "elesV",
+            "dir": [
+              -0.6,
+              0.7,
+              1
+            ],
+            "fromDist": 50,
+            "toDist": 30
           },
           "overlays": [
             {
@@ -840,6 +1517,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -850,7 +1533,7 @@
           ],
           "camera": {
             "view": "low",
-            "sweep": 12
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -860,6 +1543,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         }
       ]
@@ -874,9 +1563,13 @@
             0.5
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
-          }
+            "view": "fieldsV"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline"
+          ]
         },
         {
           "weight": 1,
@@ -885,9 +1578,13 @@
             0.6
           ],
           "camera": {
-            "view": "top",
-            "sweep": 14
-          }
+            "view": "villageV"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline"
+          ]
         }
       ]
     },
@@ -902,15 +1599,21 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "frontier",
+            "target": "life:0",
             "dir": [
-              1,
-              0.6,
-              1
+              0.4,
+              0.15,
+              -1
             ],
-            "fromDist": 80,
-            "toDist": 30
-          }
+            "fromDist": 22,
+            "toDist": 10
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -919,9 +1622,14 @@
             0.3
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 11
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -930,9 +1638,14 @@
             0.38
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "terrace"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         }
       ]
     },
@@ -947,7 +1660,9 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 13
+            "startDeg": 330,
+            "radius": 700,
+            "height": 300
           },
           "overlays": [
             {
@@ -957,6 +1672,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         },
         {
@@ -967,8 +1688,23 @@
           ],
           "camera": {
             "view": "causeway",
-            "sweep": 13
-          }
+            "from": [
+              -18,
+              6,
+              760
+            ],
+            "to": [
+              -10,
+              9,
+              500
+            ]
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         }
       ]
     },
@@ -982,9 +1718,14 @@
             0.7
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
-          }
+            "view": "gallery"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -993,9 +1734,17 @@
             0.77
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
-          }
+            "view": "hero",
+            "startDeg": 120,
+            "radius": 200,
+            "height": 90
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -1004,16 +1753,24 @@
             "galleries:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
+            "view": "corner",
             "dir": [
-              1,
-              0.4,
-              1
+              -1,
+              0.5,
+              0.7
             ],
-            "fromDist": 70,
-            "toDist": 30
-          }
+            "target": [
+              -53.5,
+              16.5,
+              46
+            ]
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         }
       ]
     },
@@ -1023,13 +1780,18 @@
         {
           "weight": 1,
           "progress": [
-            "towers",
+            0.45,
             0.5
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
-          }
+            "view": "quincunx"
+          },
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
+          ]
         },
         {
           "weight": 1,
@@ -1038,8 +1800,12 @@
             "towers:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "towerTop",
+            "dir": [
+              -0.7,
+              0.25,
+              -1
+            ]
           },
           "overlays": [
             {
@@ -1049,6 +1815,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "forest",
+            "outline",
+            "village"
           ]
         }
       ]
@@ -1063,8 +1835,17 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "approach",
+            "from": [
+              -30,
+              8,
+              420
+            ],
+            "to": [
+              -20,
+              14,
+              200
+            ]
           },
           "overlays": [
             {
@@ -1074,6 +1855,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         },
         {
@@ -1084,10 +1877,24 @@
           ],
           "camera": {
             "view": "low",
-            "sweep": 12
-          }
+            "startDeg": 120,
+            "height": 15
+          },
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
+          ]
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "tourism",
@@ -1099,8 +1906,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "barsV"
           },
           "overlays": [
             {
@@ -1110,6 +1916,17 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         },
         {
@@ -1119,8 +1936,10 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "barsV",
+            "startDeg": 20,
+            "radius": 140,
+            "height": 40
           },
           "overlays": [
             {
@@ -1137,6 +1956,17 @@
               "from": 7,
               "to": 12
             }
+          ],
+          "hide": [
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         }
       ]
@@ -1152,7 +1982,8 @@
           ],
           "camera": {
             "view": "top",
-            "sweep": 12
+            "radius": 40,
+            "height": 380
           },
           "overlays": [
             {
@@ -1162,6 +1993,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         },
         {
@@ -1171,8 +2014,10 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "back",
+            "startDeg": 200,
+            "radius": 420,
+            "height": 90
           },
           "overlays": [
             {
@@ -1182,6 +2027,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         }
       ]
@@ -1197,7 +2054,7 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 13
+            "startDeg": 330
           },
           "overlays": [
             {
@@ -1207,6 +2064,18 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         },
         {
@@ -1216,8 +2085,10 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "wide",
+            "startDeg": 60,
+            "radius": 1200,
+            "height": 900
           },
           "overlays": [
             {
@@ -1226,9 +2097,124 @@
               "text": "Angkor Wat: hàng triệu khối đá sa thạch được chở qua rừng bằng cách nào?",
               "from": 2
             }
+          ],
+          "hide": [
+            "bars",
+            "eles",
+            "forest",
+            "landing",
+            "life",
+            "life2",
+            "life3",
+            "outline",
+            "rafts",
+            "village"
           ]
         }
       ]
     }
-  ]
+  ],
+  "views": {
+    "quarryV": {
+      "preset": "orbit",
+      "center": [
+        -1150,
+        10,
+        -330
+      ],
+      "radius": 90,
+      "height": 30,
+      "startDeg": 60,
+      "sweep": 25
+    },
+    "canalV": {
+      "preset": "orbit",
+      "center": [
+        -930,
+        0,
+        -410
+      ],
+      "radius": 230,
+      "height": 150,
+      "startDeg": 120,
+      "sweep": 20
+    },
+    "raftV": {
+      "preset": "zoomDetail",
+      "target": "rafts:1",
+      "dir": [
+        1,
+        0.45,
+        0.3
+      ],
+      "fromDist": 30,
+      "toDist": 15
+    },
+    "landingV": {
+      "preset": "orbit",
+      "center": [
+        -790,
+        2,
+        -520
+      ],
+      "radius": 30,
+      "height": 10,
+      "startDeg": 140,
+      "sweep": 30
+    },
+    "elesV": {
+      "preset": "zoomDetail",
+      "target": "eles:1",
+      "dir": [
+        1,
+        0.4,
+        0.5
+      ],
+      "fromDist": 30,
+      "toDist": 15
+    },
+    "villageV": {
+      "preset": "orbit",
+      "center": [
+        980,
+        3,
+        420
+      ],
+      "radius": 160,
+      "height": 70,
+      "startDeg": 230,
+      "sweep": 25
+    },
+    "fieldsV": {
+      "preset": "zoomDetail",
+      "target": "village:2",
+      "dir": [
+        -0.6,
+        0.5,
+        1
+      ],
+      "fromDist": 60,
+      "toDist": 30
+    },
+    "barsV": {
+      "preset": "orbit",
+      "center": "bars:0",
+      "radius": 104,
+      "height": 16,
+      "startDeg": -12,
+      "sweep": 20
+    },
+    "forestV": {
+      "preset": "orbit",
+      "center": [
+        0,
+        5,
+        0
+      ],
+      "radius": 420,
+      "height": 160,
+      "startDeg": 30,
+      "sweep": 25
+    }
+  }
 }

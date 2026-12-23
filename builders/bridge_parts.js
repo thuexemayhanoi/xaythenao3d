@@ -198,3 +198,53 @@ export function profileFn(pts, fallback = 0) {
     return P[P.length - 1][1];
   };
 }
+
+// Per-subject camera setups '<kind>@<name>' (near, far, up, top, foot, pass, over) for a list of
+// focus points {name, x, y0, y1, s?}: used by bridge.js and linear.js so every episode has many distinct angles.
+export function focusViews(foc, W) {
+  const out = {};
+  for (const F of foc) {
+    const hgt = Math.max(1, F.y1 - F.y0), sc = F.s ?? Math.max(hgt, W * 2.2, 24), ym = (F.y0 + F.y1) / 2;
+    Object.assign(out, {
+      [`near@${F.name}`]: { preset: 'orbit', center: [F.x, F.y0 + hgt * 0.35, 0], radius: sc * 1.15, height: sc * 0.22, startDeg: 38, sweep: 14 },
+      [`far@${F.name}`]: { preset: 'orbit', center: [F.x, ym, 0], radius: sc * 2.8 + 40, height: sc * 0.55, startDeg: 215, sweep: 10 },
+      [`up@${F.name}`]: { preset: 'orbit', center: [F.x, ym, 0], radius: Math.max(22, sc * 0.42), height: -hgt * 0.5 + 3, startDeg: 18, sweep: 10, lookUp: hgt * 0.3, fov: 50 },
+      [`top@${F.name}`]: { preset: 'orbit', center: [F.x, F.y1, 0], radius: Math.max(20, sc * 0.38), height: sc * 0.16 + 5, startDeg: 300, sweep: 12, fov: 44 },
+      [`foot@${F.name}`]: { preset: 'zoomDetail', target: [F.x, F.y0 + 2, 0], dir: [0.75, 0.32, 1], fromDist: Math.max(40, sc * 0.6), toDist: Math.max(18, sc * 0.25) },
+      [`pass@${F.name}`]: { preset: 'dolly', from: [F.x - sc * 1.3, ym + hgt * 0.1, sc * 1.1], to: [F.x + sc * 1.3, ym + hgt * 0.1, sc * 1.1], target: [F.x - sc * 0.3, ym, 0], targetEnd: [F.x + sc * 0.3, ym, 0], easing: 'linear', fov: 40 },
+      [`over@${F.name}`]: { preset: 'orbit', center: [F.x, F.y0, 0], radius: sc * 0.25 + 6, height: sc * 1.4 + 30, startDeg: 90, sweep: 18 },
+    });
+  }
+  return out;
+}
+
+// Layered ground block for section cuts: a wall of soil layers that fills the frame below the ground line,
+// with a translucent water band where the ground is below water. axis 'z': wall in the xy-plane at z = at,
+// spanning x in [a0, a1]; axis 'x': wall in the yz-plane at x = at, spanning z in [a0, a1] (ground at that x).
+// layers: [[thickness m, color], ...] from the ground surface down.
+export const STRATA = {
+  river: [[6, 0x4f3f30], [20, 0x6b5440], [30, 0x8a6a4a], [30, 0xc9a66b], [120, 0x7f776e]],
+  plain: [[1.5, 0x7a6a4a], [16, 0x5e4a3a], [17, 0xc9a66b], [60, 0x857a6e]],
+};
+export function strataWall(groundAt, { axis = 'z', at = 0, a0, a1, layers = STRATA.plain, chunk = 15, waterLevel = 0, thick = 1.5 }) {
+  const g = new THREE.Group();
+  const mats = layers.map(([, c]) => new THREE.MeshStandardMaterial({ color: c, roughness: 1 }));
+  const wat = new THREE.MeshStandardMaterial({ color: 0x4aa6cf, transparent: true, opacity: 0.6, roughness: 0.3, depthWrite: false });
+  const geo = new THREE.BoxGeometry(1, 1, 1);
+  for (let u = a0; u < a1; u += chunk) {
+    const c = Math.min(chunk, a1 - u), um = u + c / 2;
+    const top = axis === 'z' ? groundAt(um) : groundAt(at);
+    let y = top;
+    layers.forEach(([t], i) => {
+      const m = new THREE.Mesh(geo, mats[i]);
+      if (axis === 'z') { m.scale.set(c + 0.05, t, thick); m.position.set(um, y - t / 2, at); } else { m.scale.set(thick, t, c + 0.05); m.position.set(at, y - t / 2, um); }
+      g.add(m); y -= t;
+    });
+    if (top < waterLevel - 0.2) {
+      const w = new THREE.Mesh(geo, wat), h = waterLevel - top;
+      if (axis === 'z') { w.scale.set(c + 0.05, h, thick); w.position.set(um, top + h / 2, at); } else { w.scale.set(thick, h, c + 0.05); w.position.set(at, top + h / 2, um); }
+      w.renderOrder = 2; g.add(w);
+    }
+  }
+  return g;
+}

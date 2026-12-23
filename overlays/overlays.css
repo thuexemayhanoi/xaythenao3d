@@ -30,9 +30,11 @@
 .label3d small { display: block; font-size: 18px; font-weight: 400; color: #c9d4de; }
 
 .disclaimer { right: 40px; bottom: 36px; background: rgba(0,0,0,.6); border: 2px solid #ffcf1a; color: #ffcf1a; font-weight: 800; font-size: 22px; padding: 6px 14px; border-radius: 8px; letter-spacing: .04em; }
-.bignum { left: 0; right: 0; top: 38%; text-align: center; }
-.bignum .n { font-size: 150px; font-weight: 800; color: #ffcf1a; text-shadow: 0 8px 30px rgba(0,0,0,.5); line-height: 1; }
-.bignum .t { font-size: 44px; font-weight: 700; margin-top: 12px; text-shadow: 0 4px 16px rgba(0,0,0,.6); }
+.bignum { left: 96px; bottom: 88px; max-width: 1300px; padding-left: 28px; border-left: 12px solid #ffcf1a; }
+.bignum .n { font-size: 124px; font-weight: 800; color: #ffcf1a; text-shadow: 0 6px 26px rgba(0,0,0,.6), 0 0 6px rgba(0,0,0,.45); line-height: 1; }
+.bignum .t { font-size: 40px; font-weight: 700; margin-top: 10px; text-shadow: 0 3px 14px rgba(0,0,0,.75), 0 0 5px rgba(0,0,0,.5); }
+#ov:has(.timeline) .bignum { bottom: 190px; }
+#ov:has(.title) .bignum { bottom: 340px; }
 
 /* Lời dẫn hiện chữ: dải giữa đáy khung; các lớp khác ở đáy nhích lên khi có lời dẫn. */
 .caption { left: 0; right: 0; margin: 0 auto; bottom: 58px; width: fit-content; max-width: 1560px; text-align: center;
@@ -40,3 +42,4 @@
 .with-caption .timeline { bottom: 250px; }
 .with-caption .title { bottom: 250px; }
 .with-caption .disclaimer { bottom: auto; top: 36px; }
+.with-caption .bignum, .with-caption:has(.timeline) .bignum { bottom: 260px !important; }

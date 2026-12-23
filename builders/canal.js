@@ -111,6 +111,33 @@ export default function buildCanal(params = {}) {
     const geo = heightfield({ x0: -XW, x1: XW, z0: -ZW, z1: ZW, nx: 220, nz: 140, h: (x, z) => groundAt(x, z, 0), col: (x, z, y, sl, c) => c.copy(groundCol) });
     const terrain = addMesh(group, geo, M(0xffffff, { vertexColors: true, roughness: 0.95 }), { shadow: false });
     const pos = geo.attributes.position, colA = geo.attributes.color;
+    // dressing: trees / scrub and small houses beside the canal (detail for wide shots)
+    {
+      const tr = rng(P.seed + 41), nT = P.trees ?? (locks ? 1600 : 500), nH = P.houses ?? (locks ? 60 : 40);
+      const keep = (x, z) => Math.abs(z) > Math.max(W * 0.75, lockHalfW + 30 * S) + 10 * S && !(P.upperOpen != null && baseGround(x, z) < (locks ? topLevel : 0) + 1);
+      const tg = locks ? new THREE.ConeGeometry(1, 1, 6) : new THREE.IcosahedronGeometry(1, 0);
+      tg.translate(0, 0.5, 0);
+      const ti = new THREE.InstancedMesh(tg, M(0xffffff, { roughness: 0.9 }), nT), m4t = new THREE.Matrix4(), ct = new THREE.Color();
+      let k = 0;
+      for (let t = 0; t < nT * 5 && k < nT; t++) {
+        const x = (tr() * 2 - 1) * XW, z = (tr() * 2 - 1) * ZW * 0.7;
+        if (!keep(x, z) || baseGround(x, z) < 0.5 * S + (locks ? smoothLevel(x) : 0)) continue;
+        const h = (locks ? 9 + tr() * 9 : 1.5 + tr() * 2.5) * S * (P.treeScale ?? 1);
+        m4t.makeScale(h * (locks ? 0.38 : 1.3), h, h * (locks ? 0.38 : 1.3)); m4t.setPosition(x, baseGround(x, z) - 0.3 * S, z);
+        ti.setMatrixAt(k, m4t); ti.setColorAt(k, ct.set(P.treeColor ?? (locks ? 0x3b7a35 : 0x9a8a55)).offsetHSL((tr() - 0.5) * 0.05, 0, (tr() - 0.5) * 0.12)); k++;
+      }
+      ti.count = k; ti.castShadow = true; group.add(ti);
+      const hi = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xffffff), nH), ri = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 1, 4), M(P.roofColor ?? (locks ? 0xb5523b : 0xd9c08a)), nH);
+      let j = 0;
+      for (let t = 0; t < nH * 20 && j < nH; t++) {
+        const cx = (tr() * 2 - 1) * XW * 0.8, cz = (tr() > 0.5 ? 1 : -1) * (Math.max(W, lockHalfW * 2) * (0.9 + tr() * 1.6));
+        if (!keep(cx, cz)) continue;
+        const w = (8 + tr() * 8) * S, hh = (4 + tr() * 4) * S, y = baseGround(cx, cz);
+        m4t.makeScale(w, hh, w * 0.8); m4t.setPosition(cx, y + hh / 2, cz); hi.setMatrixAt(j, m4t); hi.setColorAt(j, ct.set(locks ? 0xf1e6cf : 0xe9dcc0));
+        m4t.compose(new THREE.Vector3(cx, y + hh + w * 0.2, cz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4), new THREE.Vector3(w * 0.95, w * 0.4, w * 0.75)); ri.setMatrixAt(j, m4t); j++;
+      }
+      hi.count = ri.count = j; hi.castShadow = ri.castShadow = true; group.add(hi, ri);
+    }
     let lastTerrainP = -1;
     const updateTerrain = p => {
       const pq = Math.round(p * 400) / 400; // terrain only changes in small steps
@@ -297,6 +324,7 @@ export default function buildCanal(params = {}) {
         });
         wallInst.instanceMatrix.needsUpdate = true; if (wallInst.instanceColor) wallInst.instanceColor.needsUpdate = true;
         if (last) frontierV.set(last.x, last.y1, last.z);
+        else frontierV.set(x0 + flightL * clamp01((p - st.excavate[0]) / (st.excavate[1] - st.excavate[0])), groundAt(x0 + flightL * 0.5, lockHalfW + 14 * S, p) + 0.3 * S, lockHalfW + 14 * S);
         for (const ch of group.children) if (ch.userData.tau != null) ch.visible = p > ch.userData.tau;
         const gv = smooth(p, st.gates[0], st.gates[1]);
         for (const g of api._gates) {
@@ -333,7 +361,7 @@ export default function buildCanal(params = {}) {
         const xr = p >= st.dig[1] ? XW : front + 15 * S;
         canalW.mesh.scale.x = (xr + XW) / (2 * XW); canalW.mesh.position.x = -XW * (1 - canalW.mesh.scale.x);
         canalW.mesh.visible = xr > -XW + 1;
-        frontierV.set(Math.min(front, Lh), 0, 0);
+        { const zb = sectionAt(p).hw + 22 * S, xf = Math.min(front, Lh); frontierV.set(xf, groundAt(xf, zb, p) + 0.3 * S, zb); }
         const ln = smooth(p, st.line[0], st.line[1]);
         lining.forEach((m, k) => { m.visible = ln > 0.02; m.scale.x = Math.max(0.01, ln); m.position.x = -Lh * (1 - ln); m.position.z = (k ? 1 : -1) * (sectionAt(p).hw - 4 * S); });
       }
@@ -410,6 +438,40 @@ export default function buildCanal(params = {}) {
         radius: flightL * 0.5, height: flightL * 0.1, startDeg: 0, sweep: 14 }
         : { preset: 'sectionCut', axis: 'x', cutFrom: Lh, cutTo: 0, center: [0, -D * 0.4, 0], radius: W * 1.7, height: W * 0.25, startDeg: 78, sweep: 16 },
     };
+    // wave 2: more distinct angles
+    if (locks) {
+      const g1 = x0 + gateL / 2 + (chL + gateL) * Math.min(1, nCh), z1 = laneZ[0], k = Math.max(chW * 2.5, 40 * S);
+      const cxm = i => chamberX(Math.min(i, nCh - 1)) + chL / 2, top = topLevel;
+      Object.assign(api.views, {
+        gate: { preset: 'zoomDetail', target: [g1, top * 0.6 + lift * 0.3, z1], dir: [0.9, 0.55, 0.35], fromDist: k * 2.2, toDist: k * 1.1 },
+        gateLow: { preset: 'zoomDetail', target: [x0 + gateL / 2, D * 0.1, z1], dir: [-1, 0.35, 0.25], fromDist: k * 2, toDist: k * 1.1 },
+        chamber: { preset: 'dolly', from: [chamberX(0) - chL * 0.25, lift + D * 0.4 + 6 * S, z1], to: [chamberX(0) + chL * 0.15, lift + D * 0.3 + 6 * S, z1], target: [cxm(nCh - 1) + chL, top, z1] },
+        wallTop: { preset: 'dolly', from: [x0 - 20 * S, top + 12 * S, z1 - chW / 2 - wt / 2], to: [x0 + flightL * 0.45, top + 10 * S, z1 - chW / 2 - wt / 2], target: [x0 + flightL, top * 0.5, z1 + chW] },
+        lockTop: { preset: 'orbit', center: [cxm(Math.floor(nCh / 2)), 0, 0], radius: Math.max(lockHalfW, 10 * S) * 0.3, height: Math.max(chL * 1.1, 60 * S), startDeg: 0, sweep: 18 },
+        approach: { preset: 'dolly', from: [x0 - Math.max(flightL * 0.9, 300 * S), 18 * S, z1 - chW * 1.5], to: [x0 - Math.max(flightL * 0.35, 120 * S), 14 * S, z1 - chW], target: [x0 + flightL * 0.3, top * 0.6, z1] },
+        lake: { preset: 'orbit', center: [x0 + flightL, top, 0], radius: Math.max(flightL * 0.55, 140 * S), height: Math.max(flightL * 0.12, 22 * S), startDeg: 70, sweep: 22 },
+        sideLow: { preset: 'orbit', center: [lockCX, top * 0.4, lockHalfW], radius: Math.max(flightL * 0.35, 90 * S), height: 4 * S + top * 0.3, startDeg: 15, sweep: 20, lookUp: 4 * S },
+        stepView: { preset: 'orbit', center: [lockCX, top * 0.5, 0], radius: Math.max(flightL * 0.6, 140 * S), height: Math.max(flightL * 0.08, 18 * S), startDeg: -75, sweep: 16 },
+        pit: { preset: 'orbit', center: [lockCX, -D, 0], radius: Math.max(flightL * 0.3, 70 * S), height: Math.max(flightL * 0.35, 80 * S), startDeg: 40, sweep: 20 },
+        wallClose: { preset: 'zoomDetail', target: 'frontier', dir: [0.4, 0.5, -1], fromDist: k * 1.4, toDist: k * 0.6 },
+        cutClose: { preset: 'sectionCut', axis: 'z', cutFrom: ZW * 0.3, cutTo: zc, center: [x0 + gateL + chL * 0.5, -D * 0.5, zc], radius: Math.max(chL * 0.55, 60 * S), height: D * 0.6, startDeg: 12, sweep: 10 },
+        cutHigh: { preset: 'sectionCut', axis: 'z', cutFrom: ZW * 0.4, cutTo: zc, center: [lockCX, 0, zc], radius: flightL * 0.45, height: flightL * 0.32, startDeg: -15, sweep: 12 },
+      });
+    } else {
+      const k = W;
+      Object.assign(api.views, {
+        bank: { preset: 'orbit', center: [0, 0, 0], radius: W * 1.6, height: bank + 6 * S, startDeg: 20, sweep: 16, lookUp: -2 * S },
+        aerial: { preset: 'dolly', from: [-Lh * 0.9, W * 2.2, W * 0.6], to: [-Lh * 0.2, W * 1.6, W * 0.3], target: [Lh * 0.6, 0, 0] },
+        along: { preset: 'dolly', from: [-Lh * 0.6, 14 * S, 0], to: [-Lh * 0.1, 12 * S, 0], target: [Lh, 0, 0] },
+        overhead: { preset: 'orbit', center: [0, 0, 0], radius: W * 0.25, height: W * 3, startDeg: 90, sweep: 15 },
+        desert: { preset: 'orbit', center: [Lh * 0.3, 0, 0], radius: W * 4, height: W * 0.6, startDeg: 160, sweep: 20 },
+        mouth: { preset: 'orbit', center: [-Lh, 0, 0], radius: W * 3, height: W * 1.1, startDeg: 230, sweep: 20 },
+        digFront: { preset: 'zoomDetail', target: 'frontier', dir: [1, 0.5, 0.6], fromDist: k * 1.6, toDist: k * 0.7 },
+        digBack: { preset: 'zoomDetail', target: 'frontier', dir: [-1, 0.35, -0.5], fromDist: k * 1.4, toDist: k * 0.6 },
+        cutWide: { preset: 'sectionCut', axis: 'x', cutFrom: Lh * 0.5, cutTo: -Lh * 0.2, center: [-Lh * 0.2, -D * 0.3, 0], radius: W * 2.6, height: W * 0.8, startDeg: 60, sweep: 14 },
+        cutLow: { preset: 'sectionCut', axis: 'x', cutFrom: Lh * 0.3, cutTo: Lh * 0.1, center: [Lh * 0.1, -D * 0.6, W * 0.25], radius: W * 1.1, height: 2 * S, startDeg: 95, sweep: 10 },
+      });
+    }
     api.setProgress(1);
     return api;
   }
@@ -441,8 +503,13 @@ export default function buildCanal(params = {}) {
   const pierMat = M(P.wallColor ?? COL.concrete);
   for (let i = 0; i < nP; i++) {
     const z = zOf(i), yb = seabed(0, z);
-    const m = addMesh(group, new THREE.BoxGeometry(200 * S, 0.8 * S, span * 0.98), M(0x5b4a3a), { shadow: false });
-    m.position.set(0, yb + 0.4 * S, z); mats.push(m);
+    // foundation mattress: a grid of filled tiles (sand/gravel between geotextile layers), drawn as tiles so it reads
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xffffff), 60);
+    { const m4t = new THREE.Matrix4(), ct = new THREE.Color(); let k = 0;
+      for (let a = 0; a < 12; a++) for (let b = 0; b < 5; b++) {
+        m4t.makeScale(200 * S / 12 * 0.92, 1.1 * S, span / 5 * 0.9); m4t.setPosition(-100 * S + (a + 0.5) * 200 * S / 12, yb + 0.55 * S, z - span / 2 + (b + 0.5) * span / 5);
+        m.setMatrixAt(k, m4t); m.setColorAt(k++, ct.set((a + b) % 2 ? 0x6b5640 : 0x7d6a4e)); } }
+    m.receiveShadow = true; group.add(m); mats.push(m);
     const pg = new THREE.Group();
     const h = pierH(i);
     addMesh(pg, new THREE.BoxGeometry(50 * S, 6 * S, 25 * S), pierMat).position.set(0, 3 * S, 0); // foot
@@ -477,14 +544,26 @@ export default function buildCanal(params = {}) {
   const sea = p => surge * smooth(p, st.storm[0], st.storm[0] + (st.storm[1] - st.storm[0]) * 0.6);
   const gateDown = p => smooth(p, st.storm[0], st.storm[0] + (st.storm[1] - st.storm[0]) * 0.35);
   api.waterAt = (x) => (x < 0 ? sea(lastP) : 0);
+  const gantry = (P.shipLength ?? 90) * 0.285 * S; // Ostrea's gantry sits this far ahead of the ship's centre
+  const carry = p => { const k = clamp01((p - st.piers[0]) / (st.piers[1] - st.piers[0])) * nP; const i = Math.min(nP - 1, Math.floor(k)); return { i, f: k - i }; };
   api.shipAt = (p, slot = 0) => {
-    // crane ship carries the next pier to its place during the pier stage
+    if (slot === 1) { // floating crane (Taklift 4) hangs the steel gates
+      if (p < st.gates[0] - 0.01 || p > st.gates[1] + 0.01) return null;
+      const gt = clamp01((p - st.gates[0]) / (st.gates[1] - st.gates[0]));
+      const j = Math.min(nP - 2, Math.floor(gt * (nP - 1)));
+      return { x: -6 * S - gantry, z: zOf(j) + span / 2, heading: 0, y: 0, moving: false };
+    }
+    // crane ship carries the next pier from the casting basin and sets it down
     if (p < st.piers[0] - 0.02 || p > st.piers[1] + 0.02) return null;
-    const k = clamp01((p - st.piers[0]) / (st.piers[1] - st.piers[0])) * nP;
-    const i = Math.min(nP - 1, Math.floor(k)), f = k - i;
-    const x = -40 * S - 260 * S * (1 - smooth(f, 0.0, 0.5)) * (slot ? -1 : 1);
+    const { i, f } = carry(p);
+    const x = -gantry - 320 * S * (1 - smooth(f, 0.0, 0.5));
     return { x, z: zOf(i), heading: 0, y: 0, moving: f < 0.5 };
   };
+  let tNow = 0;
+  api.setTime = t => { tNow = t; };
+  const nCar = 36, cars = new THREE.InstancedMesh(new THREE.BoxGeometry(4.5 * S, 1.6 * S, 2 * S), M(0xffffff), nCar);
+  cars.castShadow = true; group.add(cars);
+  { const cc = new THREE.Color(); for (let i = 0; i < nCar; i++) cars.setColorAt(i, cc.set([0xe8473d, 0x2f7fd6, 0xf2f2f2, 0x333333, 0xf2b630, 0x3aa856][i % 6])); }
   const m4 = new THREE.Matrix4(), cCut = new THREE.Color(COL.cut);
   const pierMeshes = piers.map(pp => pp.g.children);
   api.setProgress = p => {
@@ -494,25 +573,60 @@ export default function buildCanal(params = {}) {
       const t = placeT(i);
       const g = smooth(p, t - 0.01, t + 0.004);
       pp.g.visible = g > 0 && !(cut && pp.z - 25 * S / 2 > cut.offset + 12 * S);
-      pp.g.position.y = pp.yb + 0.8 * S + (1 - g) * (pp.h + 10 * S);
-      if (g > 0 && g < 1) frontierV.set(0, pp.g.position.y + pp.h, pp.z);
+      // carried by the crane ship, hanging under its gantry, then lowered onto the mattress
+      const { i: ci, f } = carry(p);
+      const inPiers = p >= st.piers[0] && p <= st.piers[1];
+      pp.g.position.x = 0; pp.g.position.y = pp.yb + 0.8 * S;
+      if (inPiers && i > ci) pp.g.visible = false;
+      if (inPiers && i === ci) {
+        pp.g.visible = true;
+        const sx = -gantry - 320 * S * (1 - smooth(f, 0, 0.5));
+        pp.g.position.x = sx + gantry;
+        pp.g.position.y = THREE.MathUtils.lerp(2 * S, pp.yb + 0.8 * S, smooth(f, 0.5, 0.92));
+        frontierV.set(pp.g.position.x, pp.g.position.y + pp.h, pp.z);
+      }
     });
     const sl = smooth(p, st.sill[0], st.sill[1]), bm = smooth(p, st.beams[0], st.beams[1]), gt = smooth(p, st.gates[0], st.gates[1]);
     sills.forEach((m, i) => { m.visible = sl > (i + 0.5) / sills.length; });
     rocks.forEach((m, i) => { m.visible = sl > (i + 0.3) / rocks.length; });
     beams.forEach((m, i) => { m.visible = bm > (Math.floor(i / 2) + 0.5) / sills.length; });
     const down = gateDown(p);
-    gates.forEach((m, i) => { m.visible = gt > (i + 0.5) / gates.length; m.position.y = THREE.MathUtils.lerp(m.userData.yOpen, m.userData.yClosed, down); });
+    const gj = Math.min(nP - 2, Math.floor(gt * (nP - 1))), gf = gt * (nP - 1) - gj;
+    gates.forEach((m, i) => {
+      m.visible = gt > (i + 0.5) / gates.length || (gt > 0 && gt < 1 && i === gj);
+      m.position.y = THREE.MathUtils.lerp(m.userData.yOpen, m.userData.yClosed, down);
+      if (gt > 0 && gt < 1 && i === gj) m.position.y += (1 - smooth(gf, 0.1, 0.8)) * 30 * S;
+    });
+    { // traffic on the road once it is open
+      const on = p >= st.beams[1], m4c = new THREE.Matrix4();
+      for (let i = 0; i < nCar; i++) {
+        const dir = i % 2 ? 1 : -1, z = ((((tNow * 14 * S * dir + i * (BW + 200 * S) / nCar) % (BW + 200 * S)) + (BW + 200 * S)) % (BW + 200 * S)) - BW / 2 - 100 * S;
+        m4c.makeRotationY(Math.PI / 2); m4c.setPosition(9 * S + dir * 3 * S, crest + 1.6 * S, z);
+        if (!on) m4c.makeScale(0, 0, 0);
+        cars.setMatrixAt(i, m4c);
+      }
+      cars.instanceMatrix.needsUpdate = true;
+    }
     if (p > st.sill[0] && p < st.gates[1]) frontierV.set(0, crest, zOf(Math.min(nP - 1, Math.floor(Math.max(sl, bm, gt) * (nP - 1)))));
     if (p <= st.mattress[1]) frontierV.set(0, seabed(0, zOf(Math.floor(clamp01(p / st.mattress[1]) * (nP - 1)))), zOf(Math.floor(clamp01(p / st.mattress[1]) * (nP - 1))));
     seaW.setSpan(-gD - 10 * S, sea(p));
     estW.setSpan(-gD - 10 * S, 0);
     // cut colour on the pier sitting on the section plane
     piers.forEach((pp, i) => {
-      const on = cut && Math.abs(pp.z - cut.offset) < span / 2;
+      const on = cut && (cut.axis === 'x' ? Math.abs(cut.offset) < 25 * S : Math.abs(pp.z - cut.offset) < span / 2);
       for (const ch of pierMeshes[i]) ch.material = on ? cutM.cut : pierMat;
     });
-    if (cut) {
+    if (cut && cut.axis === 'x') { // lengthwise section along the barrier line
+      clearCut();
+      const x = cut.offset, pts = [];
+      for (let k = 0; k <= 160; k++) { const z = -ZW + 2 * ZW * k / 160; pts.push([z, seabed(x, z) - 0.1 * S]); }
+      pts.push([ZW, -gD - 40 * S], [-ZW, -gD - 40 * S]);
+      cutGroup.add(new THREE.Mesh(capGeometry(pts, 'x', x + 0.05 * S), cutM.sand));
+      const lvl = x < 0 ? sea(p) : 0, w = [];
+      for (let k = 0; k <= 80; k++) { const z = -ZW + 2 * ZW * k / 80; w.push([z, Math.min(lvl, seabed(x, z))]); }
+      w.push([ZW, lvl], [-ZW, lvl]);
+      cutGroup.add(new THREE.Mesh(capGeometry(w, 'x', x + 0.08 * S), cutM.water));
+    } else if (cut) {
       clearCut();
       const z = cut.offset, pts = [];
       for (let k = 0; k <= 120; k++) { const x = -XW + 2 * XW * k / 120; pts.push([x, seabed(x, z) - 0.1 * S]); }
@@ -528,10 +642,11 @@ export default function buildCanal(params = {}) {
   api.setCut = c => {
     const same = (c && cut && Math.abs(c.offset - cut.offset) < 1e-6) || (!c && !cut);
     if (same) return;
-    cut = c ? { axis: 'z', offset: c.offset } : null;
+    cut = c ? { axis: c.axis === 'x' ? 'x' : 'z', offset: c.offset } : null;
     // clip slightly past the pier on the cut so it shows its full face in cut colour
     const pc = cut ? zOf(Math.round((cut.offset + BW / 2) / span - 0.5)) : 0;
-    const planes = cut ? [new THREE.Plane(new THREE.Vector3(0, 0, -1), Math.max(cut.offset, pc + 4.2 * S))] : [];
+    const planes = !cut ? [] : cut.axis === 'x' ? [new THREE.Plane(new THREE.Vector3(-1, 0, 0), cut.offset)]
+      : [new THREE.Plane(new THREE.Vector3(0, 0, -1), Math.max(cut.offset, pc + 4.2 * S))];
     M.setClip(planes);
     for (const m of Object.values(cutM)) m.clippingPlanes = m === cutM.cut ? null : null;
     for (const w of waters) w.setClip(planes);
@@ -547,6 +662,22 @@ export default function buildCanal(params = {}) {
     top: { preset: 'orbit', center: [0, 0, 0], radius: R * 0.3, height: R * 2.0, startDeg: 270, sweep: 15 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [-1, 0.6, 0.4], fromDist: 320 * S, toDist: 140 * S },
     cut: { preset: 'sectionCut', axis: 'z', cutFrom: BW / 2 + 50 * S, cutTo: zc, center: [0, -gD * 0.25, zc], radius: 260 * S, height: 30 * S, startDeg: 22, sweep: 12 },
+    pier: { preset: 'zoomDetail', target: [0, crest * 0.4, zOf(Math.floor(nP * 0.3))], dir: [-1, 0.3, 0.45], fromDist: 160 * S, toDist: 85 * S },
+    pierEst: { preset: 'zoomDetail', target: [0, crest * 0.2, zOf(Math.floor(nP * 0.65))], dir: [1, 0.25, -0.5], fromDist: 170 * S, toDist: 95 * S },
+    gate: { preset: 'zoomDetail', target: [-6 * S, crest - 15 * S, zOf(Math.floor(nP / 2)) + span / 2], dir: [-1, 0.15, 0.2], fromDist: 110 * S, toDist: 55 * S },
+    road: { preset: 'dolly', from: [9 * S, crest + 6 * S, -BW / 2 - 40 * S], to: [9 * S, crest + 5 * S, -BW * 0.1], target: [0, crest, BW / 2] },
+    seaSide: { preset: 'orbit', center: [0, crest * 0.3, 0], radius: BW * 0.55, height: 6 * S, startDeg: 262, sweep: 16, lookUp: 4 * S },
+    estuary: { preset: 'orbit', center: [0, crest * 0.3, 0], radius: BW * 0.65, height: 40 * S, startDeg: 80, sweep: 18 },
+    dike: { preset: 'orbit', center: [0, 4 * S, BW / 2 + 180 * S], radius: 260 * S, height: 70 * S, startDeg: 300, sweep: 20 },
+    aerial: { preset: 'dolly', from: [-BW * 0.9, BW * 0.5, -BW * 0.7], to: [-BW * 0.5, BW * 0.38, -BW * 0.2], target: [0, 0, BW * 0.2] },
+    seabed: { preset: 'orbit', center: [0, -gD * 0.6, zOf(Math.floor(nP / 2))], radius: 220 * S, height: gD * 0.75, startDeg: 230, sweep: 14 },
+    placing: { preset: 'zoomDetail', target: 'frontier', dir: [-0.7, 0.45, -0.9], fromDist: 260 * S, toDist: 120 * S },
+    underwater: { preset: 'orbit', center: [0, -gD * 0.85, zOf(Math.floor(nP * 0.45))], radius: 110 * S, height: gD * 0.45, startDeg: 240, sweep: 16 },
+    underwaterRock: { preset: 'orbit', center: [0, -gD * 0.7, zOf(Math.floor(nP * 0.6)) + span / 2], radius: 80 * S, height: gD * 0.35, startDeg: 300, sweep: 14 },
+    cutLong: { preset: 'sectionCut', axis: 'x', cutFrom: 120 * S, cutTo: -1 * S, center: [0, -gD * 0.3, 0], radius: BW * 0.75, height: 25 * S, startDeg: 85, sweep: 12 },
+    traffic: { preset: 'zoomDetail', target: [9 * S, crest, zOf(Math.floor(nP * 0.4))], dir: [0.8, 0.45, 0.6], fromDist: 90 * S, toDist: 45 * S },
+    carry: { preset: 'zoomDetail', target: 'frontier', dir: [0.6, 0.35, 1], fromDist: 230 * S, toDist: 130 * S },
+    cutWide: { preset: 'sectionCut', axis: 'z', cutFrom: BW / 2 + 50 * S, cutTo: zOf(Math.floor(nP * 0.3)), center: [0, -gD * 0.3, zOf(Math.floor(nP * 0.3))], radius: 420 * S, height: 90 * S, startDeg: -28, sweep: 12 },
   };
   api.setProgress(1);
   return api;

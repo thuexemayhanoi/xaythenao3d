@@ -24,7 +24,9 @@ function pyramidBlocks({ base = 230.3, height = 146.6, courses = 48 }) {
 
 // path: [[x,z], ...]; wall tapers from thickBottom to thickTop; crenellations on top.
 // path: [[x, z, y?], ...] (y = cao độ chân tường, để tường bám sườn núi); paths: nhiều đường gấp khúc (chừa lối cổng).
-function wallBlocks({ path = [[-60, 0], [60, 0]], paths = null, height = 8, thickBottom = 6.5, thickTop = 5, courses = 12, blockLen = 2.4 }) {
+// skin: thickness of the facing on each side (m). With it, every block is split into outer skin, earth/rubble core
+// (shell: false, drawn in coreColor) and inner skin, so a section cut shows the core between two faces.
+function wallBlocks({ path = [[-60, 0], [60, 0]], paths = null, height = 8, thickBottom = 6.5, thickTop = 5, courses = 12, blockLen = 2.4, skin = 0 }) {
   const h = height / courses, out = [];
   const lines = paths || [path];
   const segs = lines.flatMap(pl => pl.slice(1).map((p, k) => [pl[k], p]));
@@ -38,8 +40,12 @@ function wallBlocks({ path = [[-60, 0], [60, 0]], paths = null, height = 8, thic
       for (let k = 0; k < n; k++) {
         if (crest && k % 2) continue;
         const f = (k + 0.5) / n, off = crest ? thickTop / 2 - 0.3 : 0;
-        out.push({ x: x1 + (x2 - x1) * f + nx * off, y: i * h + y1 + (y2 - y1) * f, z: z1 + (z2 - z1) * f + nz * off,
-          sx: t, sy: crest ? h * 1.4 : h, sz: len / n, rotY: rot, course: i });
+        const base = { x: x1 + (x2 - x1) * f + nx * off, y: i * h + y1 + (y2 - y1) * f, z: z1 + (z2 - z1) * f + nz * off,
+          sx: t, sy: crest ? h * 1.4 : h, sz: len / n, rotY: rot, course: i };
+        if (!skin || crest || t <= 2 * skin + 0.5) { out.push(base); continue; }
+        const core = t - 2 * skin;
+        for (const [o, w, shell] of [[-(core + skin) / 2, skin, true], [0, core, false], [(core + skin) / 2, skin, true]])
+          out.push({ ...base, x: base.x + nx * o, z: base.z + nz * o, sx: w, shell });
       }
     }
   }
@@ -112,7 +118,7 @@ export function buildLayered(params = {}) {
     cone.rotateY(Math.PI / 4);
     cone.translate(0, H / 2, 0);
     casingMesh = new THREE.Mesh(cone, new THREE.MeshStandardMaterial({
-      color: PALETTE.casing, roughness: 0.55, flatShading: true, clippingPlanes: [casingClip], side: THREE.DoubleSide }));
+      color: PALETTE.casing, roughness: 0.55, flatShading: true, clippingPlanes: [casingClip], clipShadows: true, side: THREE.DoubleSide }));
     casingMesh.castShadow = casingMesh.receiveShadow = true;
     group.add(casingMesh);
   }

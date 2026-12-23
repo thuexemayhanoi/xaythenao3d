@@ -24,9 +24,9 @@
   "world": {
     "sky": "day",
     "sun": [
-      0.55,
-      0.8,
-      0.35
+      0.3,
+      0.95,
+      0.2
     ],
     "fogNear": 1500,
     "fogFar": 4200
@@ -85,7 +85,10 @@
     "cableway": true,
     "rockColor": 10117704,
     "topColor": 12886122,
-    "note": "Đập vòm-trọng lực: cao 221 m, đỉnh dài 379 m, dày 14 m ở đỉnh và 200 m ở đáy; 4 đường hầm dẫn dòng Ø15 m qua vách hẻm Black Canyon; bê tông đổ thành các cột khối xen kẽ (lớp 1,5 m thật, ở đây 9 m), có ống nước làm nguội; 4 tháp lấy nước, nhà máy hình chữ U ở chân đập (17 tổ máy). Bán kính vòm 300 m là xấp xỉ. Đập tràn hai bên bờ chưa dựng. Nguồn: U.S. Bureau of Reclamation 'Hoover Dam – Facts and Figures'."
+    "note": "Đập vòm-trọng lực: cao 221 m, đỉnh dài 379 m, dày 14 m ở đỉnh và 200 m ở đáy; 4 đường hầm dẫn dòng Ø15 m qua vách hẻm Black Canyon; bê tông đổ thành các cột khối xen kẽ (lớp 1,5 m thật, ở đây 9 m), có ống nước làm nguội; 4 tháp lấy nước, nhà máy hình chữ U ở chân đập (17 tổ máy). Bán kính vòm 300 m là xấp xỉ. Đập tràn hai bên bờ chưa dựng. Nguồn: U.S. Bureau of Reclamation 'Hoover Dam – Facts and Figures'.",
+    "trees": 250,
+    "treeColor": 9080650,
+    "treeScale": 0.5
   },
   "props": [
     {
@@ -121,6 +124,221 @@
         ],
         "loop": true
       }
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "workers": 9,
+      "spread": 6,
+      "stacks": 2,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -9,
+            7
+          ],
+          "to": [
+            9,
+            7
+          ],
+          "speed": 2
+        }
+      ],
+      "follow": "frontier"
+    },
+    {
+      "id": "tunB",
+      "type": "water_tunnels",
+      "pos": [
+        3000,
+        254.6,
+        0
+      ],
+      "mode": "bore",
+      "grow": [
+        0.04,
+        0.1
+      ]
+    },
+    {
+      "id": "tunL",
+      "type": "water_tunnels",
+      "pos": [
+        3000,
+        256.9,
+        1000
+      ],
+      "mode": "lining",
+      "grow": [
+        0.04,
+        0.1
+      ]
+    },
+    {
+      "id": "tunD",
+      "type": "water_tunnels",
+      "pos": [
+        3000,
+        258.5,
+        2000
+      ],
+      "mode": "divert",
+      "grow": [
+        0.1,
+        0.16
+      ]
+    },
+    {
+      "id": "tunR",
+      "type": "water_tunnels",
+      "pos": [
+        3000,
+        255.70000000000002,
+        3000
+      ],
+      "mode": "reuse"
+    },
+    {
+      "id": "scal",
+      "type": "water_tunnels",
+      "pos": [
+        3000,
+        254.8,
+        -1000
+      ],
+      "mode": "divert",
+      "grow": [
+        0,
+        0.001
+      ],
+      "xray": false,
+      "scalers": 12,
+      "width": 40,
+      "wall": 70,
+      "length": 70,
+      "tunnels": false
+    },
+    {
+      "id": "cols",
+      "type": "water_columns",
+      "pos": [
+        -3000,
+        254.4,
+        0
+      ],
+      "grow": [
+        0.22,
+        0.9
+      ]
+    },
+    {
+      "id": "colsH",
+      "type": "water_columns",
+      "pos": [
+        -3000,
+        252.2,
+        1000
+      ],
+      "nx": 3,
+      "nz": 2,
+      "level": 0.55,
+      "cable": false,
+      "thermo": "up",
+      "pipes": false
+    },
+    {
+      "id": "colsC",
+      "type": "water_columns",
+      "pos": [
+        -3000,
+        253.3,
+        2000
+      ],
+      "nx": 4,
+      "nz": 2,
+      "level": 0.55,
+      "cable": false,
+      "thermo": "down",
+      "xray": true,
+      "heat": false
+    },
+    {
+      "id": "flow",
+      "type": "water_flow",
+      "pos": [
+        -3000,
+        255.1,
+        -1000
+      ],
+      "pad": [
+        760,
+        220
+      ]
+    },
+    {
+      "id": "barsF",
+      "type": "bars",
+      "pos": [
+        -2730,
+        255.1,
+        -1000
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 165,
+          "text": "165 triệu USD",
+          "label": "trần vốn (luật 1928)"
+        },
+        {
+          "value": 140,
+          "text": "~140 triệu USD",
+          "label": "chi phí thực tế (1939)",
+          "color": 3844182
+        }
+      ]
+    },
+    {
+      "id": "barsP",
+      "type": "bars",
+      "pos": [
+        -3270,
+        255.1,
+        -1000
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 3.25,
+          "text": "3,25 triệu yd³",
+          "label": "riêng thân đập"
+        },
+        {
+          "value": 4.36,
+          "text": "4,36 triệu yd³",
+          "label": "cả nhà máy, công trình phụ",
+          "color": 15222589
+        }
+      ]
+    },
+    {
+      "id": "town",
+      "type": "village",
+      "style": "modern",
+      "pos": [
+        -3000,
+        252.4,
+        3000
+      ],
+      "houses": 34,
+      "spread": 130,
+      "fields": 0,
+      "trees": 24,
+      "people": 30,
+      "ground": 14266748,
+      "seed": 31
     }
   ],
   "shots": [
@@ -134,8 +352,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "hero"
           },
           "overlays": [
             {
@@ -151,6 +368,20 @@
               "from": 4,
               "to": 9
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -160,8 +391,7 @@
             1
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 11
+            "view": "wide"
           },
           "overlays": [
             {
@@ -171,6 +401,20 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -180,9 +424,22 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "upstream"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -196,7 +453,7 @@
             0
           ],
           "camera": {
-            "view": "top"
+            "view": "valley"
           },
           "overlays": [
             {
@@ -211,6 +468,20 @@
               "sub": "Gần ranh giới Nevada và Arizona",
               "from": 1
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -220,8 +491,7 @@
             0
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
+            "view": "river"
           },
           "overlays": [
             {
@@ -231,6 +501,20 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         }
       ]
@@ -245,28 +529,21 @@
             0
           ],
           "camera": {
-            "view": "river",
-            "sweep": 12
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "upstream",
-            "sweep": 12
+            "view": "abutmentL"
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "2 năm",
-              "text": "lượng nước trung bình của sông",
-              "from": 2,
-              "to": 7
-            }
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -276,9 +553,55 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "low"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "2 năm",
+              "text": "lượng nước trung bình của sông",
+              "from": 2,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crest"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -292,7 +615,7 @@
             0
           ],
           "camera": {
-            "view": "top"
+            "view": "riverLow"
           },
           "overlays": [
             {
@@ -309,6 +632,20 @@
               "from": 8,
               "to": 13
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -318,8 +655,7 @@
             0.02
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
+            "view": "top"
           },
           "overlays": [
             {
@@ -329,6 +665,20 @@
               "from": 5,
               "to": 10
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         }
       ]
@@ -343,7 +693,7 @@
             0
           ],
           "camera": {
-            "view": "top"
+            "view": "town"
           },
           "overlays": [
             {
@@ -353,6 +703,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP"
           ]
         },
         {
@@ -362,8 +725,7 @@
             0.03
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "townLow"
           },
           "overlays": [
             {
@@ -373,6 +735,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP"
           ]
         }
       ]
@@ -387,7 +762,7 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "cut"
+            "view": "tunB"
           },
           "overlays": [
             {
@@ -397,6 +772,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -406,9 +794,21 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "river",
-            "sweep": 12
-          }
+            "view": "tunBj"
+          },
+          "hide": [
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -422,7 +822,7 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "cut"
+            "view": "tunL"
           },
           "overlays": [
             {
@@ -432,6 +832,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -441,9 +854,21 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
-          }
+            "view": "tunL2"
+          },
+          "hide": [
+            "tunB",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -457,19 +882,31 @@
             "cofferdam:end"
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 12
-          }
+            "view": "coffer"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "cofferdam",
-            "cofferdam:end"
+            0.12,
+            0.16
           ],
           "camera": {
-            "view": "river",
-            "sweep": 12
+            "view": "tunD"
           },
           "overlays": [
             {
@@ -479,6 +916,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         }
       ]
@@ -493,8 +943,7 @@
             "foundation:end"
           ],
           "camera": {
-            "view": "river",
-            "sweep": 13
+            "view": "pitLow"
           },
           "overlays": [
             {
@@ -504,6 +953,20 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -513,8 +976,21 @@
             "foundation:end"
           ],
           "camera": {
-            "view": "cut"
-          }
+            "view": "scal"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -528,7 +1004,9 @@
             "concrete:end"
           ],
           "camera": {
-            "view": "cut"
+            "view": "cut",
+            "startDeg": 105,
+            "height": 106.08
           },
           "overlays": [
             {
@@ -538,6 +1016,20 @@
               "from": 6,
               "to": 10
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -547,8 +1039,7 @@
             "concrete:end"
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 13
+            "view": "powerhouse"
           },
           "overlays": [
             {
@@ -558,6 +1049,20 @@
               "from": 0,
               "to": 4
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         }
       ]
@@ -572,7 +1077,7 @@
             0.4
           ],
           "camera": {
-            "view": "top"
+            "view": "colsTop"
           },
           "overlays": [
             {
@@ -582,6 +1087,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -591,9 +1109,21 @@
             0.55
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 13
-          }
+            "view": "colsLow"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -607,7 +1137,7 @@
             0.5
           ],
           "camera": {
-            "view": "cut"
+            "view": "colsH"
           },
           "overlays": [
             {
@@ -617,6 +1147,19 @@
               "from": 9,
               "to": 14
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -626,9 +1169,21 @@
             0.55
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
-          }
+            "view": "colsHt"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -642,9 +1197,21 @@
             0.62
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
-          }
+            "view": "colsStep"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         },
         {
           "weight": 1,
@@ -653,9 +1220,28 @@
             0.68
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "colsBucket",
+            "dir": [
+              0.9,
+              0.35,
+              0.3
+            ],
+            "fromDist": 75,
+            "toDist": 48
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -669,7 +1255,7 @@
             0.66
           ],
           "camera": {
-            "view": "cut"
+            "view": "colsC"
           },
           "overlays": [
             {
@@ -679,6 +1265,19 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -688,9 +1287,21 @@
             0.72
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 14
-          }
+            "view": "colsCt"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -704,7 +1315,12 @@
             0.65
           ],
           "camera": {
-            "view": "top"
+            "preset": "orbit",
+            "center": "town:0",
+            "radius": 200,
+            "height": 230,
+            "startDeg": 200,
+            "sweep": -20
           },
           "overlays": [
             {
@@ -714,6 +1330,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP"
           ]
         },
         {
@@ -723,8 +1352,12 @@
             0.72
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 18
+            "view": "townLow",
+            "dir": [
+              -0.7,
+              0.35,
+              0.8
+            ]
           },
           "overlays": [
             {
@@ -732,9 +1365,23 @@
               "label": "Góc tiền bạc",
               "value": "500.000 USD mỗi tháng",
               "note": "quỹ lương trung bình, lương từ 50 cent đến 1,25 USD mỗi giờ",
-              "source": "Cục Khai hoang Mỹ",
-              "from": 1
+              "source": "nguồn thứ cấp, xem phần mô tả",
+              "from": 1,
+              "ref": "S35"
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP"
           ]
         }
       ]
@@ -749,8 +1396,7 @@
             0.74
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 16
+            "view": "flow"
           },
           "overlays": [
             {
@@ -760,6 +1406,17 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "town"
           ]
         },
         {
@@ -769,8 +1426,7 @@
             0.78
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "barsF"
           },
           "overlays": [
             {
@@ -780,6 +1436,17 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "town"
           ]
         }
       ]
@@ -794,9 +1461,21 @@
             0.76
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
-          }
+            "view": "scalW"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         },
         {
           "weight": 1,
@@ -805,8 +1484,12 @@
             0.8
           ],
           "camera": {
-            "view": "river",
-            "sweep": 13
+            "view": "scal",
+            "dir": [
+              1,
+              0.35,
+              -0.4
+            ]
           },
           "overlays": [
             {
@@ -816,9 +1499,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "equipment",
@@ -830,8 +1527,7 @@
             0.78
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 12
+            "view": "colsCable"
           },
           "overlays": [
             {
@@ -841,6 +1537,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -850,9 +1559,21 @@
             0.84
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
-          }
+            "view": "colsBucket"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -863,11 +1584,11 @@
           "weight": 1,
           "progress": [
             0.3,
-            0.55
+            0.8
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "colsTop",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -877,6 +1598,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -886,9 +1620,24 @@
             0.8
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
-          }
+            "preset": "orbit",
+            "center": "barsP:0",
+            "radius": 80,
+            "height": 30,
+            "startDeg": 35,
+            "sweep": -18
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "town"
+          ]
         },
         {
           "weight": 1,
@@ -897,9 +1646,19 @@
             0.8
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9
-          }
+            "view": "barsPb"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "town"
+          ]
         }
       ]
     },
@@ -913,7 +1672,7 @@
             "closure:end"
           ],
           "camera": {
-            "view": "cut"
+            "view": "tunR"
           },
           "overlays": [
             {
@@ -923,6 +1682,19 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -932,9 +1704,21 @@
             "closure:end"
           ],
           "camera": {
-            "view": "river",
-            "sweep": 11
-          }
+            "view": "tunRp"
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -948,8 +1732,7 @@
             0.96
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 11
+            "view": "reservoir"
           },
           "overlays": [
             {
@@ -959,6 +1742,20 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -968,8 +1765,25 @@
             1
           ],
           "camera": {
-            "view": "top"
-          }
+            "view": "upstream",
+            "startDeg": 265,
+            "radius": 508.3,
+            "height": 636.48
+          },
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
+          ]
         }
       ]
     },
@@ -983,8 +1797,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
+            "view": "powerhouse"
           },
           "overlays": [
             {
@@ -994,6 +1807,20 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -1003,8 +1830,7 @@
             1
           ],
           "camera": {
-            "view": "river",
-            "sweep": 14
+            "view": "penstocks"
           },
           "overlays": [
             {
@@ -1014,6 +1840,20 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         }
       ]
@@ -1028,7 +1868,9 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "cutSpill",
+            "startDeg": 37,
+            "height": 99.45
           },
           "overlays": [
             {
@@ -1038,6 +1880,20 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -1047,8 +1903,10 @@
             1
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 9
+            "view": "low",
+            "startDeg": 80,
+            "radius": 426.97,
+            "height": 39.78
           },
           "overlays": [
             {
@@ -1058,6 +1916,20 @@
               "from": 2,
               "to": 6
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         }
       ]
@@ -1072,8 +1944,14 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "spillway",
+            "dir": [
+              0.97,
+              0.562,
+              0.287
+            ],
+            "fromDist": 559.13,
+            "toDist": 304.98
           },
           "overlays": [
             {
@@ -1095,6 +1973,20 @@
               ],
               "from": 0
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -1104,8 +1996,10 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
+            "view": "tailrace",
+            "startDeg": 73,
+            "radius": 813.28,
+            "height": 47.74
           },
           "overlays": [
             {
@@ -1115,9 +2009,24 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "outro",
@@ -1129,8 +2038,10 @@
             1
           ],
           "camera": {
-            "view": "upstream",
-            "sweep": 14
+            "view": "abutment",
+            "startDeg": 85,
+            "radius": 299.0,
+            "height": 264.0
           },
           "overlays": [
             {
@@ -1140,6 +2051,20 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -1149,8 +2074,10 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14
+            "view": "abutmentL",
+            "startDeg": 45,
+            "radius": 299.0,
+            "height": 288.0
           },
           "overlays": [
             {
@@ -1160,6 +2087,20 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         },
         {
@@ -1169,9 +2110,17 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 1,
-            "radiusEnd": 1.6
+            "view": "reservoir",
+            "from": [
+              -228.62,
+              552.5,
+              -431.26
+            ],
+            "to": [
+              -108.62,
+              469.62,
+              -273.41
+            ]
           },
           "overlays": [
             {
@@ -1180,9 +2129,420 @@
               "text": "Đập Hoover",
               "from": 2
             }
+          ],
+          "hide": [
+            "tunB",
+            "tunL",
+            "tunD",
+            "tunR",
+            "scal",
+            "cols",
+            "colsH",
+            "colsC",
+            "flow",
+            "barsF",
+            "barsP",
+            "town"
           ]
         }
       ]
     }
-  ]
+  ],
+  "views": {
+    "life1": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        1
+      ],
+      "fromDist": 32,
+      "toDist": 14
+    },
+    "life2": {
+      "preset": "zoomDetail",
+      "target": "life:3",
+      "dir": [
+        -1,
+        0.45,
+        0.4
+      ],
+      "fromDist": 16,
+      "toDist": 7
+    },
+    "life3": {
+      "preset": "zoomDetail",
+      "target": "life:100",
+      "dir": [
+        0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 26,
+      "toDist": 12
+    },
+    "life4": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        -0.3,
+        1,
+        0.6
+      ],
+      "fromDist": 55,
+      "toDist": 28
+    },
+    "life5": {
+      "preset": "zoomDetail",
+      "target": "life:101",
+      "dir": [
+        -1,
+        0.3,
+        -0.6
+      ],
+      "fromDist": 24,
+      "toDist": 11
+    },
+    "ship1": {
+      "preset": "zoomDetail",
+      "target": "boat:0",
+      "dir": [
+        0.6,
+        0.5,
+        1
+      ],
+      "fromDist": 96.0,
+      "toDist": 52.0
+    },
+    "ship2": {
+      "preset": "zoomDetail",
+      "target": "boat:0",
+      "dir": [
+        -1,
+        0.3,
+        -0.5
+      ],
+      "fromDist": 96.0,
+      "toDist": 52.0
+    },
+    "lift": {
+      "preset": "zoomDetail",
+      "target": "frontier",
+      "dir": [
+        0.15,
+        0.6,
+        1
+      ],
+      "fromDist": 180,
+      "toDist": 85
+    },
+    "abutment": {
+      "preset": "orbit",
+      "center": [
+        120,
+        200,
+        100
+      ],
+      "radius": 260,
+      "height": 220,
+      "startDeg": 20,
+      "sweep": 20
+    },
+    "abutmentL": {
+      "preset": "orbit",
+      "center": [
+        -120,
+        200,
+        100
+      ],
+      "radius": 260,
+      "height": 240,
+      "startDeg": -20,
+      "sweep": -20
+    },
+    "pitLow": {
+      "preset": "orbit",
+      "center": [
+        0,
+        10,
+        90
+      ],
+      "radius": 180,
+      "height": 40,
+      "startDeg": 0,
+      "sweep": 14,
+      "lookUp": 30
+    },
+    "tunB": {
+      "preset": "orbit",
+      "center": "tunB:0",
+      "radius": 340,
+      "height": 110,
+      "startDeg": 25,
+      "sweep": 16
+    },
+    "tunBp": {
+      "preset": "zoomDetail",
+      "target": "tunB:1",
+      "dir": [
+        0.35,
+        0.25,
+        1
+      ],
+      "fromDist": 120,
+      "toDist": 70
+    },
+    "tunBj": {
+      "preset": "zoomDetail",
+      "target": "tunB:3",
+      "dir": [
+        0.5,
+        0.35,
+        1
+      ],
+      "fromDist": 70,
+      "toDist": 38
+    },
+    "tunL": {
+      "preset": "zoomDetail",
+      "target": "tunL:0",
+      "dir": [
+        0.12,
+        0.08,
+        1
+      ],
+      "fromDist": 42,
+      "toDist": 24
+    },
+    "tunL2": {
+      "preset": "zoomDetail",
+      "target": "tunL:3",
+      "dir": [
+        0.08,
+        0.05,
+        1
+      ],
+      "fromDist": 34,
+      "toDist": 16
+    },
+    "tunD": {
+      "preset": "orbit",
+      "center": "tunD:0",
+      "radius": 320,
+      "height": 150,
+      "startDeg": -20,
+      "sweep": 16
+    },
+    "tunDbed": {
+      "preset": "zoomDetail",
+      "target": "tunD:4",
+      "dir": [
+        0.25,
+        0.55,
+        1
+      ],
+      "fromDist": 170,
+      "toDist": 100
+    },
+    "tunR": {
+      "preset": "orbit",
+      "center": "tunR:0",
+      "radius": 300,
+      "height": 90,
+      "startDeg": 15,
+      "sweep": -16
+    },
+    "tunRp": {
+      "preset": "zoomDetail",
+      "target": "tunR:1",
+      "dir": [
+        0.45,
+        0.2,
+        1
+      ],
+      "fromDist": 70,
+      "toDist": 40
+    },
+    "scal": {
+      "preset": "zoomDetail",
+      "target": "scal:5",
+      "dir": [
+        1,
+        0.2,
+        0.9
+      ],
+      "fromDist": 30,
+      "toDist": 16
+    },
+    "scalW": {
+      "preset": "zoomDetail",
+      "target": "scal:5",
+      "dir": [
+        0.9,
+        -0.1,
+        0.6
+      ],
+      "fromDist": 75,
+      "toDist": 45
+    },
+    "colsTop": {
+      "preset": "orbit",
+      "center": "cols:0",
+      "radius": 70,
+      "height": 250,
+      "startDeg": 20,
+      "sweep": 30
+    },
+    "colsLow": {
+      "preset": "zoomDetail",
+      "target": "cols:4",
+      "dir": [
+        -0.6,
+        0.3,
+        1
+      ],
+      "fromDist": 150,
+      "toDist": 95
+    },
+    "colsStep": {
+      "preset": "zoomDetail",
+      "target": "cols:1",
+      "dir": [
+        1,
+        0.16,
+        0.45
+      ],
+      "fromDist": 150,
+      "toDist": 100
+    },
+    "colsBucket": {
+      "preset": "zoomDetail",
+      "target": "cols:2",
+      "dir": [
+        0.45,
+        0.85,
+        0.75
+      ],
+      "fromDist": 60,
+      "toDist": 34
+    },
+    "colsCable": {
+      "preset": "orbit",
+      "center": "cols:0",
+      "radius": 320,
+      "height": 150,
+      "startDeg": -30,
+      "sweep": 18
+    },
+    "colsH": {
+      "preset": "zoomDetail",
+      "target": "colsH:0",
+      "dir": [
+        0.6,
+        0.4,
+        1
+      ],
+      "fromDist": 110,
+      "toDist": 70
+    },
+    "colsHt": {
+      "preset": "zoomDetail",
+      "target": "colsH:3",
+      "dir": [
+        -0.4,
+        0.2,
+        1
+      ],
+      "fromDist": 75,
+      "toDist": 48
+    },
+    "colsC": {
+      "preset": "zoomDetail",
+      "target": "colsC:0",
+      "dir": [
+        0.6,
+        0.45,
+        1
+      ],
+      "fromDist": 105,
+      "toDist": 62
+    },
+    "colsCt": {
+      "preset": "zoomDetail",
+      "target": "colsC:3",
+      "dir": [
+        -0.5,
+        0.25,
+        1
+      ],
+      "fromDist": 80,
+      "toDist": 50
+    },
+    "flow": {
+      "preset": "orbit",
+      "center": "flow:0",
+      "radius": 170,
+      "height": 70,
+      "startDeg": 0,
+      "sweep": 16
+    },
+    "flowB": {
+      "preset": "zoomDetail",
+      "target": "flow:4",
+      "dir": [
+        0.25,
+        0.35,
+        1
+      ],
+      "fromDist": 85,
+      "toDist": 50
+    },
+    "barsF": {
+      "preset": "orbit",
+      "center": "barsF:0",
+      "radius": 104,
+      "height": 16,
+      "startDeg": -10,
+      "sweep": 18
+    },
+    "barsP": {
+      "preset": "orbit",
+      "center": "barsP:0",
+      "radius": 104,
+      "height": 16,
+      "startDeg": 10,
+      "sweep": -18
+    },
+    "barsPb": {
+      "preset": "zoomDetail",
+      "target": "barsP:2",
+      "dir": [
+        0.3,
+        0.2,
+        1
+      ],
+      "fromDist": 70,
+      "toDist": 45
+    },
+    "town": {
+      "preset": "orbit",
+      "center": "town:0",
+      "radius": 280,
+      "height": 170,
+      "startDeg": 30,
+      "sweep": 20
+    },
+    "townLow": {
+      "preset": "zoomDetail",
+      "target": "town:1",
+      "dir": [
+        0.6,
+        0.3,
+        1
+      ],
+      "fromDist": 70,
+      "toDist": 34
+    }
+  }
 }

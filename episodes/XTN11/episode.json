@@ -37,6 +37,38 @@
   },
   "props": [
     {
+      "id": "crowd",
+      "type": "crowd",
+      "count": 40,
+      "inner": 34,
+      "outer": 70,
+      "hat": "cloth"
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        38,
+        0,
+        14.4
+      ],
+      "workers": 16,
+      "spread": 14,
+      "stacks": 3,
+      "vehicles": []
+    },
+    {
+      "id": "lifeTop",
+      "type": "site_life",
+      "era": "ancient",
+      "follow": "frontier",
+      "workers": 10,
+      "spread": 7,
+      "stacks": 1,
+      "work": "mix"
+    },
+    {
       "id": "sea",
       "type": "tower_sea",
       "islands": [
@@ -57,15 +89,248 @@
           "h": 3
         }
       ],
-      "rocks": 60
+      "rocks": 60,
+      "causeways": [
+        {
+          "from": [
+            -60,
+            80
+          ],
+          "to": [
+            -60,
+            452
+          ],
+          "width": 20
+        }
+      ]
     },
     {
-      "id": "crowd",
-      "type": "crowd",
-      "count": 40,
-      "inner": 34,
-      "outer": 70,
-      "hat": "cloth"
+      "id": "port",
+      "type": "village",
+      "style": "ancient",
+      "pos": [
+        -260,
+        1.8,
+        560
+      ],
+      "houses": 26,
+      "spread": 90,
+      "fields": 2,
+      "trees": 30,
+      "people": 12,
+      "seed": 11
+    },
+    {
+      "id": "port2",
+      "type": "village",
+      "style": "ancient",
+      "pos": [
+        160,
+        1.8,
+        600
+      ],
+      "houses": 22,
+      "spread": 80,
+      "fields": 2,
+      "trees": 26,
+      "people": 8,
+      "seed": 12
+    },
+    {
+      "id": "boat2",
+      "type": "ship",
+      "kind": "junk",
+      "length": 22,
+      "level": -0.8,
+      "path": [
+        [
+          -200,
+          300
+        ],
+        [
+          260,
+          330
+        ]
+      ],
+      "move": {
+        "by": "time",
+        "range": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "id": "boat3",
+      "type": "ship",
+      "kind": "junk",
+      "length": 18,
+      "level": -0.8,
+      "path": [
+        [
+          300,
+          -60
+        ],
+        [
+          320,
+          260
+        ]
+      ],
+      "move": {
+        "by": "time",
+        "range": [
+          0,
+          45
+        ]
+      }
+    },
+    {
+      "id": "stones",
+      "type": "blockPiles",
+      "piles": [
+        [
+          45,
+          -55
+        ],
+        [
+          -50,
+          -60
+        ],
+        [
+          60,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "seabed",
+      "type": "tower_seabed",
+      "pos": [
+        -260,
+        0,
+        -170
+      ],
+      "lift": [
+        0.9,
+        1
+      ]
+    },
+    {
+      "id": "ruins",
+      "type": "tower_ruins",
+      "floor": 5,
+      "count": 170,
+      "spread": 110
+    },
+    {
+      "id": "fort",
+      "type": "tower_fort"
+    },
+    {
+      "id": "boat",
+      "type": "ship",
+      "kind": "junk",
+      "length": 26,
+      "level": -0.8,
+      "path": [
+        [
+          -320,
+          -220
+        ],
+        [
+          120,
+          -200
+        ]
+      ],
+      "move": {
+        "by": "time",
+        "range": [
+          0,
+          40
+        ]
+      }
+    },
+    {
+      "id": "barsHeight",
+      "type": "bars",
+      "pos": [
+        -160,
+        0,
+        -40
+      ],
+      "rotY": 0,
+      "height": 60,
+      "items": [
+        {
+          "value": 100,
+          "text": "100 m"
+        },
+        {
+          "value": 103,
+          "text": "≈103 m",
+          "label": "mô hình"
+        },
+        {
+          "value": 122,
+          "text": "122 m"
+        },
+        {
+          "value": 140,
+          "text": "140 m"
+        },
+        {
+          "value": 162,
+          "text": "162 m",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsCompare",
+      "type": "bars",
+      "pos": [
+        160,
+        0,
+        -40
+      ],
+      "height": 60,
+      "items": [
+        {
+          "value": 146,
+          "text": "146 m",
+          "label": "Kim tự tháp Giza"
+        },
+        {
+          "value": 103,
+          "text": "≈103 m",
+          "label": "Hải đăng Pharos"
+        }
+      ]
+    },
+    {
+      "id": "barsMoney",
+      "type": "bars",
+      "pos": [
+        0,
+        0,
+        120
+      ],
+      "rotY": 180,
+      "height": 40,
+      "items": [
+        {
+          "value": 800,
+          "text": "800 talent bạc",
+          "label": "theo Pliny",
+          "ghost": true
+        },
+        {
+          "value": 8000,
+          "text": "cả ngân khố",
+          "label": "Ptolemy I lên ngôi (ước tính)",
+          "ghost": true
+        }
+      ]
     }
   ],
   "stages": [
@@ -111,10 +376,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "height": 4,
-            "heightEnd": 60
+            "view": "hero"
           },
           "overlays": [
             {
@@ -124,6 +386,16 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -133,10 +405,19 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "low"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
         },
         {
           "weight": 1,
@@ -145,8 +426,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "crown",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -155,6 +436,16 @@
               "text": "Hải đăng Alexandria: kỳ quan cao nhất thế giới cổ đại trông ra sao?",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -169,8 +460,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 15
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -185,6 +475,16 @@
               "sub": "Heptastadion ≈ 1,26 km",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -194,8 +494,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 16
+            "view": "wide"
           },
           "overlays": [
             {
@@ -205,6 +504,16 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -219,8 +528,7 @@
             0
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "boat"
           },
           "overlays": [
             {
@@ -233,7 +541,18 @@
               "text": "Thủy thủ cần một điểm mốc",
               "from": 2
             }
-          ]
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ],
+          "sky": "golden"
         },
         {
           "weight": 1,
@@ -242,24 +561,45 @@
             0
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "portView"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ],
+          "sky": "golden"
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "causewayView"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ],
+          "sky": "golden"
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "order",
@@ -272,7 +612,7 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 12
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -286,6 +626,16 @@
               "sub": "Ptolemy I",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -295,8 +645,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "causewayView",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -318,6 +668,16 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -327,8 +687,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "profile"
           },
           "overlays": [
             {
@@ -338,6 +697,16 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -348,12 +717,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
+            0,
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "barsHeight"
           },
           "overlays": [
             {
@@ -363,6 +731,74 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "barsHeight",
+            "startDeg": 20,
+            "radius": 130
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "122 m",
+              "text": "lần đo năm 1195",
+              "from": 1,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "riseDolly"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "162 m",
+              "text": "theo một mô tả Ả Rập",
+              "from": 1,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -373,47 +809,7 @@
           ],
           "camera": {
             "view": "low",
-            "sweep": 10
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "122 m",
-              "text": "lần đo năm 1195",
-              "from": 1,
-              "to": 7
-            }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "hero",
-            "sweep": 10
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "162 m",
-              "text": "theo một mô tả Ả Rập",
-              "from": 1,
-              "to": 7
-            }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "wide",
-            "sweep": 11
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -423,6 +819,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -433,12 +839,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
+            0,
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
+            "view": "barsCompare"
           },
           "overlays": [
             {
@@ -448,6 +853,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -457,8 +871,9 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 15
+            "view": "barsCompare",
+            "startDeg": 20,
+            "radius": 130
           },
           "overlays": [
             {
@@ -468,6 +883,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -477,10 +901,12 @@
       "parts": [
         {
           "weight": 1,
-          "progress": "foundation",
+          "progress": [
+            0.03,
+            0.08
+          ],
           "camera": {
-            "view": "foundation",
-            "sweep": 9
+            "view": "foundation"
           },
           "overlays": [
             {
@@ -493,28 +919,60 @@
               "text": "Bệ đá lớn",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
           "weight": 1,
-          "progress": "foundation",
+          "progress": [
+            0.08,
+            0.08
+          ],
           "camera": {
-            "view": "top",
-            "sweep": 9
+            "view": "hero",
+            "startDeg": 160
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "foundation:end",
-            "foundation:end"
+            0.08,
+            0.08
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
+            "view": "topDown"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
         }
       ]
     },
@@ -524,12 +982,11 @@
         {
           "weight": 1,
           "progress": [
-            0.08,
-            0.25
+            0.15,
+            0.5
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -542,17 +999,26 @@
               "text": "Xây từng hàng đá",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.25,
-            0.42
+            0.2,
+            0.4
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "life"
           },
           "overlays": [
             {
@@ -562,19 +1028,36 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.42,
-            0.589
+            0.3,
+            0.5
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "lifeTop2"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "ruins",
+            "seabed"
+          ]
         }
       ]
     },
@@ -584,19 +1067,16 @@
         {
           "weight": 1,
           "progress": [
-            0.2,
-            0.25
+            0.3,
+            0.35
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
+            "view": "lifeTop",
             "dir": [
-              1,
               0.3,
+              0.6,
               1
-            ],
-            "fromDist": 40,
-            "toDist": 12
+            ]
           },
           "overlays": [
             {
@@ -609,19 +1089,37 @@
               "text": "Giả thuyết: nối đá bằng chì",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "ruins",
+            "seabed"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.25,
-            0.3
+            0.35,
+            0.4
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
+            "view": "coreClose"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
         }
       ]
     },
@@ -635,8 +1133,7 @@
             0.58
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "cut"
           },
           "overlays": [
             {
@@ -650,6 +1147,16 @@
               "sub": "giả thuyết",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -659,10 +1166,19 @@
             0.58
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 11
+            "view": "cutZ"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
         },
         {
           "weight": 1,
@@ -671,11 +1187,19 @@
             0.58
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 11,
-            "startDeg": 40
+            "view": "cutWide"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
         }
       ]
     },
@@ -684,10 +1208,12 @@
       "parts": [
         {
           "weight": 1,
-          "progress": "octagon",
+          "progress": [
+            0.6,
+            0.84
+          ],
           "camera": {
-            "view": "hero",
-            "sweep": 14
+            "view": "crown"
           },
           "overlays": [
             {
@@ -697,17 +1223,31 @@
               "from": 4,
               "to": 10
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "octagon:end",
-            "octagon:end"
+            0.7,
+            0.84
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14
+            "view": "frontier",
+            "dir": [
+              -1,
+              0.45,
+              0.4
+            ]
           },
           "overlays": [
             {
@@ -721,6 +1261,16 @@
               "sub": "tái dựng của Thiersch",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -731,12 +1281,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 13
+            "view": "barsMoney"
           },
           "overlays": [
             {
@@ -744,9 +1293,19 @@
               "label": "Góc tiền bạc",
               "value": "800 talent bạc",
               "note": "khoảng một phần mười ngân khố lúc Ptolemy I lên ngôi",
-              "source": "Pliny",
-              "from": 2
+              "source": "Pliny, dẫn theo Encyclopaedia Romana",
+              "from": 2,
+              "ref": "S19"
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -756,8 +1315,9 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "barsMoney",
+            "startDeg": 200,
+            "radius": 90
           },
           "overlays": [
             {
@@ -767,6 +1327,15 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -776,10 +1345,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "cut",
+            "startDeg": 120
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
         },
         {
           "weight": 1,
@@ -788,10 +1367,20 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
+            "view": "wide",
+            "startDeg": 20
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
         }
       ]
     },
@@ -801,12 +1390,16 @@
         {
           "weight": 1,
           "progress": [
-            0.843,
-            0.928
+            0.86,
+            0.93
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "frontier",
+            "dir": [
+              0.5,
+              0.6,
+              -1
+            ]
           },
           "overlays": [
             {
@@ -816,17 +1409,26 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.928,
-            0.928
+            0.86,
+            0.93
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "coreClose"
           },
           "overlays": [
             {
@@ -836,17 +1438,27 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.928,
+            1,
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "profile",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -856,6 +1468,16 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -866,14 +1488,24 @@
         {
           "weight": 1,
           "progress": [
-            0.85,
+            0.93,
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8
+            "view": "spireUp"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ],
+          "sky": "golden"
         },
         {
           "weight": 1,
@@ -883,7 +1515,7 @@
           ],
           "camera": {
             "view": "crown",
-            "sweep": 8
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -896,21 +1528,42 @@
               "text": "Ngọn lửa trên đỉnh",
               "from": 2
             }
-          ]
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ],
+          "sky": "golden"
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.95,
+            0.97
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8
+            "view": "lifeTop2"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "ruins",
+            "seabed"
+          ],
+          "sky": "golden"
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "mirror",
@@ -922,8 +1575,8 @@
             1
           ],
           "camera": {
-            "view": "crown",
-            "sweep": 15
+            "view": "spireUp",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -936,6 +1589,16 @@
               "text": "Gương phản chiếu: giả thuyết",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -945,8 +1608,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 15
+            "view": "top"
           },
           "overlays": [
             {
@@ -956,6 +1618,16 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -970,8 +1642,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "crown",
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -985,6 +1657,16 @@
               "sub": "mô phỏng minh họa",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -994,8 +1676,8 @@
             1
           ],
           "camera": {
-            "view": "crown",
-            "sweep": 12
+            "view": "low",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1008,6 +1690,16 @@
               "text": "Tượng trên đỉnh: có thể có",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -1022,8 +1714,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "midClose",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -1033,6 +1725,16 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -1042,8 +1744,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "baseClose"
           },
           "overlays": [
             {
@@ -1056,6 +1757,16 @@
               "text": "Mô tả thế kỷ 12",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
@@ -1065,8 +1776,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "street"
           },
           "overlays": [
             {
@@ -1076,6 +1786,16 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         }
       ]
@@ -1091,7 +1811,7 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 14
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1117,17 +1837,26 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "seabed"
           ]
         },
         {
           "weight": 1,
           "progress": [
             1,
-            0.6
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 15
+            "view": "baseClose",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1137,6 +1866,15 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "seabed"
           ]
         }
       ]
@@ -1147,12 +1885,11 @@
         {
           "weight": 1,
           "progress": [
-            0.08,
-            0.08
+            1,
+            1
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 10
+            "view": "fortView"
           },
           "overlays": [
             {
@@ -1162,19 +1899,37 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "aerial",
+            "startDeg": 300
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ]
         }
       ]
     },
@@ -1184,12 +1939,11 @@
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 12
+            "view": "seabedView"
           },
           "overlays": [
             {
@@ -1199,17 +1953,24 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
-            0
+            1,
+            1
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 13
+            "view": "seabedClose"
           },
           "overlays": [
             {
@@ -1222,6 +1983,15 @@
               "text": "Năm 1994",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -1232,12 +2002,11 @@
         {
           "weight": 1,
           "progress": [
-            0.08,
-            0.2
+            0.9,
+            1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "liftView"
           },
           "overlays": [
             {
@@ -1247,17 +2016,29 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.2,
-            0.2
+            1,
+            1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "seabedClose",
+            "dir": [
+              -1,
+              0.2,
+              0.5
+            ]
           },
           "overlays": [
             {
@@ -1271,6 +2052,15 @@
               "sub": "bản dựng ảo",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -1280,10 +2070,19 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "shore",
+            "startDeg": 150
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "seabed"
+          ]
         }
       ]
     },
@@ -1298,7 +2097,7 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 9
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1308,7 +2107,18 @@
               "from": 1,
               "to": 7
             }
-          ]
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ],
+          "sky": "golden"
         },
         {
           "weight": 1,
@@ -1317,11 +2127,25 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "radiusEnd": 300
+            "view": "portView",
+            "dir": [
+              -0.4,
+              0.5,
+              -1
+            ]
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ],
+          "sky": "golden"
         },
         {
           "weight": 1,
@@ -1330,21 +2154,201 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "radius": 260,
-            "radiusEnd": 380
+            "view": "aerial",
+            "startDeg": 20
           },
           "overlays": [
             {
               "type": "title",
               "kicker": "Xây Thế Nào 3D",
-              "text": "pharos",
+              "text": "Hải đăng Alexandria: kỳ quan cao nhất thế giới cổ đại trông ra sao?",
               "from": 2
             }
-          ]
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "fort",
+            "life",
+            "lifeTop",
+            "ruins",
+            "seabed"
+          ],
+          "sky": "golden"
         }
-      ]
+      ],
+      "sky": "golden"
     }
-  ]
+  ],
+  "views": {
+    "life": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        0.8
+      ],
+      "fromDist": 34,
+      "toDist": 14
+    },
+    "lifeCar": {
+      "preset": "zoomDetail",
+      "target": "life:5",
+      "dir": [
+        -0.7,
+        0.4,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 13
+    },
+    "lifeTop": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:0",
+      "dir": [
+        1,
+        0.55,
+        0.7
+      ],
+      "fromDist": 40,
+      "toDist": 18
+    },
+    "lifeTop2": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:3",
+      "dir": [
+        -0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 32,
+      "toDist": 14
+    },
+    "barsHeight": {
+      "preset": "orbit",
+      "center": "barsHeight:0",
+      "radius": 156.0,
+      "height": 27.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsCompare": {
+      "preset": "orbit",
+      "center": "barsCompare:0",
+      "radius": 156.0,
+      "height": 27.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsMoney": {
+      "preset": "orbit",
+      "center": "barsMoney:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": 168,
+      "sweep": 20,
+      "fov": 40
+    },
+    "boat": {
+      "preset": "zoomDetail",
+      "target": "boat:0",
+      "dir": [
+        0.4,
+        0.35,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 45
+    },
+    "shore": {
+      "preset": "orbit",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "radius": 95,
+      "height": 6,
+      "startDeg": 30,
+      "sweep": 25,
+      "lookUp": 4,
+      "fov": 48
+    },
+    "seabedView": {
+      "preset": "orbit",
+      "center": [
+        -260,
+        -7,
+        -170
+      ],
+      "radius": 55,
+      "height": 3,
+      "startDeg": 30,
+      "sweep": 20,
+      "fov": 50
+    },
+    "seabedClose": {
+      "preset": "zoomDetail",
+      "target": "seabed:1",
+      "dir": [
+        1,
+        0.15,
+        1
+      ],
+      "fromDist": 40,
+      "toDist": 26
+    },
+    "liftView": {
+      "preset": "zoomDetail",
+      "target": "seabed:2",
+      "dir": [
+        1,
+        0.12,
+        0.7
+      ],
+      "fromDist": 48,
+      "toDist": 30
+    },
+    "fortView": {
+      "preset": "orbit",
+      "center": [
+        0,
+        10,
+        0
+      ],
+      "radius": 110,
+      "height": 25,
+      "startDeg": 200,
+      "sweep": 25,
+      "fov": 45
+    },
+    "portView": {
+      "preset": "zoomDetail",
+      "target": "port:0",
+      "dir": [
+        0.3,
+        0.45,
+        -1
+      ],
+      "fromDist": 240,
+      "toDist": 150
+    },
+    "causewayView": {
+      "preset": "orbit",
+      "center": [
+        -60,
+        0,
+        260
+      ],
+      "radius": 170,
+      "height": 45,
+      "startDeg": 250,
+      "sweep": 20,
+      "fov": 45
+    }
+  }
 }

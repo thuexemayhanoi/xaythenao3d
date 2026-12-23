@@ -22,11 +22,11 @@
     "illustrative": false
   },
   "world": {
-    "sky": "golden",
+    "sky": "day",
     "sun": [
-      -0.4,
-      0.55,
-      0.6
+      0.45,
+      0.75,
+      0.4
     ],
     "terrain": {
       "type": "desert",
@@ -56,10 +56,10 @@
       ],
       [
         1,
-        0.4947
+        0.643
       ]
     ],
-    "note": "Jeddah Tower: thiết kế ≥1.000 m (Adrian Smith + Gordon Gill), ba cánh thuôn đều; ~157 tầng + chóp. Thi công dừng năm 2018 khi kết cấu ở khoảng tầng 63 (~250 m), tái khởi động 2023. Mức tiến độ cuối (timeline) chỉ là giả định ~tầng 80: CẦN CẬP NHẬT theo tin mới trước khi render. Móng: cọc sâu >100 m (đất ven biển yếu). Nguồn: CTBUH; Wikipedia 'Jeddah Tower'."
+    "note": "Jeddah Tower: thiết kế ≥1.000 m (Adrian Smith + Gordon Gill), ba cánh thuôn đều; ~157 tầng + chóp. Thi công dừng năm 2018 khi kết cấu ở khoảng tầng 63 (~250 m), tái khởi động 2023. Mức tiến độ cuối (timeline) theo kịch bản: kết cấu ~502 m (~tầng 114): CẦN CẬP NHẬT theo tin mới trước khi render. Móng: cọc sâu >100 m (đất ven biển yếu). Nguồn: CTBUH; Wikipedia 'Jeddah Tower'."
   },
   "props": [
     {
@@ -79,6 +79,126 @@
         {
           "h": 60,
           "color": 9145227
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        92,
+        0,
+        36.0
+      ],
+      "workers": 16,
+      "spread": 14,
+      "stacks": 3,
+      "vehicles": [
+        {
+          "kind": "excavator",
+          "from": [
+            -6,
+            -10
+          ],
+          "to": [
+            -6,
+            -10
+          ]
+        },
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            24,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ]
+    },
+    {
+      "id": "lifeTop",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 10,
+      "spread": 7,
+      "stacks": 1,
+      "work": "mix"
+    },
+    {
+      "id": "ghost",
+      "type": "tower_ghost"
+    },
+    {
+      "id": "city",
+      "type": "city_blocks",
+      "style": "low",
+      "inner": 380,
+      "outer": 1600,
+      "cell": 120,
+      "density": 0.6,
+      "seed": 54
+    },
+    {
+      "id": "barsBurj",
+      "type": "bars",
+      "pos": [
+        -300,
+        0,
+        -300
+      ],
+      "height": 110,
+      "items": [
+        {
+          "value": 828,
+          "text": "828 m",
+          "label": "Burj Khalifa"
+        },
+        {
+          "value": 1000,
+          "text": "hơn 1.000 m",
+          "label": "Jeddah Tower (thiết kế)",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsCost",
+      "type": "bars",
+      "pos": [
+        300,
+        0,
+        300
+      ],
+      "rotY": 180,
+      "height": 100,
+      "items": [
+        {
+          "value": 4.6,
+          "text": "4,6 tỷ riyal",
+          "label": "hợp đồng 2011"
+        },
+        {
+          "value": 7.2,
+          "text": "7,2 tỷ riyal",
+          "label": "hợp đồng 2024"
         }
       ]
     }
@@ -115,6 +235,68 @@
       "height": 0,
       "startDeg": 330,
       "sweep": 25
+    },
+    "life": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        0.8
+      ],
+      "fromDist": 34,
+      "toDist": 14
+    },
+    "lifeCar": {
+      "preset": "zoomDetail",
+      "target": "life:101",
+      "dir": [
+        -0.7,
+        0.4,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 13
+    },
+    "lifeTop": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:0",
+      "dir": [
+        1,
+        0.55,
+        0.7
+      ],
+      "fromDist": 40,
+      "toDist": 18
+    },
+    "lifeTop2": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:3",
+      "dir": [
+        -0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 32,
+      "toDist": 14
+    },
+    "barsBurj": {
+      "preset": "orbit",
+      "center": "barsBurj:0",
+      "radius": 286.0,
+      "height": 49.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsCost": {
+      "preset": "orbit",
+      "center": "barsCost:0",
+      "radius": 260.0,
+      "height": 45.0,
+      "startDeg": 168,
+      "sweep": 20,
+      "fov": 40
     }
   },
   "shots": [
@@ -128,30 +310,13 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "low",
-            "sweep": 10,
-            "height": 10,
-            "heightEnd": 60
+            "view": "designWide"
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "hơn 1.000 m",
-              "text": "chiều cao thiết kế",
-              "from": 1,
-              "to": 6
-            }
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -161,8 +326,33 @@
             1
           ],
           "camera": {
-            "view": "crown",
-            "sweep": 10
+            "view": "riseDolly"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "hơn 1.000 m",
+              "text": "chiều cao thiết kế",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero"
           },
           "overlays": [
             {
@@ -171,6 +361,12 @@
               "text": "Jeddah Tower: cuộc đua lên độ cao 1.000m",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -185,8 +381,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -201,17 +396,23 @@
               "sub": "Bờ Biển Đỏ",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
+            1,
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "view": "designWide",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -221,6 +422,12 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -235,9 +442,14 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
-          }
+            "view": "topDown"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -246,8 +458,7 @@
             1
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 10
+            "view": "profile"
           },
           "overlays": [
             {
@@ -257,6 +468,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -266,9 +483,15 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9
-          }
+            "view": "midClose"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -278,12 +501,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
+            0,
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "barsBurj"
           },
           "overlays": [
             {
@@ -293,6 +515,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCost",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -302,8 +530,9 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "view": "barsBurj",
+            "startDeg": 20,
+            "radius": 220
           },
           "overlays": [
             {
@@ -313,6 +542,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCost",
+            "city",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -324,11 +559,10 @@
           "weight": 1,
           "progress": [
             0,
-            0
+            0.02
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
+            "view": "lifeCar"
           },
           "overlays": [
             {
@@ -350,17 +584,21 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0,
-            0.05
+            0.01,
+            0.03
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
+            "view": "life"
           },
           "overlays": [
             {
@@ -370,18 +608,29 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0,
+            0
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 8
-          }
+            "view": "aerial",
+            "startDeg": 120
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -391,12 +640,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.03,
+            0.08
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 8
+            "view": "pilesClose"
           },
           "overlays": [
             {
@@ -406,17 +654,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.04,
+            0.08
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 8
+            "view": "foundation"
           },
           "overlays": [
             {
@@ -426,18 +680,29 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "foundation:end",
-            "foundation:end"
+            0.04,
+            0.07
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 8
-          }
+            "view": "lifeTop"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life"
+          ]
         }
       ]
     },
@@ -447,12 +712,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.1,
+            0.12
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
+            "view": "foundation2"
           },
           "overlays": [
             {
@@ -462,18 +726,31 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "foundation:end",
-            "foundation:end"
+            0.12,
+            0.12
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 12
-          }
+            "view": "topDown",
+            "startDeg": 200
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -483,35 +760,57 @@
         {
           "weight": 1,
           "progress": [
-            "core",
-            "core:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 8
-          }
+            "view": "cut"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "core:end",
-            "core:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 8
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "core:end",
-            "core:end"
+            0.4,
+            0.4
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8
-          }
+            "view": "cutZ",
+            "startDeg": 20
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -521,12 +820,11 @@
         {
           "weight": 1,
           "progress": [
-            "core",
-            "core:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
+            "view": "cutWide"
           },
           "overlays": [
             {
@@ -536,17 +834,25 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "core:end",
-            "core:end"
+            0.4,
+            0.4
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 12
+            "view": "cut",
+            "startDeg": 110
           },
           "overlays": [
             {
@@ -556,6 +862,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -566,19 +880,11 @@
         {
           "weight": 1,
           "progress": [
-            "core",
-            "floors"
+            0.2,
+            0.45
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.3,
-              1
-            ],
-            "fromDist": 80,
-            "toDist": 40
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -588,28 +894,40 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "rise",
-            "rise:end"
+            0.25,
+            0.45
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 8
-          }
+            "view": "coreClose"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.5
+            0.3,
+            0.45
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8
+            "view": "lifeTop2"
           },
           "overlays": [
             {
@@ -619,6 +937,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life"
           ]
         }
       ]
@@ -629,23 +953,28 @@
         {
           "weight": 1,
           "progress": [
-            0.45,
-            0.5
+            0.55,
+            0.55
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
-          }
+            "view": "hero",
+            "startDeg": 120
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "halt",
-            "halt:end"
+            0.55,
+            0.55
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "baseClose"
           },
           "overlays": [
             {
@@ -655,18 +984,36 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "halt:end",
-            "halt:end"
+            0.55,
+            0.55
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
+            "view": "frontier",
+            "dir": [
+              0.3,
+              0.6,
+              -1
+            ]
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -676,12 +1023,11 @@
         {
           "weight": 1,
           "progress": [
-            "halt",
-            "halt:end"
+            0.6,
+            0.6
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "low"
           },
           "overlays": [
             {
@@ -703,29 +1049,51 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "halt:end",
-            "halt:end"
+            0.62,
+            0.62
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 10
-          }
+            "view": "street"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "halt:end",
-            "halt:end"
+            0.6,
+            0.6
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9
-          }
+            "view": "frontier",
+            "dir": [
+              -1,
+              0.3,
+              -0.5
+            ]
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -735,12 +1103,12 @@
         {
           "weight": 1,
           "progress": [
-            "halt:end",
-            "halt:end"
+            0.65,
+            0.65
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
+            "view": "profile",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -750,18 +1118,29 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "halt:end",
-            "halt:end"
+            0.65,
+            0.65
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
-          }
+            "view": "wide"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -771,12 +1150,11 @@
         {
           "weight": 1,
           "progress": [
-            "halt:end",
-            "halt:end"
+            0.68,
+            0.75
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8
+            "view": "lifeTop"
           },
           "overlays": [
             {
@@ -786,24 +1164,27 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume",
-            "resume:end"
+            0.7,
+            0.75
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
+            "view": "frontier",
             "dir": [
-              1,
-              0.3,
-              1
-            ],
-            "fromDist": 80,
-            "toDist": 35
+              -1,
+              0.45,
+              0.4
+            ]
           },
           "overlays": [
             {
@@ -813,18 +1194,31 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume",
-            "resume:end"
+            0.7,
+            0.8
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 8
-          }
+            "view": "coreClose"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -834,12 +1228,11 @@
         {
           "weight": 1,
           "progress": [
-            "resume",
-            "resume:end"
+            0,
+            0.6
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 10
+            "view": "barsCost"
           },
           "overlays": [
             {
@@ -847,31 +1240,44 @@
               "label": "Góc tiền bạc",
               "value": "7,2 tỷ riyal ≈ 1,9 tỷ USD",
               "note": "Trong đó 292,8 triệu USD đã trả cho phần việc trước đó",
-              "source": "Time Out Riyadh",
-              "from": 1
+              "source": "Zawya",
+              "from": 1,
+              "ref": "S11"
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume",
-            "resume:end"
+            0.8,
+            0.8
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
+            "view": "hero",
+            "startDeg": 250
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            0.8,
+            0.8
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "baseClose",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -881,6 +1287,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -891,12 +1304,13 @@
         {
           "weight": 1,
           "progress": [
-            "resume",
-            "resume:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "barsCost",
+            "startDeg": 200,
+            "radius": 200
           },
           "overlays": [
             {
@@ -906,28 +1320,40 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            0.85,
+            0.85
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 10
-          }
+            "view": "midClose"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            0.85,
+            0.85
           ],
           "camera": {
             "view": "low",
-            "sweep": 10
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -937,6 +1363,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -947,30 +1379,33 @@
         {
           "weight": 1,
           "progress": [
-            "resume",
-            "resume:end"
+            0.85,
+            1
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.3,
-              1
-            ],
-            "fromDist": 90,
-            "toDist": 40
-          }
+            "view": "riseDolly"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume",
-            "resume:end"
+            0.9,
+            1
           ],
           "camera": {
             "view": "frontier",
-            "sweep": 8
+            "dir": [
+              0.3,
+              0.5,
+              -1
+            ]
           },
           "overlays": [
             {
@@ -980,17 +1415,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            0.9,
+            1
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 8
+            "view": "lifeTop2"
           },
           "overlays": [
             {
@@ -1000,6 +1441,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life"
           ]
         }
       ]
@@ -1010,12 +1457,12 @@
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            1,
+            1
           ],
           "camera": {
             "view": "cutWide",
-            "sweep": 12
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -1025,17 +1472,25 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
+            "view": "cutZ",
+            "startDeg": 340
           },
           "overlays": [
             {
@@ -1045,6 +1500,14 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "city",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1055,12 +1518,11 @@
         {
           "weight": 1,
           "progress": [
-            "resume",
-            "resume:end"
+            0.85,
+            1
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 11
+            "view": "facade"
           },
           "overlays": [
             {
@@ -1070,18 +1532,32 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
-          }
+            "view": "midClose",
+            "startDeg": 250
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1095,8 +1571,7 @@
             1
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 13
+            "view": "wide"
           },
           "overlays": [
             {
@@ -1106,6 +1581,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1115,8 +1596,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13
+            "view": "aerial",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -1126,6 +1607,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1136,12 +1623,12 @@
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "designWide",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -1151,17 +1638,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "crown",
-            "sweep": 11
+            "view": "low",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1171,6 +1664,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1181,12 +1680,12 @@
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "profile",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -1208,18 +1707,30 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "top"
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "ghost",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1229,12 +1740,12 @@
         {
           "weight": 1,
           "progress": [
-            "resume:end",
-            "resume:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 9
+            "view": "designWide",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -1244,18 +1755,13 @@
               "from": 1,
               "to": 6
             }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "resume:end",
-            "resume:end"
           ],
-          "camera": {
-            "view": "hero",
-            "sweep": 9
-          }
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -1264,8 +1770,25 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "hero",
+            "startDeg": 20
+          },
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "low",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -1274,6 +1797,12 @@
               "text": "Jeddah Tower: cuộc đua lên độ cao 1.000m",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsBurj",
+            "barsCost",
+            "life",
+            "lifeTop"
           ]
         }
       ]

@@ -24,9 +24,9 @@
   "world": {
     "sky": "day",
     "sun": [
-      0.55,
-      0.7,
-      0.45
+      0.25,
+      0.92,
+      0.35
     ],
     "terrain": {
       "type": "rock",
@@ -43,7 +43,137 @@
     "kind": "monolith",
     "note": "Đền Kailasa, hang 16 Ellora (thế kỷ 8): hố ~82 x 46 m, sâu tới ~33 m; đền dài ~50 m, rộng ~33 m, cao ~30 m. Đào 3 rãnh từ đỉnh đồi rồi tạc khối đá từ trên xuống; ước tính ~200.000 tấn đá bazan bị đục bỏ (số liệu tùy nguồn). Nguồn: Britannica 'Ellora Caves'; UNESCO WHC 243; ASI."
   },
-  "props": [],
+  "props": [
+    {
+      "id": "tools",
+      "type": "story_ancient",
+      "part": "tools",
+      "pos": [
+        30,
+        0,
+        70
+      ]
+    },
+    {
+      "id": "rubble",
+      "type": "story_ancient",
+      "part": "rubble",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "piles": [
+        [
+          60,
+          80,
+          9
+        ],
+        [
+          95,
+          55,
+          7
+        ],
+        [
+          -70,
+          85,
+          8
+        ],
+        [
+          20,
+          110,
+          10
+        ]
+      ],
+      "seed": 21
+    },
+    {
+      "id": "parthenon",
+      "type": "story_ancient",
+      "part": "footprint",
+      "pos": [
+        0,
+        0,
+        95
+      ]
+    },
+    {
+      "id": "moneyBars",
+      "type": "bars",
+      "pos": [
+        -40,
+        0,
+        110
+      ],
+      "height": 26,
+      "items": [
+        {
+          "value": 200,
+          "text": "~200.000 tấn",
+          "label": "đá đục bỏ",
+          "ghost": true
+        },
+        {
+          "value": 60,
+          "text": "phần còn lại",
+          "label": "ngôi đền"
+        }
+      ]
+    },
+    {
+      "id": "timeBars",
+      "type": "bars",
+      "pos": [
+        -40,
+        0,
+        110
+      ],
+      "height": 26,
+      "items": [
+        {
+          "value": 18,
+          "text": "18 năm?",
+          "label": "giả thuyết ngắn"
+        },
+        {
+          "value": 100,
+          "text": "~100 năm?",
+          "label": "giả thuyết dài",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        -50,
+        33,
+        5
+      ],
+      "workers": 14,
+      "spread": 12,
+      "work": "carry",
+      "stacks": 3,
+      "seed": 7
+    },
+    {
+      "id": "life2",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        6,
+        0,
+        34
+      ],
+      "workers": 10,
+      "spread": 7,
+      "work": "mix",
+      "stacks": 2,
+      "seed": 13
+    }
+  ],
   "shots": [
     {
       "id": "hook",
@@ -55,8 +185,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9
+            "view": "vimana"
           },
           "overlays": [
             {
@@ -65,6 +194,15 @@
               "text": "Đền Kailasa: đục từ đỉnh núi xuống, không ghép một viên đá",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -74,9 +212,17 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
+            "view": "gate"
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -85,8 +231,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
+            "view": "wide",
+            "startDeg": 210
           },
           "overlays": [
             {
@@ -96,6 +242,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         }
       ]
@@ -111,7 +266,9 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 10
+            "radius": 400,
+            "height": 220,
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -126,6 +283,15 @@
               "sub": "Quần thể Ellora",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -135,9 +301,17 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
-          }
+            "view": "back"
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -146,9 +320,17 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
+            "view": "rim"
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -162,9 +344,15 @@
             0
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -173,9 +361,16 @@
             0
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
-          }
+            "view": "hero",
+            "startDeg": 200
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -189,8 +384,15 @@
             0
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "preset": "zoomDetail",
+            "target": "life:0",
+            "dir": [
+              0.5,
+              0.5,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 12
           },
           "overlays": [
             {
@@ -208,6 +410,13 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -217,9 +426,17 @@
             0
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
-          }
+            "view": "top",
+            "radius": 60,
+            "height": 220
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -234,7 +451,9 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 12
+            "startDeg": 0,
+            "radius": 300,
+            "height": 60
           },
           "overlays": [
             {
@@ -244,6 +463,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -253,9 +479,25 @@
             "shape:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "gate",
+            "from": [
+              -20,
+              3,
+              130
+            ],
+            "to": [
+              -10,
+              4,
+              80
+            ]
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -269,9 +511,16 @@
             0.35
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
-          }
+            "view": "cut",
+            "startDeg": 70
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -280,9 +529,15 @@
             0.75
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
-          }
+            "view": "top"
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -291,9 +546,15 @@
             "shape:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -308,8 +569,16 @@
           ],
           "camera": {
             "view": "top",
-            "sweep": 8
-          }
+            "radius": 40,
+            "height": 180
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -318,9 +587,15 @@
             0.75
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8
-          }
+            "view": "wide"
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -329,9 +604,15 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 8
-          }
+            "view": "hero"
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -345,8 +626,7 @@
             0
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 9
+            "view": "cut"
           },
           "overlays": [
             {
@@ -356,6 +636,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -365,9 +652,23 @@
             0.05
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
-          }
+            "preset": "zoomDetail",
+            "target": "life:3",
+            "dir": [
+              1,
+              0.4,
+              0.3
+            ],
+            "fromDist": 20,
+            "toDist": 9
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -376,9 +677,16 @@
             0.1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
-          }
+            "view": "back",
+            "startDeg": 150
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -393,8 +701,16 @@
           ],
           "camera": {
             "view": "top",
-            "sweep": 12
-          }
+            "radius": 10,
+            "height": 120
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -403,9 +719,15 @@
             0.35
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
-          }
+            "view": "rim"
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -419,8 +741,7 @@
             0.45
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13
+            "view": "toolsV"
           },
           "overlays": [
             {
@@ -430,6 +751,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars"
           ]
         },
         {
@@ -439,9 +766,21 @@
             0.55
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
-          }
+            "view": "toolsV",
+            "dir": [
+              -0.8,
+              0.4,
+              0.6
+            ],
+            "fromDist": 8,
+            "toDist": 4
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars"
+          ]
         }
       ]
     },
@@ -455,9 +794,15 @@
             0.5
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9
-          }
+            "view": "vimana"
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -467,8 +812,19 @@
           ],
           "camera": {
             "view": "frontier",
-            "sweep": 9
-          }
+            "dir": [
+              -1,
+              0.7,
+              0.6
+            ]
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -478,8 +834,15 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 9
-          }
+            "startDeg": 330
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -493,9 +856,13 @@
             0.75
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
-          }
+            "view": "barsV"
+          },
+          "hide": [
+            "parthenon",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -504,8 +871,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "rubbleV",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -513,9 +880,15 @@
               "label": "Góc tiền bạc",
               "value": "khoảng 200.000 tấn đá bị đục bỏ",
               "note": "Không nguồn nào ghi chi phí xây dựng; số liệu là ước tính",
-              "source": "ASI; UNESCO",
-              "from": 1
+              "source": "Wikipedia (tham khảo)",
+              "from": 1,
+              "ref": "S1"
             }
+          ],
+          "hide": [
+            "parthenon",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -526,8 +899,15 @@
           ],
           "camera": {
             "view": "low",
-            "sweep": 11
-          }
+            "startDeg": 60
+          },
+          "hide": [
+            "life",
+            "life2",
+            "parthenon",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -541,9 +921,23 @@
             0.6
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "preset": "zoomDetail",
+            "target": "life:2",
+            "dir": [
+              0.2,
+              0.5,
+              1
+            ],
+            "fromDist": 16,
+            "toDist": 7
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -553,7 +947,11 @@
           ],
           "camera": {
             "view": "frontier",
-            "sweep": 11
+            "dir": [
+              0.6,
+              0.9,
+              -0.5
+            ]
           },
           "overlays": [
             {
@@ -563,6 +961,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -572,8 +977,15 @@
             0.9
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "preset": "zoomDetail",
+            "target": "life2:3",
+            "dir": [
+              -0.5,
+              0.4,
+              1
+            ],
+            "fromDist": 16,
+            "toDist": 8
           },
           "overlays": [
             {
@@ -583,6 +995,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         }
       ]
@@ -598,7 +1017,14 @@
           ],
           "camera": {
             "view": "cut",
-            "sweep": 11
+            "center": [
+              0,
+              11,
+              2
+            ],
+            "radius": 40,
+            "height": 4,
+            "startDeg": 85
           },
           "overlays": [
             {
@@ -608,6 +1034,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -617,9 +1050,24 @@
             "halls:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "cutZ",
+            "center": [
+              0,
+              11,
+              2
+            ],
+            "cutFrom": 4,
+            "cutTo": 2,
+            "radius": 35,
+            "height": 3
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -633,9 +1081,15 @@
             "galleries:end"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 9
-          }
+            "view": "galleryWall"
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -644,9 +1098,16 @@
             "galleries:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
-          }
+            "view": "court",
+            "startDeg": 40
+          },
+          "hide": [
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -655,9 +1116,18 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9
-          }
+            "view": "rim",
+            "startDeg": 200
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -671,8 +1141,9 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
+            "view": "cutZ",
+            "startDeg": 30,
+            "height": 60
           },
           "overlays": [
             {
@@ -682,6 +1153,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -691,9 +1171,17 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
-          }
+            "view": "bridge"
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -707,8 +1195,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 11
+            "view": "cut"
           },
           "overlays": [
             {
@@ -718,6 +1205,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -727,9 +1223,22 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "vimana",
+            "dir": [
+              -0.7,
+              0.3,
+              -0.7
+            ]
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -743,8 +1252,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "scaleV"
           },
           "overlays": [
             {
@@ -754,6 +1262,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -763,9 +1279,18 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
-          }
+            "view": "back",
+            "startDeg": 220,
+            "height": 80
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -774,9 +1299,16 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9
-          }
+            "view": "elephants"
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -790,8 +1322,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "rubbleV"
           },
           "overlays": [
             {
@@ -801,6 +1332,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -810,9 +1349,19 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
-          }
+            "view": "rim",
+            "startDeg": 30,
+            "height": 70,
+            "radius": 60
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -826,8 +1375,10 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "barsV",
+            "startDeg": 25,
+            "radius": 55,
+            "height": 25
           },
           "overlays": [
             {
@@ -837,6 +1388,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "tools"
           ]
         },
         {
@@ -846,8 +1405,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "frieze"
           },
           "overlays": [
             {
@@ -857,6 +1415,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "tools"
           ]
         }
       ]
@@ -871,9 +1437,17 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
-          }
+            "view": "low"
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -882,9 +1456,17 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11
-          }
+            "view": "court"
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -898,8 +1480,17 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13
+            "view": "gate",
+            "from": [
+              -10,
+              3,
+              120
+            ],
+            "to": [
+              -4,
+              5,
+              70
+            ]
           },
           "overlays": [
             {
@@ -909,6 +1500,15 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -919,8 +1519,18 @@
           ],
           "camera": {
             "view": "top",
-            "sweep": 13
-          }
+            "radius": 30,
+            "height": 90
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "rubble",
+            "timeBars",
+            "tools"
+          ]
         }
       ]
     },
@@ -935,7 +1545,7 @@
           ],
           "camera": {
             "view": "hero",
-            "sweep": 9
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -944,6 +1554,14 @@
               "text": "Đền Kailasa: đục từ đỉnh núi xuống, không ghép một viên đá",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "timeBars",
+            "tools"
           ]
         },
         {
@@ -953,9 +1571,18 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9
-          }
+            "view": "court",
+            "startDeg": 300,
+            "height": -2
+          },
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "timeBars",
+            "tools"
+          ]
         },
         {
           "weight": 1,
@@ -965,7 +1592,9 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 9
+            "startDeg": 90,
+            "radius": 300,
+            "height": 200
           },
           "overlays": [
             {
@@ -975,9 +1604,62 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "life2",
+            "moneyBars",
+            "parthenon",
+            "timeBars",
+            "tools"
           ]
         }
       ]
     }
-  ]
+  ],
+  "views": {
+    "toolsV": {
+      "preset": "zoomDetail",
+      "target": "tools:0",
+      "dir": [
+        0.6,
+        0.55,
+        1
+      ],
+      "fromDist": 11,
+      "toDist": 6
+    },
+    "rubbleV": {
+      "preset": "orbit",
+      "center": [
+        40,
+        5,
+        80
+      ],
+      "radius": 90,
+      "height": 35,
+      "startDeg": 20,
+      "sweep": 25
+    },
+    "scaleV": {
+      "preset": "orbit",
+      "center": [
+        0,
+        0,
+        50
+      ],
+      "radius": 40,
+      "height": 190,
+      "startDeg": 0,
+      "sweep": 10
+    },
+    "barsV": {
+      "preset": "orbit",
+      "center": "moneyBars:0",
+      "radius": 68,
+      "height": 10,
+      "startDeg": -12,
+      "sweep": 20
+    }
+  }
 }

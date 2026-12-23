@@ -119,13 +119,20 @@
       "rough": 16,
       "trees": 1500,
       "treeColor": 3164202,
-      "corridor": 40
+      "corridor": 40,
+      "clear": [
+        [
+          -1000,
+          90,
+          90
+        ]
+      ]
     },
     {
       "id": "traffic",
       "type": "line_traffic",
       "kind": "cars",
-      "perLane": 3,
+      "perLane": 6,
       "lanes": [
         -2.6,
         2.6
@@ -136,24 +143,18 @@
     {
       "id": "wave",
       "type": "bridge_motion",
-      "vertical": 1.5,
+      "vertical": 14,
       "vNodes": 4,
       "vFreq": 0.5,
-      "ramp": [
-        0,
-        0.3
-      ]
+      "cycles": 2
     },
     {
       "id": "twist",
       "type": "bridge_motion",
-      "torsionDeg": 28,
+      "torsionDeg": 35,
       "nodes": 1,
       "freq": 0.2,
-      "ramp": [
-        0,
-        0.4
-      ]
+      "cycles": 2
     },
     {
       "id": "fall",
@@ -165,6 +166,156 @@
         0.15,
         1
       ]
+    },
+    {
+      "id": "lifeF",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -420.5,
+        2.5,
+        9.95
+      ],
+      "workers": 10,
+      "spread": 5,
+      "work": "mix",
+      "stacks": 1,
+      "seed": 31
+    },
+    {
+      "id": "lifeD",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 8,
+      "spread": 3.5,
+      "work": "mix",
+      "stacks": 0,
+      "seed": 37
+    },
+    {
+      "id": "lifeY",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -668.2375,
+        19.669173691749574,
+        50.95
+      ],
+      "workers": 14,
+      "spread": 14,
+      "work": "mix",
+      "stacks": 3,
+      "scaffold": true,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            20,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            -6
+          ],
+          "to": [
+            8,
+            -6
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "id": "windSolid",
+      "type": "bridge_wind",
+      "pos": [
+        -213,
+        63.5,
+        0
+      ],
+      "mode": "solid",
+      "width": 11.9,
+      "depth": 2.44
+    },
+    {
+      "id": "windTruss",
+      "type": "bridge_wind",
+      "pos": [
+        -1000,
+        78,
+        90
+      ],
+      "mode": "open",
+      "model": "truss",
+      "width": 12,
+      "depth": 2.6
+    },
+    {
+      "id": "barsWeight",
+      "type": "bars",
+      "pos": [
+        -1000,
+        66,
+        90
+      ],
+      "rotY": -20,
+      "height": 30,
+      "items": [
+        {
+          "value": 8.5,
+          "text": "8,5 tấn/m",
+          "label": "cầu 1940"
+        },
+        {
+          "value": 10.8,
+          "text": "10,8 tấn/m",
+          "label": "cầu 1950"
+        }
+      ]
+    },
+    {
+      "id": "wreck",
+      "type": "bridge_motion",
+      "collapse": [
+        0,
+        0.01
+      ]
+    },
+    {
+      "id": "walkers",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        -200,
+        64.8,
+        -4.6
+      ],
+      "workers": 12,
+      "spread": 2.2,
+      "work": "mix",
+      "stacks": 0,
+      "seed": 53
     }
   ],
   "shots": [
@@ -178,12 +329,18 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": -30
+            "view": "hero"
           },
           "hide": [
-            "fall"
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -201,12 +358,18 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 12,
-            "startDeg": 10
+            "view": "drive"
           },
           "hide": [
-            "fall"
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -225,14 +388,18 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 20,
-            "height": 200,
-            "heightEnd": 500
+            "view": "low"
           },
           "hide": [
-            "fall"
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -260,14 +427,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 0
+            "view": "side"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -290,14 +463,20 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 40
+            "view": "water"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -320,14 +499,20 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 80
+            "view": "near@mid"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ]
         }
       ]
@@ -342,12 +527,20 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "frontier"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -367,18 +560,29 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.5,
+            0.53
           ],
           "camera": {
-            "view": "side",
-            "sweep": 13,
-            "startDeg": -20
+            "preset": "zoomDetail",
+            "target": "lifeF:4",
+            "dir": [
+              -0.8,
+              0.5,
+              0.6
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ]
         }
       ]
@@ -393,12 +597,20 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "top@tower1"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -421,14 +633,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 14,
-            "startDeg": -10
+            "view": "aerial"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -452,14 +670,20 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 12,
-            "startDeg": 0
+            "view": "top@tower2"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -482,14 +706,20 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 30
+            "view": "frontierTop"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ]
         }
       ]
@@ -504,14 +734,17 @@
             "found:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9,
-            "startDeg": 0
+            "view": "frontier"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -530,14 +763,17 @@
             "towers:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": -30
+            "view": "frontierLow"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ]
         },
         {
@@ -547,14 +783,17 @@
             "towers:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": 20
+            "view": "frontier"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -583,13 +822,17 @@
             "spin:end"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 13
+            "view": "frontierLow"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -613,14 +856,17 @@
             0.62
           ],
           "camera": {
-            "view": "side",
-            "sweep": 14,
-            "startDeg": 10
+            "view": "frontier"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -644,13 +890,17 @@
             0.75
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 13
+            "view": "frontierLow"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -673,14 +923,17 @@
             0.88
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13,
-            "startDeg": -20
+            "view": "frontier"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -704,12 +957,20 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "frontierLow"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -733,14 +994,20 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": -20
+            "view": "under"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -764,12 +1031,28 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "preset": "orbit",
+            "center": [
+              -1000,
+              80,
+              90
+            ],
+            "radius": 85,
+            "height": 12,
+            "startDeg": -35,
+            "sweep": 16
           },
           "hide": [
-            "wave",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -788,14 +1071,28 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 0
+            "preset": "orbit",
+            "center": [
+              -1000,
+              80,
+              90
+            ],
+            "radius": 85,
+            "height": 12,
+            "startDeg": -13,
+            "sweep": 16
           },
           "hide": [
-            "wave",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -819,13 +1116,29 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": -10
+            "preset": "orbit",
+            "center": [
+              213,
+              63,
+              0
+            ],
+            "radius": 110,
+            "height": 2,
+            "startDeg": -80,
+            "sweep": 8,
+            "fov": 40
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -838,6 +1151,17 @@
               "text": "Mảnh thì dễ xoắn",
               "from": 2,
               "to": 11
+            },
+            {
+              "type": "label",
+              "at": [
+                213,
+                72,
+                0
+              ],
+              "text": "Phóng đại để dễ thấy",
+              "sub": "mô phỏng minh họa",
+              "from": 0.5
             }
           ]
         },
@@ -848,13 +1172,19 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13,
-            "startDeg": 0
+            "view": "fly"
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -878,14 +1208,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 0
+            "view": "wide"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -904,14 +1240,17 @@
             "towers:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 30
+            "view": "frontier"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -935,14 +1274,20 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": -20
+            "view": "top"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -950,8 +1295,9 @@
               "label": "Góc tiền bạc",
               "value": "6,4 triệu USD",
               "note": "Riêng hai trụ móng khoảng 2,4 triệu USD, tức khoảng 38%",
-              "source": "HAER, WSDOT",
-              "from": 1
+              "source": "WSDOT",
+              "from": 1,
+              "ref": "S28"
             }
           ]
         }
@@ -967,13 +1313,20 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 11
+            "view": "far@tower1"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -999,14 +1352,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": -30
+            "view": "pass@mid"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1034,13 +1393,25 @@
             "spin"
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
+            "preset": "zoomDetail",
+            "target": "lifeD:0",
+            "dir": [
+              0.9,
+              0.5,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1059,14 +1430,17 @@
             "finish"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 10
+            "view": "far@tower2"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1090,14 +1464,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 8,
-            "startDeg": 0
+            "view": "far@anchor1"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1120,12 +1500,27 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 8
+            "preset": "zoomDetail",
+            "target": "walkers:0",
+            "dir": [
+              0.8,
+              0.35,
+              -1
+            ],
+            "fromDist": 40,
+            "toDist": 20
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ]
         },
         {
@@ -1135,13 +1530,35 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": -30
+            "preset": "dolly",
+            "from": [
+              -330,
+              68,
+              8
+            ],
+            "to": [
+              -260,
+              68,
+              8
+            ],
+            "target": [
+              -150,
+              65,
+              0
+            ],
+            "fov": 48
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1170,13 +1587,29 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": -30
+            "preset": "orbit",
+            "center": [
+              -120,
+              60,
+              0
+            ],
+            "radius": 330,
+            "height": 0,
+            "startDeg": 12,
+            "sweep": 10,
+            "fov": 40
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1189,6 +1622,17 @@
               "text": "Mặt cầu nhấp nhô",
               "from": 1,
               "to": 10
+            },
+            {
+              "type": "label",
+              "at": [
+                -100,
+                72,
+                0
+              ],
+              "text": "Phóng đại để dễ thấy",
+              "sub": "mô phỏng minh họa",
+              "from": 0.5
             }
           ]
         },
@@ -1199,13 +1643,53 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 12,
-            "startDeg": 0
+            "preset": "dolly",
+            "from": [
+              -430,
+              68,
+              70
+            ],
+            "to": [
+              -120,
+              68,
+              70
+            ],
+            "target": [
+              -250,
+              63,
+              0
+            ],
+            "targetEnd": [
+              60,
+              63,
+              0
+            ],
+            "fov": 44
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "windSolid",
+            "windTruss",
+            "wreck"
+          ],
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                -100,
+                72,
+                0
+              ],
+              "text": "Phóng đại để dễ thấy",
+              "sub": "mô phỏng minh họa",
+              "from": 0.5
+            }
           ]
         }
       ]
@@ -1220,13 +1704,19 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 20
+            "view": "near@tower1"
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1250,13 +1740,19 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 11,
-            "startDeg": -10
+            "view": "cutZ"
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1284,13 +1780,29 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": -20
+            "preset": "orbit",
+            "center": [
+              60,
+              60,
+              0
+            ],
+            "radius": 280,
+            "height": 2,
+            "startDeg": -12,
+            "sweep": 10,
+            "fov": 42
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1310,6 +1822,17 @@
               "text": "tốc độ gió",
               "from": 4.5,
               "to": 8.5
+            },
+            {
+              "type": "label",
+              "at": [
+                100,
+                72,
+                0
+              ],
+              "text": "Phóng đại để dễ thấy",
+              "sub": "mô phỏng minh họa",
+              "from": 0.5
             }
           ]
         },
@@ -1320,13 +1843,40 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9,
-            "startDeg": 20
+            "preset": "dolly",
+            "from": [
+              200,
+              64,
+              -60
+            ],
+            "to": [
+              -60,
+              64,
+              -60
+            ],
+            "target": [
+              60,
+              63,
+              0
+            ],
+            "targetEnd": [
+              -200,
+              63,
+              0
+            ],
+            "fov": 44
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1335,6 +1885,17 @@
               "text": "sóng mặt cầu",
               "from": 1,
               "to": 7
+            },
+            {
+              "type": "label",
+              "at": [
+                100,
+                72,
+                0
+              ],
+              "text": "Phóng đại để dễ thấy",
+              "sub": "mô phỏng minh họa",
+              "from": 0.5
             }
           ]
         }
@@ -1350,12 +1911,40 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 12
+            "preset": "dolly",
+            "from": [
+              -340,
+              71,
+              1
+            ],
+            "to": [
+              -300,
+              71,
+              1
+            ],
+            "target": [
+              -150,
+              63,
+              0
+            ],
+            "targetEnd": [
+              -100,
+              63,
+              0
+            ],
+            "fov": 50
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1375,6 +1964,17 @@
               "text": "tần số xoắn",
               "from": 5.5,
               "to": 10.5
+            },
+            {
+              "type": "label",
+              "at": [
+                -213,
+                72,
+                0
+              ],
+              "text": "Phóng đại để dễ thấy",
+              "sub": "mô phỏng minh họa",
+              "from": 0.5
             }
           ]
         },
@@ -1385,13 +1985,29 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13,
-            "startDeg": 0
+            "preset": "orbit",
+            "center": [
+              -213,
+              63,
+              0
+            ],
+            "radius": 130,
+            "height": 3,
+            "startDeg": 78,
+            "sweep": 8,
+            "fov": 40
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1400,6 +2016,17 @@
               "text": "biên độ dao động",
               "from": 1,
               "to": 6
+            },
+            {
+              "type": "label",
+              "at": [
+                -213,
+                72,
+                0
+              ],
+              "text": "Phóng đại để dễ thấy",
+              "sub": "mô phỏng minh họa",
+              "from": 0.5
             }
           ]
         }
@@ -1415,13 +2042,19 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10,
-            "startDeg": -20
+            "view": "far@mid"
           },
           "hide": [
+            "barsWeight",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "traffic",
+            "walkers",
             "wave",
-            "traffic"
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1444,13 +2077,19 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 30
+            "view": "pass@tower2"
           },
           "hide": [
+            "barsWeight",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "traffic",
+            "walkers",
             "wave",
-            "traffic"
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1474,13 +2113,29 @@
             1
           ],
           "camera": {
-            "view": "side",
+            "preset": "orbit",
+            "center": [
+              -150,
+              60,
+              0
+            ],
+            "radius": 380,
+            "height": 25,
+            "startDeg": 330,
             "sweep": 10,
-            "startDeg": 0
+            "fov": 38
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1494,6 +2149,17 @@
               "sub": "quay bằng phim 16 mm",
               "from": 1,
               "to": 9
+            },
+            {
+              "type": "label",
+              "at": [
+                -213,
+                72,
+                0
+              ],
+              "text": "Phóng đại để dễ thấy",
+              "sub": "mô phỏng minh họa",
+              "from": 0.5
             }
           ]
         },
@@ -1504,13 +2170,30 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 30
+            "preset": "orbit",
+            "center": [
+              -213,
+              62,
+              0
+            ],
+            "radius": 520,
+            "height": -30,
+            "startDeg": -25,
+            "sweep": 6,
+            "lookUp": 0,
+            "fov": 30
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1534,11 +2217,31 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": -150,
+            "cutTo": -213,
+            "center": [
+              -213,
+              63.5,
+              0
+            ],
+            "radius": 42,
+            "height": 1,
+            "startDeg": 85,
+            "sweep": 8,
+            "fov": 40
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1561,13 +2264,31 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13,
-            "startDeg": 0
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": -150,
+            "cutTo": -213,
+            "center": [
+              -213,
+              63.5,
+              0
+            ],
+            "radius": 55,
+            "height": 8,
+            "startDeg": 70,
+            "sweep": 8,
+            "fov": 40
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1591,11 +2312,28 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "preset": "orbit",
+            "center": [
+              -1000,
+              76,
+              90
+            ],
+            "radius": 48,
+            "height": 4,
+            "startDeg": 75,
+            "sweep": 10,
+            "fov": 40
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windSolid",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1618,13 +2356,31 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 11,
-            "startDeg": 10
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": -150,
+            "cutTo": -213,
+            "center": [
+              -213,
+              63.5,
+              0
+            ],
+            "radius": 38,
+            "height": -1,
+            "startDeg": 95,
+            "sweep": 8,
+            "fov": 40
           },
           "hide": [
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "walkers",
             "wave",
-            "fall"
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1652,14 +2408,33 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": -30
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": -160,
+            "cutTo": -213,
+            "center": [
+              -213,
+              63.5,
+              0
+            ],
+            "radius": 30,
+            "height": 3,
+            "startDeg": 100,
+            "sweep": 8,
+            "fov": 40
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1682,14 +2457,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13,
-            "startDeg": 20
+            "view": "far@quarter"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1718,12 +2499,28 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "preset": "orbit",
+            "center": [
+              0,
+              30,
+              0
+            ],
+            "radius": 620,
+            "height": 60,
+            "startDeg": 20,
+            "sweep": 10
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "lifeD",
+            "lifeF",
+            "lifeY",
+            "traffic",
             "twist",
-            "traffic"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss"
           ],
           "overlays": [
             {
@@ -1747,14 +2544,17 @@
             "finish"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9,
-            "startDeg": -20
+            "view": "frontier"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1773,14 +2573,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 20
+            "view": "up@mid"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1808,18 +2614,20 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 0,
-            "radius": 1500,
-            "radiusEnd": 1900,
-            "height": 250,
-            "heightEnd": 500
+            "view": "over@tower2"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ]
         },
         {
@@ -1829,18 +2637,20 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": 30,
-            "radius": 1900,
-            "radiusEnd": 2800,
-            "height": 500,
-            "heightEnd": 1000
+            "view": "up@tower2"
           },
           "hide": [
-            "wave",
+            "barsWeight",
+            "fall",
+            "lifeD",
+            "lifeF",
+            "lifeY",
             "twist",
-            "fall"
+            "walkers",
+            "wave",
+            "windSolid",
+            "windTruss",
+            "wreck"
           ],
           "overlays": [
             {
@@ -1851,7 +2661,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ]
 }

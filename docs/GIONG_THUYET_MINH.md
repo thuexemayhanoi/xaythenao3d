@@ -64,3 +64,5 @@ Mô tả video ghi: "Giọng đọc và lời dẫn có sử dụng AI." Không 
 ## Tình trạng
 
 Câu "Mình là Nguyễn Tú." đã có trong cảnh mở đầu của cả 55 kịch bản. Đọc giọng: `python3 tools/voice.py <Mã>`; `tools/make_film.py` tự lồng giọng vào phim.
+
+Nhịp đọc chung cả kênh (`PACE` trong `tools/voice.py`): chậm còn 93%, nghỉ thêm giữa câu và giữa cảnh; tập ngắn nghỉ nhiều hơn để phim đủ 10 phút. Không sửa riêng từng tập.
