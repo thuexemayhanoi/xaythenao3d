@@ -1,6 +1,6 @@
 // Làng xóm: nhà, ruộng, cây, người, dùng cho cảnh dân cư, tái định cư, lương thực, nhà bị ngập, "ai trả tiền".
 // { type: 'village', id, pos: [x,y,z], rotY, style: 'viet'|'modern'|'ancient', houses: 14, spread: 60, fields: 6, trees: 24, people: 10, seed }
-// Đứng trên mặt phẳng tại pos.y (chọn chỗ đất phẳng, hoặc đặt ground: true để có nền riêng). Mặt nhà quay về +z.
+// Đứng trên mặt phẳng tại pos.y (chọn chỗ đất phẳng, hoặc đặt ground: true để có nền cỏ riêng, ground: 0xd9b27c để có nền màu khác). Mặt nhà quay về +z.
 // Neo: "<id>:0" = giữa làng, "<id>:1" = sân làng nơi có người, "<id>:2" = ruộng.
 import * as THREE from 'three';
 import { mat, mesh, PALETTE } from '../kit/materials.js';
@@ -22,7 +22,7 @@ function roof(w, d, h, c) {
 
 export default function village({ style = 'viet', houses = 14, spread = 60, fields = 6, trees = 24, people = 10, ground = false, seed = 4 }) {
   const g = new THREE.Group(), r = rng(seed), S = STYLE[style] || STYLE.viet, pick = a => a[Math.floor(r() * a.length)], crew = [];
-  if (ground) { const p = mesh(new THREE.CylinderGeometry(spread * 1.45, spread * 1.5, 1.5, 48), mat(PALETTE.grass)); p.position.y = -0.74; g.add(p); }
+  if (ground) { const p = mesh(new THREE.CylinderGeometry(spread * 1.45, spread * 1.5, 1.5, 48), mat(ground === true ? PALETTE.grass : ground)); p.position.y = -0.74; g.add(p); }
   const cols = Math.ceil(Math.sqrt(houses * 1.6)), dx = spread * 1.5 / cols;
   for (let i = 0; i < houses; i++) {
     const w = 8 + r() * 3, d = 6 + r() * 2, f = 1 + Math.floor(r() * S.floors), h = 3.3 * f;

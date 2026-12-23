@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 import { rng } from '../kit/noise.js';
 import { makeDumpTruck } from '../kit/truck.js';
-import { focusViews, Batch, GEO, boxItem, lineItem, simpleCrane, clamp01, smooth, lerp } from './bridge_parts.js';
+import { strataWall, STRATA, focusViews, Batch, GEO, boxItem, lineItem, simpleCrane, clamp01, smooth, lerp } from './bridge_parts.js';
 import { M, COL, deckBatches, roadFinish, splitSpans } from './bridge.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -291,10 +291,12 @@ export default function linear(params = {}) {
     }
     pc.userData.setHook(0.5 + 0.4 * Math.sin(p * 200), 8 + 6 * Math.sin(p * 150));
   };
-  // soil section wall shown only in cuts (sits just behind the cut so the drains in the slice stay visible)
-  const wall = new THREE.Mesh(GEO.box, M(0x8a6a48, { roughness: 1 }));
-  wall.scale.set(0.5, 24, P.cutWallZ ?? 140);
-  obj(wall); wall.visible = false;
+  // soil layers shown only in section cuts: a yz wall just behind an x cut (drains in the slice stay in front),
+  // and an xy wall behind the corridor for a lengthwise z cut
+  const flat = () => 0;
+  const wallZ = strataWall(flat, { axis: 'z', at: -(W / 2 + 22), a0: x0 - 300, a1: x0 + L + 300, layers: STRATA.plain, chunk: 50 });
+  obj(wallZ); wallZ.visible = false;
+  let wallX = null;
   const clipTargets = [];
   const api = {
     group, radius: L / 2, topY: Math.max(...secs.map(s => s.lvl)) + 10, length: L, xMin: x0, xMax: x0 + L, width: W,
@@ -321,8 +323,9 @@ export default function linear(params = {}) {
       if (same) return;
       cut = c;
       for (const m of B.sectionMats) m.setCutLook(!!c);
-      wall.visible = !!c && c.axis === 'x';
-      if (c) wall.position.set(c.offset - 5, -12, 0);
+      if (wallX) { group.remove(wallX); wallX = null; }
+      if (c && c.axis === 'x') { wallX = strataWall(flat, { axis: 'x', at: c.offset - 5, a0: -500, a1: 500, layers: STRATA.plain, chunk: 100 }); obj(wallX); }
+      wallZ.visible = !!c && c.axis === 'z';
       const planes = c ? [new THREE.Plane(new THREE.Vector3(c.axis === 'x' ? -1 : 0, 0, c.axis === 'z' ? -1 : 0), c.offset)] : [];
       for (const m of clipTargets) { m.clippingPlanes = planes; m.needsUpdate = true; }
       update(lastP);
