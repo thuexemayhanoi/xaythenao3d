@@ -2,6 +2,7 @@
 // params: { radius, topY, pad: {r, color} | null, henge: {r, width, bank} | null, stages: [...], views: {...} }
 //   pad    flat levelled disc (work area) of radius r
 //   pit    rectangular excavation {w, d, depth, groundW, groundD, top}: diorama ground with a hole (no world.terrain)
+//   mound  stepped earth mound {x, z, base, top, height, steps, color}: e.g. a tumulus (Qin Shi Huang ~350 m, ~50 m)
 //   henge  circular ditch with an outer bank (Stonehenge enclosure ~110 m across, ditch ~6 m wide)
 // Stages default to one 'build' stage; episodes give their own (episode.json "stages").
 import * as THREE from 'three';
@@ -19,6 +20,14 @@ export default function buildSite(P = {}) {
     const { w = 100, d = 60, depth = 5, groundW = 600, groundD = 600, top = 0xb9a77c } = P.pit;
     const hole = new THREE.Path([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => new THREE.Vector2(x * w / 2, z * d / 2)));
     group.add(diorama(clip, { w: groundW, d: groundD, depth, holes: [hole], top, soil: 0xa8794a, pitColor: 0x9a7650 }));
+  }
+  if (P.mound) {
+    const { x = 0, z = 0, base = 300, top = 60, height = 50, steps = 7, color = 0x93b35e, side = 0xa88c5f } = P.mound;
+    for (let k = 0; k < steps; k++) {
+      const w = base + (top - base) * k / (steps - 1), h = height / steps;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w).translate(0, h / 2, 0), [clip.mat(side), clip.mat(side), clip.mat(color), clip.mat(side), clip.mat(side), clip.mat(side)]);
+      m.position.set(x, k * h, z); m.castShadow = m.receiveShadow = true; group.add(m);
+    }
   }
   if (P.henge) {
     const { r = 50, width = 6, bank = 2 } = P.henge;

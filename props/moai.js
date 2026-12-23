@@ -49,11 +49,23 @@ export default function moai(p) {
   // point on the slope at fraction s (0 = foot at x = QX, 1 = top)
   const slopeAt = s => new THREE.Vector3(QX - 25 * s, slopeH * s, 0);
 
-  // Static statues in the quarry at different stages (decor).
-  for (const [z, lie] of [[-12, true], [13, true]]) {
-    const s = makeMoaiMesh(tuff, red), pos = slopeAt(0.55);
+  // Static statues in the quarry at different stages (decor): lying in the slope, some upright at its foot
+  // (finished there before transport), the ~21.6 m unfinished giant ("El Gigante"), and statues abandoned on the road.
+  const quarry = p.quarryStatues ?? [[0.55, -12], [0.55, 13], [0.75, -24], [0.42, 24], [0.85, 4]];
+  for (const [f, z] of quarry) {
+    const s = makeMoaiMesh(tuff, red), pos = slopeAt(f);
     s.position.set(pos.x, pos.y + 0.6, z); s.rotation.set(0, Math.PI / 2, 0); s.rotateX(-(Math.PI / 2 - ang)); g.add(s);
-    void lie;
+  }
+  for (const [x, z, ry] of p.footStatues ?? [[QX + 4, -16, 0.3], [QX + 3, 18, -0.2], [QX + 7, 27, 0.1]]) {
+    const s = makeMoaiMesh(tuff, red); s.position.set(x, -1.2, z); s.rotation.y = Math.PI / 2 + ry; g.add(s);
+  }
+  if (p.giant !== false) {
+    const s = makeMoaiMesh(tuff, red), pos = slopeAt(0.5);
+    s.scale.setScalar(21.6 / 4.5); s.position.set(pos.x + 1, pos.y + 1.5, -6); s.rotation.set(0, Math.PI / 2, 0); s.rotateX(-(Math.PI / 2 - ang)); g.add(s);
+    g.userData.giant = new THREE.Vector3(pos.x, pos.y + 4, -6);
+  }
+  for (const [x, z, ry] of p.roadside ?? [[-25, 7, 0.4], [18, -6, -0.3]]) { // fallen face down beside the road
+    const s = makeMoaiMesh(tuff, red); s.position.set(x, 0.75, z); s.rotation.set(0, Math.PI / 2 + ry, 0); s.rotateX(Math.PI / 2); g.add(s);
   }
 
   // Ahu platform + statues already standing on it (backs to the sea at +x, facing inland -x).
