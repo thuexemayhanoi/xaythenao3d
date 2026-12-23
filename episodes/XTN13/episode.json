@@ -60,6 +60,57 @@
       "type": "terracotta_army"
     },
     {
+      "id": "warriors",
+      "type": "story_ancient",
+      "part": "warriors",
+      "pos": [
+        0,
+        0,
+        95
+      ],
+      "rows": 2,
+      "cols": 6,
+      "gap": 1.6,
+      "pose": "mix",
+      "seed": 31
+    },
+    {
+      "id": "pieces",
+      "type": "story_ancient",
+      "part": "warriors",
+      "pos": [
+        -20,
+        0,
+        80
+      ],
+      "rows": 1,
+      "cols": 2,
+      "gap": 2.2,
+      "pose": "none",
+      "explode": 1,
+      "seed": 32
+    },
+    {
+      "id": "weapons",
+      "type": "story_ancient",
+      "part": "weapons",
+      "pos": [
+        8,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "tombcut",
+      "type": "story_ancient",
+      "part": "tombcut",
+      "pos": [
+        -160,
+        0,
+        100
+      ]
+    },
+    {
       "id": "well",
       "type": "story_ancient",
       "part": "well",
@@ -132,13 +183,12 @@
         {
           "value": 700,
           "text": "~700.000 người",
-          "label": "Tư Mã Thiên",
-          "ghost": true
+          "label": "Tư Mã Thiên"
         },
         {
-          "value": 38,
-          "text": "38 năm",
-          "label": "thời gian"
+          "value": 16,
+          "text": "~16.000 người",
+          "label": "John Man (ước tính)"
         }
       ]
     },
@@ -154,20 +204,19 @@
       "height": 24,
       "items": [
         {
-          "value": 700,
-          "text": "nhân công",
-          "label": "~700.000 người",
-          "ghost": true
+          "value": 25,
+          "text": "246 → 221 TCN",
+          "label": "trước thống nhất"
         },
         {
-          "value": 380,
-          "text": "thời gian",
-          "label": "38 năm"
+          "value": 11,
+          "text": "221 → 210 TCN",
+          "label": "hoàng đế"
         },
         {
-          "value": 8,
-          "text": "hóa đơn",
-          "label": "không có"
+          "value": 2,
+          "text": "210 → 208 TCN",
+          "label": "sau khi mất"
         }
       ]
     },
@@ -569,6 +618,106 @@
       "height": 10,
       "startDeg": -35,
       "sweep": 20
+    },
+    "warriorV": {
+      "preset": "zoomDetail",
+      "target": "warriors:2",
+      "dir": [
+        0.35,
+        0.12,
+        1
+      ],
+      "fromDist": 4.2,
+      "toDist": 2.4
+    },
+    "rankV": {
+      "preset": "dolly",
+      "from": [
+        -6,
+        1.5,
+        99
+      ],
+      "to": [
+        5,
+        1.5,
+        98
+      ],
+      "target": [
+        0,
+        1.4,
+        93
+      ],
+      "fov": 50
+    },
+    "piecesV": {
+      "preset": "orbit",
+      "center": [
+        -20,
+        1.3,
+        80
+      ],
+      "radius": 5.5,
+      "height": 0.8,
+      "startDeg": 0,
+      "sweep": 30
+    },
+    "headV": {
+      "preset": "zoomDetail",
+      "target": [
+        -21.1,
+        2.4,
+        80
+      ],
+      "dir": [
+        0.4,
+        0.2,
+        1
+      ],
+      "fromDist": 2.4,
+      "toDist": 1.2
+    },
+    "weaponsV": {
+      "preset": "orbit",
+      "center": [
+        8,
+        1.2,
+        90
+      ],
+      "radius": 4.5,
+      "height": 0.6,
+      "startDeg": 0,
+      "sweep": 25
+    },
+    "tombV": {
+      "preset": "dolly",
+      "from": [
+        -160,
+        -9,
+        135
+      ],
+      "to": [
+        -160,
+        -11.5,
+        110
+      ],
+      "target": [
+        -160,
+        -14.5,
+        93
+      ],
+      "fov": 55
+    },
+    "tombOut": {
+      "preset": "orbit",
+      "center": [
+        -160,
+        4,
+        90
+      ],
+      "radius": 80,
+      "height": 18,
+      "startDeg": 90,
+      "sweep": 20
     }
   },
   "shots": [
@@ -598,7 +747,10 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "weapons",
             "well"
           ]
         },
@@ -609,7 +761,7 @@
             0.86
           ],
           "camera": {
-            "view": "corridor"
+            "view": "rankV"
           },
           "hide": [
             "coil",
@@ -617,7 +769,10 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "weapons",
             "well"
           ]
         },
@@ -637,7 +792,10 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "weapons",
             "well"
           ]
         }
@@ -662,7 +820,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -681,7 +843,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -701,7 +867,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -734,7 +904,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
-            "timeBars"
+            "pieces",
+            "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons"
           ]
         },
         {
@@ -752,7 +926,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
-            "timeBars"
+            "pieces",
+            "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons"
           ]
         },
         {
@@ -770,7 +948,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
-            "timeBars"
+            "pieces",
+            "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons"
           ]
         }
       ]
@@ -804,7 +986,11 @@
             "life2",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -834,7 +1020,11 @@
             "life2",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -872,7 +1062,11 @@
             "life2",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -907,7 +1101,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -926,7 +1124,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -945,7 +1147,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -978,7 +1184,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -997,7 +1207,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1017,7 +1231,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1049,7 +1267,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1077,7 +1299,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1104,7 +1330,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1128,7 +1358,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1156,7 +1390,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1177,7 +1415,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1201,7 +1443,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1232,7 +1478,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1256,6 +1506,9 @@
             "mercury",
             "moneyBars",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1266,10 +1519,7 @@
             0.5
           ],
           "camera": {
-            "view": "coilV",
-            "startDeg": 160,
-            "radius": 5,
-            "height": 3
+            "view": "piecesV"
           },
           "hide": [
             "kilnCut",
@@ -1277,6 +1527,9 @@
             "mercury",
             "moneyBars",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1295,6 +1548,9 @@
             "mercury",
             "moneyBars",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1310,19 +1566,7 @@
             0.42
           ],
           "camera": {
-            "view": "line",
-            "target": [
-              4,
-              1.2,
-              50
-            ],
-            "dir": [
-              -0.3,
-              0.15,
-              -1
-            ],
-            "fromDist": 10,
-            "toDist": 5
+            "view": "headV"
           },
           "hide": [
             "coil",
@@ -1331,6 +1575,9 @@
             "mercury",
             "moneyBars",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1351,6 +1598,9 @@
             "mercury",
             "moneyBars",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1375,6 +1625,9 @@
             "mercury",
             "moneyBars",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1406,6 +1659,9 @@
             "mercury",
             "moneyBars",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1433,6 +1689,9 @@
             "mercury",
             "moneyBars",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1464,7 +1723,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1482,7 +1745,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1501,7 +1768,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1541,7 +1812,11 @@
             "kilnCut",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1568,7 +1843,11 @@
             "kilnCut",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1603,7 +1882,11 @@
             "life",
             "life2",
             "mercury",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1632,7 +1915,12 @@
             "kilnCut",
             "laborBars",
             "mercury",
+            "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1669,7 +1957,12 @@
             "kilnCut",
             "laborBars",
             "mercury",
+            "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1699,7 +1992,12 @@
             "life",
             "life2",
             "mercury",
+            "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1752,6 +2050,10 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1773,6 +2075,10 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1796,7 +2102,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1824,7 +2134,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1845,7 +2159,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -1861,17 +2179,7 @@
             0.86
           ],
           "camera": {
-            "view": "figure",
-            "target": [
-              44,
-              -3.6,
-              0.4
-            ],
-            "dir": [
-              0.7,
-              0.8,
-              0.12
-            ]
+            "view": "warriorV"
           },
           "overlays": [
             {
@@ -1888,7 +2196,9 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
             "well"
           ]
         },
@@ -1899,12 +2209,7 @@
             0.86
           ],
           "camera": {
-            "view": "ranks",
-            "dir": [
-              -0.6,
-              1,
-              0.2
-            ]
+            "view": "weaponsV"
           },
           "hide": [
             "coil",
@@ -1912,7 +2217,9 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
             "well"
           ]
         }
@@ -1937,7 +2244,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1967,7 +2278,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -1989,7 +2304,11 @@
             "life2",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -2016,7 +2335,11 @@
             "life2",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -2037,7 +2360,11 @@
             "life2",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -2063,7 +2390,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -2090,7 +2421,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -2106,10 +2441,7 @@
             1
           ],
           "camera": {
-            "view": "mound",
-            "startDeg": 160,
-            "height": 260,
-            "radius": 160
+            "view": "tombOut"
           },
           "hide": [
             "coil",
@@ -2118,7 +2450,10 @@
             "life",
             "life2",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -2129,10 +2464,7 @@
             1
           ],
           "camera": {
-            "view": "mound",
-            "startDeg": 250,
-            "radius": 200,
-            "height": 15
+            "view": "tombV"
           },
           "hide": [
             "coil",
@@ -2141,7 +2473,10 @@
             "life",
             "life2",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -2166,7 +2501,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -2193,7 +2532,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }
@@ -2226,7 +2569,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -2255,7 +2602,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         },
@@ -2285,7 +2636,11 @@
             "laborBars",
             "mercury",
             "moneyBars",
+            "pieces",
             "timeBars",
+            "tombcut",
+            "warriors",
+            "weapons",
             "well"
           ]
         }

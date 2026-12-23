@@ -70,13 +70,25 @@
         "z": 1200,
         "height": 300,
         "width": 900
-      }
+      },
+      "clear": [
+        [
+          -560,
+          -145,
+          90
+        ],
+        [
+          60,
+          -200,
+          110
+        ]
+      ]
     },
     {
       "id": "traffic",
       "type": "line_traffic",
       "kind": "cars",
-      "perLane": 9,
+      "perLane": 60,
       "lanes": [
         -6.6,
         -3.3,
@@ -167,53 +179,73 @@
       "seed": 41
     },
     {
-      "id": "barsPhases",
-      "type": "bars",
+      "id": "settle",
+      "type": "line_kit",
+      "kind": "settle",
       "pos": [
-        -600,
-        0,
-        20
+        -450,
+        3.7,
+        0
       ],
-      "height": 30,
-      "items": [
-        {
-          "value": 1078,
-          "text": "1.078 km",
-          "label": "đã khai thác, tháng 1/2024"
-        },
-        {
-          "value": 1914,
-          "text": "1.914 km",
-          "label": "đã khai thác (gồm khai thác tạm)"
-        },
-        {
-          "value": 2063,
-          "text": "2.063 km",
-          "label": "quy hoạch toàn tuyến",
-          "ghost": true
-        }
-      ]
+      "len": 80,
+      "width": 17
     },
     {
-      "id": "barsMoney",
+      "id": "vacuum",
+      "type": "line_kit",
+      "kind": "vacuum",
+      "pos": [
+        520,
+        3.6,
+        0
+      ],
+      "len": 120,
+      "width": 30
+    },
+    {
+      "id": "hillcut",
+      "type": "line_kit",
+      "kind": "hillcut",
+      "pos": [
+        60,
+        0,
+        -200
+      ],
+      "rotY": 0
+    },
+    {
+      "id": "drain",
+      "type": "line_kit",
+      "kind": "drainflow",
+      "pos": [
+        -500,
+        0,
+        -16
+      ],
+      "len": 30,
+      "width": 14,
+      "depth": 16
+    },
+    {
+      "id": "barsCap",
       "type": "bars",
       "pos": [
-        -250,
-        0,
-        20
+        -560,
+        0.2,
+        -150
       ],
-      "height": 30,
+      "rotY": -20,
+      "height": 40,
       "items": [
         {
-          "value": 146990,
+          "value": 146.99,
           "text": "146.990 tỷ đồng",
-          "label": "vốn đầu tư công, 12 dự án 2021–2025"
+          "label": "729 km, 2021–2025"
         },
         {
-          "value": 154527,
-          "text": "154.527 tỷ đồng",
-          "label": "phương án PPP đề xuất 2021 (không chọn)",
-          "ghost": true
+          "value": 152.135,
+          "text": "152.135 tỷ đồng",
+          "label": "mở rộng 6 làn"
         }
       ]
     },
@@ -221,649 +253,24 @@
       "id": "barsBot",
       "type": "bars",
       "pos": [
-        120,
-        0,
-        20
-      ],
-      "height": 30,
-      "items": [
-        {
-          "value": 154527,
-          "text": "154.527 tỷ đồng",
-          "label": "tổng vốn phương án PPP 2021"
-        },
-        {
-          "value": 73495,
-          "text": "73.495 tỷ đồng",
-          "label": "trong đó vốn Nhà nước"
-        }
-      ]
-    },
-    {
-      "id": "barsVacuum",
-      "type": "bars",
-      "pos": [
-        330,
-        0,
-        20
-      ],
-      "height": 30,
-      "items": [
-        {
-          "value": 9,
-          "text": "8–10 tháng",
-          "label": "gia tải thông thường"
-        },
-        {
-          "value": 3,
-          "text": "3 tháng",
-          "label": "hút chân không (tắt lún)"
-        }
-      ]
-    },
-    {
-      "id": "barsSpeed",
-      "type": "bars",
-      "pos": [
-        -380,
-        0,
-        20
-      ],
-      "height": 30,
-      "items": [
-        {
-          "value": 120,
-          "text": "120 km/h",
-          "label": "tốc độ thiết kế tối đa"
-        },
-        {
-          "value": 90,
-          "text": "90 km/h",
-          "label": "tốc độ khai thác, đoạn 4 làn"
-        }
-      ]
-    },
-    {
-      "id": "barsCamlo",
-      "type": "bars",
-      "pos": [
-        600,
-        0,
-        20
-      ],
-      "height": 30,
-      "items": [
-        {
-          "value": 6463,
-          "text": "hơn 6.463 tỷ đồng",
-          "label": "tổng mức Cam Lộ – La Sơn"
-        },
-        {
-          "value": 1164.5,
-          "text": "1.164,5 tỷ đồng",
-          "label": "đắt thêm nếu dùng trụ xi măng đất + sàn giảm tải"
-        }
-      ]
-    },
-    {
-      "id": "barsWiden",
-      "type": "bars",
-      "pos": [
-        700,
-        0,
-        20
-      ],
-      "height": 30,
-      "items": [
-        {
-          "value": 146990,
-          "text": "146.990 tỷ đồng",
-          "label": "12 dự án 4 làn, 729 km"
-        },
-        {
-          "value": 152135,
-          "text": "152.135 tỷ đồng",
-          "label": "mở rộng 1.144 km lên 6 làn (kế hoạch)",
-          "ghost": true
-        }
-      ]
-    },
-    {
-      "id": "membrane",
-      "type": "tower_block",
-      "pos": [
-        360,
-        0.25,
-        0
-      ],
-      "size": [
-        120,
+        -560,
         0.2,
-        24
-      ],
-      "color": 3034426
-    },
-    {
-      "id": "vacPipe",
-      "type": "tower_block",
-      "pos": [
-        360,
-        0.55,
-        10.5
-      ],
-      "size": [
-        112,
-        0.5,
-        0.5
-      ],
-      "color": 2245802
-    },
-    {
-      "id": "vacHose",
-      "type": "tower_block",
-      "pos": [
-        360,
-        0.55,
-        14
-      ],
-      "size": [
-        0.5,
-        0.5,
-        7
-      ],
-      "color": 2245802
-    },
-    {
-      "id": "pump",
-      "type": "tower_block",
-      "pos": [
-        360,
-        1.3,
-        18.5
-      ],
-      "size": [
-        4,
-        2.6,
-        2.4
-      ],
-      "color": 2010066
-    },
-    {
-      "id": "newEmb",
-      "type": "tower_block",
-      "pos": [
-        -420,
-        1.4,
-        13.5
-      ],
-      "size": [
-        640,
-        2.8,
-        9
-      ],
-      "color": 11831898
-    },
-    {
-      "id": "newLaneA",
-      "type": "tower_block",
-      "pos": [
-        -450,
-        3.75,
-        10.4
-      ],
-      "size": [
-        700,
-        0.5,
-        4
-      ],
-      "color": 3844182
-    },
-    {
-      "id": "newLaneB",
-      "type": "tower_block",
-      "pos": [
-        -450,
-        3.75,
-        -10.4
-      ],
-      "size": [
-        700,
-        0.5,
-        4
-      ],
-      "color": 3844182
-    },
-    {
-      "id": "cem0_0",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        517,
-        -7,
-        -9.6
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem0_1",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        517,
-        -7,
-        -7.199999999999999
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem0_2",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        517,
-        -7,
-        -4.8
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem0_3",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        517,
-        -7,
-        -2.4000000000000004
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem0_4",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        517,
-        -7,
-        0.0
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem0_5",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        517,
-        -7,
-        2.4000000000000004
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem0_6",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        517,
-        -7,
-        4.799999999999999
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem0_7",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        517,
-        -7,
-        7.200000000000001
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem0_8",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        517,
-        -7,
-        9.6
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem1_0",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        511,
-        -7,
-        -9.6
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem1_1",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        511,
-        -7,
-        -7.199999999999999
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem1_2",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        511,
-        -7,
-        -4.8
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem1_3",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        511,
-        -7,
-        -2.4000000000000004
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem1_4",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        511,
-        -7,
-        0.0
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem1_5",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        511,
-        -7,
-        2.4000000000000004
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem1_6",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        511,
-        -7,
-        4.799999999999999
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem1_7",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        511,
-        -7,
-        7.200000000000001
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem1_8",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        511,
-        -7,
-        9.6
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem2_0",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        505,
-        -7,
-        -9.6
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem2_1",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        505,
-        -7,
-        -7.199999999999999
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem2_2",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        505,
-        -7,
-        -4.8
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem2_3",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        505,
-        -7,
-        -2.4000000000000004
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem2_4",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        505,
-        -7,
-        0.0
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem2_5",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        505,
-        -7,
-        2.4000000000000004
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem2_6",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        505,
-        -7,
-        4.799999999999999
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem2_7",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        505,
-        -7,
-        7.200000000000001
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
-    },
-    {
-      "id": "cem2_8",
-      "type": "tower_block",
-      "shape": "disc",
-      "pos": [
-        505,
-        -7,
-        9.6
-      ],
-      "size": [
-        1.2,
-        14,
-        1.2
-      ],
-      "color": 11119017
+        -150
+      ],
+      "rotY": -20,
+      "height": 40,
+      "items": [
+        {
+          "value": 154.527,
+          "text": "154.527 tỷ đồng",
+          "label": "tổng vốn PPP đề xuất"
+        },
+        {
+          "value": 73.495,
+          "text": "73.495 tỷ đồng",
+          "label": "vốn Nhà nước"
+        }
+      ]
     }
   ],
   "shots": [
@@ -877,7 +284,7 @@
             1
           ],
           "camera": {
-            "view": "along"
+            "view": "foot@emb"
           },
           "overlays": [
             {
@@ -889,161 +296,58 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.04,
+            0.24
           ],
           "camera": {
-            "view": "flyHigh"
+            "preset": "zoomDetail",
+            "target": "lifeF:0",
+            "dir": [
+              1,
+              0.35,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
+            0.5,
             1
           ],
           "camera": {
-            "view": "hero"
+            "view": "frontier"
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -1076,49 +380,14 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -1128,7 +397,7 @@
             1
           ],
           "camera": {
-            "view": "up@via"
+            "view": "along"
           },
           "overlays": [
             {
@@ -1141,106 +410,32 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.12
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 200
+            "view": "frontier"
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -1251,11 +446,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.1,
+            0.3
           ],
           "camera": {
-            "view": "barsPhases"
+            "view": "hero"
           },
           "overlays": [
             {
@@ -1287,48 +482,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -1351,49 +509,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -1416,48 +536,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -1480,49 +563,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -1533,8 +578,8 @@
         {
           "weight": 1,
           "progress": [
-            0.03,
-            0.05
+            0,
+            0.04
           ],
           "camera": {
             "view": "flyHigh"
@@ -1554,160 +599,55 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.04,
-            0.06
+            0.07
           ],
           "camera": {
-            "view": "far@emb"
+            "preset": "zoomDetail",
+            "target": "lifeF:4",
+            "dir": [
+              -0.8,
+              0.5,
+              0.6
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.05,
-            0.07
+            0.07,
+            0.1
           ],
           "camera": {
             "view": "frontierLow"
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -1718,11 +658,20 @@
         {
           "weight": 1,
           "progress": [
-            0.45,
-            0.45
+            1,
+            1
           ],
           "camera": {
-            "view": "secA"
+            "preset": "orbit",
+            "center": [
+              -450,
+              4,
+              0
+            ],
+            "radius": 48,
+            "height": 14,
+            "startDeg": 300,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1739,49 +688,10 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "vacuum"
           ]
         },
         {
@@ -1791,108 +701,43 @@
             0.4
           ],
           "camera": {
-            "view": "frontier"
+            "view": "cutZ",
+            "center": [
+              -500,
+              -3,
+              -10
+            ],
+            "radius": 60,
+            "height": 2,
+            "cutFrom": 1,
+            "cutTo": 0,
+            "startDeg": 10,
+            "sweep": 8
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.5,
+            0.4,
             0.5
           ],
           "camera": {
-            "view": "secB"
+            "view": "frontier"
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -1907,7 +752,18 @@
             0.08
           ],
           "camera": {
-            "view": "cutZ"
+            "view": "cutZ",
+            "center": [
+              -480,
+              -3,
+              -10
+            ],
+            "radius": 70,
+            "height": 2,
+            "cutFrom": 1,
+            "cutTo": 0,
+            "startDeg": 20,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -1924,49 +780,10 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -1980,104 +797,29 @@
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.1,
+            0.11,
             0.12
           ],
           "camera": {
-            "view": "secTop"
+            "view": "near@emb"
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -2088,11 +830,11 @@
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.5
+            0.12,
+            0.24
           ],
           "camera": {
-            "view": "secDeep"
+            "view": "frontierLow"
           },
           "overlays": [
             {
@@ -2109,59 +851,21 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.26,
-            0.3
+            0.2,
+            0.24
           ],
           "camera": {
-            "view": "secC"
+            "view": "fly"
           },
           "overlays": [
             {
@@ -2174,49 +878,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -2227,57 +893,19 @@
         {
           "weight": 1,
           "progress": [
-            0.26,
+            0.24,
             0.34
           ],
           "camera": {
-            "view": "secE"
+            "view": "frontierTop"
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -2287,7 +915,15 @@
             0.42
           ],
           "camera": {
-            "view": "frontierTop"
+            "preset": "zoomDetail",
+            "target": "lifeF:4",
+            "dir": [
+              -0.8,
+              0.5,
+              0.6
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "overlays": [
             {
@@ -2300,49 +936,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -2352,53 +950,23 @@
             0.48
           ],
           "camera": {
-            "view": "secF"
+            "preset": "zoomDetail",
+            "target": "lifeF:0",
+            "dir": [
+              1,
+              0.35,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -2408,53 +976,26 @@
             0.5
           ],
           "camera": {
-            "view": "near@emb"
+            "view": "cutZ",
+            "center": [
+              -420,
+              -3,
+              -10
+            ],
+            "radius": 80,
+            "height": 2,
+            "cutFrom": 1,
+            "cutTo": 0,
+            "startDeg": -5,
+            "sweep": 8
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -2465,11 +1006,20 @@
         {
           "weight": 1,
           "progress": [
-            0.12,
-            0.14
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "vacView"
+            "preset": "orbit",
+            "center": [
+              520,
+              4,
+              0
+            ],
+            "radius": 80,
+            "height": 22,
+            "startDeg": 320,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -2482,55 +1032,29 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "newEmb",
-            "newLaneA",
-            "newLaneB"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "barsVacuum"
+            "preset": "orbit",
+            "center": [
+              520,
+              4,
+              0
+            ],
+            "radius": 60,
+            "height": 30,
+            "startDeg": 200,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -2543,49 +1067,10 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "traffic",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle"
           ]
         }
       ]
@@ -2596,11 +1081,22 @@
         {
           "weight": 1,
           "progress": [
-            0.12,
-            0.12
+            0.3,
+            0.4
           ],
           "camera": {
-            "view": "secCement"
+            "view": "cutZ",
+            "center": [
+              -20,
+              -3,
+              -10
+            ],
+            "radius": 70,
+            "height": 2,
+            "cutFrom": 1,
+            "cutTo": 0,
+            "startDeg": -10,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -2617,32 +1113,32 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.12,
-            0.12
+            0.3,
+            0.4
           ],
           "camera": {
-            "view": "secCement2"
+            "view": "cutZ",
+            "center": [
+              -20,
+              -3,
+              -10
+            ],
+            "radius": 60,
+            "height": 2,
+            "cutFrom": 1,
+            "cutTo": 0,
+            "startDeg": 25,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -2662,22 +1158,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -2688,11 +1173,11 @@
         {
           "weight": 1,
           "progress": [
-            0.2,
-            0.3
+            0.34,
+            0.4
           ],
           "camera": {
-            "view": "near@via"
+            "view": "pass@via"
           },
           "overlays": [
             {
@@ -2709,106 +1194,41 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.25,
-            0.35
+            0.28,
+            0.42
           ],
           "camera": {
-            "view": "cutZ",
-            "startDeg": 25
+            "preset": "zoomDetail",
+            "target": "lifeD:0",
+            "dir": [
+              0.9,
+              0.5,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "traffic",
+            "vacuum"
           ]
         }
       ]
@@ -2819,12 +1239,19 @@
         {
           "weight": 1,
           "progress": [
-            0.36,
-            0.42
+            0.3,
+            0.4
           ],
           "camera": {
-            "view": "secTop",
-            "startDeg": 84
+            "preset": "zoomDetail",
+            "target": "lifeD:4",
+            "dir": [
+              -1,
+              0.3,
+              -0.5
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "overlays": [
             {
@@ -2840,49 +1267,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -2905,49 +1294,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -2962,7 +1313,16 @@
             0.4
           ],
           "camera": {
-            "view": "near@ramp"
+            "preset": "orbit",
+            "center": [
+              60,
+              20,
+              -200
+            ],
+            "radius": 150,
+            "height": 50,
+            "startDeg": 250,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -2979,49 +1339,10 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -3031,53 +1352,23 @@
             0.45
           ],
           "camera": {
-            "view": "low"
+            "preset": "orbit",
+            "center": [
+              60,
+              15,
+              -200
+            ],
+            "radius": 110,
+            "height": 25,
+            "startDeg": 320,
+            "sweep": 12
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -3091,49 +1382,11 @@
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -3148,7 +1401,16 @@
             1
           ],
           "camera": {
-            "view": "barsMoney"
+            "preset": "orbit",
+            "center": [
+              -560,
+              18,
+              -150
+            ],
+            "radius": 110,
+            "height": 12,
+            "startDeg": -30,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -3161,49 +1423,13 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "traffic",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -3213,7 +1439,7 @@
             1
           ],
           "camera": {
-            "view": "far@emb2"
+            "view": "flyHigh"
           },
           "overlays": [
             {
@@ -3228,105 +1454,40 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.5,
+            0.53
           ],
           "camera": {
-            "view": "top"
+            "preset": "zoomDetail",
+            "target": "lifeY:0",
+            "dir": [
+              1,
+              0.3,
+              0.8
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -3354,49 +1515,14 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -3406,7 +1532,16 @@
             1
           ],
           "camera": {
-            "view": "barsBot"
+            "preset": "orbit",
+            "center": [
+              -560,
+              18,
+              -150
+            ],
+            "radius": 100,
+            "height": 14,
+            "startDeg": -20,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -3418,50 +1553,14 @@
             }
           ],
           "hide": [
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "traffic",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -3471,53 +1570,18 @@
             1
           ],
           "camera": {
-            "view": "foot@via"
+            "view": "chase"
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -3549,49 +1613,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -3605,48 +1631,11 @@
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -3660,49 +1649,11 @@
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -3734,104 +1685,29 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.8,
-            0.8
+            0.76,
+            0.86
           ],
           "camera": {
-            "view": "secTrack"
+            "view": "foot@emb2"
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -3842,113 +1718,45 @@
         {
           "weight": 1,
           "progress": [
-            0.88,
-            0.92
+            0.84,
+            0.9
           ],
           "camera": {
-            "view": "top@emb"
+            "preset": "zoomDetail",
+            "target": "lifeF:0",
+            "dir": [
+              1,
+              0.35,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.92,
+            0.9,
             0.96
           ],
           "camera": {
-            "view": "pass@emb2"
+            "view": "pass@emb"
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -3963,7 +1771,7 @@
             1
           ],
           "camera": {
-            "view": "barsSpeed"
+            "view": "pass@via"
           },
           "overlays": [
             {
@@ -3976,48 +1784,14 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -4027,7 +1801,16 @@
             1
           ],
           "camera": {
-            "view": "pass@via"
+            "preset": "orbit",
+            "center": [
+              300,
+              3,
+              0
+            ],
+            "radius": 60,
+            "height": 6,
+            "startDeg": 30,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -4040,49 +1823,14 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -4097,7 +1845,16 @@
             1
           ],
           "camera": {
-            "view": "pass@emb"
+            "preset": "orbit",
+            "center": [
+              -450,
+              4,
+              0
+            ],
+            "radius": 70,
+            "height": 18,
+            "startDeg": 60,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -4117,57 +1874,20 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeY",
-            "membrane",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.3,
+            0.5
           ],
           "camera": {
-            "view": "near@emb"
+            "view": "foot@via"
           },
           "overlays": [
             {
@@ -4184,47 +1904,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeY",
-            "membrane",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -4235,11 +1919,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.3,
+            0.5
           ],
           "camera": {
-            "view": "barsCamlo"
+            "view": "far@emb"
           },
           "overlays": [
             {
@@ -4252,59 +1936,21 @@
           ],
           "hide": [
             "barsBot",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "traffic",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.2,
+            0.4
           ],
           "camera": {
-            "view": "far@emb"
+            "view": "far@via"
           },
           "overlays": [
             {
@@ -4324,48 +1970,11 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
-            "lifeD",
-            "lifeF",
-            "lifeY",
-            "membrane",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "barsCap",
+            "drain",
+            "hillcut",
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -4380,7 +1989,7 @@
             1
           ],
           "camera": {
-            "view": "secTrack"
+            "view": "cutZ"
           },
           "overlays": [
             {
@@ -4393,48 +2002,14 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "pump",
-            "traffic",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -4444,7 +2019,16 @@
             1
           ],
           "camera": {
-            "view": "barsWiden"
+            "preset": "orbit",
+            "center": [
+              -560,
+              18,
+              -150
+            ],
+            "radius": 95,
+            "height": 8,
+            "startDeg": -8,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -4457,49 +2041,13 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "traffic",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -4509,7 +2057,7 @@
             1
           ],
           "camera": {
-            "view": "over@emb"
+            "view": "top"
           },
           "overlays": [
             {
@@ -4522,47 +2070,14 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -4577,53 +2092,27 @@
             1
           ],
           "camera": {
-            "view": "near@emb"
+            "preset": "orbit",
+            "center": [
+              -300,
+              4,
+              0
+            ],
+            "radius": 50,
+            "height": 8,
+            "startDeg": 40,
+            "sweep": 12
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -4633,53 +2122,40 @@
             1
           ],
           "camera": {
-            "view": "chase"
+            "preset": "dolly",
+            "from": [
+              -190,
+              9,
+              -46
+            ],
+            "to": [
+              60,
+              22,
+              -70
+            ],
+            "target": [
+              -90,
+              6,
+              0
+            ],
+            "targetEnd": [
+              160,
+              6,
+              0
+            ],
+            "easing": "linear",
+            "fov": 44
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -4689,54 +2165,27 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 60
+            "preset": "orbit",
+            "center": [
+              60,
+              6,
+              0
+            ],
+            "radius": 330,
+            "height": 130,
+            "startDeg": 205,
+            "sweep": 18
           },
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         }
       ]
@@ -4764,49 +2213,14 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         },
         {
@@ -4816,8 +2230,16 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 120
+            "preset": "orbit",
+            "center": [
+              -60,
+              0,
+              0
+            ],
+            "radius": 520,
+            "height": 330,
+            "startDeg": 335,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -4829,292 +2251,17 @@
           ],
           "hide": [
             "barsBot",
-            "barsCamlo",
-            "barsMoney",
-            "barsPhases",
-            "barsSpeed",
-            "barsVacuum",
-            "barsWiden",
-            "cem0_0",
-            "cem0_1",
-            "cem0_2",
-            "cem0_3",
-            "cem0_4",
-            "cem0_5",
-            "cem0_6",
-            "cem0_7",
-            "cem0_8",
-            "cem1_0",
-            "cem1_1",
-            "cem1_2",
-            "cem1_3",
-            "cem1_4",
-            "cem1_5",
-            "cem1_6",
-            "cem1_7",
-            "cem1_8",
-            "cem2_0",
-            "cem2_1",
-            "cem2_2",
-            "cem2_3",
-            "cem2_4",
-            "cem2_5",
-            "cem2_6",
-            "cem2_7",
-            "cem2_8",
+            "barsCap",
+            "drain",
+            "hillcut",
             "lifeD",
             "lifeF",
             "lifeY",
-            "membrane",
-            "newEmb",
-            "newLaneA",
-            "newLaneB",
-            "pump",
-            "vacHose",
-            "vacPipe"
+            "settle",
+            "vacuum"
           ]
         }
       ]
     }
-  ],
-  "views": {
-    "secA": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": -450,
-      "cutTo": -450,
-      "center": [
-        -450,
-        -3.5,
-        0
-      ],
-      "radius": 38,
-      "height": 0.4,
-      "startDeg": 90,
-      "sweep": 6,
-      "fov": 42
-    },
-    "secB": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": -300,
-      "cutTo": -300,
-      "center": [
-        -300,
-        -5,
-        0
-      ],
-      "radius": 62,
-      "height": -1,
-      "startDeg": 72,
-      "sweep": 8,
-      "fov": 42
-    },
-    "secTop": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": -450,
-      "cutTo": -450,
-      "center": [
-        -450,
-        -1,
-        0
-      ],
-      "radius": 42,
-      "height": 7,
-      "startDeg": 96,
-      "sweep": 6,
-      "fov": 42
-    },
-    "secDeep": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": -450,
-      "cutTo": -450,
-      "center": [
-        -450,
-        -12,
-        0
-      ],
-      "radius": 75,
-      "height": -1,
-      "startDeg": 84,
-      "sweep": 6,
-      "fov": 48
-    },
-    "secTrack": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": -450,
-      "cutTo": -450,
-      "center": [
-        -450,
-        2.2,
-        0
-      ],
-      "radius": 26,
-      "height": 0.6,
-      "startDeg": 90,
-      "sweep": 6,
-      "fov": 40
-    },
-    "secCement": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": 520,
-      "cutTo": 520,
-      "center": [
-        520,
-        -6,
-        0
-      ],
-      "radius": 40,
-      "height": 0.5,
-      "startDeg": 92,
-      "sweep": 6,
-      "fov": 46
-    },
-    "secCement2": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": 520,
-      "cutTo": 520,
-      "center": [
-        520,
-        -5,
-        0
-      ],
-      "radius": 55,
-      "height": 6,
-      "startDeg": 60,
-      "sweep": 10,
-      "fov": 44
-    },
-    "vacView": {
-      "preset": "zoomDetail",
-      "target": [
-        360,
-        0,
-        8
-      ],
-      "dir": [
-        0.5,
-        0.6,
-        1
-      ],
-      "fromDist": 75,
-      "toDist": 42
-    },
-    "barsPhases": {
-      "preset": "orbit",
-      "center": "barsPhases:0",
-      "radius": 78.0,
-      "height": 13.5,
-      "startDeg": -15,
-      "sweep": 20,
-      "fov": 40
-    },
-    "barsMoney": {
-      "preset": "orbit",
-      "center": "barsMoney:0",
-      "radius": 78.0,
-      "height": 13.5,
-      "startDeg": 15,
-      "sweep": 20,
-      "fov": 40
-    },
-    "barsBot": {
-      "preset": "orbit",
-      "center": "barsBot:0",
-      "radius": 78.0,
-      "height": 13.5,
-      "startDeg": -25,
-      "sweep": 20,
-      "fov": 40
-    },
-    "barsVacuum": {
-      "preset": "orbit",
-      "center": "barsVacuum:0",
-      "radius": 78.0,
-      "height": 13.5,
-      "startDeg": 20,
-      "sweep": 20,
-      "fov": 40
-    },
-    "barsSpeed": {
-      "preset": "orbit",
-      "center": "barsSpeed:0",
-      "radius": 78.0,
-      "height": 13.5,
-      "startDeg": -10,
-      "sweep": 20,
-      "fov": 40
-    },
-    "barsCamlo": {
-      "preset": "orbit",
-      "center": "barsCamlo:0",
-      "radius": 78.0,
-      "height": 13.5,
-      "startDeg": 25,
-      "sweep": 20,
-      "fov": 40
-    },
-    "barsWiden": {
-      "preset": "orbit",
-      "center": "barsWiden:0",
-      "radius": 78.0,
-      "height": 13.5,
-      "startDeg": -20,
-      "sweep": 20,
-      "fov": 40
-    },
-    "secC": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": -600,
-      "cutTo": -600,
-      "center": [
-        -600,
-        -4,
-        0
-      ],
-      "radius": 45,
-      "height": 1,
-      "startDeg": 105,
-      "sweep": 6,
-      "fov": 42
-    },
-    "secE": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": -200,
-      "cutTo": -200,
-      "center": [
-        -200,
-        -6,
-        6
-      ],
-      "radius": 70,
-      "height": 2,
-      "startDeg": 70,
-      "sweep": 8,
-      "fov": 45
-    },
-    "secF": {
-      "preset": "sectionCut",
-      "axis": "x",
-      "cutFrom": -700,
-      "cutTo": -700,
-      "center": [
-        -700,
-        -2,
-        0
-      ],
-      "radius": 30,
-      "height": 2.5,
-      "startDeg": 95,
-      "sweep": 6,
-      "fov": 50
-    }
-  }
+  ]
 }

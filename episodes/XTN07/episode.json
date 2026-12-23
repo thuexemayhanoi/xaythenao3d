@@ -33,14 +33,26 @@
       "size": 2400,
       "segments": 160,
       "flatRadius": 260,
-      "seed": 7
+      "seed": 7,
+      "holes": [
+        {
+          "x0": -370,
+          "z0": -280,
+          "x1": 370,
+          "z1": 280,
+          "depth": 240
+        }
+      ]
     },
     "fogNear": 900,
     "fogFar": 3000
   },
   "building": {
     "builder": "terraces",
-    "note": "Machu Picchu (~1450): ~60% công trình nằm dưới đất (móng, lớp thoát nước đá granite vỡ); ruộng bậc thang: tường chắn granite + lớp đá lớn, sỏi, cát, đất mặt; ~129 kênh thoát nước; ~200 công trình; tường đá ghép không vữa; mái tranh ichu. Mô hình: 14 bậc cao 3 m, cách điệu theo hình elip. Nguồn: Wright & Valencia Zegarra (ASCE 2000); UNESCO WHC 274; Britannica."
+    "note": "Machu Picchu (~1450): ~60% công trình nằm dưới đất (móng, lớp thoát nước đá granite vỡ); ruộng bậc thang: tường chắn granite + lớp đá lớn, sỏi, cát, đất mặt; ~129 kênh thoát nước; ~200 công trình; tường đá ghép không vữa; mái tranh ichu. Mô hình: 14 bậc cao 3 m, cách điệu theo hình elip. Nguồn: Wright & Valencia Zegarra (ASCE 2000); UNESCO WHC 274; Britannica.",
+    "gorge": {
+      "depth": 240
+    }
   },
   "props": [
     {
@@ -83,6 +95,38 @@
           200,
           1.3
         ]
+      ]
+    },
+    {
+      "id": "polywall",
+      "type": "story_ancient",
+      "part": "polywall",
+      "pos": [
+        178,
+        0.25,
+        10
+      ],
+      "seed": 5
+    },
+    {
+      "id": "trapdoor",
+      "type": "story_ancient",
+      "part": "trapdoor",
+      "pos": [
+        -178,
+        0.25,
+        10
+      ],
+      "seed": 6
+    },
+    {
+      "id": "fault",
+      "type": "story_ancient",
+      "part": "fault",
+      "pos": [
+        178,
+        0.25,
+        -25
       ]
     },
     {
@@ -176,7 +220,7 @@
       "pos": [
         -40,
         0,
-        125
+        112
       ],
       "height": 22,
       "items": [
@@ -246,14 +290,17 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -266,14 +313,17 @@
             "view": "rooftops"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -287,14 +337,17 @@
             "startDeg": 0
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -312,12 +365,15 @@
             "view": "hero"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -330,12 +386,15 @@
             "view": "city"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -348,12 +407,15 @@
             "view": "wide"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -392,14 +454,17 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -412,14 +477,17 @@
             "view": "side"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -459,12 +527,15 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -477,12 +548,15 @@
             "view": "plaza"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -505,12 +579,15 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -560,12 +637,15 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -578,12 +658,15 @@
             "view": "sunTemple"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -603,10 +686,13 @@
             "height": 220
           },
           "hide": [
+            "fault",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -622,10 +708,13 @@
             "startDeg": 90
           },
           "hide": [
+            "fault",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -640,8 +729,7 @@
             0.18
           ],
           "camera": {
-            "view": "side",
-            "startDeg": 140
+            "view": "faultV"
           },
           "overlays": [
             {
@@ -658,10 +746,12 @@
           "hide": [
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -671,23 +761,18 @@
             0.22
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:0",
-            "dir": [
-              0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 26,
-            "toDist": 12
+            "view": "side",
+            "startDeg": 140
           },
           "hide": [
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -705,10 +790,13 @@
             "view": "toolsV"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
-            "rain"
+            "rain",
+            "trapdoor"
           ]
         },
         {
@@ -729,10 +817,13 @@
             "toDist": 8
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
-            "rain"
+            "rain",
+            "trapdoor"
           ]
         }
       ]
@@ -763,12 +854,16 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "storm"
         },
         {
           "weight": 1,
@@ -781,12 +876,16 @@
             "startDeg": 40
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "storm"
         }
       ]
     },
@@ -808,12 +907,15 @@
             "toDist": 11
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -826,12 +928,15 @@
             "view": "drainCut"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -862,12 +967,15 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -890,12 +998,15 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -930,12 +1041,15 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -951,12 +1065,15 @@
             "height": -2
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -971,8 +1088,7 @@
             0.62
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 120
+            "view": "gorgeV"
           },
           "overlays": [
             {
@@ -984,12 +1100,16 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "storm"
         },
         {
           "weight": 1,
@@ -1012,12 +1132,16 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "storm"
         }
       ]
     },
@@ -1041,12 +1165,15 @@
             "height": 3
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1071,12 +1198,15 @@
             "toDist": 26
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1104,12 +1234,15 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1130,12 +1263,15 @@
             "toDist": 12
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1164,14 +1300,17 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1184,14 +1323,17 @@
             "view": "city"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1205,14 +1347,17 @@
             "startDeg": 60
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1225,14 +1370,17 @@
             "view": "house"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1247,18 +1395,17 @@
             0.45
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 10,
-            "radius": 150,
-            "height": 30
+            "view": "polyV"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1268,15 +1415,17 @@
             0.45
           ],
           "camera": {
-            "view": "frontier"
+            "view": "polyWide"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1291,8 +1440,9 @@
             0.7
           ],
           "camera": {
-            "view": "below",
-            "startDeg": 60
+            "view": "faultV",
+            "startDeg": 70,
+            "radius": 14
           },
           "overlays": [
             {
@@ -1312,7 +1462,8 @@
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1338,7 +1489,8 @@
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1348,9 +1500,9 @@
             0.7
           ],
           "camera": {
-            "view": "cutZ",
-            "startDeg": 60,
-            "height": 20
+            "view": "polyWide",
+            "startDeg": 20,
+            "radius": 7
           },
           "hide": [
             "faults",
@@ -1358,7 +1510,8 @@
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1373,21 +1526,13 @@
             0.75
           ],
           "camera": {
-            "view": "house",
-            "target": [
-              -13,
-              45,
-              -6.5
-            ],
-            "dir": [
-              -0.6,
-              0.3,
-              -1
-            ]
+            "view": "doorV"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
@@ -1401,12 +1546,13 @@
             0.86
           ],
           "camera": {
-            "view": "plaza",
-            "startDeg": 120
+            "view": "doorSide"
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
@@ -1430,12 +1576,15 @@
             ]
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1458,12 +1607,15 @@
             ]
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1483,12 +1635,16 @@
             ]
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "popBars",
             "quarryRubble",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "storm"
         },
         {
           "weight": 1,
@@ -1502,14 +1658,18 @@
             "radius": 110
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "storm"
         }
       ]
     },
@@ -1535,13 +1695,16 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1555,11 +1718,14 @@
             "startDeg": 200
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
+            "polywall",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1579,14 +1745,17 @@
             "height": 260
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1601,14 +1770,17 @@
             "height": 60
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1628,15 +1800,19 @@
             "lookUp": 20
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "storm"
         },
         {
           "weight": 1,
@@ -1645,20 +1821,23 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 200,
-            "height": 60
+            "view": "gorgeV",
+            "startDeg": 200
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "storm"
         }
       ]
     },
@@ -1676,15 +1855,19 @@
             "startDeg": 150
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "golden"
         },
         {
           "weight": 1,
@@ -1701,15 +1884,19 @@
             ]
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
-          ]
+            "tools",
+            "trapdoor"
+          ],
+          "sky": "golden"
         }
       ]
     },
@@ -1748,14 +1935,17 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1770,14 +1960,17 @@
             "height": 220
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1796,14 +1989,17 @@
             "startDeg": 340
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1818,14 +2014,17 @@
             "height": 30
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1859,14 +2058,17 @@
             }
           ],
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         },
         {
@@ -1882,14 +2084,17 @@
             "heightEnd": 400
           },
           "hide": [
+            "fault",
             "faults",
             "faults2",
             "life",
             "life2",
+            "polywall",
             "popBars",
             "quarryRubble",
             "rain",
-            "tools"
+            "tools",
+            "trapdoor"
           ]
         }
       ]
@@ -1914,6 +2119,77 @@
       "height": 10,
       "startDeg": -12,
       "sweep": 20
+    },
+    "polyV": {
+      "preset": "zoomDetail",
+      "target": "polywall:0",
+      "dir": [
+        0.25,
+        0.15,
+        1
+      ],
+      "fromDist": 6,
+      "toDist": 3
+    },
+    "polyWide": {
+      "preset": "orbit",
+      "center": [
+        178,
+        1.6,
+        10
+      ],
+      "radius": 10,
+      "height": 1,
+      "startDeg": -15,
+      "sweep": 25
+    },
+    "doorV": {
+      "preset": "orbit",
+      "center": [
+        -178,
+        2,
+        10
+      ],
+      "radius": 11,
+      "height": 1.5,
+      "startDeg": -10,
+      "sweep": 25
+    },
+    "doorSide": {
+      "preset": "orbit",
+      "center": [
+        -178,
+        2,
+        10
+      ],
+      "radius": 9,
+      "height": 2,
+      "startDeg": 40,
+      "sweep": 20
+    },
+    "faultV": {
+      "preset": "orbit",
+      "center": [
+        178,
+        1.5,
+        -25
+      ],
+      "radius": 20,
+      "height": 6,
+      "startDeg": 30,
+      "sweep": 25
+    },
+    "gorgeV": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -100,
+        0
+      ],
+      "radius": 420,
+      "height": 260,
+      "startDeg": 0,
+      "sweep": 15
     }
   }
 }
