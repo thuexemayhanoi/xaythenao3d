@@ -16,7 +16,7 @@ python3 tools/status.py --queue 20             # 20 tập sẵn sàng → render
 git add render-queue.txt && git commit -m "Render" && git push origin HEAD:main   # chỉ main mới render: GitHub Actions chia máy song song, xuất MP4
 ```
 
-Phim **không dùng giọng đọc AI**. Lời dẫn hiện thành chữ ở đáy khung (đủ lâu để đọc, 17 ký tự/giây), kèm nhạc nền và tiếng chuyển cảnh. Có người thật đọc thì thu mỗi cảnh một file `<id cảnh>.wav` rồi thêm `--voice-dir`.
+Giọng thuyết minh đã chốt: **Hải Đăng** (VieNeu-TTS), không nhắc tên giọng trong phim, xem [docs/GIONG_THUYET_MINH.md](docs/GIONG_THUYET_MINH.md). Dây chuyền **chưa lồng giọng**: lời dẫn mới hiện thành chữ ở đáy khung (đủ lâu để đọc, 17 ký tự/giây), kèm nhạc nền và tiếng chuyển cảnh. Có người thật đọc thì thu mỗi cảnh một file `<id cảnh>.wav` rồi thêm `--voice-dir`.
 
 | Nhóm công trình | Builder | Tập |
 |---|---|---|
@@ -165,5 +165,5 @@ Thời gian: khoảng 1 khung/giây trên 4 nhân, tập 13 phút khoảng 6–7
 - Giả thuyết (ví dụ cách dựng đường dốc) phải gắn nhãn "Giả thuyết" hoặc "mô phỏng minh họa".
 - Tập nhóm "Siêu dự án Việt Nam" luôn có nhãn "Mô phỏng minh họa" (engine tự thêm). Bản đồ Việt Nam luôn có Q.đ. Hoàng Sa và Trường Sa.
 - Font Be Vietnam Pro, bản đồ Natural Earth qua world-atlas, three.js đều miễn phí cho mục đích thương mại.
-- Phim không dùng giọng đọc AI. Lời dẫn do Claude API soạn: mô tả video ghi "Lời dẫn được soạn với sự hỗ trợ của AI" (Luật Trí tuệ nhân tạo 134/2025/QH15).
+- Lời dẫn do Claude API soạn, giọng đọc là TTS: mô tả video ghi "Giọng đọc và lời dẫn có sử dụng AI", không nêu tên giọng (Luật Trí tuệ nhân tạo 134/2025/QH15).
 - Nhạc nền chỉ dùng bản có nguồn và giấy phép ghi trong `assets/music/README.md`.
