@@ -159,20 +159,24 @@ function warrior(rand, pose = 'spear', paint = false, explode = 0) {
 }
 
 const PARTS = {
-  tools(g, rand) {
-    const rock = 0x4a4642, wood = PALETTE.wood, iron = 0x5a5f66;
+  tools(g, rand, { color = 0x4a4642 }) {
+    const rock = color, wood = PALETTE.wood, iron = 0x5a5f66;
     g.add(box(6, 1.6, 3, rock, -1.6, 0, 0)); g.add(box(6, 1.6, 3, rock, 1.6, 0, -0.1));   // two halves of a block, split along a crack
     g.add(box(0.12, 1.2, 3.02, 0x1e1c1a, 0, 0.5, 0));                                   // the crack
     for (let k = 0; k < 4; k++) g.add(box(0.22, 0.6, 0.35, wood, 0, 1.35, -1.1 + k * 0.75)); // wooden wedges in the crack
-    const chisel = mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.7, 6), mat(iron)); chisel.position.set(2.5, 1.95, 0.6); chisel.rotation.z = 0.3; g.add(chisel);
-    const hammer = new THREE.Group(); hammer.add(box(0.35, 0.25, 0.25, iron, 0, 0.55, 0)); hammer.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.6, 6), mat(wood)));
-    hammer.position.set(2.8, 2.2, 0.6); hammer.rotation.z = -0.6; g.add(hammer);
+    // carver kneeling-height on the block: left hand holds the chisel on the crack, right arm swings a mallet
+    const w2 = person(rand); w2.position.set(1.1, 1.6, 0.9); w2.rotation.y = -Math.PI / 2; g.add(w2);
+    const { armL, armR } = w2.userData;
+    armL.rotation.x = -1.2;
+    const chisel = mesh(new THREE.CylinderGeometry(0.03, 0.02, 0.45, 6), mat(iron)); chisel.position.set(0, -0.55, 0.05); chisel.rotation.x = 0.4; armL.add(chisel);
+    const hammer = new THREE.Group(); hammer.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.45, 6), mat(wood))); hammer.add(box(0.12, 0.12, 0.26, iron, 0, 0.2, 0));
+    hammer.position.set(0, -0.5, 0); armR.add(hammer);
     const jug = mesh(new THREE.SphereGeometry(0.3, 10, 8), mat(0xa0583a)); jug.position.set(-0.4, 2.1, 1.4); g.add(jug);
     const drops = new THREE.Group(); g.add(drops);
     for (let k = 0; k < 6; k++) drops.add(mesh(new THREE.SphereGeometry(0.06, 6, 5), mat(0x5ab4ec)));
     const w = person(rand); w.position.set(-1.2, 1.6, 1.6); w.rotation.y = 2.4; g.add(w);
-    const w2 = person(rand); w2.position.set(3.4, 1.6, 0.9); w2.rotation.y = -1.6; g.add(w2);
-    return { update: t => { drops.children.forEach((d, k) => { const u = (t * 1.2 + k / 6) % 1; d.position.set(-0.25 + u * 0.25, 2 - u * 0.6, 1.2 - u * 1.1); }); setWorkerPose(w2, 'pull', t * 0.8); hammer.rotation.z = -0.6 + 0.5 * Math.max(0, Math.sin(t * 5)); }, anchor: () => g.localToWorld(new THREE.Vector3(0, 1.6, 0)) };
+    w.userData.armR.rotation.x = -1.4; w.userData.armL.rotation.x = -1.2;
+    return { update: t => { drops.children.forEach((d, k) => { const u = (t * 1.2 + k / 6) % 1; d.position.set(-0.25 + u * 0.25, 2 - u * 0.6, 1.2 - u * 1.1); }); armR.rotation.x = -2.6 + 1.5 * Math.max(0, Math.sin(t * 5)); }, anchor: () => g.localToWorld(new THREE.Vector3(0, 1.6, 0)) };
   },
   rubble(g, rand, { piles = [[0, 0, 8]] }) {
     const geo = new THREE.DodecahedronGeometry(1, 0);

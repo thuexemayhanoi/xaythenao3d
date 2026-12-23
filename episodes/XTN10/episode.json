@@ -49,9 +49,9 @@
       "type": "story_ancient",
       "part": "tools",
       "pos": [
-        30,
-        0,
-        70
+        -50,
+        33,
+        22
       ]
     },
     {
@@ -212,7 +212,7 @@
             1
           ],
           "camera": {
-            "view": "gate"
+            "view": "frontHigh"
           },
           "hide": [
             "life",
@@ -479,17 +479,10 @@
             "shape:end"
           ],
           "camera": {
-            "view": "gate",
-            "from": [
-              -20,
-              3,
-              130
-            ],
-            "to": [
-              -10,
-              4,
-              80
-            ]
+            "view": "frontHigh",
+            "startDeg": 330,
+            "radius": 110,
+            "height": 70
           },
           "hide": [
             "moneyBars",
@@ -769,11 +762,11 @@
             "view": "toolsV",
             "dir": [
               -0.8,
-              0.4,
+              0.55,
               0.6
             ],
-            "fromDist": 8,
-            "toDist": 4
+            "fromDist": 11,
+            "toDist": 8
           },
           "hide": [
             "moneyBars",
@@ -872,7 +865,7 @@
           ],
           "camera": {
             "view": "rubbleV",
-            "startDeg": 120
+            "startDeg": 340
           },
           "overlays": [
             {
@@ -1080,7 +1073,10 @@
             "galleries:end"
           ],
           "camera": {
-            "view": "galleryWall"
+            "view": "rim",
+            "startDeg": 40,
+            "radius": 45,
+            "height": 22
           },
           "hide": [
             "moneyBars",
@@ -1098,7 +1094,9 @@
           ],
           "camera": {
             "view": "court",
-            "startDeg": 40
+            "startDeg": 40,
+            "radius": 30,
+            "height": 4
           },
           "hide": [
             "moneyBars",
@@ -1161,7 +1159,8 @@
             "rubble",
             "timeBars",
             "tools"
-          ]
+          ],
+          "sky": "storm"
         },
         {
           "weight": 1,
@@ -1180,7 +1179,8 @@
             "rubble",
             "timeBars",
             "tools"
-          ]
+          ],
+          "sky": "storm"
         }
       ]
     },
@@ -1298,7 +1298,10 @@
             1
           ],
           "camera": {
-            "view": "elephants"
+            "view": "rim",
+            "startDeg": 120,
+            "radius": 60,
+            "height": 40
           },
           "hide": [
             "life",
@@ -1479,17 +1482,10 @@
             1
           ],
           "camera": {
-            "view": "gate",
-            "from": [
-              -10,
-              3,
-              120
-            ],
-            "to": [
-              -4,
-              5,
-              70
-            ]
+            "view": "frontHigh",
+            "startDeg": 30,
+            "radius": 90,
+            "height": 55
           },
           "overlays": [
             {
@@ -1570,9 +1566,10 @@
             1
           ],
           "camera": {
-            "view": "court",
+            "view": "rim",
             "startDeg": 300,
-            "height": -2
+            "radius": 70,
+            "height": 55
           },
           "hide": [
             "life",
@@ -1658,6 +1655,18 @@
       "radius": 68,
       "height": 10,
       "startDeg": -12,
+      "sweep": 20
+    },
+    "frontHigh": {
+      "preset": "orbit",
+      "center": [
+        0,
+        8,
+        0
+      ],
+      "radius": 75,
+      "height": 45,
+      "startDeg": 0,
       "sweep": 20
     }
   }
