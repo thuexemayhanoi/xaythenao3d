@@ -8,7 +8,9 @@ export default function soilBlock({ size = 300, depth = 80, top = 0xb9a27c, hole
   layers = [{ h: 12, color: 0xd9b979 }, { h: 30, color: 0xc49a5e }, { h: 38, color: 0x9a8670 }] }) {
   const group = new THREE.Group();
   const mats = [];
-  let y = 0;
+  // Lớp đất trên cùng bắt đầu thấp hơn mặt bằng một chút: nếu hai mặt trên trùng nhau (cùng y) sẽ nhấp nháy
+  // z-fighting, hiện thành vệt/tấm màu đất trên bãi cỏ khi không có mặt cắt.
+  let y = -0.06;
   const total = layers.reduce((a, l) => a + l.h, 0), sc = depth / total;
   for (const l of layers) {
     const h = l.h * sc, c = new THREE.Color(l.color);
