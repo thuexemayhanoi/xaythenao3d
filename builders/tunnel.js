@@ -15,6 +15,15 @@
 //                                      sweep (đào lấn dần theo x), fill (lấp lại), dry (đê quai, không có nước), flood
 //   structures[]                       kết cấu: box (ga ngầm, bể G-Cans: đáy, tường, sàn, cột, mái) | ring (giếng đứng, đảo)
 // Tất cả các mốc [from,to] là tiến độ chung 0→1; setProgress(p) thuần.
+// Tham số đợt 2:
+//   ridge: 480, ridgeBase?   núi có bề rộng thật: mặt đất hạ dần về ridgeBase khi |z| tăng (mặt cắt z = 0 giữ dáng núi); nên tăng D (~2*ridge)
+//   world: { plain: màu, hills: 16, sea: [{x0,x1,z0,z1,y?}] } | false
+//                            nền đồng bằng ở cao độ "bottom" kéo ra xa (khối cắt đứng trên nền, không lộ trời dưới), đồi xa, biển
+//   insideLight: 1.3         độ sáng khi máy quay ở TRONG hầm (builder tự bỏ mặt cắt để hầm kín tròn)
+//   bores[].ductOff          tiến độ bỏ ống gió thi công (mặc định = hết đổ vỏ cuối)
+// Mọi đoạn đã đào (tbm/natm) có ống vách đá + mặt gương đá bịt đầu; đèn trần mỗi 4 vòng; ván khuôn di động khi có lining.final.
+// Góc máy chung (api.views): hero wide aerial side flank front low top cut cross crossWide mid frontier face faceHigh inside behind
+//   tunnel portalA portalB structure structureIn. Cảnh trong hầm: zoomDetail target "<natm|tbm id>:0", dir dọc trục, máy quay trong lòng ống.
 // 1 đơn vị = 1 m. Hầm dài hàng chục km: dựng một đoạn điển hình (ghi ở building.note).
 import * as THREE from 'three';
 import { makeGroundSection, profile, samples, SOIL, soilGrain } from '../props/ground_section.js';
