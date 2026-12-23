@@ -163,6 +163,27 @@ export default function buildStation(params = {}) {
     top: { preset: 'orbit', center: [0, Y, 0], radius: 40, height: Y + 170, startDeg: 0, sweep: 25 },
     cut: { preset: 'sectionCut', axis: 'x', cutFrom: 12, cutTo: 0, center: [0, Y, 0], radius: 55, height: Y + 16, startDeg: 30, sweep: 14 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [1, 0.5, 1], fromDist: 90, toDist: 40 },
+    // cận cảnh từng bộ phận, góc lạ (đợt 2)
+    ...(() => {
+      const at = id => { const q = pieces.find(x => x.id === id); return q ? [q.pos[0], q.pos[1] + Y, q.pos[2]] : [0, Y, 0]; };
+      return {
+        cupola: { preset: 'zoomDetail', target: at('cupola'), dir: [0.7, -0.55, 1], fromDist: 34, toDist: 13 },
+        array: { preset: 'orbit', center: at('arr_s4'), radius: 48, height: 14, startDeg: 40, sweep: 18 },
+        arrayEdge: { preset: 'zoomDetail', target: at('arr_p6'), dir: [-1, 0.25, 0.5], fromDist: 50, toDist: 24 },
+        trussRun: { preset: 'dolly', from: [-75, Y + 11, 26], to: [75, Y + 11, 26], target: [-45, Y + 4, 6], targetEnd: [45, Y + 4, 6], fov: 45, easing: 'linear' },
+        lab: { preset: 'zoomDetail', target: at('kibo'), dir: [-1, 0.45, 0.6], fromDist: 42, toDist: 18 },
+        columbus: { preset: 'zoomDetail', target: at('columbus'), dir: [1, 0.3, 0.7], fromDist: 38, toDist: 16 },
+        node: { preset: 'zoomDetail', target: at('harmony'), dir: [0.25, 1, 0.8], fromDist: 36, toDist: 15 },
+        russian: { preset: 'zoomDetail', target: at('zvezda'), dir: [0.5, 0.3, -1], fromDist: 48, toDist: 22 },
+        below: { preset: 'orbit', center: [0, Y, 0], radius: 70, height: -75, startDeg: 60, sweep: 16, lookUp: 0 },
+        profile: { preset: 'orbit', center: [0, Y, 0], radius: 135, height: 4, startDeg: 92, sweep: 10 },
+        inside: { preset: 'dolly', from: [0.3, Y + 0.4, 3], to: [0.3, Y + 0.4, 8.5], target: [0, Y, 14], fov: 70, easing: 'linear' },
+        arrive: { preset: 'zoomDetail', target: 'frontier', dir: [0.4, -0.7, 1], fromDist: 70, toDist: 30 },
+        arriveSide: { preset: 'zoomDetail', target: 'frontier', dir: [-1, 0.2, 0.3], fromDist: 75, toDist: 32 },
+        earth: { preset: 'dolly', from: [-20, Y - 30, 160], to: [20, Y - 25, 140], target: [0, Y - 120, -200], fov: 50 },
+        radiator: { preset: 'zoomDetail', target: at('rad_s'), dir: [0.6, -0.6, 1], fromDist: 40, toDist: 18 },
+      };
+    })(),
   };
   api.setProgress(1);
   return api;

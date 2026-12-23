@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { fbm, rng } from '../kit/noise.js';
 
-const WATER = { river: 0x3a9fd0, sea: 0x2a8fc6, red: 0xc4875a, mekong: 0x8fa58e, lake: 0x4aa7cf };
+const WATER = { river: 0x3a9fd0, sea: 0x2a8fc6, red: 0xc4875a, mekong: 0x86b0a2, lake: 0x4aa7cf };
 
 // Subtle ripple streaks so a flat sheet reads as water (canvas texture, repeated).
 function rippleTexture(color, seed) {

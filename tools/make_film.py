@@ -65,6 +65,34 @@ def voice_timeline(text, vdir, out):
     return {"scenes": scenes, "cues": cues, "durationSec": t}, narr
 
 
+def number_time(text, cues, a, b):
+    """Lúc con số đầu tiên trong text được đọc, trong khoảng [a, b); None nếu đoạn này không đọc số đó."""
+    m = re.search(r"\d[\d.,]*\d|\d", text)
+    pat = m and re.compile(r"(?<![\d.,])" + re.escape(m.group()) + r"(?!\d|[.,]\d)")
+    for c in cues:
+        hit = pat and pat.search(c["text"])
+        if hit:  # vị trí chữ trong câu ≈ vị trí trong thời gian
+            t = c["start"] + (c["end"] - c["start"]) * hit.start() / len(c["text"])
+            if a <= t < b:
+                return t
+    return None
+
+
+def say_time(snippet, cues):
+    """Khoảng nghỉ ngay trước câu có snippet (câu có thể bị chia qua hai dòng phụ đề)."""
+    text, starts = "", []
+    for c in cues:
+        starts.append(len(text))
+        text += c["text"] + " "
+    i = text.find(snippet)
+    if i < 0:
+        return None
+    k = max(j for j, s0 in enumerate(starts) if s0 <= i)
+    if i - starts[k] > 2:  # câu bắt đầu giữa dòng phụ đề
+        return cues[k]["start"] + (cues[k]["end"] - cues[k]["start"]) * (i - starts[k]) / len(cues[k]["text"])
+    return (cues[k - 1]["end"] + cues[k]["start"]) / 2 if k else cues[k]["start"]
+
+
 def timed_episode(ep_path, tl, out, burn):
     """One shot per scene, as long as the scene. A shot with "parts" is split by weight, each cut moved to the nearest
     gap between captions so no line is cut in half. Captions become 'caption' overlays when burned in."""
@@ -82,16 +110,30 @@ def timed_episode(ep_path, tl, out, burn):
         f0, f1 = round(sc["start"] * FPS), round(sc["end"] * FPS)
         weights = [p.get("weight", 1) for p in parts]
         cuts, acc = [f0], 0
-        for w in weights[:-1]:
+        for w, nxt in zip(weights, parts[1:]):
             acc += w
             t = sc["start"] + (sc["end"] - sc["start"]) * acc / sum(weights)
             t = min(gaps, key=lambda g: abs(g - t)) if gaps else t
+            if nxt.get("say"):  # phần này bắt đầu đúng lúc đọc tới câu có đoạn chữ này
+                t = say_time(nxt["say"], cues)
+                if t is None:
+                    sys.exit(f"[make_film] cảnh {sc['id']}: không thấy lời \"{nxt['say']}\" trong script.md")
             cuts.append(min(max(round(t * FPS), cuts[-1] + FPS), f1 - FPS))
         cuts.append(f1)
         for k, part in enumerate(parts):
             a, b = cuts[k] / FPS, cuts[k + 1] / FPS
-            shot = {**base, **{x: y for x, y in part.items() if x != "weight"},
+            shot = {**base, **{x: y for x, y in part.items() if x not in ("weight", "say", "extra")},
                     "id": sc["id"] if len(parts) == 1 else f"{sc['id']}~{k + 1}", "dur": b - a, "frames": cuts[k + 1] - cuts[k]}
+            shot["overlays"] = [dict(o) for o in shot.get("overlays", [])]
+            for o in shot["overlays"]:
+                t = o["type"] in ("bignum", "money") and number_time(o["value"], cues, a, b)
+                if t:
+                    o["from"] = round(max(0.3, min(t - a - 0.3, b - a - 3.5)), 2)  # hiện ít nhất khoảng 3 giây
+                    o["to"] = round(min(b - a, o["from"] + 7), 2)
+            nums = sorted((o for o in shot["overlays"] if o["type"] == "bignum"), key=lambda o: o.get("from", 0))
+            for o, nxt in zip(nums, nums[1:]):  # hai số to cùng chỗ: số sau hiện thì số trước tắt
+                nxt["from"] = max(nxt.get("from", 0), o.get("from", 0) + 2)
+                o["to"] = min(o.get("to", b - a), nxt["from"])
             if burn:
                 shot["overlays"] = shot.get("overlays", []) + [
                     {"type": "caption", "text": c["text"], "from": max(0, c["start"] - a), "to": min(b - a, c["end"] - a), "fade": 0.2}
@@ -201,7 +243,7 @@ def master(video, bed, narr, music_db, out, final):
     """Music bed alone (text narration), or a recorded voice with the bed ducked under it; then -14 LUFS and mux."""
     mix = out / "mix.wav"
     if narr:
-        fc = (f"[1:a]volume={music_db}dB[m];[0:a]asplit[v][k];[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[d];"
+        fc = (f"[1:a]volume={music_db}dB[m];[0:a]aresample=48000,apad=whole_dur={probe_dur(bed):.3f},asplit[v][k];[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[d];"
               "[v][d]amix=inputs=2:duration=first:normalize=0[o]")
         run(["ffmpeg", "-loglevel", "error", "-y", "-i", narr, "-i", bed, "-filter_complex", fc, "-map", "[o]", mix])
     else:
@@ -224,6 +266,7 @@ def qa(final, srt, mode, src_errors, total, out):
         ("Độ phân giải 1920×1080", (v["width"], v["height"]) == (1920, 1080), f"{v['width']}×{v['height']}"),
         ("30 fps", v["r_frame_rate"] == "30/1", v["r_frame_rate"]),
         ("Thời lượng khớp lời dẫn", abs(dur - total) < 0.1, f"{dur:.2f}s / {total:.2f}s"),
+        ("Dài 10–15 phút", 600 <= dur <= 900, f"{dur / 60:.1f} phút"),
         ("Loudness −14 LUFS ±1", abs(lufs + 14) <= 1, f"{lufs} LUFS"),
         ("True peak ≤ −1 dBTP", peak <= -0.9, f"{peak} dBTP"),
         ("Phụ đề .srt có nội dung", srt.exists() and srt.stat().st_size > 0, srt.name),

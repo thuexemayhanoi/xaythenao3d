@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 import { rng } from '../kit/noise.js';
 import {
-  Batch, lineItem, beamItem, boxItem, GEO, sectionGeo, deckSection, sectionMats, simpleCrane, jitter, profileFn,
+  focusViews, Batch, lineItem, beamItem, boxItem, GEO, sectionGeo, deckSection, sectionMats, simpleCrane, jitter, profileFn,
   clamp01, smooth, lerp,
 } from './bridge_parts.js';
 
@@ -553,6 +553,7 @@ function cableStayed(B, P) {
     }
     frontierFn = p => {
       if (p < S.piers[1]) { const g = growMeshes[1] ?? growMeshes[0]; const k = clamp01((p - g.t[0]) / (g.t[1] - g.t[0])); return V(g.x, lerp(g.y0, g.y1, k), 0); }
+      if (p < L0) { const x = (xb[1] + xb[2]) / 2, g = Math.max(0, B.groundAt(x)), k = clamp01((p - S.temp[0]) / (S.temp[1] - S.temp[0])); return V(x, g + (deckY(x) - D - g) * k, 0); }
       if (p < L1) { const x = shiftOf(-1, p); return V(x, deckY(x), 0); }
       if (p < S.pylons[1]) return V(pylX[1] ?? 0, deckY(0) + 40, 0);
       return V(0, deckY(0) + 30, 0);
@@ -576,6 +577,12 @@ function cableStayed(B, P) {
   return {
     L, W, D, topY: Math.max(...pyls.map(p => p.yH)), deckTop: top, S,
     stages: stagesList.map(([id, label]) => ({ id, label, from: S[id][0], to: S[id][1] })),
+    focus: [
+      ...pyls.map((py, i) => ({ name: `pylon${i + 1}`, x: py.xp, y0: onDeck ? deckY(py.xp) : Math.max(0, py.y0), y1: py.yH })),
+      ...(onDeck ? growMeshes.filter((g, i) => i % 2 === 1).map((g, i) => ({ name: `pier${i + 1}`, x: g.x, y0: g.y0, y1: g.y1 }))
+        : [{ name: 'endL', x: xb[1], y0: Math.max(0, B.groundAt(xb[1])), y1: deckY(xb[1]) }, { name: 'endR', x: xb[xb.length - 2], y0: Math.max(0, B.groundAt(xb[xb.length - 2])), y1: deckY(xb[xb.length - 2]) }]),
+      { name: 'mid', x: pylX.length > 1 ? (pylX[0] + pylX[1]) / 2 : 0, y0: deckY(0) - D - 2, y1: deckY(0) + 4, s: W * 3 },
+    ],
     frontier: frontierFn, pylX, pyls, segs, cutX: P.cutX ?? (pylX.length > 1 ? (pylX[0] + pylX[1]) / 2 * 0.5 + pylX[0] * 0.5 : L * 0.2),
     approachW: method === 'launch' ? null : win(S.found[0], S.deck[1], 0.1, 0.55), finishW: fin,
   };
@@ -780,6 +787,12 @@ function suspension(B, P) {
       return V(0, deckY(0), 0);
     },
     cutX: P.cutX ?? -Mn * 0.25, towersX: xT, segs,
+    focus: [
+      { name: 'tower1', x: xT[0], y0: 4, y1: Ht }, { name: 'tower2', x: xT[1], y0: 4, y1: Ht },
+      { name: 'anchor1', x: xA[0], y0: Math.max(0, B.groundAt(xA[0])), y1: Math.max(0, B.groundAt(xA[0])) + 40, s: 90 },
+      { name: 'anchor2', x: xA[1], y0: Math.max(0, B.groundAt(xA[1])), y1: Math.max(0, B.groundAt(xA[1])) + 40, s: 90 },
+      { name: 'mid', x: 0, y0: top - D - 8, y1: cableY(0) + 4, s: W * 3 }, { name: 'quarter', x: -Mn / 4, y0: top - 10, y1: cableY(-Mn / 4), s: W * 3.5 },
+    ],
   };
 }
 
@@ -799,6 +812,7 @@ function boxGirder(B, P) {
     stages: [['piers', 'Thi công trụ'], ['cantilever', 'Đúc hẫng cân bằng bằng xe đúc'], ['closure', 'Hợp long'], ['finish', 'Hoàn thiện mặt cầu']].map(([id, label]) => ({ id, label, from: S[id][0], to: S[id][1] })),
     frontier: p => { const d = r.tipAt(p); return V(xp + d, deckY(xp + d), 0); },
     cutX: P.cutX ?? xp + 20,
+    focus: [{ name: 'pier1', x: r.inner[0], y0: 0, y1: top }, { name: 'pier2', x: r.inner[Math.floor(r.inner.length / 2)], y0: 0, y1: top }, { name: 'mid', x: (r.inner[0] + r.inner[1]) / 2, y0: top - 6, y1: top + 2, s: W * 3 }],
   };
 }
 
@@ -966,6 +980,13 @@ function stoneArch(B, P) {
   B.tierInfo = tierInfo;
   return {
     L: Math.max(...tierInfo.map(t => t.xEnd - t.x0)), W: tiers[0].width, D: 2, topY: top, deckTop: top, S,
+    focus: [
+      { name: 'arch', x: tierInfo[0].xs[2].xc, y0: 0, y1: tierInfo[0].H, s: 40 },
+      { name: 'arch2', x: tierInfo[1].xs[Math.min(8, tierInfo[1].xs.length - 1)].xc, y0: tierInfo[1].yBase, y1: tierInfo[1].yBase + tierInfo[1].H, s: 36 },
+      { name: 'small', x: tierInfo[2].xs[10].xc, y0: tierInfo[2].yBase, y1: top, s: 16 },
+      { name: 'pierL', x: tierInfo[0].xs[0].xc - tierInfo[0].xs[0].s / 2, y0: 0, y1: tierInfo[0].H, s: 30 },
+      { name: 'end', x: X1 - 8, y0: tierInfo[1].yBase, y1: top, s: 30 },
+    ],
     stages: stageList, frontier: p => atP(p).p.clone(), cutX: P.cutX ?? tierInfo[0].xs[2].xc + 1.0, xMid: (X0 + X1) / 2,
   };
 }
@@ -1068,6 +1089,12 @@ function trussBridge(B, P) {
     stages: [['piers', 'Hạ giếng chìm hơi ép, xây trụ đá'], ['erect', 'Lắp dàn thép, tán đinh, vươn hẫng từ trụ'], ['deck', 'Lát đường ray và đường bộ hai bên'], ['finish', 'Thông xe, tàu chạy']].map(([id, label]) => ({ id, label, from: S[id][0], to: S[id][1] })),
     frontier: p => { if (p < S.piers[1]) { const i = Math.min(xb.length - 1, Math.floor(clamp01(p / S.piers[1]) * xb.length)); return V(xb[i], top * clamp01((p / S.piers[1]) * xb.length - i), 0); } const { a } = tipX(p); return V(a, top + hE, 0); },
     cutX: P.cutX ?? xb[Math.floor(xb.length / 2)] + 20,
+    focus: [
+      { name: 'pier1', x: xb[1], y0: -2, y1: top + hE, s: 40 }, { name: 'pier2', x: xb[Math.floor(xb.length / 2)], y0: -2, y1: top + hE, s: 40 },
+      { name: 'pier3', x: xb[xb.length - 3], y0: -2, y1: top + hE, s: 40 },
+      { name: 'span', x: (xb[3] + xb[4]) / 2, y0: top - 1, y1: top + hM, s: 60 }, { name: 'span2', x: (xb[12] + xb[13]) / 2, y0: top - 1, y1: top + hM, s: 60 },
+      { name: 'end', x: xb[0], y0: 0, y1: top + hE, s: 40 },
+    ],
   };
 }
 
@@ -1149,8 +1176,23 @@ export default function bridge(params = {}) {
     side: { preset: 'dolly', from: [xL + span * 0.05, dy + 18, R * 0.55 + 70], to: [xR - span * 0.05, dy + 18, R * 0.55 + 70], target: [xL + span * 0.2, dy * 0.8, 0], targetEnd: [xR - span * 0.2, dy * 0.8, 0], easing: 'linear' },
     drive: { preset: 'dolly', from: [xL + 20, (B.ends.leftEndY ?? dy) + 3.5, -B.W * 0.2], to: [xR - 40, (B.ends.rightEndY ?? dy) + 3.5, -B.W * 0.2], target: [xL + 160, dy + 4, -B.W * 0.2], targetEnd: [xR + 60, dy, -B.W * 0.2], easing: 'linear', fov: 50 },
     cut: { preset: 'sectionCut', axis: 'x', cutFrom: cx + Math.max(60, B.W * 4), cutTo: cx, center: [cx, dy - (spec.D ?? 3) * 0.5, 0], radius: Math.max(50, B.W * 2.9), height: spec.cutH ?? -B.W * 0.12, startDeg: 64, sweep: 14, fov: 38 },
+    cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: B.W * 1.5, cutTo: 0, center: [cx, dy * 0.6, 0], radius: Math.max(120, dy * 2.2), height: dy * 0.2, startDeg: 18, sweep: 12, fov: 40 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.8, 0.45, 1], fromDist: Math.min(260, span * 0.15 + 40), toDist: Math.min(90, span * 0.05 + 20) },
+    frontierLow: { preset: 'zoomDetail', target: 'frontier', dir: [-0.7, -0.25, 1], fromDist: Math.min(200, span * 0.1 + 40), toDist: Math.min(70, span * 0.04 + 18) },
+    frontierTop: { preset: 'zoomDetail', target: 'frontier', dir: [0.2, 1.4, -0.6], fromDist: Math.min(220, span * 0.12 + 40), toDist: Math.min(80, span * 0.04 + 20) },
+    fly: { preset: 'dolly', from: [xL + span * 0.08, dy + 26, 0], to: [xR - span * 0.25, dy + 26, 0], target: [xL + span * 0.3, dy, 0], targetEnd: [xR, dy, 0], easing: 'linear', fov: 48 },
+    under: { preset: 'dolly', from: [xL + span * 0.25, Math.max(4, dy * 0.25), -B.W * 1.4], to: [xMid + span * 0.1, Math.max(4, dy * 0.3), -B.W * 1.1], target: [xMid + span * 0.2, dy - (spec.D ?? 3), 0], easing: 'linear', fov: 50 },
+    endOn: { preset: 'orbit', center: [xMid, dy, 0], radius: span * 0.62, height: dy * 0.6 + 30, startDeg: 268, sweep: 6, fov: 34 },
+    water: { preset: 'dolly', from: [xMid - span * 0.3, 3, -R * 0.45 - 60], to: [xMid + span * 0.05, 3, -R * 0.45 - 60], target: [xMid - span * 0.1, dy * 0.6, 0], targetEnd: [xMid + span * 0.2, dy * 0.6, 0], easing: 'linear', fov: 42 },
+    aerial: { preset: 'orbit', center: [xMid, 0, 0], radius: R * 1.1 + 80, height: R * 1.1 + 120, startDeg: 300, sweep: 18 },
   };
+  // per-part views: <kind>@<focus>, e.g. 'up@pylon1', 'foot@endL'
+  const W2 = B.W;
+  const foc = [...(spec.focus || [])];
+  if (isl) foc.push({ name: 'island', x: isl.cx, y0: 0, y1: 25, s: isl.a * 0.9 }, { name: 'portal', x: isl.portal.x, y0: -6, y1: 14, s: 60 });
+  if (P.approach) { const ax = (P.approach.left ? (xL + B.ends.left) / 2 : (xR + B.ends.right) / 2); foc.push({ name: 'approach', x: ax, y0: 0, y1: api.roadway.y(ax), s: 90 }); }
+  api.focus = foc;
+  Object.assign(api.views, focusViews(foc, W2));
   api.setProgress(1);
   return api;
 }

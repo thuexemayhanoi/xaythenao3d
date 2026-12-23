@@ -404,7 +404,7 @@ export default function buildTower(params = {}) {
   // Bóng ma thiết kế (phần chưa xây) cho tháp dở dang.
   let ghost = null;
   if (P.ghost) {
-    const gm = reg(new THREE.MeshStandardMaterial({ color: 0xdff1ff, transparent: true, opacity: 0.11, depthWrite: false, roughness: 0.4 }));
+    const gm = reg(new THREE.MeshStandardMaterial({ color: 0xdff1ff, transparent: true, opacity: 0.07, depthWrite: false, roughness: 0.4 }));
     const items = [];
     floors.forEach((fl, f) => fl.fp.forEach(pc => items.push({ pc, f })));
     ghost = { items, ims: {} };
@@ -614,6 +614,9 @@ export default function buildTower(params = {}) {
     },
     // Mặt cắt: bỏ phần có toạ độ > offset theo trục; mặt sau các khối tô màu cấu kiện.
     setCut(c) {
+      const key = c ? c.axis + c.offset : null;
+      if (key === api._cutKey) return;
+      api._cutKey = key;
       const planes = c ? [new THREE.Plane(new THREE.Vector3(c.axis === 'x' ? -1 : 0, 0, c.axis === 'z' ? -1 : 0), c.offset)] : [];
       api.setClip(planes);
     },
@@ -643,7 +646,10 @@ export default function buildTower(params = {}) {
     api.stages.push({ id: api.stages.some(s => s.id === 'halt') ? 'halt2' : 'halt', label: 'Dừng thi công', from: tl[i - 1][0], to: tl[i][0] });
   api.stages.sort((a, b) => a.from - b.from);
 
-  const H = topY, Hs = structTop, cy = H * 0.47, R = footR;
+  // Tháp dở dang: góc máy theo phần đã xây ở cuối phim (cộng một phần bóng ma), không theo chiều cao thiết kế.
+  api.setProgress(1);
+  const endTop = cur.top.y, unfinished = sEnd < sS;
+  const Hs = unfinished ? Math.min(structTop, endTop * 1.15) : structTop, H = unfinished ? Hs * 1.1 : topY, cy = H * 0.47, R = footR;
   const big = Math.max(H, R * 3);
   api.views = {
     hero: { preset: 'orbit', center: [0, cy, 0], radius: big * 1.5, height: -cy + H * 0.3, startDeg: 30, sweep: 25, lookUp: 0, fov: 38 },
@@ -655,10 +661,29 @@ export default function buildTower(params = {}) {
     foundation: { preset: 'sectionCut', axis: 'x', cutFrom: 0.01, cutTo: 0, center: [0, -(F.pileL ?? raftT * 3) * 0.35, 0], radius: R * 2.4 + 30, height: R * 0.7 + 20, startDeg: 55, sweep: 16, fov: 40 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [1, 0.45, 0.9], fromDist: R * 4 + 40, toDist: R * 1.6 + 15 },
     crown: { preset: 'orbit', center: [0, Hs * 0.92, 0], radius: R * 3.2 + 60, height: Hs * 0.08, startDeg: 300, sweep: 25, lookUp: spireH * 0.25 },
+    // Thêm góc khác hẳn nhau cho cảnh nhiều đoạn (đợt 2).
+    profile: { preset: 'orbit', center: [0, H * 0.5, 0], radius: big * 4.2, height: -H * 0.3, startDeg: 250, sweep: 5, fov: 16 },
+    aerial: { preset: 'orbit', center: [0, 0, 0], radius: big * 1.1, height: big * 1.5, startDeg: 200, sweep: 22, lookUp: H * 0.1, fov: 45 },
+    street: { preset: 'orbit', center: [0, Hs * 0.3, 0], radius: big * 0.95, height: -Hs * 0.3 + 2, startDeg: 330, sweep: 10, fov: 50 },
+    facade: { preset: 'dolly', from: [R * 2.6 + 30, Hs * 0.3, -R * 1.6 - 20], to: [R * 2.6 + 30, Hs * 0.42, R * 1.6 + 20], target: [0, Hs * 0.33, -R * 0.4], targetEnd: [0, Hs * 0.45, R * 0.4], fov: 45 },
+    riseDolly: { preset: 'dolly', from: [R * 2.3 + 20, 4, R * 1.4 + 10], to: [R * 2.3 + 20, Hs * 0.92, R * 1.4 + 10], target: [0, Hs * 0.15, 0], targetEnd: [0, Hs * 0.98, 0], fov: 50 },
+    spireUp: { preset: 'orbit', center: [0, Hs * 0.96, 0], radius: R * 1.1 + 30, height: -6, startDeg: 160, sweep: 20, lookUp: Math.max(spireH * 0.3, 8), fov: 44 },
+    pilesClose: { preset: 'sectionCut', axis: 'x', cutFrom: 0.01, cutTo: 0, center: [0, -(F.pileL ?? raftT * 3) * 0.6, 0], radius: R * 1.1 + 15, height: 4, startDeg: 80, sweep: 12, fov: 46 },
+    raftTop: { preset: 'orbit', center: [0, 0, 0], radius: R * 1.5 + 30, height: 22, startDeg: 300, sweep: 20, fov: 44 },
+    baseClose: { preset: 'orbit', center: [0, 12, 0], radius: R * 1.9 + 25, height: 8, startDeg: 120, sweep: 20, lookUp: 10, fov: 45 },
+    midClose: { preset: 'orbit', center: [0, Hs * 0.5, 0], radius: R * 2.2 + 30, height: 12, startDeg: 20, sweep: 25, fov: 42 },
+    cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: R * 1.1, cutTo: 0, center: [0, Math.min(cy, R * 2.2), 0], radius: Math.min(big * 1.4, R * 5 + 60), height: R * 0.5, startDeg: 15, sweep: 14, fov: 40 },
+    cutTop: { preset: 'sectionCut', axis: 'x', cutFrom: R, cutTo: 0, center: [0, Hs * 0.82, 0], radius: R * 3.6 + 50, height: 6, startDeg: 80, sweep: 10, fov: 40 },
+    topDown: { preset: 'orbit', center: [0, 0, 0], radius: R * 0.25 + 4, height: H * 1.15 + 120, startDeg: 30, sweep: 40, fov: 38 },
+    foundation2: { preset: 'sectionCut', axis: 'z', cutFrom: 0.01, cutTo: 0, center: [0, -(F.pileL ?? raftT * 3) * 0.5, 0], radius: R * 2 + 25, height: R * 0.4 + 10, startDeg: 10, sweep: 18, fov: 42 },
+    coreClose: { preset: 'zoomDetail', target: 'frontier', dir: [-0.8, 0.35, 0.6], fromDist: R * 1.7 + 25, toDist: R * 0.8 + 12, fovFrom: 45, fovTo: 38 },
   };
   if (P.damper) {
     const dy = floorY[P.damper.floor] + 5;
     api.views.damper = { preset: 'sectionCut', axis: 'x', cutFrom: 0.01, cutTo: 0, center: [0, dy, 0], radius: 70, height: 4, startDeg: 70, sweep: 12, fov: 40 };
+    api.views.damper2 = { preset: 'sectionCut', axis: 'z', cutFrom: 0.01, cutTo: 0, center: [0, dy + 2, 0], radius: 34, height: -3, startDeg: 330, sweep: 14, fov: 50 };
+    api.views.damperWide = { preset: 'sectionCut', axis: 'x', cutFrom: 0.01, cutTo: 0, center: [0, dy, 0], radius: 190, height: 50, startDeg: 120, sweep: 10, fov: 40 };
+    api.views.damperUp = { preset: 'sectionCut', axis: 'x', cutFrom: 0.01, cutTo: 0, center: [0, dy + 6, 0], radius: 26, height: -10, startDeg: 40, sweep: 16, fov: 55 };
   }
   api.setProgress(1);
   return api;
