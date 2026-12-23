@@ -130,6 +130,85 @@
       ],
       "speed": 22,
       "showFrom": 0.99
+    },
+    {
+      "id": "lifeF",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -194,
+        2.5,
+        18.0
+      ],
+      "workers": 10,
+      "spread": 5,
+      "work": "mix",
+      "stacks": 1,
+      "seed": 31
+    },
+    {
+      "id": "lifeD",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 8,
+      "spread": 3.5,
+      "work": "mix",
+      "stacks": 0,
+      "seed": 37
+    },
+    {
+      "id": "lifeY",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -910,
+        0,
+        59.0
+      ],
+      "workers": 14,
+      "spread": 14,
+      "work": "mix",
+      "stacks": 3,
+      "scaffold": true,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            20,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            -6
+          ],
+          "to": [
+            8,
+            -6
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ],
+      "seed": 41
     }
   ],
   "shots": [
@@ -143,9 +222,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": -30
+            "view": "near@island"
           },
           "overlays": [
             {
@@ -154,6 +231,11 @@
               "text": "Cầu – hầm vượt biển Cần Giờ – Vũng Tàu sẽ được xây thế nào?",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -163,9 +245,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 20
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -184,10 +264,13 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 60
-          }
+            "view": "far@island"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
         }
       ]
     },
@@ -201,8 +284,7 @@
             "approach:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "wide"
           },
           "overlays": [
             {
@@ -220,9 +302,7 @@
             "finish:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 10
+            "view": "near@island"
           },
           "overlays": [
             {
@@ -245,8 +325,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
+            "view": "far@portal"
           },
           "overlays": [
             {
@@ -261,6 +340,11 @@
               "sub": "Cầu, đảo, hầm vượt vịnh",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -270,9 +354,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": -20
+            "view": "pass@island"
           },
           "overlays": [
             {
@@ -282,6 +364,11 @@
               "sub": "Hầm dài khoảng 3,85 km",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -296,8 +383,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
+            "view": "drive"
           },
           "overlays": [
             {
@@ -306,6 +392,11 @@
               "text": "Đường bộ hơn 140 km",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -315,9 +406,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 40
+            "view": "fly"
           },
           "overlays": [
             {
@@ -326,6 +415,11 @@
               "text": "Phà khoảng 1 giờ, gồm cả chờ",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -340,8 +434,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 8
+            "view": "pass@portal"
           },
           "overlays": [
             {
@@ -350,6 +443,11 @@
               "text": "Vì sao cần cả cầu lẫn hầm?",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -359,8 +457,7 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10
+            "view": "top@island"
           },
           "overlays": [
             {
@@ -370,6 +467,11 @@
               "sub": "Hầm đi dưới đáy luồng",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -384,8 +486,7 @@
             "finish:end"
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "hero"
           },
           "overlays": [
             {
@@ -403,10 +504,13 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": -15
-          }
+            "view": "top@portal"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
         }
       ]
     },
@@ -420,8 +524,7 @@
             0.1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -439,8 +542,7 @@
             "approach:end"
           ],
           "camera": {
-            "view": "side",
-            "sweep": 12
+            "view": "frontierLow"
           },
           "overlays": [
             {
@@ -464,8 +566,7 @@
             "found:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "frontierTop"
           },
           "overlays": [
             {
@@ -483,9 +584,7 @@
             "found:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 30
+            "view": "frontierLow"
           }
         },
         {
@@ -495,9 +594,15 @@
             "pylon"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": -20
+            "preset": "zoomDetail",
+            "target": "lifeF:0",
+            "dir": [
+              1,
+              0.35,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           }
         }
       ]
@@ -512,9 +617,7 @@
             "approach:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": -30
+            "view": "frontierTop"
           },
           "overlays": [
             {
@@ -533,8 +636,7 @@
             "approach:end"
           ],
           "camera": {
-            "view": "side",
-            "sweep": 12
+            "view": "side"
           },
           "overlays": [
             {
@@ -558,9 +660,7 @@
             "pylon:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": -20
+            "view": "top@pylon1"
           },
           "overlays": [
             {
@@ -584,8 +684,7 @@
             "pylon:end"
           ],
           "camera": {
-            "view": "side",
-            "sweep": 11
+            "view": "up@portal"
           },
           "overlays": [
             {
@@ -609,9 +708,7 @@
             "deck:end"
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": -30
+            "view": "frontier"
           }
         },
         {
@@ -621,8 +718,7 @@
             "finish:end"
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10
+            "view": "cut"
           },
           "overlays": [
             {
@@ -653,9 +749,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": -25
+            "view": "water"
           },
           "overlays": [
             {
@@ -664,6 +758,11 @@
               "text": "2 khoang thông thuyền, mỗi khoang rộng tối thiểu 120 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -673,8 +772,7 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 11
+            "view": "foot@portal"
           },
           "overlays": [
             {
@@ -683,6 +781,11 @@
               "text": "Tĩnh không tối thiểu 11 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -697,8 +800,7 @@
             0.6
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "top"
           },
           "overlays": [
             {
@@ -717,9 +819,7 @@
             0.9
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 20
+            "view": "endOn"
           },
           "overlays": [
             {
@@ -738,8 +838,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "low"
           },
           "overlays": [
             {
@@ -750,6 +849,11 @@
               "source": "Báo Đấu thầu [S1]",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -764,8 +868,7 @@
             0.5
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11
+            "view": "far@pylon1"
           },
           "overlays": [
             {
@@ -783,8 +886,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11
+            "view": "far@pylon2"
           },
           "overlays": [
             {
@@ -803,9 +905,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": -20
+            "view": "far@pylon1"
           },
           "overlays": [
             {
@@ -815,6 +915,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -829,8 +934,7 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10
+            "view": "far@endL"
           },
           "overlays": [
             {
@@ -840,6 +944,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -849,9 +958,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 10
+            "view": "foot@island"
           },
           "overlays": [
             {
@@ -861,6 +968,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -870,9 +982,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": -30
+            "view": "over@island"
           },
           "overlays": [
             {
@@ -882,6 +992,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -896,8 +1011,7 @@
             "island:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 11
+            "view": "near@portal"
           },
           "overlays": [
             {
@@ -915,9 +1029,7 @@
             "island:end"
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": -40
+            "view": "far@portal"
           }
         }
       ]
@@ -932,8 +1044,7 @@
             "island:end"
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "pass@island"
           },
           "overlays": [
             {
@@ -958,9 +1069,13 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
-          }
+            "view": "hero"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
         },
         {
           "weight": 1,
@@ -969,9 +1084,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 30
+            "view": "under"
           },
           "overlays": [
             {
@@ -981,6 +1094,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -995,8 +1113,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "near@portal"
           },
           "overlays": [
             {
@@ -1006,6 +1123,11 @@
               "sub": "6 làn xe",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -1015,8 +1137,7 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 10
+            "view": "cutZ"
           },
           "overlays": [
             {
@@ -1026,6 +1147,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -1040,8 +1166,7 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 9
+            "view": "near@pylon1"
           },
           "overlays": [
             {
@@ -1056,6 +1181,11 @@
               "text": "Hầm kín 430 m · Hầm hở 420 m",
               "from": 3
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -1065,8 +1195,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
+            "view": "pass@pylon1"
           },
           "overlays": [
             {
@@ -1076,6 +1205,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -1090,9 +1224,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": -30
+            "view": "over@pylon1"
           },
           "overlays": [
             {
@@ -1101,6 +1233,11 @@
               "text": "Cửa hầm hoa sen – thiết kế đề xuất, mô phỏng minh họa",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -1110,9 +1247,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 20
+            "view": "up@pylon1"
           },
           "overlays": [
             {
@@ -1122,6 +1257,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -1136,8 +1276,7 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10
+            "view": "wide"
           },
           "overlays": [
             {
@@ -1147,6 +1286,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -1156,9 +1300,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": -20
+            "view": "top"
           },
           "overlays": [
             {
@@ -1168,6 +1310,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -1182,8 +1329,7 @@
             1
           ],
           "camera": {
-            "view": "drive",
-            "sweep": 10
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -1193,6 +1339,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -1202,8 +1353,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
+            "view": "top@pylon1"
           },
           "overlays": [
             {
@@ -1213,6 +1363,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]
@@ -1227,8 +1382,7 @@
             0.5
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "fly"
           },
           "overlays": [
             {
@@ -1265,9 +1419,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 10
+            "view": "far@endR"
           },
           "overlays": [
             {
@@ -1291,8 +1443,7 @@
             "finish:end"
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "frontierTop"
           },
           "overlays": [
             {
@@ -1310,10 +1461,13 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": -20
-          }
+            "view": "foot@pylon1"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
         }
       ]
     },
@@ -1327,30 +1481,12 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 8,
-            "startDeg": -20
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 30
+            "view": "far@mid"
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "Khoảng 4,24 tỷ USD",
-              "text": "đổi 1,5 đến 2 giờ lấy khoảng 10 phút",
-              "from": 1,
-              "to": 7
-            }
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         },
         {
@@ -1360,9 +1496,31 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8,
-            "startDeg": 60
+            "view": "far@approach"
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "Khoảng 4,24 tỷ USD",
+              "text": "đổi 1,5 đến 2 giờ lấy khoảng 10 phút",
+              "from": 1,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -1371,6 +1529,11 @@
               "text": "Đăng ký kênh để xem công trình tiếp theo",
               "from": 1
             }
+          ],
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
           ]
         }
       ]

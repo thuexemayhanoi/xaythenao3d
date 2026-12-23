@@ -141,24 +141,212 @@
       "id": "life",
       "type": "site_life",
       "era": "modern",
+      "follow": "frontier",
       "workers": 9,
-      "spread": 6,
+      "spread": 5,
       "stacks": 2,
       "vehicles": [
         {
           "kind": "mixer",
           "from": [
-            -9,
-            7
+            -6,
+            6
           ],
           "to": [
-            9,
-            7
+            6,
+            6
           ],
           "speed": 2
         }
+      ]
+    },
+    {
+      "id": "dig",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 10,
+      "spread": 10,
+      "stacks": 1,
+      "vehicles": [
+        {
+          "kind": "excavator",
+          "from": [
+            -6,
+            -4
+          ],
+          "to": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            -20,
+            6
+          ],
+          "to": [
+            20,
+            6
+          ],
+          "speed": 4
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            3
+          ],
+          "to": [
+            8,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "type": "village",
+      "style": "modern",
+      "pos": [
+        -450,
+        24,
+        300
       ],
-      "follow": "frontier"
+      "houses": 8,
+      "spread": 30,
+      "fields": 0,
+      "trees": 8,
+      "people": 8,
+      "ground": true,
+      "seed": 9
+    },
+    {
+      "id": "vold",
+      "type": "village",
+      "style": "viet",
+      "pos": [
+        -760,
+        20,
+        -960
+      ],
+      "houses": 16,
+      "spread": 45,
+      "fields": 5,
+      "trees": 20,
+      "people": 10,
+      "ground": true,
+      "seed": 3
+    },
+    {
+      "id": "vnew",
+      "type": "village",
+      "style": "modern",
+      "pos": [
+        -720,
+        88,
+        330
+      ],
+      "houses": 14,
+      "spread": 40,
+      "fields": 2,
+      "trees": 14,
+      "people": 10,
+      "ground": true,
+      "seed": 5
+    },
+    {
+      "id": "tglocks",
+      "type": "water_locks",
+      "pos": [
+        3200,
+        0,
+        0
+      ],
+      "chambers": 5,
+      "length": 280,
+      "width": 34,
+      "lift": 22.6,
+      "depth": 6,
+      "cycle": 80,
+      "ship": {
+        "kind": "bulk",
+        "length": 120,
+        "beam": 22
+      }
+    },
+    {
+      "id": "barsM",
+      "type": "bars",
+      "pos": [
+        4200,
+        117.0,
+        260
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 180,
+          "text": "180 tỷ NDT",
+          "label": "Xinhua 2006"
+        },
+        {
+          "value": 203,
+          "text": "~203 tỷ NDT",
+          "label": "ước tính sau",
+          "color": 3112918
+        },
+        {
+          "value": 254.2,
+          "text": "254,2 tỷ NDT",
+          "label": "gồm tái định cư",
+          "color": 15222589
+        },
+        {
+          "value": 600,
+          "text": "75 tỷ USD?",
+          "label": "không chính thức",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsP",
+      "type": "bars",
+      "pos": [
+        4500,
+        117.0,
+        260
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 88.2,
+          "text": "88,2 tỷ kWh",
+          "label": "thiết kế mỗi năm"
+        },
+        {
+          "value": 111.8,
+          "text": "~111,8 tỷ kWh",
+          "label": "năm 2020",
+          "color": 3844182
+        }
+      ]
+    },
+    {
+      "id": "turb",
+      "type": "water_turbine",
+      "pos": [
+        4350,
+        141.0,
+        620
+      ],
+      "units": 4,
+      "lower": [
+        0.7,
+        0.86
+      ]
     }
   ],
   "shots": [
@@ -172,7 +360,7 @@
             1
           ],
           "camera": {
-            "view": "hero"
+            "view": "crest"
           },
           "overlays": [
             {
@@ -184,7 +372,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -194,7 +390,7 @@
             1
           ],
           "camera": {
-            "view": "wide"
+            "view": "hero"
           },
           "overlays": [
             {
@@ -213,7 +409,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -223,7 +427,7 @@
             1
           ],
           "camera": {
-            "view": "upstream"
+            "view": "wide"
           },
           "overlays": [
             {
@@ -234,7 +438,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -249,7 +461,7 @@
             1
           ],
           "camera": {
-            "view": "low"
+            "view": "valley"
           },
           "overlays": [
             {
@@ -266,7 +478,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -276,11 +496,19 @@
             1
           ],
           "camera": {
-            "view": "crest"
+            "view": "abutmentL"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -290,7 +518,7 @@
             1
           ],
           "camera": {
-            "view": "spillway"
+            "view": "reservoir"
           },
           "overlays": [
             {
@@ -309,7 +537,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -324,7 +560,7 @@
             1
           ],
           "camera": {
-            "view": "spillToe"
+            "view": "riverLow"
           },
           "overlays": [
             {
@@ -336,7 +572,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -358,7 +602,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -368,7 +620,17 @@
             1
           ],
           "camera": {
-            "view": "powerhouse"
+            "view": "valley",
+            "from": [
+              85.73,
+              141.41,
+              1094.8
+            ],
+            "to": [
+              106.99,
+              113.12,
+              701.42
+            ]
           },
           "overlays": [
             {
@@ -380,7 +642,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -390,11 +660,19 @@
             1
           ],
           "camera": {
-            "view": "penstocks"
+            "view": "tailrace"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -409,21 +687,34 @@
             0
           ],
           "camera": {
-            "view": "valley"
+            "view": "camp",
+            "startDeg": 60,
+            "radius": 220,
+            "height": 90
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0
           ],
           "camera": {
-            "view": "valley"
+            "view": "camp",
+            "startDeg": 225,
+            "radius": 161.0,
+            "height": 66.0
           },
           "overlays": [
             {
@@ -447,22 +738,35 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.02
           ],
           "camera": {
-            "view": "abutment",
-            "startDeg": 140
+            "view": "campDam"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -477,7 +781,17 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "life3"
+            "view": "valley",
+            "from": [
+              -175.73,
+              124.44,
+              1084.0
+            ],
+            "to": [
+              -61.99,
+              99.55,
+              706.83
+            ]
           },
           "overlays": [
             {
@@ -491,20 +805,16 @@
               "from": 2
             }
           ],
-          "hide": []
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "diversion",
-            "diversion:end"
-          ],
-          "camera": {
-            "view": "top"
-          },
-          "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -514,11 +824,39 @@
             "diversion:end"
           ],
           "camera": {
-            "view": "frontier"
+            "view": "digA"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "diversion",
+            "diversion:end"
+          ],
+          "camera": {
+            "view": "digB"
+          },
+          "overlays": [],
+          "hide": [
+            "life",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -537,21 +875,37 @@
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "cofferdam",
+            "cofferdam:end",
             "cofferdam:end"
           ],
           "camera": {
-            "view": "pitLow"
+            "view": "pit"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -561,7 +915,7 @@
             "cofferdam:end"
           ],
           "camera": {
-            "view": "cutSpill"
+            "view": "river"
           },
           "overlays": [
             {
@@ -573,7 +927,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -584,11 +946,18 @@
         {
           "weight": 1,
           "progress": [
-            "closure",
-            "closure:end"
+            0.1,
+            0.14
           ],
           "camera": {
-            "view": "riverLow"
+            "view": "coffer",
+            "dir": [
+              -0.562,
+              0.688,
+              -0.924
+            ],
+            "fromDist": 228.97,
+            "toDist": 114.48
           },
           "overlays": [
             {
@@ -600,38 +969,59 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "closure",
-            "closure:end"
+            0.14,
+            0.16
           ],
           "camera": {
-            "view": "tailrace"
+            "view": "pitLow"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "closure",
-            "closure:end"
+            0.12,
+            0.16
           ],
           "camera": {
-            "view": "river",
-            "startDeg": 85,
-            "radius": 886.13,
-            "height": 616.44
+            "view": "top"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -646,35 +1036,52 @@
             "foundation:end"
           ],
           "camera": {
+            "view": "digC"
+          },
+          "overlays": [],
+          "hide": [
+            "life",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            "foundation",
+            "foundation:end"
+          ],
+          "camera": {
+            "view": "pitLow",
+            "startDeg": 195,
+            "radius": 114.48,
+            "height": 27.15
+          },
+          "overlays": [],
+          "hide": [
+            "life",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.32
+          ],
+          "camera": {
             "view": "cutClose"
-          },
-          "overlays": [],
-          "hide": [
-            "life"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "foundation",
-            "foundation:end"
-          ],
-          "camera": {
-            "view": "pit"
-          },
-          "overlays": [],
-          "hide": [
-            "life"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            "foundation",
-            "foundation:end"
-          ],
-          "camera": {
-            "view": "abutmentL"
           },
           "overlays": [
             {
@@ -686,7 +1093,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -701,7 +1116,10 @@
             0.45
           ],
           "camera": {
-            "view": "lift"
+            "view": "hero",
+            "startDeg": 93,
+            "radius": 923.05,
+            "height": 206.34
           },
           "overlays": [
             {
@@ -713,14 +1131,22 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.45,
-            0.65
+            0.5,
+            0.6
           ],
           "camera": {
             "view": "life1"
@@ -733,6 +1159,16 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -742,9 +1178,20 @@
             0.8
           ],
           "camera": {
-            "view": "life3"
+            "view": "abutment"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
         }
       ]
     },
@@ -760,7 +1207,7 @@
           "camera": {
             "view": "cut",
             "startDeg": 105,
-            "height": 43.44
+            "height": 40.72
           },
           "overlays": [
             {
@@ -775,7 +1222,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -789,7 +1244,15 @@
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -799,13 +1262,19 @@
             0.5
           ],
           "camera": {
-            "view": "cutSpill",
-            "startDeg": 87,
-            "height": 130.32
+            "view": "lift"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -820,7 +1289,10 @@
             0.55
           ],
           "camera": {
-            "view": "upstreamFace"
+            "view": "top",
+            "startDeg": 75,
+            "radius": 295.38,
+            "height": 2003.43
           },
           "overlays": [
             {
@@ -832,7 +1304,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -842,9 +1322,19 @@
             0.58
           ],
           "camera": {
-            "view": "life2"
+            "view": "life3"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
         },
         {
           "weight": 1,
@@ -863,6 +1353,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -873,18 +1373,11 @@
         {
           "weight": 1,
           "progress": [
-            "equipment",
-            "equipment:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "powerhouse",
-            "dir": [
-              1.139,
-              0.688,
-              -0.076
-            ],
-            "fromDist": 417.45,
-            "toDist": 227.7
+            "view": "spillway"
           },
           "overlays": [
             {
@@ -896,7 +1389,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -906,13 +1407,19 @@
             1
           ],
           "camera": {
-            "view": "cutClose",
-            "startDeg": 121,
-            "height": 21.72
+            "view": "spillToe"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -922,11 +1429,19 @@
             1
           ],
           "camera": {
-            "view": "reservoir"
+            "view": "cutSpill"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -941,7 +1456,7 @@
             1
           ],
           "camera": {
-            "view": "flyover"
+            "view": "barsM"
           },
           "overlays": [
             {
@@ -954,7 +1469,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -964,10 +1485,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 93,
-            "radius": 923.05,
-            "height": 206.34
+            "view": "barsMb"
           },
           "overlays": [
             {
@@ -980,7 +1498,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -990,10 +1514,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 210,
-            "radius": 1772.26,
-            "height": 347.52
+            "view": "barsM",
+            "startDeg": 35
           },
           "overlays": [
             {
@@ -1006,7 +1528,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -1021,10 +1549,7 @@
             1
           ],
           "camera": {
-            "view": "upstream",
-            "startDeg": 265,
-            "radius": 923.05,
-            "height": 260.64
+            "view": "powerhouse"
           },
           "overlays": [
             {
@@ -1037,7 +1562,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1047,10 +1580,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "startDeg": 80,
-            "radius": 775.37,
-            "height": 16.29
+            "view": "penstocks"
           },
           "overlays": [
             {
@@ -1063,7 +1593,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1073,17 +1611,7 @@
             1
           ],
           "camera": {
-            "view": "crest",
-            "from": [
-              -566.02,
-              141.41,
-              183.47
-            ],
-            "to": [
-              -120.5,
-              133.49,
-              80.06
-            ]
+            "view": "upstreamFace"
           },
           "overlays": [
             {
@@ -1095,7 +1623,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1105,14 +1641,7 @@
             1
           ],
           "camera": {
-            "view": "spillway",
-            "dir": [
-              0.97,
-              0.562,
-              0.287
-            ],
-            "fromDist": 414.0,
-            "toDist": 262.2
+            "view": "flyover"
           },
           "overlays": [
             {
@@ -1124,7 +1653,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -1135,21 +1672,11 @@
         {
           "weight": 1,
           "progress": [
-            "impound",
-            "impound:end"
+            0.88,
+            0.9
           ],
           "camera": {
-            "view": "reservoir",
-            "from": [
-              -558.94,
-              226.25,
-              -747.2
-            ],
-            "to": [
-              -245.18,
-              192.31,
-              -484.51
-            ]
+            "view": "vold"
           },
           "overlays": [
             {
@@ -1161,20 +1688,24 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "impound",
-            "impound:end"
+            0.9,
+            0.92
           ],
           "camera": {
-            "view": "upstreamFace",
-            "startDeg": 280,
-            "radius": 166.52,
-            "height": 97.74
+            "view": "voldLow"
           },
           "overlays": [
             {
@@ -1186,20 +1717,24 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "impound",
-            "impound:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "abutment",
-            "startDeg": 120,
-            "radius": 187.33,
-            "height": 119.46
+            "view": "vnew"
           },
           "overlays": [
             {
@@ -1223,7 +1758,14 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -1238,14 +1780,8 @@
             "phase3:end"
           ],
           "camera": {
-            "view": "lift",
-            "dir": [
-              1.223,
-              0.625,
-              -0.257
-            ],
-            "fromDist": 83.26,
-            "toDist": 39.55
+            "view": "hero",
+            "startDeg": -40
           },
           "overlays": [
             {
@@ -1260,7 +1796,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1270,18 +1814,22 @@
             "phase3:end"
           ],
           "camera": {
-            "view": "liftTop",
-            "dir": [
-              0.402,
-              1.25,
-              -0.033
-            ],
-            "fromDist": 93.67,
-            "toDist": 46.83
+            "view": "abutmentL",
+            "startDeg": 5,
+            "radius": 197.74,
+            "height": 130.32
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1291,18 +1839,25 @@
             "phase3:end"
           ],
           "camera": {
-            "view": "frontier",
+            "view": "digB",
             "dir": [
-              1.287,
-              0.75,
-              -0.393
+              0.206,
+              0.625,
+              0.979
             ],
-            "fromDist": 166.52,
-            "toDist": 57.24
+            "fromDist": 46.0,
+            "toDist": 20.7
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -1317,9 +1872,7 @@
             "equipment:end"
           ],
           "camera": {
-            "view": "cut",
-            "startDeg": 55,
-            "height": 13.57
+            "view": "turb"
           },
           "overlays": [
             {
@@ -1331,7 +1884,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsP"
           ]
         },
         {
@@ -1341,17 +1900,7 @@
             "equipment:end"
           ],
           "camera": {
-            "view": "penstocks",
-            "from": [
-              74.62,
-              50.91,
-              280.62
-            ],
-            "to": [
-              233.85,
-              45.25,
-              216.28
-            ]
+            "view": "turbRotor"
           },
           "overlays": [
             {
@@ -1363,7 +1912,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsP"
           ]
         },
         {
@@ -1373,14 +1928,26 @@
             "equipment:end"
           ],
           "camera": {
-            "view": "tailrace",
-            "startDeg": 73,
-            "radius": 333.04,
-            "height": 19.55
+            "view": "powerhouse",
+            "dir": [
+              1.139,
+              0.688,
+              -0.076
+            ],
+            "fromDist": 417.45,
+            "toDist": 227.7
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -1395,10 +1962,17 @@
             "impound:end"
           ],
           "camera": {
-            "view": "abutmentL",
-            "startDeg": 5,
-            "radius": 197.74,
-            "height": 130.32
+            "view": "reservoir",
+            "from": [
+              -450.42,
+              226.25,
+              -792.73
+            ],
+            "to": [
+              -178.39,
+              192.31,
+              -499.69
+            ]
           },
           "overlays": [
             {
@@ -1413,31 +1987,36 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "impound",
-            "impound:end"
+            0.885,
+            0.9
           ],
           "camera": {
-            "view": "reservoir",
-            "from": [
-              67.13,
-              199.1,
-              -1009.89
-            ],
-            "to": [
-              140.1,
-              169.24,
-              -572.08
-            ]
+            "view": "vold",
+            "startDeg": 250
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1447,10 +2026,7 @@
             "impound:end"
           ],
           "camera": {
-            "view": "upstream",
-            "startDeg": 135,
-            "radius": 682.26,
-            "height": 184.62
+            "view": "upstream"
           },
           "overlays": [
             {
@@ -1462,7 +2038,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -1477,10 +2061,14 @@
             1
           ],
           "camera": {
-            "view": "spillToe",
-            "startDeg": 50,
-            "radius": 166.52,
-            "height": -30.24
+            "view": "powerhouse",
+            "dir": [
+              -0.674,
+              0.468,
+              0.921
+            ],
+            "fromDist": 471.9,
+            "toDist": 257.4
           },
           "overlays": [
             {
@@ -1508,7 +2096,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1518,16 +2114,16 @@
             1
           ],
           "camera": {
-            "view": "flyover",
+            "view": "crest",
             "from": [
-              308.83,
-              294.12,
-              739.15
+              -563.1,
+              141.41,
+              80.27
             ],
             "to": [
-              -90.48,
-              248.88,
-              -113.83
+              -118.55,
+              133.49,
+              34.53
             ]
           },
           "overlays": [
@@ -1552,7 +2148,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1562,17 +2166,10 @@
             1
           ],
           "camera": {
-            "view": "riverLow",
-            "from": [
-              299.99,
-              10.0,
-              944.1
-            ],
-            "to": [
-              142.62,
-              12.5,
-              505.86
-            ]
+            "view": "spillToe",
+            "startDeg": 50,
+            "radius": 166.52,
+            "height": -30.24
           },
           "overlays": [
             {
@@ -1592,7 +2189,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -1607,9 +2212,9 @@
             1
           ],
           "camera": {
-            "view": "cutSpill",
-            "startDeg": 37,
-            "height": 40.73
+            "view": "cut",
+            "startDeg": 55,
+            "height": 23.08
           },
           "overlays": [
             {
@@ -1621,7 +2226,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1631,14 +2244,21 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "startDeg": 75,
-            "radius": 295.38,
-            "height": 2003.43
+            "view": "cutSpill",
+            "startDeg": 87,
+            "height": 122.18
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1649,8 +2269,8 @@
           ],
           "camera": {
             "view": "cutClose",
-            "startDeg": 71,
-            "height": 6.79
+            "startDeg": 121,
+            "height": 20.36
           },
           "overlays": [
             {
@@ -1662,7 +2282,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -1677,17 +2305,7 @@
             1
           ],
           "camera": {
-            "view": "valley",
-            "from": [
-              227.35,
-              141.41,
-              1100.65
-            ],
-            "to": [
-              198.53,
-              113.12,
-              698.5
-            ]
+            "view": "locks"
           },
           "overlays": [
             {
@@ -1699,7 +2317,14 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1709,10 +2334,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": -37,
-            "radius": 682.26,
-            "height": 146.16
+            "view": "locksShip"
           },
           "overlays": [
             {
@@ -1724,7 +2346,14 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1734,14 +2363,18 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 80,
-            "radius": 1309.93,
-            "height": 246.16
+            "view": "locksLow"
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -1756,10 +2389,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "startDeg": -50,
-            "radius": 573.1,
-            "height": 11.54
+            "view": "barsP"
           },
           "overlays": [
             {
@@ -1778,7 +2408,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsM",
+            "turb"
           ]
         },
         {
@@ -1788,17 +2424,7 @@
             1
           ],
           "camera": {
-            "view": "crest",
-            "from": [
-              -549.15,
-              124.44,
-              -411.95
-            ],
-            "to": [
-              -109.25,
-              117.47,
-              -182.62
-            ]
+            "view": "barsPb"
           },
           "overlays": [
             {
@@ -1810,7 +2436,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsM",
+            "turb"
           ]
         },
         {
@@ -1820,14 +2452,7 @@
             1
           ],
           "camera": {
-            "view": "spillway",
-            "dir": [
-              -0.843,
-              0.383,
-              0.559
-            ],
-            "fromDist": 468.0,
-            "toDist": 296.4
+            "view": "turbRun"
           },
           "overlays": [
             {
@@ -1846,13 +2471,123 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "barsM",
+            "barsP"
           ]
         }
       ]
     },
     {
       "id": "debate",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "abutment",
+            "startDeg": 120,
+            "radius": 187.33,
+            "height": 119.46
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "181 m hay 185 m",
+              "text": "tùy cách đo",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "vnew",
+            "startDeg": 265,
+            "radius": 230.0,
+            "height": 90.0
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200–250 tỷ NDT",
+              "text": "tổng vốn, tùy cách tính",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "abutment",
+            "startDeg": 160
+          },
+          "overlays": [
+            {
+              "type": "label",
+              "at": [
+                0,
+                60,
+                0
+              ],
+              "text": "Mỗi nguồn nói một giọng",
+              "from": 1
+            }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
       "parts": [
         {
           "weight": 1,
@@ -1868,100 +2603,6 @@
           },
           "overlays": [
             {
-              "type": "bignum",
-              "value": "181 m hay 185 m",
-              "text": "tùy cách đo",
-              "from": 1,
-              "to": 6
-            }
-          ],
-          "hide": [
-            "life"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "powerhouse",
-            "dir": [
-              -0.674,
-              0.468,
-              0.921
-            ],
-            "fromDist": 471.9,
-            "toDist": 257.4
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "200–250 tỷ NDT",
-              "text": "tổng vốn, tùy cách tính",
-              "from": 1,
-              "to": 6
-            }
-          ],
-          "hide": [
-            "life"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "penstocks",
-            "from": [
-              -36.75,
-              44.8,
-              70.25
-            ],
-            "to": [
-              139.8,
-              39.82,
-              129.65
-            ]
-          },
-          "overlays": [
-            {
-              "type": "label",
-              "at": [
-                0,
-                60,
-                0
-              ],
-              "text": "Mỗi nguồn nói một giọng",
-              "from": 1
-            }
-          ],
-          "hide": [
-            "life"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "safety",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "tailrace",
-            "startDeg": -57,
-            "radius": 246.16,
-            "height": 13.85
-          },
-          "overlays": [
-            {
               "type": "label",
               "at": [
                 0,
@@ -1973,7 +2614,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1983,13 +2632,21 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "startDeg": 130,
-            "height": 43.44
+            "view": "cutClose",
+            "startDeg": 71,
+            "height": 11.54
           },
           "overlays": [],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -1999,10 +2656,14 @@
             1
           ],
           "camera": {
-            "view": "abutment",
-            "startDeg": -10,
-            "radius": 138.47,
-            "height": 84.62
+            "view": "spillway",
+            "dir": [
+              0.97,
+              0.562,
+              0.287
+            ],
+            "fromDist": 414.0,
+            "toDist": 262.2
           },
           "overlays": [
             {
@@ -2024,7 +2685,86 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "tailrace",
+            "startDeg": 73,
+            "radius": 333.04,
+            "height": 19.55
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "26.500 m³/s",
+              "text": "năm 2020, mực hồ 147 m",
+              "from": 1,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero",
+            "startDeg": 158,
+            "radius": 923.05,
+            "height": 171.95
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "22.500 MW",
+              "text": "công suất lắp đặt",
+              "from": 1,
+              "to": 7
+            }
+          ],
+          "hide": [
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -2042,75 +2782,6 @@
           "overlays": [
             {
               "type": "bignum",
-              "value": "26.500 m³/s",
-              "text": "năm 2020, mực hồ 147 m",
-              "from": 1,
-              "to": 7
-            }
-          ],
-          "hide": [
-            "life"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "final",
-      "parts": [
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "flyover",
-            "from": [
-              -267.42,
-              258.83,
-              826.71
-            ],
-            "to": [
-              5.84,
-              219.01,
-              -157.61
-            ]
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "22.500 MW",
-              "text": "công suất lắp đặt",
-              "from": 1,
-              "to": 7
-            }
-          ],
-          "hide": [
-            "life"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "riverLow",
-            "from": [
-              -397.49,
-              8.8,
-              994.72
-            ],
-            "to": [
-              -217.74,
-              11.0,
-              522.74
-            ]
-          },
-          "overlays": [
-            {
-              "type": "bignum",
               "value": "14.000 MW",
               "text": "công suất Itaipú",
               "from": 1,
@@ -2118,10 +2789,19 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "outro",
@@ -2133,10 +2813,17 @@
             1
           ],
           "camera": {
-            "view": "upstreamFace",
-            "startDeg": 150,
-            "radius": 123.08,
-            "height": 69.23
+            "view": "flyover",
+            "from": [
+              208.95,
+              294.12,
+              754.33
+            ],
+            "to": [
+              -73.79,
+              248.88,
+              -121.42
+            ]
           },
           "overlays": [
             {
@@ -2148,7 +2835,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         },
         {
@@ -2158,10 +2853,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "startDeg": -55,
-            "radius": 218.32,
-            "height": 1419.1
+            "view": "hero",
+            "startDeg": -20
           },
           "overlays": [
             {
@@ -2172,7 +2865,15 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "dig",
+            "camp",
+            "vold",
+            "vnew",
+            "tglocks",
+            "barsM",
+            "barsP",
+            "turb"
           ]
         }
       ]
@@ -2255,6 +2956,201 @@
       ],
       "fromDist": 264.0,
       "toDist": 143.0
+    },
+    "locks": {
+      "preset": "orbit",
+      "center": [
+        3200,
+        60,
+        0
+      ],
+      "radius": 820,
+      "height": 380,
+      "startDeg": 25,
+      "sweep": 18
+    },
+    "locksShip": {
+      "preset": "zoomDetail",
+      "target": "tglocks:1",
+      "dir": [
+        0.7,
+        0.55,
+        1
+      ],
+      "fromDist": 260,
+      "toDist": 150
+    },
+    "locksLow": {
+      "preset": "dolly",
+      "from": [
+        2300,
+        40,
+        120
+      ],
+      "to": [
+        2700,
+        70,
+        90
+      ],
+      "target": [
+        3500,
+        80,
+        0
+      ]
+    },
+    "barsM": {
+      "preset": "orbit",
+      "center": "barsM:3",
+      "radius": 187.5,
+      "height": 25,
+      "startDeg": -10,
+      "sweep": 18
+    },
+    "barsMb": {
+      "preset": "zoomDetail",
+      "target": "barsM:3",
+      "dir": [
+        0.3,
+        0.15,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 55
+    },
+    "barsP": {
+      "preset": "orbit",
+      "center": "barsP:0",
+      "radius": 130,
+      "height": 22,
+      "startDeg": 15,
+      "sweep": -18
+    },
+    "barsPb": {
+      "preset": "zoomDetail",
+      "target": "barsP:2",
+      "dir": [
+        -0.3,
+        0.2,
+        1
+      ],
+      "fromDist": 80,
+      "toDist": 50
+    },
+    "turb": {
+      "preset": "orbit",
+      "center": "turb:2",
+      "radius": 170,
+      "height": 35,
+      "startDeg": 15,
+      "sweep": 16
+    },
+    "turbRotor": {
+      "preset": "zoomDetail",
+      "target": "turb:0",
+      "dir": [
+        0.35,
+        0.35,
+        1
+      ],
+      "fromDist": 70,
+      "toDist": 40
+    },
+    "turbRun": {
+      "preset": "zoomDetail",
+      "target": "turb:1",
+      "dir": [
+        0.5,
+        0.2,
+        1
+      ],
+      "fromDist": 45,
+      "toDist": 28
+    },
+    "vold": {
+      "preset": "orbit",
+      "center": "vold:0",
+      "radius": 230,
+      "height": 80,
+      "startDeg": 30,
+      "sweep": 18
+    },
+    "voldLow": {
+      "preset": "zoomDetail",
+      "target": "vold:1",
+      "dir": [
+        0.8,
+        0.35,
+        0.6
+      ],
+      "fromDist": 70,
+      "toDist": 38
+    },
+    "vnew": {
+      "preset": "orbit",
+      "center": "vnew:0",
+      "radius": 200,
+      "height": 75,
+      "startDeg": 200,
+      "sweep": 18
+    },
+    "camp": {
+      "preset": "orbit",
+      "center": "camp:0",
+      "radius": 140,
+      "height": 55,
+      "startDeg": 160,
+      "sweep": 18
+    },
+    "campDam": {
+      "preset": "dolly",
+      "from": [
+        -560,
+        90,
+        520
+      ],
+      "to": [
+        -400,
+        70,
+        420
+      ],
+      "target": [
+        0,
+        10,
+        0
+      ]
+    },
+    "digA": {
+      "preset": "zoomDetail",
+      "target": "dig:100",
+      "dir": [
+        0.7,
+        0.45,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 14
+    },
+    "digB": {
+      "preset": "zoomDetail",
+      "target": "dig:0",
+      "dir": [
+        -0.8,
+        0.5,
+        0.6
+      ],
+      "fromDist": 40,
+      "toDist": 18
+    },
+    "digC": {
+      "preset": "zoomDetail",
+      "target": "dig:102",
+      "dir": [
+        0.5,
+        0.4,
+        -1
+      ],
+      "fromDist": 28,
+      "toDist": 13
     }
   }
 }

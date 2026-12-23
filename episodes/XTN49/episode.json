@@ -110,6 +110,136 @@
       "workers": 10,
       "spread": 7,
       "stacks": 1
+    },
+    {
+      "id": "barsMoney",
+      "type": "bars",
+      "pos": [
+        -320,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 2,
+          "text": "2 tỷ €",
+          "label": "dự toán đầu"
+        },
+        {
+          "value": 6,
+          "text": "~6 tỷ €",
+          "label": "chi phí xây"
+        },
+        {
+          "value": 7,
+          "text": "~7 tỷ €",
+          "label": "có lãi vay"
+        }
+      ]
+    },
+    {
+      "id": "barsBase",
+      "type": "bars",
+      "pos": [
+        -160,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 2,
+          "text": "2 tỷ €"
+        },
+        {
+          "value": 2.83,
+          "text": "2,83 tỷ €"
+        },
+        {
+          "value": 7.3,
+          "text": "7,3 tỷ €",
+          "label": "dự báo",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsForecast",
+      "type": "bars",
+      "pos": [
+        0,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 4,
+          "text": "2012",
+          "label": "ước tính",
+          "ghost": true
+        },
+        {
+          "value": 5.4,
+          "text": "2014",
+          "label": "ước tính",
+          "ghost": true
+        },
+        {
+          "value": 7.3,
+          "text": "2018",
+          "label": "ước tính",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsWho",
+      "type": "bars",
+      "pos": [
+        160,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 37,
+          "text": "37%",
+          "label": "Berlin"
+        },
+        {
+          "value": 37,
+          "text": "37%",
+          "label": "Brandenburg"
+        },
+        {
+          "value": 26,
+          "text": "26%",
+          "label": "Liên bang"
+        }
+      ]
+    },
+    {
+      "id": "barsDebt",
+      "type": "bars",
+      "pos": [
+        320,
+        0,
+        -150
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 4100,
+          "text": "nợ 4,1 tỷ €"
+        },
+        {
+          "value": 416,
+          "text": "doanh thu 2019: 416 triệu €"
+        }
+      ]
     }
   ],
   "shots": [
@@ -134,6 +264,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -145,7 +280,8 @@
             1
           ],
           "camera": {
-            "view": "underRoof"
+            "view": "aerial",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -157,6 +293,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -168,7 +309,7 @@
             1
           ],
           "camera": {
-            "view": "aerial"
+            "view": "hero"
           },
           "overlays": [
             {
@@ -180,6 +321,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -196,7 +342,7 @@
             1
           ],
           "camera": {
-            "view": "low"
+            "view": "wide"
           },
           "overlays": [
             {
@@ -213,6 +359,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -220,11 +371,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.3,
+            0.3
           ],
           "camera": {
-            "view": "wide"
+            "view": "aerial",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -239,6 +391,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -267,6 +424,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -295,6 +457,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "lifeTop"
           ]
         }
@@ -339,6 +506,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -347,17 +519,19 @@
           "weight": 1,
           "progress": [
             0.2,
-            0.38
+            0.35
           ],
           "camera": {
-            "view": "lifeCar",
-            "dir": [
-              1.106,
-              0.4,
-              0.516
-            ]
+            "view": "lifeTop"
           },
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "life"
+          ]
         },
         {
           "weight": 1,
@@ -383,6 +557,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -411,6 +590,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -422,7 +606,7 @@
             0.6
           ],
           "camera": {
-            "view": "lifeTop"
+            "view": "lifeTop2"
           },
           "overlays": [
             {
@@ -439,6 +623,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life"
           ]
         },
@@ -462,6 +651,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -494,6 +688,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -501,11 +700,12 @@
         {
           "weight": 1,
           "progress": [
-            0.55,
+            0.6,
             0.6
           ],
           "camera": {
-            "view": "lifeTop2"
+            "view": "gate",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -532,7 +732,13 @@
             }
           ],
           "hide": [
-            "life"
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -543,13 +749,23 @@
         {
           "weight": 1,
           "progress": [
-            0.7,
+            0.72,
             0.85
           ],
           "camera": {
-            "view": "roofClose"
+            "view": "frontier",
+            "dir": [
+              -1,
+              0.6,
+              0.4
+            ]
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -557,11 +773,12 @@
         {
           "weight": 1,
           "progress": [
-            0.72,
+            0.85,
             0.85
           ],
           "camera": {
-            "view": "frontier"
+            "view": "hero",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -577,6 +794,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -589,11 +811,11 @@
         {
           "weight": 1,
           "progress": [
-            0.9,
-            0.9
+            1,
+            1
           ],
           "camera": {
-            "view": "airside"
+            "view": "cut"
           },
           "overlays": [
             {
@@ -609,6 +831,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -620,9 +847,15 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "cutZ",
+            "startDeg": 20
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -640,7 +873,7 @@
           ],
           "camera": {
             "view": "hero",
-            "startDeg": 120
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -657,6 +890,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -685,6 +923,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -724,6 +967,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -748,6 +996,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -760,13 +1013,19 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "cutZ"
+            "view": "cutZ",
+            "startDeg": 340
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -778,9 +1037,15 @@
             0.9
           ],
           "camera": {
-            "view": "pier"
+            "view": "cut",
+            "startDeg": 110
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -793,12 +1058,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "roofClose",
-            "startDeg": 200
+            "view": "lifeCar"
           },
           "overlays": [
             {
@@ -815,7 +1079,11 @@
             }
           ],
           "hide": [
-            "life",
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "lifeTop"
           ]
         },
@@ -826,9 +1094,16 @@
             0.9
           ],
           "camera": {
-            "view": "lifeCar"
+            "view": "towerClose",
+            "startDeg": 40
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "life",
             "lifeTop"
           ]
         }
@@ -867,17 +1142,27 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "pier"
+            "view": "lifeCar",
+            "dir": [
+              1,
+              0.5,
+              0.4
+            ]
           },
           "overlays": [
             {
@@ -889,7 +1174,11 @@
             }
           ],
           "hide": [
-            "life",
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "lifeTop"
           ]
         }
@@ -901,11 +1190,12 @@
         {
           "weight": 1,
           "progress": [
-            0.9,
-            0.9
+            1,
+            1
           ],
           "camera": {
-            "view": "low"
+            "view": "airside",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -921,18 +1211,32 @@
               "to": 8
             }
           ],
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.95,
+            0.95
           ],
           "camera": {
-            "view": "cut"
+            "view": "towerClose",
+            "startDeg": 250
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -945,12 +1249,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 200
+            "view": "barsMoney"
           },
           "overlays": [
             {
@@ -963,6 +1266,10 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -974,7 +1281,8 @@
             1
           ],
           "camera": {
-            "view": "underRoof"
+            "view": "wide",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -986,6 +1294,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -998,12 +1311,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 60
+            "view": "barsBase",
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -1027,6 +1340,10 @@
             }
           ],
           "hide": [
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1051,6 +1368,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1063,12 +1385,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "top",
-            "startDeg": 200
+            "view": "barsForecast",
+            "startDeg": 340
           },
           "overlays": [
             {
@@ -1096,6 +1418,10 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1120,6 +1446,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1132,12 +1463,12 @@
         {
           "weight": 1,
           "progress": [
-            0.95,
-            0.95
+            1,
+            1
           ],
           "camera": {
-            "view": "profile",
-            "startDeg": 131
+            "view": "airside",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1154,6 +1485,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1165,8 +1501,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "startDeg": 179
+            "view": "cutZ",
+            "startDeg": 350
           },
           "overlays": [
             {
@@ -1183,6 +1519,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1211,6 +1552,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1220,6 +1566,34 @@
     {
       "id": "money-who",
       "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0,
+            0.6
+          ],
+          "camera": {
+            "view": "barsWho",
+            "startDeg": 20
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "37%",
+              "text": "bang Berlin và bang Brandenburg, mỗi bên",
+              "from": 1,
+              "to": 8
+            }
+          ],
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "life",
+            "lifeTop"
+          ]
+        },
         {
           "weight": 1,
           "progress": [
@@ -1233,13 +1607,18 @@
           "overlays": [
             {
               "type": "bignum",
-              "value": "37%",
-              "text": "bang Berlin và bang Brandenburg, mỗi bên",
+              "value": "26%",
+              "text": "chính phủ liên bang",
               "from": 1,
-              "to": 8
+              "to": 7
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1252,31 +1631,7 @@
           ],
           "camera": {
             "view": "gate",
-            "startDeg": 120
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "26%",
-              "text": "chính phủ liên bang",
-              "from": 1,
-              "to": 7
-            }
-          ],
-          "hide": [
-            "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "wide",
-            "startDeg": 320
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1288,6 +1643,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1300,16 +1660,12 @@
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.55
+            0,
+            0.6
           ],
           "camera": {
-            "view": "lifeTop",
-            "dir": [
-              -0.107,
-              0.55,
-              -1.216
-            ]
+            "view": "barsDebt",
+            "startDeg": 350
           },
           "overlays": [
             {
@@ -1331,7 +1687,14 @@
               "to": 7
             }
           ],
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -1340,8 +1703,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 30
+            "view": "low",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -1353,6 +1716,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1377,6 +1745,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1410,6 +1783,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1439,6 +1817,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1450,7 +1833,7 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "pier"
           },
           "overlays": [
             {
@@ -1467,6 +1850,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1507,6 +1895,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1518,12 +1911,7 @@
             1
           ],
           "camera": {
-            "view": "frontier",
-            "dir": [
-              -1.332,
-              0.45,
-              0.188
-            ]
+            "view": "low"
           },
           "overlays": [
             {
@@ -1535,6 +1923,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1551,7 +1944,8 @@
             1
           ],
           "camera": {
-            "view": "pier"
+            "view": "hero",
+            "startDeg": 330
           },
           "overlays": [
             {
@@ -1567,6 +1961,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1574,18 +1973,22 @@
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.55
+            1,
+            1
           ],
           "camera": {
-            "view": "life",
-            "dir": [
-              -1.213,
-              0.35,
-              -0.41
-            ]
+            "view": "cutZ",
+            "startDeg": 10
           },
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1616,6 +2019,11 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1631,6 +2039,11 @@
             "startDeg": 200
           },
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1647,8 +2060,9 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 330
+            "view": "barsMoney",
+            "startDeg": 20,
+            "radius": 110
           },
           "overlays": [
             {
@@ -1666,6 +2080,10 @@
             }
           ],
           "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsWho",
             "life",
             "lifeTop"
           ]
@@ -1673,16 +2091,12 @@
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.55
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeCar",
-            "dir": [
-              0.316,
-              0.4,
-              -1.179
-            ]
+            "view": "aerial",
+            "startDeg": 110
           },
           "overlays": [
             {
@@ -1693,7 +2107,15 @@
               "to": 7
             }
           ],
-          "hide": []
+          "hide": [
+            "barsBase",
+            "barsDebt",
+            "barsForecast",
+            "barsMoney",
+            "barsWho",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     }
@@ -1752,6 +2174,51 @@
       ],
       "fromDist": 32,
       "toDist": 14
+    },
+    "barsMoney": {
+      "preset": "orbit",
+      "center": "barsMoney:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsBase": {
+      "preset": "orbit",
+      "center": "barsBase:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsForecast": {
+      "preset": "orbit",
+      "center": "barsForecast:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsWho": {
+      "preset": "orbit",
+      "center": "barsWho:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsDebt": {
+      "preset": "orbit",
+      "center": "barsDebt:0",
+      "radius": 130.0,
+      "height": 22.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
     }
   }
 }

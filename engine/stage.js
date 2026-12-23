@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { makeSky } from '../kit/sky.js';
 import { makeTerrain } from '../kit/terrain.js';
-import { setupLighting } from '../kit/lighting.js';
+import { setupLighting, moodSetter } from '../kit/lighting.js';
 import { makeTowerCrane, setCrane } from '../kit/crane.js';
 import { makeDumpTruck, makeFlatbedTruck } from '../kit/truck.js';
 import { makeScaffold } from '../kit/scaffold.js';
@@ -44,7 +44,9 @@ if (world.terrain) scene.add(makeTerrain(world.terrain));
 // Builders and props load by name: builders/<builder>.js and props/<type>.js export a default factory.
 const building = ep.building ? (await import(`../builders/${ep.building.builder}.js`)).default(ep.building) : null;
 if (building) scene.add(building.group);
-setupLighting(scene, { sunDir, subjectRadius: building?.radius ?? 120, preset: skyPreset });
+const subjectRadius = building?.radius ?? 120;
+const lights = setupLighting(scene, { sunDir, subjectRadius, preset: skyPreset });
+const setSky = moodSetter({ scene, sky, lights, sunDir, subjectRadius, base: skyPreset, skies: SKIES });
 
 // Props: static kit pieces and progress-driven site props.
 const props = {}, propSpec = {};
@@ -130,6 +132,7 @@ window.renderAt = (shotId, u) => {
     const ovs = [...(shot.overlays || [])];
     if (isVN && !ovs.some(o => o.type === 'disclaimer')) ovs.push({ type: 'disclaimer', text: 'Mô phỏng minh họa' });
     updateOverlays = mountOverlays(ovs);
+    setSky(shot.sky);
     current = shotId;
   }
   const [p0, p1] = progressOf(shot.progress);
@@ -138,9 +141,11 @@ window.renderAt = (shotId, u) => {
   const ctx = { t, u, progress, building };
   if (building) building.setProgress(progress);
   building?.setTime?.(t);
+  // Đoạn ngay trước của cùng phần đã quay đạo cụ này: biểu đồ giữ nguyên, không mọc lại từ đầu.
+  const prev = ep.shots[ep.shots.indexOf(shot) - 1], prevCam = prev && prev.id.split('~')[0] === shotId.split('~')[0] ? JSON.stringify(cameraOf(prev.camera)) : '';
   for (const [id, prop] of Object.entries(props)) {
     prop.group.visible = !(shot.hide || []).includes(id);
-    prop.update(ctx);
+    prop.update({ ...ctx, shown: prevCam.includes(`"${id}:`) });
   }
   const camSpec = { ...cameraOf(shot.camera) };
   for (const k of ['target', 'center']) if (typeof camSpec[k] === 'string') camSpec[k] = anchor(camSpec[k], progress).toArray();

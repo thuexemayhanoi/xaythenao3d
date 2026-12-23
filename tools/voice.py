@@ -26,6 +26,11 @@ def spoken(code):
     return sc, hashlib.sha256(json.dumps([VOICE, PACE, sc], ensure_ascii=False).encode()).hexdigest()[:16]
 
 
+def raw_hash(sc):
+    """Mã băm của bản đọc trước khi có PACE (nhịp gốc của máy đọc)."""
+    return hashlib.sha256(json.dumps([VOICE, sc], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
 def stale(code):
     f = ROOT / "voice" / code / "timeline.json"
     return not f.exists() or json.loads(f.read_text(encoding="utf-8"))["hash"] != spoken(code)[1]
@@ -40,7 +45,8 @@ def find_tool():
 
 def pace(wav, tl, out):
     """Giãn nhịp narration.wav theo PACE, ghi ra `out`; sửa giờ trong tl cho khớp."""
-    k, tmp = PACE["tempo"], out.with_suffix(".tempo.wav")
+    long = tl["segments"][-1]["end"] > 800  # tập vốn đã dài: giữ tốc độ gốc để không quá 15 phút
+    k, tmp = 1.0 if long else PACE["tempo"], out.with_suffix(".tempo.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", f"atempo={k}", "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", tmp], check=True)
     with wave.open(str(tmp)) as w:
         rate, pcm = w.getframerate(), w.readframes(w.getnframes())
@@ -85,7 +91,36 @@ def read(code):
     tl = json.loads((work / "out/timeline.json").read_text(encoding="utf-8"))
     if [s["title"] for s in tl["scenes"]] != [i for i, _ in sc]:
         sys.exit(f"[voice] {code}: cảnh trong bản đọc không khớp script.md")
-    pace(work / "out/narration.wav", tl, work / "paced.wav")
+    finish(code, work / "out/narration.wav", tl, h, "QA đạt" if not r.returncode else "QA CHƯA ĐẠT")
+    return r.returncode == 0
+
+
+def repace(code):
+    """Bản đã commit đọc theo nhịp gốc, kịch bản không đổi: chỉ giãn nhịp, không đọc lại."""
+    out, (sc, h) = ROOT / "voice" / code, spoken(code)
+    if not (out / "timeline.json").exists():
+        return False
+    old = json.loads((out / "timeline.json").read_text(encoding="utf-8"))
+    if old["hash"] != raw_hash(sc):
+        return False
+    segs = []
+    for c in old["cues"]:  # máy đọc luôn nghỉ ≥ 0,3 s giữa hai đoạn; phụ đề cắt giữa câu thì sát nhau
+        if segs and segs[-1]["scene"] == c["scene"] and c["start"] - segs[-1]["end"] < 0.15:
+            segs[-1]["end"] = c["end"]
+        else:
+            segs.append({"scene": c["scene"], "start": c["start"], "end": c["end"]})
+    scenes = [{"title": i, "start": min(g["start"] for g in segs if g["scene"] == i), "end": max(g["end"] for g in segs if g["scene"] == i)} for i, _ in sc]
+    work = ROOT / "build" / code / "voice"
+    work.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", out / "narration.opus", "-ar", "48000", work / "raw.wav"], check=True)
+    finish(code, work / "raw.wav", {"scenes": scenes, "segments": segs, "captions": old["cues"]}, h, "giãn nhịp từ bản đã đọc")
+    return True
+
+
+def finish(code, wav, tl, h, note):
+    """Giãn nhịp, chốt ranh giới cảnh, ghi voice/<Mã>/."""
+    work, out = ROOT / "build" / code / "voice", ROOT / "voice" / code
+    pace(wav, tl, work / "paced.wav")
     sc_t, scenes = tl["scenes"], []
     for k, s in enumerate(sc_t):  # ranh giới cảnh = giữa khoảng nghỉ, đúng khung hình
         a = scenes[-1]["end"] if scenes else 0.0
@@ -99,8 +134,7 @@ def read(code):
                     "-map_metadata", "-1", out / "narration.opus"], check=True)
     (out / "timeline.json").write_text(json.dumps({"hash": h, "aiGenerated": True, "durationSec": scenes[-1]["end"], "scenes": scenes, "cues": cues},
                                                   ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[voice] {code}: {scenes[-1]['end'] / 60:.1f} phút, {len(cues)} câu, {'QA đạt' if not r.returncode else 'QA CHƯA ĐẠT'}", flush=True)
-    return r.returncode == 0
+    print(f"[voice] {code}: {scenes[-1]['end'] / 60:.1f} phút, {len(cues)} câu, {note}", flush=True)
 
 
 if __name__ == "__main__":
@@ -113,4 +147,4 @@ if __name__ == "__main__":
     if a.check:
         print(f"có giọng: {len(codes) - len(todo)}/{len(codes)}; cần đọc: {' '.join(todo) or 'không'}")
         sys.exit(1 if todo else 0)
-    sys.exit(0 if all([read(c) for c in todo]) else 2)
+    sys.exit(0 if all([repace(c) or read(c) for c in todo]) else 2)
