@@ -917,6 +917,8 @@ export default function buildTunnel(P = {}) {
     } : {}),
     ...(P.views || {}),
   };
+  // InstancedMesh: vùng bao chỉ tính một lần lúc tạo, các bản sao dời đi theo tiến độ sẽ bị cắt nhầm khỏi khung → tắt.
+  group.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   applyClip();
   api.setProgress(1);
   return api;
