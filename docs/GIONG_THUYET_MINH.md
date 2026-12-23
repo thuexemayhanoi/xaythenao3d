@@ -41,11 +41,7 @@ XTN11 nói về **ngọn hải đăng Alexandria**. Ở đây "hải đăng" là
 
 ## Chỗ khai báo giọng
 
-Khai báo giọng ở lệnh chạy, không viết vào `script.md`:
-
-```
---voice "Hải Đăng"
-```
+Giọng khai báo trong `tools/voice.py`, không viết vào `script.md`.
 
 Trong `script.md` không dùng `[voice=Hải Đăng]` hay `@Hải Đăng:`. Hai cách này không bị đọc thành tiếng, nhưng để tên giọng nằm ngoài kịch bản thì không thể lọt vào phụ đề.
 
@@ -67,4 +63,4 @@ Mô tả video ghi: "Giọng đọc và lời dẫn có sử dụng AI." Không 
 
 ## Tình trạng
 
-Mới chốt quy tắc, **chưa lồng giọng vào tập nào**. `tools/make_film.py` hiện vẫn xuất phim chỉ có chữ và nhạc nền; phần đọc giọng sẽ thêm vào khi bắt đầu làm.
+Câu "Mình là Nguyễn Tú." đã có trong cảnh mở đầu của cả 55 kịch bản. Đọc giọng: `python3 tools/voice.py <Mã>`; `tools/make_film.py` tự lồng giọng vào phim.

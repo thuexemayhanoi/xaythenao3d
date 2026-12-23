@@ -9,6 +9,7 @@ Tháp thuộc loại cao nhất thế giới cổ đại [S13].
 Nhưng không còn bản vẽ hay số đo gốc nào.
 Chúng ta không có ảnh chụp, chỉ có vài mô tả và những mảnh đá.
 Vậy nó thật sự trông ra sao, và người xưa xây nó thế nào?
+Mình là Nguyễn Tú.
 Chúng ta sẽ dựng từng tầng lên.
 Và nói rõ điều gì chắc chắn, điều gì chỉ là phỏng đoán.
 

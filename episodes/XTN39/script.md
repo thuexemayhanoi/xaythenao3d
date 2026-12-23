@@ -8,6 +8,7 @@ Còn dưới chân nó là lớp sét rất yếu dày 28 m [S9].
 Làm sao dựng tòa nhà cao nhất Việt Nam trên nền đất như vậy?
 Câu trả lời nằm ở 143 cọc [S11] cắm sâu tới 90 m [S12].
 Và một tấm bè bê tông có chỗ dày tới 8,4 m [S17].
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi qua từng bước, từ nền đất lên tới chóp đỉnh.
 Hôm nay, chúng ta dựng lại tòa tháp 81 tầng [S4] từ dưới đất lên.
 

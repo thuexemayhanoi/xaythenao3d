@@ -9,6 +9,7 @@ Tính theo giá danh nghĩa, đó là hơn 5 lần dự toán [S6].
 Tiền đã chảy vào đâu?
 Vì sao một đường hầm lại đắt đến vậy?
 Và thành phố nhận được gì sau chừng ấy tiền?
+Mình là Nguyễn Tú.
 Chúng ta sẽ đào xuống từng lớp để tìm câu trả lời.
 
 # Cảnh map

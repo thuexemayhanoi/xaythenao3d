@@ -1,0 +1,27 @@
+# Nâng cấp hình trước khi render (đợt 2)
+
+Bản render đầu cho thấy khoảng hai phần ba số cảnh gần trùng hình với cảnh trước đó: mỗi tập xoay quanh 5–6 góc máy. Người xem 12 phút sẽ chán. Đợt này sửa đúng chuyện đó.
+
+## Mục tiêu mỗi tập
+
+`python3 tools/shot_audit.py <Mã>`:
+- 0 cảnh TRỐNG, 0 cảnh PHẲNG, 0 LỖI;
+- LẶP không quá 10% số cảnh, và không lặp hai cảnh liền nhau.
+
+Rồi xem bằng mắt: `python3 tools/shot_audit.py <Mã> --sheet previews/v2` và mở `previews/v2/<Mã>.jpg`. Hình phải đúng ý câu lời dẫn: nói móng thì thấy móng, nói tàu thì thấy tàu. Đạt số mà hình sai ý là chưa xong.
+
+## Cách làm
+
+1. **Thêm góc máy vào builder** (`api.views`), khoảng 12–18 góc khác hẳn nhau và dùng chung cho mọi tập của builder: toàn cảnh, trung cảnh từng bộ phận, cận chi tiết, từ dưới nhìn lên, từ trên xuống, mặt cắt theo hai trục, dolly bay dọc hoặc xuyên qua. Đổi `startDeg` của một vật tròn xoay hay đối xứng không tạo ra hình mới.
+2. **Công trường sống:** đạo cụ `site_life` (`props/site_life.js`, xem chú thích đầu file): tốp thợ, máy xúc, xe bồn, xe ben, giàn giáo, đống vật liệu, cỡ thật. Đặt sát chỗ đang thi công rồi quay CẬN (cách 8–40 m), ví dụ `{"preset": "zoomDetail", "target": "life:3", "dir": [1,0.3,1], "fromDist": 25, "toDist": 10}`. Mỗi tập nên có 6–12 cảnh cận có người hoặc máy. Dùng `hide` để giấu ở cảnh công trình đã hoàn thành. Tập cổ đại đặt `"era": "ancient"`, không có máy móc.
+3. **Sửa `parts` trong `episodes/<Mã>/episode.json`:** đổi `camera`, `progress`, `hide`. Giữ nguyên `overlays` (chữ, số, nguồn), `id` cảnh và số cảnh. Một cảnh dài có thể thêm hoặc bớt `parts`.
+4. Không sửa `script.md`, `sources.md`. Không gọi API trả phí.
+5. **Tốc độ:** mỗi khung 1080p dưới khoảng 1 giây trên máy 4 nhân. Tập nào chậm hơn thì bỏ vẽ phần bị che, dùng `InstancedMesh`, giảm số tam giác (mẫu: hàm `draw` trong `builders/layered.js`).
+
+## Giọng
+
+`python3 tools/voice.py <Mã...>` đọc bằng giọng Hải Đăng, ghi `voice/<Mã>/`. Cần cài một lần skill vieneu-tts. Chạy nền trong lúc sửa hình.
+
+## Kiểm tra cuối
+
+`python3 tools/check_all.py <Mã...>` đạt, `python3 tools/shot_audit.py <Mã...>` đạt mục tiêu, `python3 tools/voice.py --check <Mã...>` đủ. Ghi kết quả vào `docs/requests/v2-<nhóm>.md`.

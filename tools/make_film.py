@@ -4,18 +4,20 @@
     python3 tools/make_film.py --ep XTN01 --out renders/XTN01/XTN01.mp4
     python3 tools/make_film.py --ep XTN01 --out renders/XTN01/XTN01.mp4 --voice-dir thu_am/XTN01   # giọng người thật
 
-Phim không dùng giọng đọc AI. Mặc định lời dẫn hiện thành chữ trên hình, mỗi câu đủ lâu để đọc (tools/script_check.py).
+Có voice/<Mã>/ (tools/voice.py, giọng Hải Đăng) thì dùng giọng đó: cảnh dài theo giọng, lời dẫn ra .srt.
+Chưa có giọng thì lời dẫn hiện thành chữ trên hình, mỗi câu đủ lâu để đọc (tools/script_check.py).
 --voice-dir: thư mục có <id cảnh>.wav/.mp3/.m4a do người thật thu, mỗi cảnh một file; cảnh dài theo file thu,
 lời dẫn khi đó chỉ ra .srt (thêm --burn-captions nếu muốn vẫn hiện chữ).
 Kịch bản: "# Cảnh <id>" mở cảnh, <id> là id shot trong episode.json; [Sx] là mã nguồn trong sources.md.
 Chạy lại cùng lệnh thì chỉ làm phần còn thiếu (khúc video đã render được giữ lại).
 """
-import argparse, json, os, re, shutil, subprocess, sys
+import argparse, hashlib, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from script_check import FPS, check_sources, scene_lines, split_caption, text_timeline  # noqa: E402
+from voice import stale  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CHUNK = 120   # frames per render job
@@ -110,7 +112,14 @@ def render(timed, shots, out, workers, shard=None):
     """Render every shot in CHUNK-frame pieces (kept between runs). shard=(i, n): only pieces i, i+n, i+2n...,
     so n machines can share one episode; the run without a shard then finds every piece and only joins them."""
     chunks = out / "chunks"
+    # Khúc cũ chỉ dùng lại khi cảnh và mã 3D không đổi (máy ghép trên Actions nhận khúc không kèm dấu: tin luôn).
+    code = sorted(f for d in ("engine", "camera", "kit", "builders", "props", "overlays") for f in (ROOT / d).rglob("*.*") if f.is_file())
+    stamp = hashlib.sha256(b"".join(f.read_bytes() for f in [timed, *code])).hexdigest()
+    if (chunks / "stamp").exists() and (chunks / "stamp").read_text() != stamp:
+        log("cảnh hoặc mã 3D đã đổi: render lại từ đầu")
+        shutil.rmtree(chunks)
     chunks.mkdir(exist_ok=True)
+    (chunks / "stamp").write_text(stamp)
     jobs = []
     for k, s in enumerate(shots):
         for a in range(0, s["frames"], CHUNK):
@@ -218,7 +227,8 @@ def qa(final, srt, mode, src_errors, total, out):
         ("Loudness −14 LUFS ±1", abs(lufs + 14) <= 1, f"{lufs} LUFS"),
         ("True peak ≤ −1 dBTP", peak <= -0.9, f"{peak} dBTP"),
         ("Phụ đề .srt có nội dung", srt.exists() and srt.stat().st_size > 0, srt.name),
-        ("Không dùng giọng đọc AI", True, mode),
+        ("Lời dẫn", mode != "lời dẫn hiện chữ", mode),
+        ("Phụ đề không nhắc tên giọng", not re.search(r"(mình|tôi) là hải đăng", srt.read_text(encoding="utf-8"), re.I), "—"),
         ("Mọi con số có nguồn [Sx]", not src_errors, "; ".join(src_errors) or "đủ"),
     ]
     ok = all(c[1] for c in checks)
@@ -235,6 +245,7 @@ def main():
     ap.add_argument("--script", help="mặc định episodes/<Mã>/script.md")
     ap.add_argument("--out", required=True)
     ap.add_argument("--voice-dir", help="thư mục thu âm giọng người thật, mỗi cảnh một file <id>.wav")
+    ap.add_argument("--no-voice", action="store_true", help="bỏ qua voice/<Mã>, chỉ hiện chữ")
     ap.add_argument("--burn-captions", action="store_true", help="vẫn hiện lời dẫn trên hình khi có giọng người thật")
     ap.add_argument("--music", default=str(ROOT / "assets/music/orchestral_wonder.ogg"))
     ap.add_argument("--music-db", default="-8", help="mức nhạc dưới giọng người thật")
@@ -256,6 +267,12 @@ def main():
     if a.voice_dir:
         tl, narr = voice_timeline(text, (ROOT / a.voice_dir).resolve(), out)
         mode, burn = "giọng người thật", a.burn_captions
+    elif not a.no_voice and (ROOT / "voice" / a.ep / "timeline.json").exists():
+        if stale(a.ep):
+            sys.exit(f"[make_film] voice/{a.ep} cũ hơn script.md: chạy lại python3 tools/voice.py {a.ep}")
+        tl = json.loads((ROOT / "voice" / a.ep / "timeline.json").read_text(encoding="utf-8"))
+        narr = ROOT / "voice" / a.ep / "narration.opus"
+        mode, burn = "giọng thuyết minh", a.burn_captions
     else:
         tl, narr = text_timeline(text), None
         mode, burn = "lời dẫn hiện chữ", True

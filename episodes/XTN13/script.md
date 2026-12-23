@@ -8,6 +8,7 @@ Mỗi tượng có khuôn mặt, dáng đứng và búi tóc riêng.
 Chúng được làm từ thời nhà Tần, khi chưa có điện, chưa có máy.
 Vậy ai nặn ra cả một đạo quân bằng đất?
 Họ làm bằng cách nào, trong bao lâu, và ai trả tiền?
+Mình là Nguyễn Tú.
 Hôm nay chúng ta dựng lại từng bước, từ hố đất trống đến hàng ngũ chỉnh tề.
 Câu trả lời nằm ở cách tổ chức, chứ không phải ở một cỗ máy nào.
 Đó là câu chuyện về khuôn, về bàn tay và về cách quản lý.

@@ -9,6 +9,7 @@ Hai biển có mực nước tương đương, nên người ta chỉ cần đà
 Năm 2021, một con tàu dài 400 m nằm chéo và chặn đứng cả kênh [S44].
 Chỉ trong 6 ngày, hàng hóa kẹt lại ước tính khoảng 9,6 tỷ USD mỗi ngày [S46][S47].
 Làm sao người ta đào được con kênh này giữa sa mạc? Và vì sao nó đáng giá đến thế?
+Mình là Nguyễn Tú.
 Hôm nay chúng ta dựng lại kênh đào Suez, từng lớp một.
 
 # Cảnh map

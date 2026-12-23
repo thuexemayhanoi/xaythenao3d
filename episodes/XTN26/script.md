@@ -9,6 +9,7 @@ Cả đoàn máy dài khoảng 70 m và nặng 300 tấn [S17].
 Phía trên, xe vẫn chạy, người vẫn đi bộ, không ai hay biết.
 Làm sao một cỗ máy đào được hầm dưới thành phố mà không làm sập nhà cửa?
 Và nó đắt đến mức nào?
+Mình là Nguyễn Tú.
 Hôm nay, chúng ta đi theo "con sâu thép" này từ lúc chui xuống đất đến lúc trồi lên.
 
 # Cảnh why

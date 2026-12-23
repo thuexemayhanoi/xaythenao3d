@@ -10,6 +10,7 @@ Thợ không xây từ dưới lên. Họ đục từ đỉnh núi xuống.
 Đó là đền Kailasa ở Ellora, Ấn Độ.
 Làm sao tạc nên cả ngôi đền chỉ bằng cách bớt đá đi?
 Và vì sao phải làm từ trên xuống?
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi qua từng bước.
 
 # Cảnh ellora

@@ -8,6 +8,7 @@ Nghĩa là một cây cầu bắc qua thung lũng, cao hơn cả biểu tượng
 Làm sao dựng được thứ khổng lồ ấy giữa trời gió?
 Làm sao đặt 36.000 tấn thép lên không trung [S22]?
 Và ai bỏ ra số tiền khổng lồ để xây nó?
+Mình là Nguyễn Tú.
 Hôm nay, chúng ta xây lại cầu Millau từng bước, từ dưới đất lên.
 
 # Cảnh valley

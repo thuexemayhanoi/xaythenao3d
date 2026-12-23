@@ -8,6 +8,7 @@ Mỗi năm có khoảng 130.000 chuyến như thế [S21].
 Làm sao một hệ thống khổng lồ lại đúng giờ đến vậy?
 Câu trả lời nằm ở nền đất, cây cầu cạn, hệ thống tín hiệu, và cả cái mũi tàu kỳ lạ.
 Chúng ta cùng đi từ mặt bằng trống cho đến đoàn tàu chạy.
+Mình là Nguyễn Tú.
 
 # Cảnh speed
 // Hình: bảng đồng hồ tốc độ 3D chạy lên 285; bên cạnh là hai dải tuyến Tokaido và Sanyo nối nhau. Chữ hiện: "285 km/h (Tokaido)" và "300 km/h (Sanyo, tàu 500 series)"

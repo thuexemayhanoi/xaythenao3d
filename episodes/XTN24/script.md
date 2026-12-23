@@ -9,6 +9,7 @@ Cả nền đất dưới chân sân bay đã hạ xuống sâu đến thế.
 Vậy mà đường băng vẫn chạy, máy bay vẫn cất cánh mỗi ngày.
 Sao người ta dám xây sân bay lên một nền đất biết trước là sẽ lún?
 Và vì sao nó vẫn chưa chìm hẳn?
+Mình là Nguyễn Tú.
 Trong video này, chúng ta sẽ dựng lại đảo Kansai từ đáy biển.
 Rồi xem ai đang trả tiền để giữ nó nổi.
 

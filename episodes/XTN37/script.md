@@ -9,6 +9,7 @@ Rồi người ta khoan thẳng qua bụng núi một đường hầm dài 6,28 
 Theo Đèo Cả, đi hết cả hai ống hầm ngày nay chỉ khoảng 6 phút [S27].
 Làm sao xuyên qua một khối đá khổng lồ mà núi không sập xuống?
 Hai mũi đào từ hai đầu đã gặp nhau, lệch chỉ 2,5 cm, theo chủ đầu tư [S17].
+Mình là Nguyễn Tú.
 Hôm nay chúng ta đi qua từng bước thi công, và cả chuyện tiền bạc phía sau.
 
 # Cảnh map

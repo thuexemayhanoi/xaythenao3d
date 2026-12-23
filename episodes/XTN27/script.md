@@ -10,6 +10,7 @@ Vậy quả cầu này làm được gì, và nó có thật sự giữ tháp kh
 Câu trả lời thú vị hơn tiêu đề của tập này.
 Nhưng trước khi gặp quả cầu, ta phải dựng tháp từ dưới đất lên.
 Chỉ khi hiểu bộ khung, ta mới hiểu quả cầu làm gì.
+Mình là Nguyễn Tú.
 
 # Cảnh map
 // Hình: Bản đồ Đài Loan thu nhỏ, máy quay hạ xuống Đài Bắc, tháp mọc lên nổi bật. Chữ: "Taipei 101".

@@ -162,4 +162,30 @@ window.renderAt = (shotId, u) => {
   renderer.render(scene, cam);
   return true;
 };
+// Chấm khung hình (render.mjs --audit): tỉ lệ khung có công trình/đạo cụ, độ chi tiết, và ảnh thu nhỏ để dò góc lặp.
+const probe = Object.assign(document.createElement('canvas'), { width: 160, height: 90 });
+const probeCtx = probe.getContext('2d', { willReadFrequently: true });
+const grab = () => { probeCtx.drawImage(renderer.domElement, 0, 0, 160, 90); return probeCtx.getImageData(0, 0, 160, 90).data; };
+window.auditAt = (shotId, u) => {
+  window.renderAt(shotId, u);
+  const a = grab(), groups = [building?.group, ...Object.values(props).map(p => p.group)].filter(g => g?.visible);
+  groups.forEach(g => { g.visible = false; });
+  renderer.render(scene, cam);
+  const b = grab();
+  groups.forEach(g => { g.visible = true; });
+  const lum = i => 0.3 * a[i] + 0.59 * a[i + 1] + 0.11 * a[i + 2];
+  let subject = 0, edges = 0;
+  for (let y = 0; y < 90; y++) for (let x = 0; x < 160; x++) {
+    const i = (y * 160 + x) * 4;
+    if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 30) subject++;
+    if (x < 159 && y < 89 && Math.abs(lum(i) - lum(i + 4)) + Math.abs(lum(i) - lum(i + 640)) > 14) edges++;
+  }
+  const thumb = [];
+  for (let y = 0; y < 18; y++) for (let x = 0; x < 32; x++) {
+    let sum = 0;
+    for (let j = 0; j < 5; j++) for (let k = 0; k < 5; k++) sum += lum(((y * 5 + j) * 160 + x * 5 + k) * 4);
+    thumb.push(Math.round(sum / 25));
+  }
+  return { subject: subject / 14400, edges: edges / 14400, thumb };
+};
 window.ready = true;

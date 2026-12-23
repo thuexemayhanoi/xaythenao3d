@@ -9,6 +9,7 @@ Phía trên đầu nó là khối đá dày tới 2.300 m [S5].
 Làm sao đào xuyên cả dãy Alps mà núi không sập xuống?
 Ai trả khoảng 12,2 tỷ CHF cho công trình này [S37]?
 Và vì sao Thụy Sĩ còn trả thêm tiền để xe tải xuống tàu?
+Mình là Nguyễn Tú.
 Hôm nay chúng ta dựng lại hầm bằng mô hình 3D, từng lớp một.
 Mỗi lớp đều trả lời một câu hỏi: vì sao người ta làm như vậy?
 Chúng ta sẽ đi từ cửa hầm xuống tận giếng sâu 800 m [S19].

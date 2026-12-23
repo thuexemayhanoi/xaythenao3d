@@ -11,6 +11,7 @@ Người dân gọi nó là "Big Owe", chơi chữ từ "món nợ lớn".
 Vì sao một kỳ Thế vận hội lại để lại món nợ dài đến thế?
 Và chiếc tháp nghiêng kia liên quan gì đến chuyện này?
 Xem hết tập, chúng ta sẽ có câu trả lời.
+Mình là Nguyễn Tú.
 
 # Cảnh map
 // Hình: Bản đồ Canada thu về Montreal, điểm sáng ở Công viên Olympic; máy quay hạ xuống mô hình sân vận động. Chữ: "Sân vận động Olympic".

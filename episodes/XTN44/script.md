@@ -10,6 +10,7 @@ Công trình khởi công ngày 2/12/2005 [S19] và khánh thành sau 7 năm [S2
 Làm sao người ta chặn được một con sông như vậy?
 Câu trả lời nằm ở một loại bê tông rất khác thường.
 Ai trả tiền, và ai phải rời quê hương để nhường chỗ cho hồ nước?
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi từ lòng sông khô cạn đến tận nhà máy.
 
 # Cảnh map

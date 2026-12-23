@@ -10,6 +10,7 @@ Trung bình cứ 1 km, lòng kênh chỉ hạ khoảng 25 cm, theo khu di tích 
 Người La Mã làm sao tính được độ dốc nhỏ như vậy?
 Và làm sao xây một cây cầu đá nhiều tầng để giữ đúng độ dốc đó?
 Hãy theo chúng ta, từng viên đá một.
+Mình là Nguyễn Tú.
 
 # Cảnh route
 // Hình: Bản đồ địa hình 3D vùng Uzès – Nîmes, tuyến kênh uốn lượn màu cam; đường thẳng chim bay màu trắng nét đứt; chữ "20 km" [S11] và "50 km" [S1].

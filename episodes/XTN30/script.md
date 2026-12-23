@@ -7,6 +7,7 @@ Không có một trụ nào đứng giữa nhịp ấy.
 Phía dưới là dòng nước xiết, sương mù và gió biển.
 Vậy mà năm 1937 [S38], người ta vẫn treo được một con đường lên trên đó.
 Cầu Cổng Vàng được treo lên bằng cách nào?
+Mình là Nguyễn Tú.
 Trong tập này, chúng ta đi theo từng bước thi công.
 Từ khối bê tông dưới đáy biển đến sợi thép đầu tiên vắt qua eo biển.
 Và cả số tiền, số người đã trả giá để cây cầu này đứng được.

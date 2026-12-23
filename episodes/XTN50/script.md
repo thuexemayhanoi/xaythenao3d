@@ -9,6 +9,7 @@ Ngần ấy đá đã nghiêng dần từ khi xây tới khoảng 1/3 chiều ca
 Vậy vì sao một công trình đá cẩm thạch như thế lại hỏng ngay từ móng?
 Và các kỹ sư đã làm gì để nó không đổ?
 Câu trả lời nằm dưới lòng đất, và nó bắt đầu từ những viên đá đầu tiên.
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi qua từng lớp đất, từng tầng đá, và từng quyết định của người xây.
 
 # Cảnh map

@@ -10,6 +10,7 @@ Trung bình mỗi năm, nơi này phải làm việc khoảng 7 lần [S33].
 Vì sao một thành phố lại chôn cả thánh đường dưới chân mình?
 Người ta xây nó bằng cách nào?
 Và khoảng 230 tỷ yên bỏ ra có đáng không [S30]?
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi từ mặt đất xuống tận đáy để tìm câu trả lời.
 
 # Cảnh map

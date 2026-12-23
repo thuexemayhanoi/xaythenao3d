@@ -9,6 +9,7 @@ Vậy chất kết dính nào giữ cho nó đứng vững?
 Một số đoạn thời Minh dùng thứ nghe rất lạ: cháo gạo nếp [S2].
 Đúng vậy, gạo nếp, thứ chúng ta vẫn dùng để đồ xôi.
 Nhưng chuyện này đúng đến đâu, và đoạn nào mới dùng?
+Mình là Nguyễn Tú.
 Hôm nay chúng ta dựng lại bức tường từng lớp một để tìm câu trả lời.
 
 # Cảnh timelapse

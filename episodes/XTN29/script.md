@@ -8,6 +8,7 @@ Cùng 2.350 thủy thủ đoàn [S13].
 Gần như một thành phố nổi.
 Vậy người ta đóng nó bằng cách nào?
 Từ một xưởng ở Phần Lan, từng khối thép một.
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi từ tấm thép đầu tiên đến ngày tàu ra khơi.
 Trên đường đi, chúng ta cũng xem cả chuyện tiền bạc phía sau.
 

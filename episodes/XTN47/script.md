@@ -9,6 +9,7 @@ Bên dưới nhiều đoạn là lớp đất yếu, mềm như bùn.
 Đổ đường lên đó ngay, nền sẽ lún và nứt.
 Vậy các kỹ sư phải làm gì?
 Họ cắm những dải bấc thấm xuống nền, đắp cát, rồi chờ nền tự nén lại.
+Mình là Nguyễn Tú.
 Trong video này, chúng ta đi theo từng bước thi công.
 Từ mặt bằng, nền đất yếu, cầu cạn cho đến mặt đường.
 Và cả câu hỏi: ai bỏ tiền ra làm?

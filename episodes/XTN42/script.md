@@ -11,6 +11,7 @@ Vốn sơ bộ khoảng 67 tỷ USD [S1].
 Đây là dự án đầu tư công lớn nhất trong lịch sử đất nước [S4].
 Và nó vẫn chưa khởi công.
 Vậy người ta sẽ xây nó thế nào?
+Mình là Nguyễn Tú.
 Chúng ta sẽ dựng thử một đoạn tuyến điển hình.
 Từ mảnh đất trống đến đường ray bóng loáng.
 Mỗi bước đều có một lý do kỹ thuật phía sau.

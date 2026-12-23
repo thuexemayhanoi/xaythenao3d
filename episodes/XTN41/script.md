@@ -13,6 +13,7 @@ Vậy một sân bay cỡ này được xây thế nào?
 Và vì sao ngày mở cửa vẫn chưa chốt?
 Chúng ta đi từ mảnh đất trống đến mái nhà ga hình hoa sen.
 Mọi hình trong video là mô phỏng minh họa.
+Mình là Nguyễn Tú.
 
 # Cảnh why
 // Hình: bản đồ 3D vùng Đông Nam Bộ, vạch nối Tân Sơn Nhất với Long Thành, nhãn "khoảng 40-50 km".

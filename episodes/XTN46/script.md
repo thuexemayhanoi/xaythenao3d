@@ -8,6 +8,7 @@ Từ khi hầm mở, quãng đường qua đèo chỉ còn khoảng 10 phút, th
 Trước đó, xe phải leo con đèo dài khoảng 12 km, với 98 vòng cua [S33].
 Làm sao đào được một đường hầm dài như vậy trong lòng núi đá granit?
 Và ai bỏ ra hơn 11.000 tỷ đồng để làm [S14]?
+Mình là Nguyễn Tú.
 Trong video này, chúng ta đi từng bước, từ cửa hầm đến lúc xe chạy.
 Toàn bộ hình ảnh là mô phỏng minh họa, thu gọn.
 

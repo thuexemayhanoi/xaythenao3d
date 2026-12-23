@@ -11,6 +11,7 @@ Vậy đập Tam Hiệp được xây thế nào?
 Và nó tốn bao nhiêu tiền?
 Đây không chỉ là chuyện bê tông.
 Đó là chuyện của một dòng sông, của tiền, của con người và của điện.
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi từng bước, từ lòng sông trống đến tổ máy cuối cùng.
 Con số về tiền sẽ không đơn giản như bạn nghĩ.
 

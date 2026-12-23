@@ -12,6 +12,7 @@ Nó có hai tầng, đục thẳng vào đá [S5].
 Làm sao đục ra cả một mặt tiền từ vách núi nguyên khối?
 Ai trả tiền cho công trình giữa sa mạc này?
 Và vì sao một thành phố giữa nơi khô cằn lại giàu đến vậy?
+Mình là Nguyễn Tú.
 Hãy cùng đi từ đỉnh vách đá xuống tận nền đất.
 
 # Cảnh siq

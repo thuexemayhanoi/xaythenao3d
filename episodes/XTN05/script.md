@@ -8,6 +8,7 @@ Bên trong nó không có một thanh thép cốt nào [S30].
 Đến nay đó vẫn là vòm bê tông không cốt thép lớn nhất thế giới [S7].
 Người La Mã đã đổ một khối bê tông khổng lồ như vậy bằng cách nào?
 Và vì sao nó chưa sập?
+Mình là Nguyễn Tú.
 Trong tập này, chúng ta đi từ móng lên đến lỗ hở trên đỉnh.
 Cuối tập là góc tiền bạc: bê tông La Mã có thật sự rẻ và bền hơn bê tông hiện đại không?
 

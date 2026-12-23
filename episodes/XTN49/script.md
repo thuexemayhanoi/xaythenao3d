@@ -8,6 +8,7 @@ Rốt cuộc nó mở ngày 31 tháng 10 năm 2020 [S14], trễ khoảng 9 năm 
 Chi phí xây khoảng 6 tỷ euro [S4], trong khi dự toán ban đầu khoảng 2 tỷ [S1].
 Đây là sân bay Berlin Brandenburg, gọi tắt là BER.
 Vì sao một dự án lớn của nước Đức lại thất bại như vậy?
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi qua từng lớp công trình để tìm ra câu trả lời.
 Và lỗi lớn nhất nằm ở thứ hành khách không bao giờ nhìn thấy.
 

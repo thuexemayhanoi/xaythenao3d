@@ -8,6 +8,7 @@ Người làm ra chúng không có dụng cụ kim loại [S15].
 Vậy họ đã đưa những khối đá khổng lồ ấy đi bằng cách nào?
 Một giả thuyết nói rằng tượng đã "đi bộ" ra biển.
 Đó là giả thuyết khoa học, chưa phải kết luận.
+Mình là Nguyễn Tú.
 Trong tập này, chúng ta xem bằng chứng, thí nghiệm và cả những lời phản biện.
 Cuối cùng, chúng ta nhìn vào cái giá mà hòn đảo nhỏ này đã phải trả.
 

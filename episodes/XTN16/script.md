@@ -8,6 +8,7 @@ Vậy mà khối nhà nặng ước tính khoảng 500.000 tấn vẫn đứng y
 Burj Khalifa đứng vững trên nền cát sa mạc nhờ đâu?
 Câu trả lời nằm ở ba thứ: những cây cọc, hình chữ Y và một lõi bê tông.
 Trên đường đi, chúng ta cũng xem ai đã trả tiền cho nó.
+Mình là Nguyễn Tú.
 Hôm nay chúng ta dựng lại tòa tháp, từ dưới đất lên.
 
 # Cảnh map

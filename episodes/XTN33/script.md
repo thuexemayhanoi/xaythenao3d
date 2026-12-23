@@ -10,6 +10,7 @@ Vậy mà khi khai trương, xe đến chỉ bằng khoảng 2/5 dự kiến. [S
 Vì sao một siêu công trình lại bị chê là lãng phí?
 Và làm sao nó xoay chuyển được tình thế?
 Đó là câu hỏi của cả tập phim này.
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi theo đúng thứ tự công trường, từ lớp sét yếu dưới đáy vịnh đến bài toán tiền bạc.
 
 # Cảnh map

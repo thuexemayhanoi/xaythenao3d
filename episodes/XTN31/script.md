@@ -10,6 +10,7 @@ Theo tính toán của các kỹ sư Bureau, một khối liền sẽ cần kho�
 Vậy họ đã đổ cả ngọn núi bê tông ấy như thế nào?
 Và tại sao công trình này lại mở việc làm giữa thời Đại suy thoái?
 Đây là đập Hoover, và chúng ta sẽ xây lại nó từ đầu.
+Mình là Nguyễn Tú.
 
 # Cảnh map
 // Hình: Bản đồ 3D vùng Tây Nam nước Mỹ, sông Colorado chảy qua Black Canyon, ghim sáng "Đập Hoover". Máy quay hạ từ vệ tinh xuống hẻm.

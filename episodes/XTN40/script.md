@@ -9,6 +9,7 @@ Hiện nay đi đường bộ từ Cần Giờ sang Vũng Tàu mất khoảng 1,
 Dự án ước tính chỉ còn khoảng 10 phút [S43].
 Nhưng giữa vịnh là luồng tàu lớn, nên cầu và hầm phải làm cùng nhau.
 Chúng được xây thế nào? Cuối tập, bạn sẽ thấy cả phần đã làm lẫn phần mới là kế hoạch.
+Mình là Nguyễn Tú.
 
 # Cảnh status
 // Hình: Mặt bằng tuyến nhìn từ trên cao. Đoạn đường dẫn phía Cần Giờ tô màu xanh lá (đã khởi công), đoạn cầu, đảo, hầm tô màu cam nhấp nháy (kế hoạch). Chữ hiện: "Đã khởi công: đường dẫn phía Cần Giờ" và "Kế hoạch: cầu, hầm, cửa hầm". Nhãn "Mô phỏng minh họa".

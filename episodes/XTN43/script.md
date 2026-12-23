@@ -9,6 +9,7 @@ Phần ngầm nằm ngay dưới trung tâm Sài Gòn, sát nhà hát và chợ 
 Ga Bến Thành được thiết kế sâu nhất khoảng 30 m [S36].
 Làm sao đào sâu như vậy mà mặt phố không sụt?
 Và vì sao cả tiền lẫn thời gian đều phình ra?
+Mình là Nguyễn Tú.
 Tập này đi theo đúng thứ tự thi công, từ tường vây đến hóa đơn.
 Cuối tập, chúng ta sẽ biết con số nào đáng tin và con số nào dễ gây hiểu lầm.
 

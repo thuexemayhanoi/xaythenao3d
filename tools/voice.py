@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Đọc lời dẫn bằng VieNeu-TTS, giọng Hải Đăng (docs/GIONG_THUYET_MINH.md) → voice/<Mã>/narration.opus + timeline.json.
+
+    python3 tools/voice.py XTN16 XTN27     # vài tập; tập đã đọc và kịch bản không đổi thì bỏ qua
+    python3 tools/voice.py --check         # tập nào thiếu hoặc cũ so với script.md
+
+Cần skill vieneu-tts đã cài (sh <skill>/scripts/install.sh). tools/make_film.py tự dùng voice/<Mã>/ khi có.
+"""
+import argparse, glob, hashlib, json, os, re, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from script_check import scene_lines
+
+VOICE, FPS = "Hải Đăng", 30
+TAIL = 1.2
+
+
+def spoken(code):
+    """(id cảnh, các câu đọc) và mã băm để biết kịch bản đã đổi."""
+    text = (ROOT / "episodes" / code / "script.md").read_text(encoding="utf-8")
+    sc = scene_lines(text)
+    return sc, hashlib.sha256(json.dumps([VOICE, sc], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def stale(code):
+    f = ROOT / "voice" / code / "timeline.json"
+    return not f.exists() or json.loads(f.read_text(encoding="utf-8"))["hash"] != spoken(code)[1]
+
+
+def find_tool():
+    hits = sorted(glob.glob(os.path.expanduser("~/.claude/plugins/**/vieneu-tts/scripts/vieneu_tts.py"), recursive=True))
+    if not hits:
+        sys.exit("[voice] không thấy skill vieneu-tts")
+    return hits[0]
+
+
+def read(code):
+    sc, h = spoken(code)
+    named = [l for _, ls in sc for l in ls if re.search(r"(mình|tôi) là hải đăng|giọng (đọc )?hải đăng", l, re.I)]
+    if named:
+        sys.exit(f"[voice] {code}: lời đọc nhắc tên giọng: {named}")
+    work, out = ROOT / "build" / code / "voice", ROOT / "voice" / code
+    work.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    (work / "in.txt").write_text("\n\n".join(f"# {i}\n\n" + "\n".join(ls) for i, ls in sc) + "\n", encoding="utf-8")
+    py = Path(os.environ.get("VIENEU_TTS_HOME", os.path.expanduser("~/.vieneu-tts"))) / "venv/bin/python"
+    r = subprocess.run([py, find_tool(), "script", work / "in.txt", "-o", work / "out", "--voice", VOICE, "--fps", str(FPS)],
+                       stdout=subprocess.PIPE, text=True)
+    if r.returncode:
+        print(f"[voice] {code}: QA giọng chưa đạt (mã {r.returncode}), xem {work}/out/qa_report.md", file=sys.stderr)
+        if r.returncode != 2:
+            return False
+    tl = json.loads((work / "out/timeline.json").read_text(encoding="utf-8"))
+    if [s["title"] for s in tl["scenes"]] != [i for i, _ in sc]:
+        sys.exit(f"[voice] {code}: cảnh trong bản đọc không khớp script.md")
+    sc_t, scenes = tl["scenes"], []
+    for k, s in enumerate(sc_t):  # ranh giới cảnh = giữa khoảng nghỉ, đúng khung hình
+        a = scenes[-1]["end"] if scenes else 0.0
+        b = (s["end"] + sc_t[k + 1]["start"]) / 2 if k + 1 < len(sc_t) else s["end"] + TAIL
+        scenes.append({"id": s["title"], "start": a, "end": round(b * FPS) / FPS})
+    cues = []
+    for c in tl["captions"]:
+        mid = (c["start"] + c["end"]) / 2
+        cues.append({"scene": next(s["id"] for s in scenes if mid < s["end"]), "start": c["start"], "end": c["end"], "text": " ".join(c["text"].split())})
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", work / "out/narration.wav", "-ac", "1", "-c:a", "libopus", "-b:a", "40k",
+                    "-map_metadata", "-1", out / "narration.opus"], check=True)
+    (out / "timeline.json").write_text(json.dumps({"hash": h, "aiGenerated": True, "durationSec": scenes[-1]["end"], "scenes": scenes, "cues": cues},
+                                                  ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[voice] {code}: {scenes[-1]['end'] / 60:.1f} phút, {len(cues)} câu, {'QA đạt' if not r.returncode else 'QA CHƯA ĐẠT'}", flush=True)
+    return r.returncode == 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("codes", nargs="*")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    codes = a.codes or sorted(p.name for p in (ROOT / "episodes").glob("XTN*"))
+    todo = [c for c in codes if stale(c)]
+    if a.check:
+        print(f"có giọng: {len(codes) - len(todo)}/{len(codes)}; cần đọc: {' '.join(todo) or 'không'}")
+        sys.exit(1 if todo else 0)
+    sys.exit(0 if all([read(c) for c in todo]) else 2)

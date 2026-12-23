@@ -13,6 +13,7 @@ Tin mới: tháng 4/2025, tòa tháp đã được thi công lại [S1].
 Dự kiến hoàn thành năm 2027 [S5].
 Câu trả lời nằm ngay trong cách tòa tháp được xây và cách nó được trả tiền.
 Ta đi từ cái móng lên đến đỉnh để tìm hiểu.
+Mình là Nguyễn Tú.
 
 # Cảnh map
 // Hình: Bản đồ 3D vùng Thiên Tân, đánh dấu tháp ở khu Goldin Metropolitan, đường tròn bán kính tới trung tâm thành phố. Chữ: "Goldin Finance 117", "khoảng 8 km", "khoảng 1,8 km²".

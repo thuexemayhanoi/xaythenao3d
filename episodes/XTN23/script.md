@@ -9,6 +9,7 @@ Cát thì rời rạc, sóng thì mạnh. Vậy sao đảo không tan?
 Phần thân đảo không dùng bê tông hay thép, chỉ có cát và đá [S52].
 Bí quyết nằm ở thứ tự thi công và những cỗ máy rất đặc biệt.
 Đây là câu chuyện của một công trình mà nền móng chính là biển.
+Mình là Nguyễn Tú.
 Hôm nay chúng ta đi từ mặt biển trống đến một hòn đảo có người ở.
 Chúng ta sẽ đi theo đúng thứ tự thợ làm, từng bước một.
 Cuối tập, chúng ta sẽ xem ai trả tiền cho tất cả.

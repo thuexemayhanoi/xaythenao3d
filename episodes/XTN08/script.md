@@ -7,6 +7,7 @@ Không cần cẩu. Không động cơ. Chỉ có sức người.
 Vậy ai đã dựng chúng, và bằng cách nào?
 Tiêu đề tập này nhắc đến xứ Wales, nhưng câu chuyện có hai loại đá.
 Một loại đi xa hơn ta tưởng. Loại kia nặng hơn ta tưởng.
+Mình là Nguyễn Tú.
 Hôm nay chúng ta sẽ đi theo từng tảng đá, từ mỏ đến vòng tròn.
 Câu trả lời không đơn giản như tiêu đề gợi ý.
 Và cuối tập, bạn sẽ thấy ai là người phải "trả tiền" cho công trình này.

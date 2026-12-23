@@ -9,6 +9,7 @@ Vì sao một quốc gia phải làm điều này?
 Đêm năm 1953, biển làm vỡ 89 đoạn đê [S10].
 Khoảng 1.800 người chết [S7].
 Từ năm 1954 đến năm 1997, Hà Lan xây Delta Works để chuyện đó không lặp lại [S3].
+Mình là Nguyễn Tú.
 Hôm nay chúng ta xem họ dựng đập lớn nhất của hệ thống ấy ra sao, và tốn bao nhiêu tiền.
 Ta sẽ đi từ đáy biển lên tới đỉnh đập.
 Mỗi bước đều có một lý do riêng.

@@ -6,6 +6,7 @@
 Mỗi khối trung bình nặng khoảng 2,5 tấn. [S2]
 Vậy mà chúng được xếp lên đến độ cao 146,6 m. [S3]
 Câu hỏi là: những khối đá ấy lên đỉnh bằng cách nào?
+Mình là Nguyễn Tú.
 Hôm nay, chúng ta dựng lại Đại Kim Tự Tháp Giza, từng lớp một.
 Ta sẽ xem đá đến từ đâu, ai kéo, và ai nuôi những người kéo.
 Có một điều nên nói trước: không có tài liệu thời Khufu kể lại cách xây. [S38]

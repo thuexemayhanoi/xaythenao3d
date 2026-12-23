@@ -9,6 +9,7 @@ Nhưng khoảng năm 2009–2010, nơi đây mới có khoảng 30.000 người 
 Báo chí thế giới gọi nó là "thành phố ma".
 Vậy chuyện gì đã xảy ra với Kangbashi?
 Tầm nhìn 1 triệu dân rồi bỏ trống, thật hay chỉ là một nửa sự thật? [S7]
+Mình là Nguyễn Tú.
 Hôm nay ta đi từ bãi cát đến những ô cửa tối đèn, rồi đến dân số hiện nay.
 
 # Cảnh map

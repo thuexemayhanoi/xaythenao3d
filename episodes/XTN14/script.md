@@ -9,6 +9,7 @@ Họ làm việc đó từ năm 1397 [S13].
 Theo sử sách chép, cả thành chỉ mất khoảng 3 tháng [S12].
 Làm sao một kinh đô bằng đá lại mọc lên nhanh như vậy?
 Câu trả lời nằm ở ba thứ: cách tổ chức, nền móng và cách ghép đá.
+Mình là Nguyễn Tú.
 Hôm nay chúng ta dựng lại từng bước, từ cái hào đầu tiên đến tầng đá trên cùng.
 Và xem ai đã gánh công việc khổng lồ này.
 

@@ -8,6 +8,7 @@ Con đường chui xuống đáy biển, rồi lại trồi lên ở đầu bên
 Phần chính giữa biển dài 29,6 km [S2].
 Công trình thông xe ngày 24 tháng 10 năm 2018 [S37].
 Vì sao người ta chọn cách làm tốn kém đó?
+Mình là Nguyễn Tú.
 Hôm nay chúng ta dựng lại từng bước, từ đảo nhân tạo đến ống hầm dưới đáy biển.
 Và cả câu hỏi khó nhất: ai trả tiền, bao giờ mới hòa vốn?
 

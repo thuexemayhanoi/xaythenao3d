@@ -10,6 +10,7 @@ Công ty sụp đổ cuối năm 1888, đầu năm 1889 [S32].
 Hơn 100.000 nhà đầu tư Pháp mất tiền theo [S35].
 Vậy người Mỹ đã làm gì để thắng ở nơi người Pháp thua?
 Câu trả lời nằm ngay trong những bậc âu này.
+Mình là Nguyễn Tú.
 
 # Cảnh map
 // Hình: Bản đồ 3D eo đất Panama, đường kênh sáng lên nối hai đại dương, nhãn Đại Tây Dương và Thái Bình Dương. Chữ: "Kênh đào Panama".

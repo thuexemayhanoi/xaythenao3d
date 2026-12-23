@@ -9,6 +9,7 @@ Vậy mà các bức tường vẫn đứng đó.
 Người Inca không trát vữa giữa các viên đá [S26].
 Họ làm thế nào để thành phố không trôi, không đổ?
 Câu trả lời nằm ở phần mà du khách không nhìn thấy.
+Mình là Nguyễn Tú.
 Hôm nay chúng ta đi từ dưới lòng đất lên.
 
 # Cảnh timelapse

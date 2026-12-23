@@ -9,6 +9,7 @@ Nhưng có một điều chắc chắn hơn nhiều.
 Mỏ đá nằm cách đền khoảng 35 km [S14].
 Thời đó không có xe tải, không có cần cẩu.
 Vậy vài triệu khối đá ấy đã đến công trường bằng cách nào [S10]?
+Mình là Nguyễn Tú.
 Hôm nay, chúng ta dựng lại Angkor Wat từ nền đất đầu tiên.
 Và chúng ta sẽ tách điều đã biết khỏi điều chỉ là phỏng đoán.
 

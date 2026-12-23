@@ -8,6 +8,7 @@ Rồi người ta chủ động cho nó chìm xuống đáy sông.
 Có 4 đốt như thế, nối thành đoạn hầm dài khoảng 370 m [S2].
 Chúng nằm dưới đáy sông, ngay giữa thành phố đông đúc nhất cả nước.
 Làm sao đặt một khối bê tông khổng lồ xuống đáy sông mà khớp từng milimet?
+Mình là Nguyễn Tú.
 Trong tập này, chúng ta đi từ bể đúc đến lúc xe chạy qua hầm.
 Mọi hình trong tập là mô phỏng minh họa.
 

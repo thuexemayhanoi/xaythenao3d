@@ -9,6 +9,7 @@ Vậy người xưa đã bắt thuyền vượt đồi bằng cách nào?
 Năm 984, một viên quan tên Kiều Duy Nhạc làm ra một thứ rất khôn ngoan [S20].
 Một căn phòng nước, có hai cửa gỗ ở hai đầu.
 Đó là âu thuyền hai cửa đầu tiên được ghi lại trong sử sách [S20].
+Mình là Nguyễn Tú.
 Hôm nay chúng ta dựng lại con kênh ấy, từng lớp một.
 
 # Cảnh map

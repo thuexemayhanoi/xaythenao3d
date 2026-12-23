@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) =>
   (x.startsWith('--') ? [...a, [x.slice(2), all[i + 1]?.startsWith('--') || all[i + 1] === undefined ? true : all[i + 1]]] : a), []));
 const W = +(args.w || 1920), H = +(args.h || 1080);
-if (!(args.shot || args.info || args.check) || !(args.ep || args.json)) {
+if (!(args.shot || args.info || args.check || args.audit || args.sheet) || !(args.ep || args.json)) {
   console.error('Cách dùng: node engine/render.mjs --ep XTN01 --shot <id> [--at 0.5 --out file.png | --frames N --outdir dir]  |  --ep XTN01 --info');
   process.exit(2);
 }
@@ -61,6 +61,18 @@ if (args.check) {  // dựng mọi cảnh ở u = 0, 0.5, 1 (không chụp): b�
     return out;
   });
   console.log(JSON.stringify({ shots: (await page.evaluate(() => window.shotList.length)), errors: errs }));
+} else if (args.audit) {  // số đo từng cảnh cho tools/shot_audit.py
+  console.log(JSON.stringify(await page.evaluate(() => window.shotList.map(s => ({ id: s.id, dur: s.dur, at: [0.1, 0.5, 0.9].map(u => window.auditAt(s.id, u)) })))));
+} else if (args.sheet) {  // bảng ảnh: mỗi cảnh một ô ở giữa cảnh, 5 cột
+  const ids = await page.evaluate(() => window.shotList.map(s => s.id)), cells = [];
+  for (const id of ids) {
+    await page.evaluate(i => window.renderAt(i, 0.5), id);
+    cells.push({ id, src: 'data:image/jpeg;base64,' + (await page.screenshot({ type: 'jpeg', quality: 80, timeout: 300000 })).toString('base64') });
+  }
+  const p2 = await browser.newPage({ viewport: { width: 1900, height: 100 } });
+  await p2.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(5,380px);font:700 15px sans-serif">${cells.map(c =>
+    `<div style="position:relative;height:214px"><img src="${c.src}" width="380"><b style="position:absolute;left:4px;top:2px;color:#fff;background:#c00;padding:0 4px">${c.id}</b></div>`).join('')}`);
+  await p2.screenshot({ path: args.sheet, type: 'jpeg', quality: 82, fullPage: true });
 } else if (args.info) {  // what the shot planner may use: named stages, camera views, props
   console.log(JSON.stringify(await page.evaluate(() => ({ stages: window.stageList, views: window.viewList, props: window.propList }))));
 } else if (args.frames) {

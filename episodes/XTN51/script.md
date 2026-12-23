@@ -9,6 +9,7 @@ Không có động đất. Không có bom. Chỉ là một cơn gió vừa.
 Cây cầu oằn mình như dải ruy băng trước ống kính máy quay.
 Vì sao một khối thép khổng lồ lại tự xoắn đến chết?
 Câu trả lời nằm ở một quyết định thiết kế, và ở chuyện tiền.
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi từ lúc dựng tháp đến phút nhịp giữa rơi xuống.
 Rồi xem vì sao thất bại này lại được kể lại trong mọi lớp học kỹ thuật cầu.
 

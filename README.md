@@ -16,7 +16,7 @@ python3 tools/status.py --queue 20             # 20 tập sẵn sàng → render
 git add render-queue.txt && git commit -m "Render" && git push origin HEAD:main   # chỉ main mới render: GitHub Actions chia máy song song, xuất MP4
 ```
 
-Giọng thuyết minh đã chốt: **Hải Đăng** (VieNeu-TTS), không nhắc tên giọng trong phim, xem [docs/GIONG_THUYET_MINH.md](docs/GIONG_THUYET_MINH.md). Dây chuyền **chưa lồng giọng**: lời dẫn mới hiện thành chữ ở đáy khung (đủ lâu để đọc, 17 ký tự/giây), kèm nhạc nền và tiếng chuyển cảnh. Có người thật đọc thì thu mỗi cảnh một file `<id cảnh>.wav` rồi thêm `--voice-dir`.
+Giọng thuyết minh đã chốt: **Hải Đăng** (VieNeu-TTS), không nhắc tên giọng trong phim, xem [docs/GIONG_THUYET_MINH.md](docs/GIONG_THUYET_MINH.md). Đọc giọng bằng `python3 tools/voice.py <Mã>`, `make_film.py` tự lồng vào. Tập chưa có giọng thì lời dẫn hiện thành chữ ở đáy khung (đủ lâu để đọc, 17 ký tự/giây), kèm nhạc nền và tiếng chuyển cảnh. Có người thật đọc thì thu mỗi cảnh một file `<id cảnh>.wav` rồi thêm `--voice-dir`.
 
 | Nhóm công trình | Builder | Tập |
 |---|---|---|

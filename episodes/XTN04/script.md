@@ -7,6 +7,7 @@ Thời đó không có máy móc hiện đại.
 Không có cần cẩu chạy điện, cũng không có bê tông trộn sẵn.
 Vậy người La Mã làm thế nào để dựng nên nó?
 Và làm sao họ đưa ngần ấy người vào chỗ ngồi một cách trật tự?
+Mình là Nguyễn Tú.
 Hôm nay chúng ta dựng lại Đấu trường La Mã từng lớp một.
 Đi từ cái hồ nhân tạo ban đầu, đến hầm ngầm dưới sàn đấu.
 Và cả câu hỏi: ai đã trả tiền cho tất cả?

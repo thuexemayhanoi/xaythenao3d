@@ -8,6 +8,7 @@ Năm 2010, đó là nhịp dây văng dài nhất Đông Nam Á [S3].
 Nhưng nền đất miền Tây vốn rất yếu.
 Làm sao treo cả một nhịp cầu khổng lồ lên vùng đất ấy?
 Cầu Cần Thơ được treo lên bằng cách nào?
+Mình là Nguyễn Tú.
 Hôm nay chúng ta đi từ cây cọc đầu tiên đến mối nối cuối cùng.
 Mọi hình ảnh đều là mô phỏng minh họa.
 

@@ -9,6 +9,7 @@ Hai đội thợ đào từ hai phía, không nhìn thấy nhau.
 Vậy mà họ gặp nhau giữa lòng đất.
 Làm sao đào được hầm dài khoảng 50 km dưới đáy biển [S1]?
 Và vì sao dự án này đội vốn, rồi gánh nợ nhiều năm?
+Mình là Nguyễn Tú.
 Chúng ta sẽ đi theo đúng thứ tự thi công, từ mặt bằng đến hóa đơn.
 Câu trả lời nằm ở lớp đất, những cỗ máy và cả bài toán tiền bạc.
 

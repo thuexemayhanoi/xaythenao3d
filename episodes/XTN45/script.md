@@ -6,6 +6,7 @@ Một cây cầu thép dài khoảng 1,7 km vắt ngang sông Hồng [S12].
 Nó đã đứng đó hơn 120 năm [S50].
 Nó từng bị ném bom 14 lần, vậy mà vẫn còn đó [S47].
 Câu hỏi hôm nay: cầu Long Biên được ghép từng thanh thép thế nào?
+Mình là Nguyễn Tú.
 Chúng ta sẽ dựng lại nó từ dưới đáy sông đi lên.
 Từ giếng chìm hơi ép, đến những chiếc đinh tán nung đỏ.
 Và ở giữa tập, chúng ta sẽ hỏi: người Pháp xây cầu để làm gì?

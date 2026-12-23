@@ -11,6 +11,7 @@ Làm sao ghép được thứ gì đó khi nó đang lao đi với tốc độ �
 Và ai trả tiền cho công trình mà nhiều người xem là đắt nhất loài người từng làm [S10]?
 Ước tính khoảng 150 tỷ USD, tùy cách tính [S2].
 Hãy đi theo từng bước lắp ráp.
+Mình là Nguyễn Tú.
 
 # Cảnh why
 // Hình: Mặt cắt một tên lửa, bên trong là một module nhỏ. Bên cạnh là bóng mờ của cả trạm, to hơn nhiều lần. Chữ: "Vừa khít tên lửa".

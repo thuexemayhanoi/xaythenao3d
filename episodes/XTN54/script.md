@@ -10,6 +10,7 @@ Giờ nó đang mọc lên lại, với tòa tháp đã khoảng 125 tầng [S1]
 Vì sao một tòa nhà dừng lại giữa chừng? Ai trả tiền để nó chạy tiếp?
 Và còn bao xa nữa mới chạm mốc 1.000 m [S20]?
 Hãy theo dõi từng lớp bê tông của nó.
+Mình là Nguyễn Tú.
 
 # Cảnh map
 // Hình: Bản đồ Ả Rập Xê Út, máy quay hạ xuống bờ Biển Đỏ tại Jeddah, tòa tháp 100% mọc lên. Chữ hiện: "Jeddah Tower".
