@@ -1,0 +1,31 @@
+from c1_apply import bars_view
+PROPS = [{"id": "barsRule", "type": "bars", "pos": [-200, 0, -200], "height": 100, "items": [{"value": 597, "text": "~597 m", "label": "Goldin 117"}, {"value": 530, "text": "530 m", "label": "Tianjin CTF"}, {"value": 500, "text": "500 m", "label": "mức hạn chế 2020", "ghost": True}]},
+         {"id": "barsMoney", "type": "bars", "pos": [200, 0, 200], "rotY": 180, "height": 90, "items": [{"value": 8.7, "text": "~8,7 tỷ NDT", "label": "mua lại 2025"}]}]
+VIEWS = {"barsRule": bars_view("barsRule", 100, -12), "barsMoney": bars_view("barsMoney", 90, 168)}
+MAP = {
+ "hook": [("hero", 1, 1), ("spireUp", 1, 1, {"startDeg": 150}), ("low", 1, 1)],
+ "map": [("aerial", 1, 1), ("profile", 1, 1)],
+ "vision": [("topDown", 0, 0), ("aerial", 0.02, 0.02, {"startDeg": 60}), ("top", 0, 0, {"startDeg": 40})],
+ "start": [("lifeCar", 0.01, 0.04), ("life", 0.02, 0.05)],
+ "piles": [("pilesClose", 0.04, 0.08), ("foundation", 0.05, 0.09), ("lifeTop", 0.05, 0.08)],
+ "core": [("frontier", 0.12, 0.3), ("coreClose", 0.15, 0.3), ("lifeTop2", 0.2, 0.3)],
+ "cut": [("cut", 0.8, 0.8), ("cutZ", 0.8, 0.8), ("cutWide", 0.8, 0.8)],
+ "shape": [("profile", 0.8, 0.8, {"startDeg": 100}), ("midClose", 0.8, 0.8), ("baseClose", 0.8, 0.8)],
+ "floors": [("midClose", 0.3, 0.5, {"startDeg": 330}), ("frontier", 0.35, 0.5, {"dir": [-1, 0.45, 0.4]}), ("lifeTop", 0.4, 0.5)],
+ "pause2010": [("hero", 0.2, 0.2, {"startDeg": 300}), ("frontier", 0.2, 0.2, {"dir": [0.5, 0.6, -1]})],
+ "topout": [("crown", 0.55, 0.62), ("spireUp", 0.6, 0.62)],
+ "finish": [("cutTop", 0.7, 0.7), ("cut", 0.7, 0.7, {"startDeg": 110}), ("cutZ", 0.7, 0.7, {"startDeg": 340})],
+ "crash": [("hero", 0.62, 0.62, {"startDeg": 150}), ("top", 0.62, 0.62)],
+ "halt": [("crown", 0.78, 0.78, {"startDeg": 200}), ("baseClose", 0.78, 0.78, {"startDeg": 300}), ("profile", 0.78, 0.78, {"startDeg": 160})],
+ "rule": [("barsRule", 0, 1), ("barsRule", 1, 1, {"startDeg": 20, "radius": 200})],
+ "money": [("barsMoney", 0, 0.6), ("aerial", 0.78, 0.78, {"startDeg": 250}), ("baseClose", 0.78, 0.78, {"startDeg": 200})],
+ "court": [("riseDolly", 0.79, 0.79), ("midClose", 0.79, 0.79, {"startDeg": 60})],
+ "rescue": [("barsMoney", 1, 1, {"startDeg": 200, "radius": 180}), ("hero", 0.8, 0.8, {"startDeg": 60}), ("top", 0.8, 0.8)],
+ "restart": [("lifeTop", 0.82, 0.88), ("crown", 0.82, 0.9, {"startDeg": 300}), ("lifeTop2", 0.85, 0.9)],
+ "facade": [("facade", 0.85, 0.95), ("midClose", 0.88, 0.95, {"startDeg": 250})],
+ "crown": [("spireUp", 0.95, 1, {"startDeg": 60}), ("crown", 0.97, 1, {"startDeg": 120})],
+ "tenants": [("cut", 1, 1, {"startDeg": 70}), ("cutTop", 1, 1, {"startDeg": 100})],
+ "rank": [("barsRule", 1, 1, {"startDeg": 340, "radius": 230}), ("wide", 1, 1), ("profile", 1, 1, {"startDeg": 20})],
+ "lesson": [("hero", 1, 1, {"startDeg": 330}), ("low", 1, 1, {"startDeg": 330}), ("aerial", 1, 1, {"startDeg": 100})],
+ "outro": [("wide", 1, 1, {"startDeg": 250}), ("hero", 1, 1, {"startDeg": 20})],
+}

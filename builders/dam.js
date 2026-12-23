@@ -240,7 +240,9 @@ export default function buildDam(params = {}) {
     for (let k = pts.length - 1; k >= 0; k--) sh.lineTo(-pts[k][0] - 1.5 * S, pts[k][1] + 1.2 * S);
     const sg = new THREE.ExtrudeGeometry(sh, { depth: spill.x1 - spill.x0 - 4 * S, bevelEnabled: false });
     sg.rotateY(Math.PI / 2); sg.translate(spill.x0 + 2 * S, 0, 0);
-    spillSheet = addMesh(extras, sg, M(COL.whiteWater, { transparent: true, opacity: 0.85, roughness: 0.3 }), { shadow: false });
+    spillSheet = addMesh(extras, sg, M(0xd6f0ff, { transparent: true, opacity: 0.92, roughness: 0.25, emissive: 0x335566 }), { shadow: false });
+    const foam = addMesh(spillSheet, new THREE.CylinderGeometry(1, 1, 1, 24), M(0xffffff, { transparent: true, opacity: 0.85 }), { shadow: false });
+    foam.scale.set((spill.x1 - spill.x0) * 0.55, 3 * S, T(0) * 0.5); foam.position.set((spill.x0 + spill.x1) / 2, riverL + 1 * S, T(0) + T(0) * 0.35);
   }
   const ph = P.powerhouse ? (Array.isArray(P.powerhouse) ? P.powerhouse : [P.powerhouse]) : [];
   const houses = [], penstocks = [];
@@ -509,6 +511,7 @@ export default function buildDam(params = {}) {
   const api = {
     group, radius: Math.max(L * 0.6, H * 2.2) + 80 * S, topY: H, blocks,
     params: { L, H, B, T, zu, pool, riverL },
+    groundAt: (x, z) => ground(x, z),
     setProgress(p) {
       p = clamp01(p);
       lastP = p;
@@ -558,7 +561,7 @@ export default function buildDam(params = {}) {
       }
       // before / after the pour the 'frontier' is where the work is: river bank, cofferdam crest, dry pit, powerhouse
       if (p < st.concrete[0]) {
-        if (p < st.diversion[1]) { if (chanX != null) frontierV.set(chanX, cofH, (zcU + zcD) / 2); else frontierV.set(w0 + 25 * S, groundAtDam(w0 + 25 * S) + 0.5, zcU - 30 * S); }
+        if (p < st.diversion[1]) { if (chanX != null) frontierV.set(chanX, cofH, (zcU + zcD) / 2); else { const xb = w0 + Math.max(60 * S, H * 0.35); frontierV.set(xb, groundAtDam(xb) + 0.5, zcU - 30 * S); } }
         else if (p < st.cofferdam[1]) frontierV.set(-cofSpan * 0.3, cofH - 2 * S, zcU);
         else frontierV.set(w0 * 0.3, 0.6 * S, (zu(0) + T(0)) * 0.5);
       } else if (p > cw1 + 0.004 && houses[0]) frontierV.set((houses[0].x0 + houses[0].x1) / 2, phH * eq + 2.5 * S, houses[0].z0 + phD / 2);

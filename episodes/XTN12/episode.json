@@ -52,6 +52,126 @@
       "placed": 4
     },
     {
+      "id": "palmsDense",
+      "type": "story_ancient",
+      "part": "forest",
+      "palm": true,
+      "pos": [
+        -30,
+        0,
+        -75
+      ],
+      "count": 220,
+      "spread": 30,
+      "seed": 12
+    },
+    {
+      "id": "palmsSparse",
+      "type": "story_ancient",
+      "part": "forest",
+      "palm": true,
+      "pos": [
+        35,
+        0,
+        -75
+      ],
+      "count": 22,
+      "spread": 30,
+      "seed": 13
+    },
+    {
+      "id": "rats",
+      "type": "story_ancient",
+      "part": "rats",
+      "pos": [
+        -12,
+        0,
+        -48
+      ],
+      "count": 45,
+      "spread": 6,
+      "seed": 14
+    },
+    {
+      "id": "ratBars",
+      "type": "bars",
+      "pos": [
+        10,
+        0,
+        -48
+      ],
+      "rotY": -0.5,
+      "height": 10,
+      "items": [
+        {
+          "value": 0.3,
+          "text": "2 con",
+          "label": "năm 0"
+        },
+        {
+          "value": 2,
+          "text": "~1,4 triệu",
+          "label": "năm 30"
+        },
+        {
+          "value": 11.2,
+          "text": "~11,2 triệu",
+          "label": "năm 47"
+        }
+      ]
+    },
+    {
+      "id": "popBars",
+      "type": "bars",
+      "pos": [
+        0,
+        0,
+        55
+      ],
+      "height": 18,
+      "items": [
+        {
+          "value": 3,
+          "text": "vài nghìn",
+          "label": "ước tính thấp"
+        },
+        {
+          "value": 17,
+          "text": "hàng chục nghìn",
+          "label": "ước tính cao",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "road18",
+      "type": "story_ancient",
+      "part": "route",
+      "width": 1.2,
+      "points": [
+        [
+          -70,
+          0.2,
+          10
+        ],
+        [
+          -30,
+          0.2,
+          14
+        ],
+        [
+          20,
+          0.2,
+          14
+        ],
+        [
+          58,
+          0.2,
+          6
+        ]
+      ]
+    },
+    {
       "id": "life",
       "type": "site_life",
       "era": "ancient",
@@ -366,6 +486,45 @@
       "height": 6,
       "startDeg": 0,
       "sweep": 12
+    },
+    "palmsV": {
+      "preset": "orbit",
+      "center": [
+        2,
+        6,
+        -75
+      ],
+      "radius": 95,
+      "height": 35,
+      "startDeg": 0,
+      "sweep": 20
+    },
+    "ratsV": {
+      "preset": "zoomDetail",
+      "target": "rats:0",
+      "dir": [
+        0.3,
+        0.7,
+        1
+      ],
+      "fromDist": 9,
+      "toDist": 5
+    },
+    "ratBarsV": {
+      "preset": "orbit",
+      "center": "ratBars:0",
+      "radius": 30,
+      "height": 5,
+      "startDeg": -40,
+      "sweep": 20
+    },
+    "popV": {
+      "preset": "orbit",
+      "center": "popBars:0",
+      "radius": 46,
+      "height": 8,
+      "startDeg": -12,
+      "sweep": 20
     }
   },
   "shots": [
@@ -390,7 +549,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -412,7 +577,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -427,7 +598,13 @@
             "heightEnd": 110
           },
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -462,7 +639,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -487,7 +670,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -522,6 +711,14 @@
               ],
               "from": 0
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -532,7 +729,15 @@
           ],
           "camera": {
             "view": "slope"
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         },
         {
           "weight": 1,
@@ -551,6 +756,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -575,6 +788,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -604,6 +825,14 @@
               "text": "đá tuff (tro núi lửa nén)",
               "from": 2
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -615,7 +844,15 @@
           "camera": {
             "view": "slope",
             "startDeg": 120
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         }
       ]
     },
@@ -647,6 +884,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -669,6 +914,14 @@
               "sub": "133 hốc",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -690,6 +943,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -701,7 +962,15 @@
           "camera": {
             "view": "quarry",
             "startDeg": 130
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         }
       ]
     },
@@ -725,6 +994,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -751,6 +1028,14 @@
               "sub": "tùy ước tính",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -776,6 +1061,14 @@
               "text": "Hạ tượng xuống chân núi",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -786,7 +1079,15 @@
           ],
           "camera": {
             "view": "foot"
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         },
         {
           "weight": 1,
@@ -796,7 +1097,15 @@
           ],
           "camera": {
             "view": "walkFront"
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         }
       ]
     },
@@ -821,6 +1130,13 @@
               "sub": "cao khoảng 4 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats"
           ]
         },
         {
@@ -847,6 +1163,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats"
           ]
         },
         {
@@ -856,14 +1179,10 @@
             0.55
           ],
           "camera": {
-            "view": "giant",
-            "dir": [
-              0.2,
-              1,
-              0.3
-            ],
-            "fromDist": 60,
-            "toDist": 40
+            "view": "aerial",
+            "radius": 70,
+            "height": 120,
+            "startDeg": 160
           },
           "overlays": [
             {
@@ -883,6 +1202,13 @@
               "text": "bố cục rút gọn trong mô hình 3D",
               "from": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats"
           ]
         }
       ]
@@ -907,6 +1233,14 @@
               "sub": "tượng nằm trên xà gỗ",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -928,6 +1262,14 @@
               "sub": "tượng đứng thẳng, lắc để đi",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -938,7 +1280,15 @@
           ],
           "camera": {
             "view": "follow"
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         }
       ]
     },
@@ -962,6 +1312,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -981,6 +1339,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1004,6 +1370,14 @@
               "text": "Tượng \"đi bộ\"",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -1033,6 +1407,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1067,6 +1449,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -1091,6 +1481,14 @@
               "sub": "thân nghiêng về phía trước",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1120,6 +1518,14 @@
               "sub": "mặt cắt lõm",
               "from": 2
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -1154,6 +1560,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1169,7 +1583,15 @@
               0.4,
               -0.6
             ]
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         },
         {
           "weight": 1,
@@ -1188,6 +1610,14 @@
               "text": "Giả thuyết, chưa phải kết luận",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -1214,6 +1644,13 @@
               "from": 4,
               "to": 9
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats"
           ]
         },
         {
@@ -1225,7 +1662,14 @@
           "camera": {
             "view": "wide",
             "startDeg": 250
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats"
+          ]
         }
       ]
     },
@@ -1239,9 +1683,7 @@
             0.6
           ],
           "camera": {
-            "view": "slope",
-            "startDeg": 300,
-            "height": 50
+            "view": "palmsV"
           },
           "overlays": [
             {
@@ -1254,6 +1696,12 @@
               "marks": [],
               "from": 0
             }
+          ],
+          "hide": [
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1263,8 +1711,15 @@
             0.9
           ],
           "camera": {
-            "view": "low",
-            "startDeg": 200
+            "view": "palmsV",
+            "startDeg": 40,
+            "radius": 50,
+            "height": 10,
+            "center": [
+              35,
+              6,
+              -75
+            ]
           },
           "overlays": [
             {
@@ -1275,6 +1730,12 @@
               "source": "Lipo & cộng sự [S1]",
               "from": 2
             }
+          ],
+          "hide": [
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1285,7 +1746,13 @@
           ],
           "camera": {
             "view": "ahuBack"
-          }
+          },
+          "hide": [
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         }
       ]
     },
@@ -1299,15 +1766,7 @@
             0.8
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "life:3",
-            "dir": [
-              0.3,
-              0.4,
-              1
-            ],
-            "fromDist": 16,
-            "toDist": 7
+            "view": "ratsV"
           },
           "overlays": [
             {
@@ -1317,6 +1776,11 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "palmsSparse",
+            "popBars",
+            "road18"
           ]
         },
         {
@@ -1326,17 +1790,7 @@
             0.9
           ],
           "camera": {
-            "view": "ahuRow",
-            "from": [
-              50,
-              6,
-              30
-            ],
-            "to": [
-              50,
-              6,
-              -30
-            ]
+            "view": "ratBarsV"
           },
           "overlays": [
             {
@@ -1346,6 +1800,11 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsSparse",
+            "popBars",
+            "road18"
           ]
         },
         {
@@ -1355,9 +1814,21 @@
             1
           ],
           "camera": {
-            "view": "foot",
-            "startDeg": 330
-          }
+            "view": "palmsV",
+            "startDeg": 330,
+            "radius": 40,
+            "height": 6,
+            "center": [
+              -30,
+              6,
+              -60
+            ]
+          },
+          "hide": [
+            "palmsSparse",
+            "popBars",
+            "road18"
+          ]
         }
       ]
     },
@@ -1371,8 +1842,7 @@
             0.8
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 120
+            "view": "popV"
           },
           "overlays": [
             {
@@ -1382,6 +1852,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1402,6 +1879,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -1426,6 +1910,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1446,6 +1938,14 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1466,7 +1966,15 @@
               3,
               -24
             ]
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         }
       ]
     },
@@ -1490,6 +1998,14 @@
               "sub": "đá đỏ",
               "from": 1
             }
+          ],
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1503,7 +2019,13 @@
             "startDeg": 120
           },
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -1531,7 +2053,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1554,7 +2082,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1568,7 +2102,13 @@
             "startDeg": 120
           },
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -1589,7 +2129,15 @@
               0.3,
               1
             ]
-          }
+          },
+          "hide": [
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
+          ]
         },
         {
           "weight": 1,
@@ -1613,7 +2161,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]
@@ -1650,7 +2204,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1664,7 +2224,13 @@
             "startDeg": 140
           },
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         },
         {
@@ -1689,7 +2255,13 @@
             }
           ],
           "hide": [
-            "life"
+            "life",
+            "palmsDense",
+            "palmsSparse",
+            "popBars",
+            "ratBars",
+            "rats",
+            "road18"
           ]
         }
       ]

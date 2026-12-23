@@ -145,6 +145,75 @@
       "spread": 7,
       "stacks": 1,
       "work": "mix"
+    },
+    {
+      "id": "barsMoney",
+      "type": "bars",
+      "pos": [
+        -150,
+        0,
+        150
+      ],
+      "rotY": 180,
+      "height": 80,
+      "items": [
+        {
+          "value": 1.4,
+          "text": "~1,4 tỷ USD?",
+          "label": "theo CTBUH",
+          "ghost": true
+        },
+        {
+          "value": 0.27,
+          "text": "270 triệu USD?",
+          "label": "nguồn khác",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsHeights",
+      "type": "bars",
+      "pos": [
+        -150,
+        0,
+        -150
+      ],
+      "height": 90,
+      "items": [
+        {
+          "value": 461.2,
+          "text": "461,2 m",
+          "label": "đỉnh kiến trúc"
+        },
+        {
+          "value": 469.5,
+          "text": "469,5 m",
+          "label": "điểm cao nhất"
+        }
+      ]
+    },
+    {
+      "id": "barsCompare",
+      "type": "bars",
+      "pos": [
+        150,
+        0,
+        -150
+      ],
+      "height": 90,
+      "items": [
+        {
+          "value": 461.2,
+          "text": "461,2 m",
+          "label": "Landmark 81"
+        },
+        {
+          "value": 349,
+          "text": "349 m",
+          "label": "Keangnam Hanoi"
+        }
+      ]
     }
   ],
   "views": {
@@ -203,6 +272,33 @@
       ],
       "fromDist": 32,
       "toDist": 14
+    },
+    "barsMoney": {
+      "preset": "orbit",
+      "center": "barsMoney:0",
+      "radius": 208.0,
+      "height": 36.0,
+      "startDeg": 168,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsHeights": {
+      "preset": "orbit",
+      "center": "barsHeights:0",
+      "radius": 234.0,
+      "height": 40.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsCompare": {
+      "preset": "orbit",
+      "center": "barsCompare:0",
+      "radius": 234.0,
+      "height": 40.5,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
     }
   },
   "shots": [
@@ -216,7 +312,7 @@
             1
           ],
           "camera": {
-            "view": "hero"
+            "view": "riseDolly"
           },
           "overlays": [
             {
@@ -227,6 +323,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -238,7 +337,7 @@
             1
           ],
           "camera": {
-            "view": "wide"
+            "view": "hero"
           },
           "overlays": [
             {
@@ -250,6 +349,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -261,7 +363,7 @@
             1
           ],
           "camera": {
-            "view": "low"
+            "view": "foundation"
           },
           "overlays": [
             {
@@ -277,6 +379,10 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -310,6 +416,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -340,6 +449,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -352,24 +464,31 @@
         {
           "weight": 1,
           "progress": [
-            0.02,
-            0.12
+            0,
+            0
           ],
           "camera": {
-            "view": "foundation"
+            "view": "foundation",
+            "startDeg": 60
           },
           "hide": [
-            "city"
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.02,
-            0.12
+            0,
+            0
           ],
           "camera": {
-            "view": "life"
+            "view": "foundation2",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -379,17 +498,33 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.02,
-            0.12
+            0,
+            0
           ],
           "camera": {
-            "view": "pilesClose"
-          }
+            "view": "aerial",
+            "startDeg": 200
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -399,34 +534,53 @@
         {
           "weight": 1,
           "progress": [
-            0.02,
-            0.12
+            0.4,
+            0.8
           ],
           "camera": {
-            "view": "lifeCar"
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.12,
-            0.12
-          ],
-          "camera": {
-            "view": "raftTop"
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.02,
-            0.12
-          ],
-          "camera": {
-            "view": "foundation2"
+            "view": "midClose"
           },
           "hide": [
-            "city"
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.9
+          ],
+          "camera": {
+            "view": "riseDolly"
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            1
+          ],
+          "camera": {
+            "view": "aerial",
+            "startDeg": 300
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -437,11 +591,12 @@
         {
           "weight": 1,
           "progress": [
-            0.12,
-            0.12
+            1,
+            1
           ],
           "camera": {
-            "view": "baseClose"
+            "view": "hero",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -468,16 +623,23 @@
               "from": 4.8,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.12,
-            0.12
+            1,
+            1
           ],
           "camera": {
-            "view": "topDown"
+            "view": "low"
           },
           "overlays": [
             {
@@ -506,6 +668,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -517,7 +682,7 @@
             1
           ],
           "camera": {
-            "view": "street"
+            "view": "baseClose"
           },
           "overlays": [
             {
@@ -534,6 +699,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -546,11 +714,12 @@
         {
           "weight": 1,
           "progress": [
-            0.03,
-            0.065
+            0.1,
+            0.12
           ],
           "camera": {
-            "view": "cut"
+            "view": "foundation",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -566,19 +735,10 @@
             }
           ],
           "hide": [
-            "city"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "top"
-          },
-          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -586,13 +746,36 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.1,
+            0.12
           ],
           "camera": {
-            "view": "midClose"
+            "view": "pilesClose",
+            "startDeg": 60
           },
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.12
+          ],
+          "camera": {
+            "view": "foundation2"
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -606,15 +789,10 @@
           "weight": 1,
           "progress": [
             0.03,
-            0.065
+            0.08
           ],
           "camera": {
-            "view": "life",
-            "dir": [
-              0.614,
-              0.35,
-              -1.124
-            ]
+            "view": "pilesClose"
           },
           "overlays": [
             {
@@ -635,18 +813,12 @@
               "from": 8,
               "to": 11
             }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
           ],
-          "camera": {
-            "view": "riseDolly"
-          },
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -654,11 +826,29 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.04,
+            0.08
           ],
           "camera": {
-            "view": "crown"
+            "view": "foundation"
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.04,
+            0.07
+          ],
+          "camera": {
+            "view": "lifeTop"
           },
           "overlays": [
             {
@@ -670,8 +860,10 @@
             }
           ],
           "hide": [
-            "life",
-            "lifeTop"
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life"
           ]
         }
       ]
@@ -682,11 +874,12 @@
         {
           "weight": 1,
           "progress": [
-            0.03,
-            0.065
+            0.08,
+            0.08
           ],
           "camera": {
-            "view": "midClose"
+            "view": "pilesClose",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -696,20 +889,29 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.05,
+            0.08
           ],
           "camera": {
-            "view": "cutWide"
+            "view": "life"
           },
           "hide": [
-            "city",
-            "life",
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "lifeTop"
           ]
         }
@@ -721,16 +923,11 @@
         {
           "weight": 1,
           "progress": [
-            0.03,
-            0.065
+            0.08,
+            0.1
           ],
           "camera": {
-            "view": "lifeCar",
-            "dir": [
-              1.106,
-              0.4,
-              0.516
-            ]
+            "view": "lifeCar"
           },
           "overlays": [
             {
@@ -740,18 +937,27 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.09,
+            0.1
           ],
           "camera": {
-            "view": "spireUp"
+            "view": "raftTop"
           },
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -759,11 +965,16 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.08,
+            0.1
           ],
           "camera": {
-            "view": "facade"
+            "view": "life",
+            "dir": [
+              -1,
+              0.4,
+              0.4
+            ]
           },
           "overlays": [
             {
@@ -775,7 +986,9 @@
             }
           ],
           "hide": [
-            "life",
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "lifeTop"
           ]
         }
@@ -787,11 +1000,12 @@
         {
           "weight": 1,
           "progress": [
-            0.12,
+            0.11,
             0.12
           ],
           "camera": {
-            "view": "baseClose"
+            "view": "foundation",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -801,16 +1015,25 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.03,
-            0.065
+            0.12,
+            0.12
           ],
           "camera": {
-            "view": "coreClose"
+            "view": "foundation2",
+            "startDeg": 350
           },
           "overlays": [
             {
@@ -822,7 +1045,12 @@
             }
           ],
           "hide": [
-            "city"
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -832,8 +1060,7 @@
             0.12
           ],
           "camera": {
-            "view": "baseClose",
-            "startDeg": 108
+            "view": "topDown"
           },
           "overlays": [
             {
@@ -843,6 +1070,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -853,11 +1087,16 @@
         {
           "weight": 1,
           "progress": [
-            0.16,
-            0.38
+            0.11,
+            0.12
           ],
           "camera": {
-            "view": "frontier"
+            "view": "lifeCar",
+            "dir": [
+              0.4,
+              0.5,
+              -1
+            ]
           },
           "overlays": [
             {
@@ -867,16 +1106,22 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.16,
-            0.38
+            0.11,
+            0.12
           ],
           "camera": {
-            "view": "lifeTop"
+            "view": "lifeTop2"
           },
           "overlays": [
             {
@@ -886,17 +1131,34 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.16,
-            0.38
+            0.11,
+            0.12
           ],
           "camera": {
-            "view": "coreClose"
-          }
+            "view": "life",
+            "dir": [
+              0.8,
+              0.5,
+              0.6
+            ]
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -906,12 +1168,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 108
+            "view": "barsMoney"
           },
           "overlays": [
             {
@@ -924,6 +1185,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -935,8 +1199,8 @@
             1
           ],
           "camera": {
-            "view": "street",
-            "startDeg": 108
+            "view": "hero",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -949,6 +1213,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -961,11 +1228,11 @@
         {
           "weight": 1,
           "progress": [
-            0.75,
-            0.9
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop2"
+            "view": "cut"
           },
           "overlays": [
             {
@@ -975,36 +1242,42 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.43,
-            0.535
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop",
-            "dir": [
-              0.516,
-              0.55,
-              -1.106
-            ]
-          }
+            "view": "cutZ"
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.765,
-            0.818
+            0.5,
+            0.6
           ],
           "camera": {
-            "view": "lifeTop2",
-            "dir": [
-              -0.881,
-              0.45,
-              0.765
-            ]
+            "view": "lifeTop2"
           },
           "overlays": [
             {
@@ -1014,6 +1287,12 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life"
           ]
         }
       ]
@@ -1024,11 +1303,11 @@
         {
           "weight": 1,
           "progress": [
-            0.4,
-            0.4
+            0.16,
+            0.38
           ],
           "camera": {
-            "view": "cut"
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -1044,22 +1323,21 @@
             }
           ],
           "hide": [
-            "city"
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.182,
-            0.259
+            0.2,
+            0.35
           ],
           "camera": {
-            "view": "frontier",
-            "dir": [
-              0.713,
-              0.45,
-              -1.141
-            ]
+            "view": "coreClose"
           },
           "overlays": [
             {
@@ -1069,6 +1347,13 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1079,11 +1364,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "cutZ"
+            "view": "cut",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -1099,6 +1385,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "city",
             "life",
             "lifeTop"
@@ -1123,6 +1412,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "city",
             "life",
             "lifeTop"
@@ -1136,11 +1428,12 @@
         {
           "weight": 1,
           "progress": [
-            0.43,
-            0.535
+            0.25,
+            0.25
           ],
           "camera": {
-            "view": "facade"
+            "view": "cutZ",
+            "startDeg": 350
           },
           "overlays": [
             {
@@ -1154,18 +1447,32 @@
               "from": 1,
               "to": 10
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.43,
-            0.535
+            0.25,
+            0.3
           ],
           "camera": {
-            "view": "midClose",
-            "startDeg": 108
-          }
+            "view": "midClose"
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1175,15 +1482,15 @@
         {
           "weight": 1,
           "progress": [
-            0.182,
-            0.259
+            0.5,
+            0.6
           ],
           "camera": {
-            "view": "coreClose",
+            "view": "frontier",
             "dir": [
-              0.73,
-              0.35,
-              0.684
+              -1,
+              0.45,
+              0.4
             ]
           },
           "overlays": [
@@ -1194,16 +1501,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.43,
-            0.535
+            0.5,
+            0.6
           ],
           "camera": {
-            "view": "riseDolly"
+            "view": "lifeTop"
           },
           "overlays": [
             {
@@ -1213,6 +1527,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life"
           ]
         }
       ]
@@ -1223,16 +1543,11 @@
         {
           "weight": 1,
           "progress": [
-            0.336,
-            0.38
+            0.4,
+            0.7
           ],
           "camera": {
-            "view": "life",
-            "dir": [
-              -1.213,
-              0.35,
-              -0.41
-            ]
+            "view": "facade"
           },
           "overlays": [
             {
@@ -1242,19 +1557,11 @@
               "from": 1,
               "to": 6
             }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
           ],
-          "camera": {
-            "view": "hero",
-            "startDeg": 108
-          },
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1262,12 +1569,27 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.6,
+            0.7
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 108
+            "view": "lifeTop2"
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.8
+          ],
+          "camera": {
+            "view": "street"
           },
           "overlays": [
             {
@@ -1279,6 +1601,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1291,12 +1616,12 @@
         {
           "weight": 1,
           "progress": [
-            0.765,
-            0.818
+            0.6,
+            0.8
           ],
           "camera": {
-            "view": "profile",
-            "startDeg": 108
+            "view": "midClose",
+            "startDeg": 140
           },
           "overlays": [
             {
@@ -1312,6 +1637,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1320,23 +1648,27 @@
           "weight": 1,
           "progress": [
             0.7,
-            0.7
+            0.85
           ],
           "camera": {
-            "view": "street"
+            "view": "crown"
           },
           "hide": [
-            "city"
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.7,
+            0.8
           ],
           "camera": {
-            "view": "cutZ"
+            "view": "baseClose"
           },
           "overlays": [
             {
@@ -1348,6 +1680,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1360,12 +1695,11 @@
         {
           "weight": 1,
           "progress": [
-            0.765,
-            0.818
+            0.9,
+            1
           ],
           "camera": {
-            "view": "crown",
-            "startDeg": 108
+            "view": "spireUp"
           },
           "overlays": [
             {
@@ -1375,17 +1709,24 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.91,
-            0.945
+            0.92,
+            1
           ],
           "camera": {
-            "view": "spireUp",
-            "startDeg": 108
+            "view": "crown",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1395,19 +1736,28 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.85,
+            0.9
           ],
           "camera": {
-            "view": "cut"
+            "view": "coreClose"
           },
           "hide": [
-            "city",
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1420,12 +1770,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
+            0,
             1
           ],
           "camera": {
-            "view": "top",
-            "startDeg": 108
+            "view": "barsHeights"
           },
           "overlays": [
             {
@@ -1437,6 +1786,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsMoney",
+            "city",
             "life",
             "lifeTop"
           ]
@@ -1448,8 +1800,8 @@
             1
           ],
           "camera": {
-            "view": "topDown",
-            "startDeg": 108
+            "view": "spireUp",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1461,6 +1813,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1472,10 +1827,12 @@
             1
           ],
           "camera": {
-            "view": "riseDolly"
+            "view": "top"
           },
           "hide": [
-            "city",
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1488,31 +1845,29 @@
         {
           "weight": 1,
           "progress": [
-            0.64,
-            0.7
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop",
-            "dir": [
-              -1.179,
-              0.55,
-              -0.316
-            ]
-          }
+            "view": "crown",
+            "startDeg": 60
+          },
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.336,
-            0.38
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeCar",
-            "dir": [
-              0.316,
-              0.4,
-              -1.179
-            ]
+            "view": "wide"
           },
           "overlays": [
             {
@@ -1522,6 +1877,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1532,12 +1894,11 @@
         {
           "weight": 1,
           "progress": [
-            0.87,
-            0.9
+            0,
+            1
           ],
           "camera": {
-            "view": "crown",
-            "startDeg": 179
+            "view": "barsCompare"
           },
           "overlays": [
             {
@@ -1547,21 +1908,25 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.87,
-            0.9
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop2",
-            "dir": [
-              0.906,
-              0.45,
-              0.734
-            ]
+            "view": "barsCompare",
+            "startDeg": 20,
+            "radius": 180
           },
           "overlays": [
             {
@@ -1571,6 +1936,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsHeights",
+            "barsMoney",
+            "city",
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1585,8 +1957,8 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 179
+            "view": "wide",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1597,6 +1969,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1608,10 +1983,13 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "startDeg": 179
+            "view": "top",
+            "startDeg": 150
           },
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1623,8 +2001,8 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 179
+            "view": "foundation",
+            "startDeg": 70
           },
           "overlays": [
             {
@@ -1643,6 +2021,10 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeights",
+            "barsMoney",
+            "city",
             "life",
             "lifeTop"
           ]
