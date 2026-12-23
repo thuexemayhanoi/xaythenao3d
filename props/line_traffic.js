@@ -18,6 +18,9 @@ export default function lineTraffic(p) {
   const yAt = typeof road.y === 'function' ? road.y : () => road.y;
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qr = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
   const v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+  // slope of the route under a vehicle of length l, as a rotation applied on top of its heading
+  const qz = new THREE.Quaternion(), qo = new THREE.Quaternion(), Z = new THREE.Vector3(0, 0, 1);
+  const pitch = (x, l, head) => { const h = l / 2; return qo.copy(qz.setFromAxisAngle(Z, Math.atan((yAt(Math.min(x1, x + h)) - yAt(Math.max(x0, x - h))) / l))).multiply(head); };
   let update, anchorFn = null;
 
   if (kind === 'cars') {
@@ -43,9 +46,9 @@ export default function lineTraffic(p) {
       list.forEach((it, i) => {
         const d = (it.off + it.v * ctx.t) % Lr, x = it.dir > 0 ? x0 + d : x1 - d, y = yAt(x);
         const [L, H, W] = it.bike ? [1.9, 1.3, 0.7] : it.big ? [11, 3.4, 2.5] : [4.4, 1.3, 1.85];
-        body.setMatrixAt(i, m4.compose(v3.set(x, y + 0.45 + H / 2, it.z), it.dir > 0 ? q : qr, s3.set(L, H, W)));
+        body.setMatrixAt(i, m4.compose(v3.set(x, y + 0.45 + H / 2, it.z), pitch(x, L, it.dir > 0 ? q : qr), s3.set(L, H, W)));
         const cl = it.bike ? 0 : it.big ? 2.2 : 2.2;
-        cab.setMatrixAt(i, m4.compose(v3.set(x + (it.big ? it.dir * (L / 2 - 1.2) : 0), y + 0.45 + H + 0.35, it.z), it.dir > 0 ? q : qr, s3.set(cl, it.bike ? 0.01 : 0.8, W * 0.9)));
+        cab.setMatrixAt(i, m4.compose(v3.set(x + (it.big ? it.dir * (L / 2 - 1.2) : 0), y + 0.45 + H + 0.35, it.z), pitch(x, L, it.dir > 0 ? q : qr), s3.set(cl, it.bike ? 0.01 : 0.8, W * 0.9)));
       });
       body.instanceMatrix.needsUpdate = cab.instanceMatrix.needsUpdate = true;
     };
@@ -86,19 +89,20 @@ export default function lineTraffic(p) {
           const d = head - k * (look.len + 0.6), x = tr.dir > 0 ? x0 + d : x1 - d, i = ti * nCars + k;
           const inside = x > x0 - 2 && x < x1 + 2;
           if (!inside) { body.setMatrixAt(i, zero); stripe.setMatrixAt(i, zero); win.setMatrixAt(i, zero); continue; }
-          const y = yAt(x) + (p.lift ?? 1.1);
           const L = look.len - (look.nose && (k === 0 || k === nCars - 1) ? look.nose * 0.55 : 0);
           const xc = x - tr.dir * (k === 0 && look.nose ? look.nose * 0.275 : 0) + (k === nCars - 1 && look.nose ? tr.dir * look.nose * 0.275 : 0);
-          body.setMatrixAt(i, m4.compose(v3.set(xc, y + look.h / 2, tr.z), q, s3.set(L, look.h, look.w)));
-          stripe.setMatrixAt(i, m4.compose(v3.set(xc, y + look.h * 0.42, tr.z), q, s3.set(L + 0.02, 0.35, look.w + 0.04)));
-          win.setMatrixAt(i, m4.compose(v3.set(xc, y + look.h * 0.68, tr.z), q, s3.set(L * 0.86, 0.6, look.w + 0.03)));
+          const y = yAt(xc) + (p.lift ?? 1.1), qc = pitch(xc, L, q);
+          body.setMatrixAt(i, m4.compose(v3.set(xc, y + look.h / 2, tr.z), qc, s3.set(L, look.h, look.w)));
+          stripe.setMatrixAt(i, m4.compose(v3.set(xc, y + look.h * 0.42, tr.z), qc, s3.set(L + 0.02, 0.35, look.w + 0.04)));
+          win.setMatrixAt(i, m4.compose(v3.set(xc, y + look.h * 0.68, tr.z), qc, s3.set(L * 0.86, 0.6, look.w + 0.03)));
         }
         // noses at both ends
         for (const e of [0, 1]) {
           const k = e ? nCars - 1 : 0, d = head - k * (look.len + 0.6) + (e ? -look.len / 2 : look.len / 2);
           const x = tr.dir > 0 ? x0 + d : x1 - d, inside = look.nose && x > x0 && x < x1;
           const facing = (e === 0) === (tr.dir > 0) ? q : qr;
-          nose.setMatrixAt(ti * 2 + e, inside ? m4.compose(v3.set(x - (e === 0 ? 1 : -1) * tr.dir * look.nose * 0.55, yAt(x) + (p.lift ?? 1.1), tr.z), facing, s3.set(look.nose * 0.55, look.h, look.w)) : zero);
+          const xn = x - (e === 0 ? 1 : -1) * tr.dir * look.nose * 0.55;
+          nose.setMatrixAt(ti * 2 + e, inside ? m4.compose(v3.set(xn, yAt(xn) + (p.lift ?? 1.1), tr.z), pitch(xn, 6, facing), s3.set(look.nose * 0.55, look.h, look.w)) : zero);
         }
         { // steam locomotive: chimney and a trail of smoke puffs
           const xh = tr.dir > 0 ? x0 + head - look.len * 0.25 : x1 - head + look.len * 0.25, on = look.steam && xh > x0 && xh < x1;
