@@ -1,19 +1,34 @@
 from c1_apply import bars_view
 R = {"show": ["ruins"]}
-DEFAULT_HIDE = ["ruins"]
-PROPS = [{"id": "ruins", "type": "tower_ruins", "floor": 5, "count": 170, "spread": 110},
+DEFAULT_HIDE = ["ruins", "fort", "seabed"]
+PROPS = [{"id": "sea", "type": "tower_sea", "islands": [{"x": 0, "z": 0, "rx": 140, "rz": 90, "h": 3}], "lands": [{"x": 0, "z": 900, "w": 5000, "d": 900, "h": 3}], "rocks": 60,
+          "causeways": [{"from": [-60, 80], "to": [-60, 452], "width": 20}]},
+         {"id": "port", "type": "village", "style": "ancient", "pos": [-260, 1.8, 560], "houses": 26, "spread": 90, "fields": 2, "trees": 30, "people": 12, "seed": 11},
+         {"id": "port2", "type": "village", "style": "ancient", "pos": [160, 1.8, 600], "houses": 22, "spread": 80, "fields": 2, "trees": 26, "people": 8, "seed": 12},
+         {"id": "boat2", "type": "ship", "kind": "junk", "length": 22, "level": -0.8, "path": [[-200, 300], [260, 330]], "move": {"by": "time", "range": [0, 50]}},
+         {"id": "boat3", "type": "ship", "kind": "junk", "length": 18, "level": -0.8, "path": [[300, -60], [320, 260]], "move": {"by": "time", "range": [0, 45]}},
+         {"id": "stones", "type": "blockPiles", "piles": [[45, -55], [-50, -60], [60, 40]]},
+         {"id": "seabed", "type": "tower_seabed", "pos": [-260, 0, -170], "lift": [0.9, 1]},
+         {"id": "ruins", "type": "tower_ruins", "floor": 5, "count": 170, "spread": 110},
+         {"id": "fort", "type": "tower_fort"},
          {"id": "boat", "type": "ship", "kind": "junk", "length": 26, "level": -0.8, "path": [[-320, -220], [120, -200]], "move": {"by": "time", "range": [0, 40]}},
          {"id": "barsHeight", "type": "bars", "pos": [-160, 0, -40], "rotY": 0, "height": 60, "items": [{"value": 100, "text": "100 m"}, {"value": 103, "text": "≈103 m", "label": "mô hình"}, {"value": 122, "text": "122 m"}, {"value": 140, "text": "140 m"}, {"value": 162, "text": "162 m", "ghost": True}]},
          {"id": "barsCompare", "type": "bars", "pos": [160, 0, -40], "height": 60, "items": [{"value": 146, "text": "146 m", "label": "Kim tự tháp Giza"}, {"value": 103, "text": "≈103 m", "label": "Hải đăng Pharos"}]},
-         {"id": "barsMoney", "type": "bars", "pos": [0, 0, 120], "rotY": 180, "height": 40, "items": [{"value": 800, "text": "800 talent bạc", "label": "chi phí theo một nguồn cổ", "ghost": True}]}]
+         {"id": "barsMoney", "type": "bars", "pos": [0, 0, 120], "rotY": 180, "height": 40, "items": [{"value": 800, "text": "800 talent bạc", "label": "theo Pliny", "ghost": True}, {"value": 8000, "text": "cả ngân khố", "label": "Ptolemy I lên ngôi (ước tính)", "ghost": True}]}]
 VIEWS = {"barsHeight": bars_view("barsHeight", 60, -12), "barsCompare": bars_view("barsCompare", 60, -12), "barsMoney": bars_view("barsMoney", 40, 168),
          "boat": {"preset": "zoomDetail", "target": "boat:0", "dir": [0.4, 0.35, 1], "fromDist": 90, "toDist": 45},
+         "seabedView": {"preset": "orbit", "center": [-260, -7, -170], "radius": 55, "height": 3, "startDeg": 30, "sweep": 20, "fov": 50},
+         "seabedClose": {"preset": "zoomDetail", "target": "seabed:1", "dir": [1, 0.15, 1], "fromDist": 40, "toDist": 26},
+         "liftView": {"preset": "zoomDetail", "target": "seabed:2", "dir": [1, 0.12, 0.7], "fromDist": 48, "toDist": 30},
+         "fortView": {"preset": "orbit", "center": [0, 10, 0], "radius": 110, "height": 25, "startDeg": 200, "sweep": 25, "fov": 45},
+         "portView": {"preset": "zoomDetail", "target": "port:0", "dir": [0.3, 0.45, -1], "fromDist": 240, "toDist": 150},
+         "causewayView": {"preset": "orbit", "center": [-60, 0, 260], "radius": 170, "height": 45, "startDeg": 250, "sweep": 20, "fov": 45},
          "shore": {"preset": "orbit", "center": [0, 2, 0], "radius": 95, "height": 6, "startDeg": 30, "sweep": 25, "lookUp": 4, "fov": 48}}
 MAP = {
  "hook": [("hero", 1, 1), ("low", 1, 1), ("crown", 1, 1, {"startDeg": 200})],
  "map": [("aerial", 1, 1), ("wide", 1, 1)],
- "why": [("boat", 0, 0), ("aerial", 0, 0, {"startDeg": 60}), ("wide", 0, 0, {"startDeg": 300})],
- "order": [("hero", 1, 1, {"startDeg": 120}), ("topDown", 1, 1), ("profile", 1, 1)],
+ "why": [("boat", 0, 0), ("portView", 0, 0), ("causewayView", 0, 0)],
+ "order": [("hero", 1, 1, {"startDeg": 120}), ("causewayView", 1, 1, {"startDeg": 100}), ("profile", 1, 1)],
  "height": [("barsHeight", 0, 1), ("barsHeight", 1, 1, {"startDeg": 20, "radius": 130}), ("riseDolly", 1, 1), ("low", 1, 1, {"startDeg": 100})],
  "compare": [("barsCompare", 0, 1), ("barsCompare", 1, 1, {"startDeg": 20, "radius": 130})],
  "found": [("foundation", 0.03, 0.08), ("hero", 0.08, 0.08, {"startDeg": 160}), ("topDown", 0.08, 0.08)],
@@ -28,8 +43,8 @@ MAP = {
  "statue": [("crown", 1, 1, {"startDeg": 30}), ("low", 1, 1, {"startDeg": 200})],
  "balawi": [("midClose", 1, 1, {"startDeg": 150}), ("baseClose", 1, 1), ("street", 1, 1)],
  "quake": [("hero", 1, 1, {"show": ["ruins"], "startDeg": 60}), ("baseClose", 1, 1, {"show": ["ruins"], "startDeg": 200})],
- "qaitbay": [("low", 1, 1, {"show": ["ruins"], "startDeg": 300}), ("aerial", 1, 1, R)],
- "seabed": [("shore", 1, 1, R), ("topDown", 1, 1, {"show": ["ruins"], "startDeg": 200})],
- "blocks": [("shore", 1, 1, {"show": ["ruins"], "startDeg": 150}), ("wide", 1, 1, {"show": ["ruins"], "startDeg": 200}), ("baseClose", 1, 1, {"show": ["ruins"], "startDeg": 90})],
- "outro": [("hero", 1, 1, {"startDeg": 250}), ("wide", 1, 1, {"startDeg": 100}), ("aerial", 1, 1, {"startDeg": 20})],
+ "qaitbay": [("fortView", 1, 1, {"show": ["fort"]}), ("aerial", 1, 1, {"show": ["fort"], "startDeg": 300})],
+ "seabed": [("seabedView", 1, 1, {"show": ["seabed", "ruins"]}), ("seabedClose", 1, 1, {"show": ["seabed"]})],
+ "blocks": [("liftView", 0.9, 1, {"show": ["seabed", "ruins"]}), ("seabedClose", 1, 1, {"show": ["seabed"], "dir": [-1, 0.2, 0.5]}), ("shore", 1, 1, {"show": ["ruins"], "startDeg": 150})],
+ "outro": [("hero", 1, 1, {"startDeg": 250}), ("portView", 1, 1, {"dir": [-0.4, 0.5, -1]}), ("aerial", 1, 1, {"startDeg": 20})],
 }
