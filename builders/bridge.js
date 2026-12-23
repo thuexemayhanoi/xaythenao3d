@@ -359,7 +359,7 @@ function cableStayed(B, P) {
 
   // --- pylons and stay geometry (anchors)
   const pylonParts = (xp, tw) => {
-    const y0 = onDeck ? deckY(xp) : foundation(B, pit, xp, 30, W + 16, S.found[0], S.found[1], 24);
+    const y0 = onDeck ? deckY(xp) : foundation(B, pit, xp, 30, W + 16, S.found[0], S.found[1], P.pileDepth ?? 24);
     const yH = pylTop(xp), dk = deckY(xp);
     const items = [];
     const leg = (a, b, sx, sz, t0, t1) => {
@@ -400,6 +400,17 @@ function cableStayed(B, P) {
     return { y0, yH, yLo, anchorZ, items, xp };
   };
   const pyls = pylX.map(xp => pylonParts(xp, method === 'launch' ? S.pylons : S.pylon));
+  // soil layers behind the pylon foundations, shown only in a lengthwise (z) section cut
+  if (P.soilSection) {
+    const soil = new THREE.Group(), zb = -(W / 2 + 12), dep = (P.pileDepth ?? 24) + 20;
+    const layers = P.soilSection.layers ?? [[0, 0.3, 0x8f8068], [0.3, 0.65, 0xa58a5c], [0.65, 1, 0xc2a46a]];
+    for (const xp of pylX) for (const [a, b, c] of layers) {
+      const bed = Math.min(B.groundAt(xp), -2), y0 = bed - a * dep, y1 = bed - b * dep;
+      const o = new THREE.Mesh(GEO.box, M(c, { roughness: 1 })); o.scale.set(160, y0 - y1, 2); o.position.set(xp, (y0 + y1) / 2, zb); soil.add(o);
+    }
+    B.obj(soil);
+    B.updaters.push(() => { soil.visible = !!(B.cut && B.cut.axis === 'z'); });
+  }
   B.add(GEO.box, M(onDeck ? COL.steelWhite : COL.pier), pyl);
   B.add(GEO.box, M(COL.cap), cross);
 

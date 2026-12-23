@@ -1,6 +1,7 @@
 // Simple landmark/structure props around bridges, real size (m).
 //   { "type": "bridge_landmark", "kind": "eiffel", "pos": [x,y,z], "height": 330 }   Eiffel tower silhouette for size comparisons
 //   { "type": "bridge_landmark", "kind": "toll", "pos": [x,y,z], "lanes": 8, "rotY": 0 } toll plaza: road slab, canopy, booths, barriers
+//   { "type": "bridge_landmark", "kind": "ferry", "pos": [x,0,z], "cross": 1200, "speed": 3 } car ferry going back and forth along x
 //   { "type": "bridge_landmark", "kind": "ruler", "pos": [x,y,z], "height": 343, "color": 0xffc21a } vertical measuring pole with ticks
 // anchor(0) = base, anchor(1) = top.
 import * as THREE from 'three';
@@ -50,7 +51,34 @@ function ruler(H, color) {
   return g;
 }
 
+function ferry() {
+  const g = new THREE.Group();
+  box(g, M(0xf3f3ee), 44, 2.4, 14, 0, 0.6, 0);
+  box(g, M(0x2f7fd6), 44.2, 0.6, 14.2, 0, -0.2, 0);
+  box(g, M(0x5b6068), 42, 0.2, 12, 0, 1.9, 0);
+  box(g, M(0xf3f3ee), 6, 5, 3, 4, 4.4, -5.5);
+  box(g, M(0x9fd4f2, { roughness: 0.2 }), 6.1, 1.2, 3.1, 4, 5.8, -5.5);
+  for (const x of [-23, 23]) box(g, M(0xffc21a), 2, 0.3, 11, x, 2.2, 0, x > 0 ? 0.25 : -0.25);
+  const cols = [0xd8382b, 0xf3f0e6, 0x2f7fd6, 0x2b2f36, 0xf2b705, 0x9aa3ad, 0x1d8f6a];
+  let k = 0;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) {
+    if (r === 0 && c > 3) continue;
+    const big = (r + c) % 5 === 0;
+    box(g, M(cols[k++ % cols.length], { roughness: 0.5 }), big ? 9 : 4.4, big ? 3 : 1.4, 1.9, -16 + c * 6.2, big ? 3.5 : 2.7, -3 + r * 3.6);
+  }
+  return g;
+}
+
 export default function bridgeLandmark(p) {
+  if (p.kind === 'ferry') {
+    const group = new THREE.Group(), f = ferry(); group.add(f);
+    const L = p.cross ?? 1000, v = p.speed ?? 3;
+    return {
+      group,
+      update({ t }) { const k = (t * v / L) % 2, d = k > 1 ? 2 - k : k; f.position.x = (d - 0.5) * L; f.rotation.y = k > 1 ? Math.PI : 0; },
+      anchor: () => f.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 3, 0)),
+    };
+  }
   const H = p.height ?? 330;
   const group = p.kind === 'toll' ? toll(p.lanes ?? 8) : p.kind === 'ruler' ? ruler(H, p.color ?? 0xffc21a) : eiffel(H);
   return { group, update() {}, anchor: i => group.localToWorld(new THREE.Vector3(0, i ? (p.kind === 'toll' ? 9 : H) : 0, 0)) };
