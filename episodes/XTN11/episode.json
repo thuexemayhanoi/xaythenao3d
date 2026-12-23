@@ -90,6 +90,113 @@
       "spread": 7,
       "stacks": 1,
       "work": "mix"
+    },
+    {
+      "id": "ruins",
+      "type": "tower_ruins",
+      "floor": 5,
+      "count": 170,
+      "spread": 110
+    },
+    {
+      "id": "boat",
+      "type": "ship",
+      "kind": "junk",
+      "length": 26,
+      "level": -0.8,
+      "path": [
+        [
+          -320,
+          -220
+        ],
+        [
+          120,
+          -200
+        ]
+      ],
+      "move": {
+        "by": "time",
+        "range": [
+          0,
+          40
+        ]
+      }
+    },
+    {
+      "id": "barsHeight",
+      "type": "bars",
+      "pos": [
+        -160,
+        0,
+        -40
+      ],
+      "rotY": 0,
+      "height": 60,
+      "items": [
+        {
+          "value": 100,
+          "text": "100 m"
+        },
+        {
+          "value": 103,
+          "text": "≈103 m",
+          "label": "mô hình"
+        },
+        {
+          "value": 122,
+          "text": "122 m"
+        },
+        {
+          "value": 140,
+          "text": "140 m"
+        },
+        {
+          "value": 162,
+          "text": "162 m",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsCompare",
+      "type": "bars",
+      "pos": [
+        160,
+        0,
+        -40
+      ],
+      "height": 60,
+      "items": [
+        {
+          "value": 146,
+          "text": "146 m",
+          "label": "Kim tự tháp Giza"
+        },
+        {
+          "value": 103,
+          "text": "≈103 m",
+          "label": "Hải đăng Pharos"
+        }
+      ]
+    },
+    {
+      "id": "barsMoney",
+      "type": "bars",
+      "pos": [
+        0,
+        0,
+        120
+      ],
+      "rotY": 180,
+      "height": 40,
+      "items": [
+        {
+          "value": 800,
+          "text": "800 talent bạc",
+          "label": "chi phí theo một nguồn cổ",
+          "ghost": true
+        }
+      ]
     }
   ],
   "stages": [
@@ -147,23 +254,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "wide"
-          },
-          "overlays": [],
-          "hide": [
-            "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -175,6 +271,26 @@
           "camera": {
             "view": "low"
           },
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "crown",
+            "startDeg": 200
+          },
           "overlays": [
             {
               "type": "title",
@@ -184,8 +300,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -217,8 +337,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -228,7 +352,7 @@
             1
           ],
           "camera": {
-            "view": "profile"
+            "view": "wide"
           },
           "overlays": [
             {
@@ -240,8 +364,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -252,11 +380,11 @@
         {
           "weight": 1,
           "progress": [
-            0.86,
-            0.97
+            0,
+            0
           ],
           "camera": {
-            "view": "crown"
+            "view": "boat"
           },
           "overlays": [
             {
@@ -269,29 +397,55 @@
               "text": "Thủy thủ cần một điểm mốc",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.97,
-            1
+            0,
+            0
           ],
           "camera": {
-            "view": "spireUp"
+            "view": "aerial",
+            "startDeg": 60
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.86,
-            0.97
+            0,
+            0
           ],
           "camera": {
-            "view": "lifeTop2"
+            "view": "wide",
+            "startDeg": 300
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
+          ]
         }
       ]
     },
@@ -301,11 +455,12 @@
         {
           "weight": 1,
           "progress": [
-            0.1,
-            0.5
+            1,
+            1
           ],
           "camera": {
-            "view": "life"
+            "view": "hero",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -319,16 +474,24 @@
               "sub": "Ptolemy I",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.6,
-            0.84
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop"
+            "view": "topDown"
           },
           "overlays": [
             {
@@ -350,16 +513,24 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.1,
-            0.5
+            1,
+            1
           ],
           "camera": {
-            "view": "coreClose"
+            "view": "profile"
           },
           "overlays": [
             {
@@ -369,6 +540,14 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -379,11 +558,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
+            0,
             1
           ],
           "camera": {
-            "view": "cutTop"
+            "view": "barsHeight"
           },
           "overlays": [
             {
@@ -395,8 +574,11 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -406,7 +588,9 @@
             1
           ],
           "camera": {
-            "view": "top"
+            "view": "barsHeight",
+            "startDeg": 20,
+            "radius": 130
           },
           "overlays": [
             {
@@ -418,8 +602,11 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -429,7 +616,7 @@
             1
           ],
           "camera": {
-            "view": "street"
+            "view": "riseDolly"
           },
           "overlays": [
             {
@@ -441,8 +628,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -452,7 +643,8 @@
             1
           ],
           "camera": {
-            "view": "topDown"
+            "view": "low",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -464,8 +656,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -476,12 +672,11 @@
         {
           "weight": 1,
           "progress": [
-            0.871,
-            0.909
+            0,
+            1
           ],
           "camera": {
-            "view": "crown",
-            "startDeg": 108
+            "view": "barsCompare"
           },
           "overlays": [
             {
@@ -491,6 +686,13 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -500,7 +702,9 @@
             1
           ],
           "camera": {
-            "view": "midClose"
+            "view": "barsCompare",
+            "startDeg": 20,
+            "radius": 130
           },
           "overlays": [
             {
@@ -512,8 +716,11 @@
             }
           ],
           "hide": [
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -524,7 +731,7 @@
         {
           "weight": 1,
           "progress": [
-            0.01,
+            0.03,
             0.08
           ],
           "camera": {
@@ -541,18 +748,15 @@
               "text": "Bệ đá lớn",
               "from": 2
             }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.01,
-            0.08
           ],
-          "camera": {
-            "view": "pilesClose"
-          },
-          "overlays": []
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
+          ]
         },
         {
           "weight": 1,
@@ -561,9 +765,37 @@
             0.08
           ],
           "camera": {
-            "view": "raftTop"
+            "view": "hero",
+            "startDeg": 160
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.08
+          ],
+          "camera": {
+            "view": "topDown"
+          },
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
+          ]
         }
       ]
     },
@@ -573,11 +805,11 @@
         {
           "weight": 1,
           "progress": [
-            0.6,
-            0.84
+            0.15,
+            0.5
           ],
           "camera": {
-            "view": "facade"
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -590,16 +822,24 @@
               "text": "Xây từng hàng đá",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.6,
-            0.84
+            0.2,
+            0.4
           ],
           "camera": {
-            "view": "frontier"
+            "view": "life"
           },
           "overlays": [
             {
@@ -609,18 +849,32 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.84,
-            0.84
+            0.3,
+            0.5
           ],
           "camera": {
-            "view": "cutZ"
+            "view": "lifeTop2"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "ruins"
+          ]
         }
       ]
     },
@@ -630,11 +884,16 @@
         {
           "weight": 1,
           "progress": [
-            0.1,
-            0.5
+            0.3,
+            0.35
           ],
           "camera": {
-            "view": "baseClose"
+            "view": "lifeTop",
+            "dir": [
+              0.3,
+              0.6,
+              1
+            ]
           },
           "overlays": [
             {
@@ -647,21 +906,32 @@
               "text": "Giả thuyết: nối đá bằng chì",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.35,
+            0.4
           ],
           "camera": {
-            "view": "riseDolly"
+            "view": "coreClose"
           },
           "overlays": [],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -672,8 +942,8 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.58,
+            0.58
           ],
           "camera": {
             "view": "cut"
@@ -692,43 +962,50 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.58,
+            0.58
+          ],
+          "camera": {
+            "view": "cutZ"
+          },
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.58,
+            0.58
           ],
           "camera": {
             "view": "cutWide"
           },
           "overlays": [],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "coreClose",
-            "dir": [
-              0.73,
-              0.35,
-              0.684
-            ]
-          },
-          "overlays": [],
-          "hide": [
-            "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -739,11 +1016,11 @@
         {
           "weight": 1,
           "progress": [
-            0.624,
-            0.708
+            0.6,
+            0.84
           ],
           "camera": {
-            "view": "raftTop"
+            "view": "crown"
           },
           "overlays": [
             {
@@ -753,20 +1030,28 @@
               "from": 4,
               "to": 10
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.624,
-            0.708
+            0.7,
+            0.84
           ],
           "camera": {
-            "view": "lifeTop",
+            "view": "frontier",
             "dir": [
-              0.516,
-              0.55,
-              -1.106
+              -1,
+              0.45,
+              0.4
             ]
           },
           "overlays": [
@@ -781,6 +1066,14 @@
               "sub": "tái dựng của Thiersch",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -791,12 +1084,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0,
+            0.6
           ],
           "camera": {
-            "view": "aerial",
-            "startDeg": 108
+            "view": "barsMoney"
           },
           "overlays": [
             {
@@ -809,8 +1101,11 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -820,8 +1115,9 @@
             1
           ],
           "camera": {
-            "view": "street",
-            "startDeg": 108
+            "view": "barsMoney",
+            "startDeg": 200,
+            "radius": 90
           },
           "overlays": [
             {
@@ -833,8 +1129,11 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -844,13 +1143,17 @@
             1
           ],
           "camera": {
-            "view": "profile",
-            "startDeg": 108
+            "view": "cut",
+            "startDeg": 120
           },
           "overlays": [],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -861,12 +1164,16 @@
           ],
           "camera": {
             "view": "wide",
-            "startDeg": 108
+            "startDeg": 20
           },
           "overlays": [],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -877,12 +1184,16 @@
         {
           "weight": 1,
           "progress": [
-            0.624,
-            0.708
+            0.86,
+            0.93
           ],
           "camera": {
-            "view": "midClose",
-            "startDeg": 108
+            "view": "frontier",
+            "dir": [
+              0.5,
+              0.6,
+              -1
+            ]
           },
           "overlays": [
             {
@@ -892,21 +1203,24 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.624,
-            0.708
+            0.86,
+            0.93
           ],
           "camera": {
-            "view": "frontier",
-            "dir": [
-              0.713,
-              0.45,
-              -1.141
-            ]
+            "view": "coreClose"
           },
           "overlays": [
             {
@@ -916,17 +1230,25 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.84,
-            0.84
+            1,
+            1
           ],
           "camera": {
-            "view": "baseClose",
-            "startDeg": 179
+            "view": "profile",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -936,6 +1258,14 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -946,28 +1276,31 @@
         {
           "weight": 1,
           "progress": [
-            0.973,
-            0.984
+            0.93,
+            1
           ],
           "camera": {
-            "view": "spireUp",
-            "startDeg": 108
+            "view": "spireUp"
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.871,
-            0.909
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop2",
-            "dir": [
-              -0.881,
-              0.45,
-              0.765
-            ]
+            "view": "crown",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -980,26 +1313,32 @@
               "text": "Ngọn lửa trên đỉnh",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.95,
+            0.97
           ],
           "camera": {
-            "view": "coreClose",
-            "dir": [
-              0.547,
-              0.35,
-              -0.837
-            ]
+            "view": "lifeTop2"
           },
           "overlays": [],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "ruins"
           ]
         }
       ]
@@ -1014,8 +1353,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "startDeg": 108
+            "view": "spireUp",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1030,8 +1369,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -1041,8 +1384,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "startDeg": 108
+            "view": "top"
           },
           "overlays": [
             {
@@ -1054,8 +1396,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -1066,16 +1412,12 @@
         {
           "weight": 1,
           "progress": [
-            0.792,
-            0.84
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop",
-            "dir": [
-              -1.179,
-              0.55,
-              -0.316
-            ]
+            "view": "crown",
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -1089,16 +1431,25 @@
               "sub": "mô phỏng minh họa",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.55
+            1,
+            1
           ],
           "camera": {
-            "view": "cut"
+            "view": "low",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1112,7 +1463,14 @@
               "from": 2
             }
           ],
-          "hide": []
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
+          ]
         }
       ]
     },
@@ -1122,16 +1480,12 @@
         {
           "weight": 1,
           "progress": [
-            0.14,
-            0.28
+            1,
+            1
           ],
           "camera": {
-            "view": "life",
-            "dir": [
-              0.614,
-              0.35,
-              -1.124
-            ]
+            "view": "midClose",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -1141,21 +1495,24 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.14,
-            0.28
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeCar",
-            "dir": [
-              1.106,
-              0.4,
-              0.516
-            ]
+            "view": "baseClose"
           },
           "overlays": [
             {
@@ -1168,17 +1525,24 @@
               "text": "Mô tả thế kỷ 12",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.14,
-            0.28
+            1,
+            1
           ],
           "camera": {
-            "view": "baseClose",
-            "startDeg": 108
+            "view": "street"
           },
           "overlays": [
             {
@@ -1188,6 +1552,14 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -1202,8 +1574,8 @@
             1
           ],
           "camera": {
-            "view": "topDown",
-            "startDeg": 108
+            "view": "hero",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1231,6 +1603,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1238,16 +1613,12 @@
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.55
+            1,
+            1
           ],
           "camera": {
-            "view": "life",
-            "dir": [
-              -1.213,
-              0.35,
-              -0.41
-            ]
+            "view": "baseClose",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1258,7 +1629,13 @@
               "to": 9
             }
           ],
-          "hide": []
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1268,12 +1645,12 @@
         {
           "weight": 1,
           "progress": [
-            0.948,
-            0.97
+            1,
+            1
           ],
           "camera": {
-            "view": "crown",
-            "startDeg": 179
+            "view": "low",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -1283,6 +1660,13 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1292,10 +1676,13 @@
             1
           ],
           "camera": {
-            "view": "cutZ"
+            "view": "aerial"
           },
           "overlays": [],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1308,16 +1695,11 @@
         {
           "weight": 1,
           "progress": [
-            0.948,
-            0.97
+            1,
+            1
           ],
           "camera": {
-            "view": "lifeTop2",
-            "dir": [
-              0.906,
-              0.45,
-              0.734
-            ]
+            "view": "shore"
           },
           "overlays": [
             {
@@ -1327,6 +1709,13 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1336,8 +1725,8 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "startDeg": 179
+            "view": "topDown",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1352,6 +1741,9 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
             "lifeTop"
           ]
@@ -1364,12 +1756,12 @@
         {
           "weight": 1,
           "progress": [
-            0.792,
-            0.84
+            1,
+            1
           ],
           "camera": {
-            "view": "midClose",
-            "startDeg": 179
+            "view": "shore",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -1379,21 +1771,24 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.792,
-            0.84
+            1,
+            1
           ],
           "camera": {
-            "view": "frontier",
-            "dir": [
-              -1.248,
-              0.45,
-              -0.504
-            ]
+            "view": "wide",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1407,19 +1802,33 @@
               "sub": "bản dựng ảo",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.792,
-            0.84
+            1,
+            1
           ],
           "camera": {
-            "view": "street",
-            "startDeg": 179
+            "view": "baseClose",
+            "startDeg": 90
           },
-          "overlays": []
+          "overlays": [],
+          "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1434,7 +1843,7 @@
           ],
           "camera": {
             "view": "hero",
-            "startDeg": 179
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -1446,8 +1855,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -1458,12 +1871,16 @@
           ],
           "camera": {
             "view": "wide",
-            "startDeg": 179
+            "startDeg": 100
           },
           "overlays": [],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         },
         {
@@ -1474,7 +1891,7 @@
           ],
           "camera": {
             "view": "aerial",
-            "startDeg": 179
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -1485,8 +1902,12 @@
             }
           ],
           "hide": [
+            "barsCompare",
+            "barsHeight",
+            "barsMoney",
             "life",
-            "lifeTop"
+            "lifeTop",
+            "ruins"
           ]
         }
       ]
@@ -1536,6 +1957,58 @@
       ],
       "fromDist": 32,
       "toDist": 14
+    },
+    "barsHeight": {
+      "preset": "orbit",
+      "center": "barsHeight:0",
+      "radius": 156.0,
+      "height": 27.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsCompare": {
+      "preset": "orbit",
+      "center": "barsCompare:0",
+      "radius": 156.0,
+      "height": 27.0,
+      "startDeg": -12,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsMoney": {
+      "preset": "orbit",
+      "center": "barsMoney:0",
+      "radius": 104.0,
+      "height": 18.0,
+      "startDeg": 168,
+      "sweep": 20,
+      "fov": 40
+    },
+    "boat": {
+      "preset": "zoomDetail",
+      "target": "boat:0",
+      "dir": [
+        0.4,
+        0.35,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 45
+    },
+    "shore": {
+      "preset": "orbit",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "radius": 95,
+      "height": 6,
+      "startDeg": 30,
+      "sweep": 25,
+      "lookUp": 4,
+      "fov": 48
     }
   }
 }
