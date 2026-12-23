@@ -1,10 +1,11 @@
 # Render hàng loạt trên GitHub Actions (repo công khai: phút chạy miễn phí).
 # Mỗi tập chia cho `shards` máy render song song; máy cuối ghép khúc, trộn nhạc, phụ đề, thumbnail, QA, xuất MP4.
-# Chạy: sửa render-queue.txt (mỗi dòng một mã tập) rồi push — chạy được trên mọi nhánh;
+# Chạy: sửa render-queue.txt (mỗi dòng một mã tập) rồi push lên main;
 # hoặc Actions → "Render phim" → Run workflow (cần file này có ở nhánh mặc định).
 name: Render phim
 on:
   push:
+    branches: [main] # chỉ main, để đẩy nhánh rồi hợp nhất không render trùng
     paths: [render-queue.txt]
   workflow_dispatch:
     inputs:
@@ -58,12 +59,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - name: Render phần ${{ matrix.shard }}
+        timeout-minutes: 330 # dừng trước hạn của job để bước sau vẫn kịp lưu các khúc đã xong
         env:
           PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
         run: |
           python3 tools/make_film.py --ep ${{ matrix.ep }} --out renders/${{ matrix.ep }}/${{ matrix.ep }}.mp4 \
             --shard ${{ matrix.shard }}/${{ needs.plan.outputs.n }} --workers 4
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: chunks-${{ matrix.ep }}-${{ matrix.shard }}
           path: build/${{ matrix.ep }}/script/chunks/*.mp4
@@ -74,7 +77,7 @@ jobs:
     needs: [plan, render]
     if: needs.plan.outputs.eps != '[]' && !cancelled()
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
