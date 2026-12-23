@@ -15,7 +15,7 @@
 //             explode > 0 tách rời đầu / thân / tay / chân (chế tác từng phần rồi lắp)
 //   weapons   { }                                                   giá vũ khí đồng: nỏ, giáo, kích, bó tên
 //   tombcut   { }                                                   mặt cắt gò lăng: lớp đất nện, địa cung, sông thủy ngân ánh bạc
-//   haul      { path, speed: 0.8, pullers: 16, stone: [w, h, d], color }  khối đá nằm trên xe trượt gỗ, ray gỗ lót, hai hàng người kéo dây
+//   haul      { path, speed: 0.8, pullers: 16, stone: [w, h, d], color, moai }  khối đá nằm trên xe trượt gỗ, ray gỗ lót, hai hàng người kéo dây
 //   kiln      { }                                                   lò nung cắt đôi: buồng lửa, tượng bên trong, khói
 //   well      { }                                                   giếng làng giữa ruộng, ống xuống tới đầu tượng dưới đất
 //   coil      { }                                                   tượng cắt dọc: chân đặc, thân rỗng gồm vòng đất cuộn
@@ -38,6 +38,7 @@ import { mat, mesh, PALETTE } from '../kit/materials.js';
 import { makeWorker, setWorkerPose } from '../kit/worker.js';
 import { makeStoneBlock } from '../kit/stone.js';
 import { rng } from '../kit/noise.js';
+import { makeMoaiMesh } from './moai.js';
 
 const box = (w, h, d, c, x = 0, y = 0, z = 0) => { const m = mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.position.set(x, y + h / 2, z); return m; };
 const person = (rand, opts = {}) => makeWorker({ shirt: rand() > 0.5 ? PALETTE.shirtWhite : 0xd9b98a, pants: 0xf2ead6, skin: rand() > 0.5 ? PALETTE.skin : PALETTE.skinDark, hat: rand() > 0.5 ? 'cloth' : 'none', ...opts });
@@ -300,13 +301,16 @@ const PARTS = {
     g.add(box(4, 2, 2.5, 0x2a1e18, 0, -15.1, -8));                                // coffin chamber
     return { update() {}, anchor: i => g.localToWorld(new THREE.Vector3(0, i ? -10 : 8, -4)) };
   },
-  haul(g, rand, { path = [[0, -40], [0, 40]], speed = 0.8, pullers = 16, stone = [1.1, 0.9, 3], color = 0x7f95a8 }) {
+  haul(g, rand, { path = [[0, -40], [0, 40]], speed = 0.8, pullers = 16, stone = [1.1, 0.9, 3], color = 0x7f95a8, moai = false }) {
     const wood = PALETTE.wood;
     return movers(g, rand, { count: 1, path, speed }, () => {
       const e = new THREE.Group();
       for (const x of [-0.6, 0.6]) e.add(box(0.2, 0.25, stone[2] + 1.2, wood, x, 0.25, 0));          // sledge runners
       for (const z of [-1, 0, 1]) e.add(box(1.6, 0.12, 0.2, wood, 0, 0.5, z * stone[2] * 0.35));
-      const st = makeStoneBlock({ w: stone[0], h: stone[1], d: stone[2], color }); st.position.y = 0.62; e.add(st);
+      let st;
+      if (moai) { st = makeMoaiMesh(mat(color, { flatShading: true })); st.scale.setScalar(stone[2] / 4.5); st.rotation.x = -Math.PI / 2; st.position.set(0, 0.62 + 0.75 * stone[2] / 4.5, stone[2] / 2); }  // lying face up, head to the back
+      else { st = makeStoneBlock({ w: stone[0], h: stone[1], d: stone[2], color }); st.position.y = 0.62; }
+      e.add(st);
       for (let k = -3; k <= 3; k++) e.add(box(2.2, 0.15, 0.25, wood, 0, 0, k * 1.6));               // timber rails under it
       const ws = [];
       const lead = 4 + Math.ceil(pullers / 2) * 1.1;
