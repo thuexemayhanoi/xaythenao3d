@@ -4,6 +4,7 @@
 //     "items": [ { "bore": "north", "kind": "eurostar", "speed": 30, "cars": 8 },
 //                { "bore": "south", "kind": "shuttle", "speed": -24, "cars": 6 },
 //                { "bore": "service", "kind": "service", "speed": 8 } ],
+//     ("dy": floor height relative to the bore axis, default -0.62 R; "noTrack": vehicles only, no fit-out)
 //     ("at": x keeps the head near x, moving "move" metres during each shot, instead of running at "speed")
 //     "passages": [-300, -50, 200], "between": ["north", "south"] }
 // kinds: eurostar (white/yellow passenger train, seats and people inside), shuttle (tall white wagons carrying
@@ -26,7 +27,7 @@ export default function bridgeBores(p) {
   const seg = 20;
   // track / road, walkway and lights along each bore
   for (const it of p.items || []) {
-    const b = bore(it.bore); if (!b) continue;
+    const b = bore(it.bore); if (!b || it.noTrack) continue;
     const R = b.R, z = b.z, road = it.kind === 'car' || it.kind === 'service';
     for (let x = x0; x < x1; x += seg) {
       const xc = x + seg / 2, fy = b.axisY(xc) - R * 0.62;
@@ -94,7 +95,7 @@ export default function bridgeBores(p) {
         let acc = 0;
         for (const c of r.cars) {
           let x = x0 + ((s - acc * Math.sign(v || 1)) % span + span) % span;
-          const y = r.b.axisY(x) - r.b.R * 0.62;
+          const y = r.b.axisY(x) + (r.it.dy ?? -r.b.R * 0.62);
           c.g.position.set(x, y, r.b.z + (r.it.kind === 'car' ? (r.it.lane ?? 0) : 0));
           c.g.rotation.z = Math.atan2(r.b.axisY(x + 1) - r.b.axisY(x - 1), 2); c.g.rotation.y = v < 0 ? Math.PI : 0;
           c.g.visible = x > x0 + 2 && x < x1 - 2;
