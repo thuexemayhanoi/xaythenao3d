@@ -10,6 +10,7 @@
 //   { "kind": "drainflow", "pos": [x, y, z], "len": 30, "width": 30, "depth": 16 }  water rising up the wick drains
 // anchor(0) = centre of the piece (a little above it).
 import * as THREE from 'three';
+import { trainNoseGeo } from '../kit/train_nose.js';
 import { rng } from '../kit/noise.js';
 import { makeDumpTruck } from '../kit/truck.js';
 
@@ -44,10 +45,8 @@ function trainHead(len, h, w, color, stripe) {
   box(g, M(color, { roughness: 0.3 }), 14, h, w, -7, h / 2, 0);
   box(g, M(stripe), 14.02, 0.4, w + 0.04, -7, h * 0.42, 0);
   box(g, M(0x24303c, { roughness: 0.2 }), 12, 0.6, w + 0.03, -7, h * 0.7, 0);
-  const n = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(color, { roughness: 0.3 }));
-  n.rotation.z = -Math.PI / 2; n.scale.set(h * 0.95, len, w / 2); n.position.set(0, h * 0.42, 0); n.castShadow = true; g.add(n);
-  const c = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), M(0x24303c, { roughness: 0.15 }));
-  c.rotation.z = -Math.PI / 2; c.scale.set(h * 0.2, len * 0.25, w * 0.3); c.position.set(len * 0.25, h * 0.85, 0); g.add(c);
+  const n = new THREE.Mesh(trainNoseGeo(), M(color, { roughness: 0.3, vertexColors: true, side: THREE.DoubleSide }));
+  n.scale.set(len, h, w); n.castShadow = true; g.add(n);
   return g;
 }
 

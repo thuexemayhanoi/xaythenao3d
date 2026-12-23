@@ -5,6 +5,7 @@
 //   "perLane": 12, "speed": 22, "showFrom": 0.99, "cars": 8, "track": 0 }
 import * as THREE from 'three';
 import { rng } from '../kit/noise.js';
+import { trainNoseGeo } from '../kit/train_nose.js';
 
 const CAR_COLORS = [0xf3f0e6, 0xd8382b, 0x2f7fd6, 0x2b2f36, 0xf2b705, 0x9aa3ad, 0x1d8f6a, 0xffffff, 0xe56b1f];
 
@@ -62,9 +63,7 @@ export default function lineTraffic(p) {
     const body = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: look.body, roughness: 0.35 }), nCars * trains.length);
     const stripe = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: look.stripe, roughness: 0.4 }), nCars * trains.length);
     const win = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x24303c, roughness: 0.2 }), nCars * trains.length);
-    const noseGeo = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
-    noseGeo.rotateZ(-Math.PI / 2); // dome pointing +x
-    const nose = new THREE.InstancedMesh(noseGeo, new THREE.MeshStandardMaterial({ color: look.body, roughness: 0.3 }), trains.length * 2);
+    const nose = new THREE.InstancedMesh(trainNoseGeo(), new THREE.MeshStandardMaterial({ color: look.body, roughness: 0.3, vertexColors: true, side: THREE.DoubleSide }), trains.length * 2);
     const chim = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.6, 2.2, 10), new THREE.MeshStandardMaterial({ color: 0x1b1d21 }), trains.length);
     const puff = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0xeeeeee, roughness: 1, transparent: true, opacity: 0.8 }), trains.length * 5);
     group.add(chim, puff);
@@ -89,7 +88,7 @@ export default function lineTraffic(p) {
           if (!inside) { body.setMatrixAt(i, zero); stripe.setMatrixAt(i, zero); win.setMatrixAt(i, zero); continue; }
           const y = yAt(x) + (p.lift ?? 1.1);
           const L = look.len - (look.nose && (k === 0 || k === nCars - 1) ? look.nose * 0.55 : 0);
-          const xc = x - tr.dir * (k === 0 && look.nose ? -look.nose * 0.275 : 0) + (k === nCars - 1 && look.nose ? tr.dir * look.nose * 0.275 : 0);
+          const xc = x - tr.dir * (k === 0 && look.nose ? look.nose * 0.275 : 0) + (k === nCars - 1 && look.nose ? tr.dir * look.nose * 0.275 : 0);
           body.setMatrixAt(i, m4.compose(v3.set(xc, y + look.h / 2, tr.z), q, s3.set(L, look.h, look.w)));
           stripe.setMatrixAt(i, m4.compose(v3.set(xc, y + look.h * 0.42, tr.z), q, s3.set(L + 0.02, 0.35, look.w + 0.04)));
           win.setMatrixAt(i, m4.compose(v3.set(xc, y + look.h * 0.68, tr.z), q, s3.set(L * 0.86, 0.6, look.w + 0.03)));
@@ -99,7 +98,7 @@ export default function lineTraffic(p) {
           const k = e ? nCars - 1 : 0, d = head - k * (look.len + 0.6) + (e ? -look.len / 2 : look.len / 2);
           const x = tr.dir > 0 ? x0 + d : x1 - d, inside = look.nose && x > x0 && x < x1;
           const facing = (e === 0) === (tr.dir > 0) ? q : qr;
-          nose.setMatrixAt(ti * 2 + e, inside ? m4.compose(v3.set(x - (e === 0 ? 1 : -1) * tr.dir * look.nose * 0.55, yAt(x) + (p.lift ?? 1.1) + 0.2, tr.z), facing, s3.set(look.nose * 0.55, look.h * 0.9, look.w / 2)) : zero);
+          nose.setMatrixAt(ti * 2 + e, inside ? m4.compose(v3.set(x - (e === 0 ? 1 : -1) * tr.dir * look.nose * 0.55, yAt(x) + (p.lift ?? 1.1), tr.z), facing, s3.set(look.nose * 0.55, look.h, look.w)) : zero);
         }
         { // steam locomotive: chimney and a trail of smoke puffs
           const xh = tr.dir > 0 ? x0 + head - look.len * 0.25 : x1 - head + look.len * 0.25, on = look.steam && xh > x0 && xh < x1;
