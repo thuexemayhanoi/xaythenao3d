@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) =>
   (x.startsWith('--') ? [...a, [x.slice(2), all[i + 1]?.startsWith('--') || all[i + 1] === undefined ? true : all[i + 1]]] : a), []));
 const W = +(args.w || 1920), H = +(args.h || 1080);
-if (!(args.shot || args.info || args.check || args.audit || args.sheet) || !(args.ep || args.json)) {
+if (!(args.shot || args.info || args.check || args.audit || args.stand || args.sheet) || !(args.ep || args.json)) {
   console.error('Cách dùng: node engine/render.mjs --ep XTN01 --shot <id> [--at 0.5 --out file.png | --frames N --outdir dir]  |  --ep XTN01 --info');
   process.exit(2);
 }
@@ -63,6 +63,8 @@ if (args.check) {  // dựng mọi cảnh ở u = 0, 0.5, 1 (không chụp): b�
   console.log(JSON.stringify({ shots: (await page.evaluate(() => window.shotList.length)), errors: errs }));
 } else if (args.audit) {  // số đo từng cảnh cho tools/shot_audit.py
   console.log(JSON.stringify(await page.evaluate(() => window.shotList.map(s => ({ id: s.id, dur: s.dur, at: [0.1, 0.5, 0.9].map(u => window.auditAt(s.id, u)) })))));
+} else if (args.stand) {  // chỗ đứng của thợ và máy quay dưới đất, tools/stand_check.py
+  console.log(JSON.stringify(await page.evaluate(() => window.shotList.map(s => ({ id: s.id, at: [0.05, 0.5, 0.95].map(u => window.standAt(s.id, u)) })))));
 } else if (args.sheet) {  // bảng ảnh: mỗi cảnh một ô ở giữa cảnh, 5 cột
   const ids = await page.evaluate(() => window.shotList.map(s => s.id)), cells = [];
   for (const id of ids) {

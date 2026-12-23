@@ -67,12 +67,12 @@ export default function waterRcc(p) {
       const t = ctx.t, f = (t * 0.03) % 1;
       frontX = -W / 2 + W * (0.2 + 0.7 * f);
       fresh.scale.x = Math.max(0.5, frontX + W / 2); fresh.position.set((frontX - W / 2) / 2, H + lh / 2, -(n * 1.6) / 2);
-      rollers.forEach((ro, i) => { const k = Math.sin(t * 0.35 + i * 2) * 0.5 + 0.5; ro.position.set(-W / 2 + 6 + k * (frontX + W / 2 - 12), H, -12 + i * 14); ro.rotation.y = Math.cos(t * 0.35 + i * 2) > 0 ? 0 : Math.PI; });
+      rollers.forEach((ro, i) => { const k = Math.sin(t * 0.35 + i * 2) * 0.5 + 0.5; ro.position.set(-W / 2 + 6 + k * (frontX + W / 2 - 12), H + lh, -12 + i * 14); ro.rotation.y = Math.cos(t * 0.35 + i * 2) > 0 ? 0 : Math.PI; });
       doz.position.set(frontX + 4, H, -4 + Math.sin(t * 0.5) * 8); doz.rotation.y = Math.PI;
       trucks.forEach((tr, i) => { const k = ((t * 0.04 + i * 0.5) % 1); tr.position.set(W / 2 - 4 - k * (W / 2 - frontX - 10), H, 10 - i * 18); tr.rotation.y = -Math.PI / 2; });
       for (let i = 0; i < 8; i++) { m4.makeScale(2.6, 1.2, 2.6); m4.setPosition(frontX + 6 + i * 3.2, H + 0.3, -16 + (i % 3) * 9); piles.setMatrixAt(i, m4); }
       piles.instanceMatrix.needsUpdate = true;
-      crew.forEach((w, i) => { w.position.set(frontX - 8 - (i % 4) * 5, H, -18 + Math.floor(i / 4) * 30); w.rotation.y = i; setWorkerPose(w, i % 2 ? 'stand' : 'walk', t + w.userData.ph); });
+      crew.forEach((w, i) => { w.position.set(frontX - 8 - (i % 4) * 5, H + lh, -20 + Math.floor(i / 4) * 24); w.rotation.y = i; setWorkerPose(w, i % 2 ? 'stand' : 'walk', t + w.userData.ph); });
     },
     anchor(i) {
       group.updateMatrixWorld(true);

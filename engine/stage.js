@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { makeSky } from '../kit/sky.js';
 import { makeFarGround } from '../kit/farground.js';
+import { makeFooting } from '../kit/footing.js';
 import { makeTerrain } from '../kit/terrain.js';
 import { setupLighting, moodSetter } from '../kit/lighting.js';
 import { makeTowerCrane, setCrane } from '../kit/crane.js';
@@ -128,6 +129,8 @@ window.shotList = ep.shots.map(s => ({ id: s.id, dur: s.dur }));
 window.stageList = Object.values(stages);
 window.viewList = Object.keys(views);
 window.propList = Object.entries(props).map(([id, p]) => ({ id, anchor: !!p.anchor }));
+const footing = makeFooting({ renderer, scene, skip: [sky] });
+const isCrew = id => propSpec[id]?.type === 'site_life';
 window.renderAt = (shotId, u) => {
   const shot = ep.shots.find(s => s.id === shotId);
   if (!shot) throw new Error(`No shot ${shotId}`);
@@ -146,7 +149,7 @@ window.renderAt = (shotId, u) => {
   const [p0, p1] = progressOf(shot.progress);
   // Cận cảnh nhóm thợ đi theo chỗ đang thi công: giữ tiến độ ở giữa đoạn, nếu không cả nhóm nhảy từ khối này sang khối khác.
   const crew = String(cameraOf(shot.camera).target ?? '').split(':')[0];
-  const follows = propSpec[crew]?.follow === 'frontier', crewShot = follows || propSpec[crew]?.probe === true ? shotId : null;
+  const follows = propSpec[crew]?.follow === 'frontier';
   const progress = p0 + (p1 - p0) * (follows ? 0.5 : u);
   const t = starts[shotId] + u * shot.dur;
   const ctx = { t, u, progress, building };
@@ -154,9 +157,9 @@ window.renderAt = (shotId, u) => {
   building?.setTime?.(t);
   // Đoạn ngay trước của cùng phần đã quay đạo cụ này: biểu đồ giữ nguyên, không mọc lại từ đầu.
   const prev = ep.shots[ep.shots.indexOf(shot) - 1], prevCam = prev && prev.id.split('~')[0] === shotId.split('~')[0] ? JSON.stringify(cameraOf(prev.camera)) : '';
-  for (const [id, prop] of Object.entries(props).sort(([a], [b]) => (a === crew) - (b === crew))) {  // nhóm thợ sau cùng: dò mặt đứng trên cảnh đã xong
+  for (const [id, prop] of Object.entries(props).sort(([a], [b]) => isCrew(a) - isCrew(b))) {  // nhóm thợ sau cùng: dò mặt đứng trên cảnh đã xong
     prop.group.visible = !(shot.hide || []).includes(id);
-    prop.update({ ...ctx, shown: prevCam.includes(`"${id}:`), crewShot: id === crew ? crewShot : null });
+    prop.update({ ...ctx, shown: prevCam.includes(`"${id}:`), shotId, p0, close: id === crew, footing });
   }
   const camSpec = { ...cameraOf(shot.camera) };
   for (const k of ['target', 'center']) if (typeof camSpec[k] === 'string') camSpec[k] = anchor(camSpec[k], progress).toArray();
@@ -167,6 +170,9 @@ window.renderAt = (shotId, u) => {
   cam.updateProjectionMatrix();
   cam.lookAt(c.target);
   if (building) building.setCut(c.cut || null);
+  // Thợ, xe đứng ở nửa công trình bị cắt đi thì ẩn, kẻo lơ lửng.
+  if (c.cut) for (const [id, prop] of Object.entries(props)) if (isCrew(id) && prop.group.visible) for (const o of prop.group.children)
+    if (o.getWorldPosition(new THREE.Vector3())[c.cut.axis] > c.cut.offset - 0.4) o.visible = false;
   // Đạo cụ có "cut": true bị cắt cùng công trình (bỏ phần có toạ độ > offset trên trục cắt).
   const planes = c.cut ? [new THREE.Plane(new THREE.Vector3(c.cut.axis === 'x' ? -1 : 0, 0, c.cut.axis === 'z' ? -1 : 0), c.cut.offset)] : null;
   for (const [id, prop] of Object.entries(props)) if (propSpec[id]?.cut) prop.group.traverse(o => {
@@ -220,6 +226,42 @@ window.auditAt = (shotId, u) => {
     thumb.push(Math.round(sum / 25));
   }
   return { subject: subject / 14400, edges: edges / 14400, hole: skyPreset === 'space' ? 0 : holeAt(), thumb };
+};
+// Dò chỗ đứng (render.mjs --stand): thợ đủ lớn trong khung mà lơ lửng hoặc bị chôn, và máy quay nằm dưới mặt đất.
+window.standAt = (shotId, u) => {
+  window.renderAt(shotId, u);
+  scene.updateMatrixWorld(true);
+  const solid = [], workers = [];
+  (function walk(o) {
+    if (!o.visible || o === sky) return;
+    if (o.userData.worker) { workers.push(o); return; }
+    const m = [].concat(o.material || [])[0];
+    if (o.isMesh && m && !m.isShaderMaterial && m.side !== THREE.BackSide) {
+      if (o.isInstancedMesh) o.boundingSphere = null; else if (o.geometry.type === 'BufferGeometry') o.geometry.boundingSphere = o.geometry.boundingBox = null;
+      solid.push(o);
+    }
+    o.children.forEach(walk);
+  })(scene);
+  const ray = new THREE.Raycaster(), P = new THREE.Vector3(), N = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0);
+  const seen = [];
+  for (const w of workers) {
+    w.getWorldPosition(P); const s = w.getWorldScale(N).y * w.userData.worker;
+    N.copy(P).setY(P.y + s).project(cam);
+    const px = 1.75 * s / (2 * Math.tan(cam.fov * Math.PI / 360) * P.distanceTo(cam.position));   // chiều cao người / chiều cao khung
+    if (Math.abs(N.x) < 0.95 && Math.abs(N.y) < 0.95 && N.z < 1 && px > 0.035) seen.push({ P: P.clone(), s, px });
+  }
+  seen.sort((a, b) => b.px - a.px);
+  const r = { n: seen.length, float: 0, buried: 0, gap: 0, under: false };
+  for (const { P, s } of seen.slice(0, 12)) {
+    ray.set(P.clone().setY(P.y + 1.7 * s), down); ray.far = 60;
+    const h = ray.intersectObjects(solid, false)[0], gap = h ? h.distance / s - 1.7 : 60;
+    if (gap > 0.5) { r.float++; r.gap = Math.max(r.gap, +(gap * s).toFixed(1)); } else if (gap < -0.7) r.buried++;
+  }
+  ray.set(cam.position, new THREE.Vector3(0, 1, 0)); ray.far = 400;
+  const big = solid.filter(o => { if (o.isInstancedMesh) return false; o.geometry.boundingSphere ?? o.geometry.computeBoundingSphere(); return o.geometry.boundingSphere.radius > 250 && o.geometry.attributes.position.count > 2000; });
+  const sides = big.map(o => [o.material, o.material.side]); sides.forEach(([m]) => { m.side = THREE.DoubleSide; });
+  r.under = ray.intersectObjects(big, false).length > 0; sides.forEach(([m, v]) => { m.side = v; });
+  return r;
 };
 // Vùng bao của vật thể nhân bản chỉ được tính một lần, còn bản sao thì di chuyển theo tiến độ: không loại theo khung nhìn,
 // kẻo thợ, tàu, xe, lớp đổ bê tông biến mất giữa cảnh.

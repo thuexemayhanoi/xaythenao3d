@@ -2,7 +2,6 @@
 // { type: 'site_life', id, era: 'modern'|'early' (đầu thế kỷ 20: áo sơ mi, mũ vải, xẻng hơi nước, goòng chở đất)|'ancient', pos: [x,y,z], rotY, workers: 14, spread: 16, work: 'mix'|'haul'|'carry'|'stand',
 //   vehicles: [{ kind: 'dump'|'flatbed'|'mixer'|'excavator', from: [x,z], to: [x,z], speed: 4 }], stacks: 3, scaffold: true,
 //   band: 5,               // chỗ hẹp (đỉnh đê, mặt đập): mọi người nằm trong dải rộng band mét dọc trục x của nhóm
-//   probe: true,            // nhóm đứng cố định (pos) trên đất dốc: cũng dò mặt đứng khi quay cận
 //   probe: false,           // tắt dò mặt đứng khi điểm thi công của builder đã đúng mặt sàn mà dò lại trượt
 //   follow: 'frontier' }      // follow: đi theo điểm đang thi công thay vì đứng ở pos
 // Neo cho máy quay/nhãn: "<id>:0" = giữa nhóm (cao 1 m), "<id>:1..n" = từng người, "<id>:100+i" = xe thứ i.
@@ -68,7 +67,7 @@ function makeSpoilTrain() {
 
 const VEHICLES = { dump: () => makeDumpTruck(), flatbed: () => makeFlatbedTruck(), mixer: makeMixer, excavator: makeExcavator, steam: makeSteamShovel, train: makeSpoilTrain };
 
-export default function siteLife({ era = 'modern', workers = 14, spread = 16, work = 'mix', vehicles = [], stacks = 3, scaffold = false, follow, band, probe = follow === 'frontier', seed = 21, building } = {}) {
+export default function siteLife({ era = 'modern', workers = 14, spread = 16, work = 'mix', vehicles = [], stacks = 3, scaffold = false, follow, band, probe = true, seed = 21, building } = {}) {
   const g = new THREE.Group(), rand = rng(seed), people = [], cars = [], piles = [];
   const early = era === 'early', modern = era === 'modern';
   const vests = modern ? [0xf47b20, 0xd8e022, 0xf47b20, PALETTE.shirtBlue] : early ? [PALETTE.shirtWhite, 0x6f8fb0, 0x9c8a6e, 0x4a5a6a] : [PALETTE.shirtWhite, 0xd9b98a, 0xc9a26a];
@@ -95,32 +94,16 @@ export default function siteLife({ era = 'modern', workers = 14, spread = 16, wo
   if (scaffold) { const s = makeScaffold({}); s.position.set(-spread * 0.7, 0, -spread * 0.5); g.add(s); }
   for (const v of vehicles) { const m = VEHICLES[v.kind || 'dump'](); m.userData.v = v; g.add(m); cars.push(m); }
   const tmp = new THREE.Vector3();
-  // Cận cảnh nhóm thợ đi theo chỗ thi công: dò mặt đứng thật ngay dưới từng người, xe, chồng vật liệu
-  // (điểm thi công của builder có thể cao/thấp hơn mặt sàn); ai rơi ra ngoài mép thì lùi vào trong.
-  const ray = new THREE.Raycaster(); ray.far = 40;
-  const DOWN = new THREE.Vector3(0, -1, 0), REACH = 1.6;
+  // Đầu mỗi cảnh: dò mặt đứng thật ngay dưới từng người, xe, chồng vật liệu (pos hay điểm thi công của builder có thể
+  // cao/thấp hơn mặt đất); ai rơi ra ngoài mép thì lùi vào trong, không còn chỗ đứng thì ẩn. Nhóm đi theo chỗ thi công
+  // đứng yên ở chỗ đã xây từ đầu cảnh, và được nâng theo khi mặt sàn dưới chân cao dần.
+  const REACH = 1.6;
+  const R = Math.max(spread + 12, ...vehicles.flatMap(v => [...(v.from || []), ...(v.to || [])].map(c => Math.abs(c) + 6)));
   let settledFor = null, centre = [0, 0, 0];
-  function settle(shotId) {
+  function settle(shotId, footing) {
     if (settledFor === shotId) return;
-    settledFor = shotId;
-    let root = g; while (root.parent) root = root.parent;
-    root.updateMatrixWorld(true);
-    const solid = [], bounds = new Map();   // lưới dựng dần có vùng bao cũ: tính lại khi dò, xong trả như trước
-    (function walk(o) {
-      if (o === g || !o.visible) return;
-      const m = Array.isArray(o.material) ? o.material[0] : o.material;
-      if (o.isMesh && m?.visible !== false && m.side !== THREE.BackSide && !m.isShaderMaterial) {
-        if (o.isInstancedMesh) o.boundingSphere = null;
-        const q = o.geometry; if (!bounds.has(q)) { bounds.set(q, [q.boundingSphere, q.boundingBox]); q.boundingSphere = q.boundingBox = null; }
-        solid.push(o);
-      }
-      o.children.forEach(walk);
-    })(root);
-    const at = (x, z) => {   // cao độ mặt đứng (so với nhóm) tại x, z; mặt trong suốt (nước, kính) thì không đứng được
-      ray.set(g.localToWorld(new THREE.Vector3(x, 3, z)), DOWN);
-      const h = ray.intersectObjects(solid, false)[0], m = h && (Array.isArray(h.object.material) ? h.object.material[0] : h.object.material);
-      return h && !m.transparent ? 3 - h.distance : null;
-    };
+    unsettle(); settledFor = shotId;
+    const at = footing(g, R);
     // mặt sàn chung: nhiều người đứng được nhất, ưu tiên gần cao độ gốc
     const ys0 = [[0, 0], ...people.map(w => [w.userData.site.x, w.userData.site.z])].map(([x, z]) => at(x, z));
     let y0 = 0, best = -Infinity;
@@ -151,8 +134,7 @@ export default function siteLife({ era = 'modern', workers = 14, spread = 16, wo
         const o = fitted[i % Math.max(1, fitted.length)] || { x: 0, z: 0 }, r = 1.1 + 0.12 * i, x = o.x + Math.cos(i * 2.4) * r, z = o.z + Math.sin(i * 2.4) * r, y = at(x, z);
         if (good(y) && fitted.every(f => Math.hypot(f.x - x, f.z - z) > 0.8)) q.fit = { x, z, ys: [y, y], L: 0 };
       }
-      q.fit ||= { x: q.x * 0.3, z: q.z * 0.3, ys: [y0, y0], L: 0 };
-      fitted.push(q.fit);
+      if (q.fit) fitted.push(q.fit); else q.fit = { x: q.x, z: q.z, ys: [0, 0], L: 0, hide: true };
     }
     const mid = good(ys0[0]) || !fitted.length ? [0, 0] : [fitted.reduce((a, f) => a + f.x, 0) / fitted.length, fitted.reduce((a, f) => a + f.z, 0) / fitted.length];
     centre = [mid[0], y0, mid[1]];
@@ -160,9 +142,15 @@ export default function siteLife({ era = 'modern', workers = 14, spread = 16, wo
     for (const m of cars) {
       const { from = [-spread, spread], to = [spread, spread] } = m.userData.v;
       const c = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2], h = [(to[0] - from[0]) / 2, (to[1] - from[1]) / 2], ok = spot(c[0], c[1], [[-h[0], -h[1]], [0, 0], [h[0], h[1]]]);
-      m.userData.fit = ok ? { dx: ok.x - c[0], dz: ok.z - c[1], y: Math.max(...ok.ys) } : { dx: 0, dz: 0, y: y0 };
+      m.userData.fit = ok ? { dx: ok.x - c[0], dz: ok.z - c[1], y: Math.max(...ok.ys) } : { dx: 0, dz: 0, y: y0, hide: true };
     }
-    for (const [q, [sph, bx]] of bounds) { q.boundingSphere = sph; q.boundingBox = bx; }
+  }
+  // Mặt sàn dưới chân cao dần trong cảnh (đổ thêm tầng, thêm lớp): nâng người theo.
+  function lift(footing) {
+    const fits = people.map(w => w.userData.site.fit).filter(f => f && !f.hide);
+    if (!fits.length) return;
+    const at = footing(g, R, Math.max(...fits.map(f => f.ys[0])) + 6);
+    for (const f of fits) { const y = at(f.x, f.z); if (y != null && y > f.ys[0] + 0.05 && y < f.ys[0] + 6) f.ys = [y, y]; }
   }
   function unsettle() {
     if (settledFor === null) return;
@@ -176,13 +164,15 @@ export default function siteLife({ era = 'modern', workers = 14, spread = 16, wo
     anchor: i => (i === 0 ? g.localToWorld(tmp.set(centre[0], centre[1] + 1, centre[2])).clone()
       : i >= 100 && cars.length ? cars[(i - 100) % cars.length].getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 2, 0))
         : people[(i - 1) % people.length].getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 1.2, 0))),
-    update({ t, progress, crewShot }) {
-      if (follow === 'frontier' && building?.frontier) g.position.copy(building.frontier(progress));
-      if (crewShot && probe) settle(crewShot); else unsettle();
+    update({ t, progress, shotId, p0, close, footing }) {
+      const moving = follow === 'frontier' && building?.frontier, stay = moving && probe && !close && g.visible;
+      if (moving) { g.position.copy(building.frontier(stay ? p0 : progress)); if (stay) building.setProgress(progress); }   // frontier(p) có thể đưa công trình về p
+      if (!g.visible || !probe || !footing) unsettle(); else { settle(shotId, footing); if (stay && progress !== p0) lift(footing); }
       for (const w of people) {
         const s = w.userData.site, fit = s.fit, L = fit ? fit.L : s.walk, x = fit ? fit.x : s.x, z = fit ? fit.z : s.z;
         let d = 0, back = false;
         if (L) { const c = (t * 0.9 / L + s.ph * 2) % 2; back = c > 1; d = (back ? 2 - c : c) * L - L / 2; }  // đi qua đi lại
+        w.visible = !fit?.hide;
         w.position.set(x + Math.sin(s.dir) * d, fit ? fit.ys[0] + (fit.ys[1] - fit.ys[0]) * (L ? d / L + 0.5 : 0) : 0, z + Math.cos(s.dir) * d);
         w.rotation.y = s.dir + (back ? Math.PI : 0);
         setWorkerPose(w, s.kind, t * 0.9 + s.ph);
@@ -190,7 +180,7 @@ export default function siteLife({ era = 'modern', workers = 14, spread = 16, wo
       for (const m of cars) {
         const { from = [-spread, spread], to = [spread, spread], speed = 4, kind } = m.userData.v;
         const dx = to[0] - from[0], dz = to[1] - from[1], len = Math.hypot(dx, dz) || 1, k = kind === 'excavator' || kind === 'steam' ? 0 : (t * speed / len) % 1;
-        const fit = m.userData.fit; m.position.set(from[0] + dx * k + (fit?.dx || 0), fit?.y || 0, from[1] + dz * k + (fit?.dz || 0));
+        const fit = m.userData.fit; m.visible = !fit?.hide; m.position.set(from[0] + dx * k + (fit?.dx || 0), fit?.y || 0, from[1] + dz * k + (fit?.dz || 0));
         m.rotation.y = Math.atan2(dx, dz);
         if (m.userData.drum) m.userData.drum.rotation.y = t * 1.5;
         if (kind === 'excavator' || kind === 'steam') {
