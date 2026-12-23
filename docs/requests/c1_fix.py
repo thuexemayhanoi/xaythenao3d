@@ -23,7 +23,7 @@ def parts_of(e):
             yield f"{s['id']}~{i + 1}", p
 
 
-def run(code, rounds, views):
+def run(code, rounds, views, lock=()):
     f = ROOT / "episodes" / code / "episode.json"
     for r in range(rounds):
         _, n, bad = audit(code)
@@ -40,7 +40,12 @@ def run(code, rounds, views):
         for _, p in P.items():
             used[p["camera"].get("view")] = used.get(p["camera"].get("view"), 0) + 1
         order = list(P)
-        for sid, kind, _ in todo:
+        for sid, kind, why in todo:
+            if sid.split("~")[0] in lock:  # đoạn đã gán tay: đổi đoạn trùng với nó thay vì nó
+                other = why.split("giống ")[-1].split(" (")[0] if kind == "LẶP" else None
+                if not other or other.split("~")[0] in lock:
+                    continue
+                sid = other
             p = P.get(sid)
             if not p:
                 continue
@@ -73,6 +78,7 @@ if __name__ == "__main__":
     ap.add_argument("codes", nargs="+")
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--views", default=",".join(TOWER))
+    ap.add_argument("--lock", default="", help="id cảnh đã gán tay, không đổi")
     a = ap.parse_args()
     for c in a.codes:
-        run(c, a.rounds, a.views.split(","))
+        run(c, a.rounds, a.views.split(","), set(filter(None, a.lock.split(","))))

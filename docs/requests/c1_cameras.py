@@ -83,7 +83,10 @@ def assign(code, stage, base_r, era="modern", extra_views=None, pool_over=None, 
     if life:
         ids = {p["id"] for p in e["props"]}
         e["props"] += [p for p in life_props(base_r, era) if p["id"] not in ids]
-        e.setdefault("views", {}).update(LIFE_VIEWS)
+        lv = json.loads(json.dumps(LIFE_VIEWS))
+        if era == "ancient":  # không có xe: neo vào một người thợ
+            lv["lifeCar"]["target"] = "life:5"
+        e.setdefault("views", {}).update(lv)
     if extra_views:
         e.setdefault("views", {}).update(extra_views)
     P = pools(stage)
@@ -141,6 +144,12 @@ CFG = {
     "XTN39": dict(stage=CONCRETE, base_r=32),
     "XTN48": dict(stage={"found": [0.02, 0.12], "early": [0.16, 0.36], "mid": [0.4, 0.65], "late": [0.68, 0.78]}, base_r=40),
     "XTN54": dict(stage={"found": [0.02, 0.12], "early": [0.16, 0.3], "mid": [0.32, 0.5], "late": [0.7, 1.0]}, base_r=70),
+    "XTN50": dict(stage={"found": [0.01, 0.05], "early": [0.06, 0.25], "mid": [0.36, 0.55], "late": [0.6, 0.72]}, base_r=8, era="ancient",
+                  pool_over={"struct": [("side", [0.78, 0.8]), ("cut", [0.8, 0.8]), ("north", [0.85, 0.97]), ("cutZ", [0.8, 0.8]), ("close", [0.75, 0.8]),
+                                        ("foundation", [0.8, 0.8]), ("north", [0.92, 0.97]), ("side", [1, 1]), ("midClose", [0.8, 0.8])]}),
+    "XTN11": dict(stage={"found": [0.01, 0.08], "early": [0.1, 0.5], "mid": [0.6, 0.84], "late": [0.86, 0.97]}, base_r=16, era="ancient"),
+    "XTN53": dict(stage={"found": [0.01, 0.05], "early": [0.06, 0.25], "mid": [0.25, 0.45], "late": [0.45, 0.8]}, base_r=22,
+                  pool_over={"money": [("city", [1, 1]), ("street", [1, 1]), ("aerial", [1, 1]), ("profile", [1, 1]), ("baseClose", [1, 1]), ("city", [0.5, 0.6]), ("wide", [1, 1])]}),
 }
 
 if __name__ == "__main__":
