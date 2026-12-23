@@ -322,6 +322,162 @@
           "speed": 2
         }
       ]
+    },
+    {
+      "id": "strait",
+      "type": "bridge_strait",
+      "layers": [
+        [
+          10259054,
+          -48
+        ],
+        [
+          15253872,
+          -80
+        ],
+        [
+          13208139,
+          -110
+        ],
+        [
+          13087385,
+          -140
+        ]
+      ],
+      "coastL": {
+        "x": -1900,
+        "kind": "city"
+      },
+      "coastR": {
+        "x": 2700,
+        "kind": "beach",
+        "height": 10
+      },
+      "ships": 7,
+      "bridge": {
+        "x0": 1060,
+        "x1": 2700,
+        "island": [
+          760,
+          1060
+        ],
+        "islandWidth": 110
+      }
+    },
+    {
+      "id": "barsCost",
+      "type": "bars",
+      "pos": [
+        0,
+        0.5,
+        -170
+      ],
+      "rotY": -10,
+      "height": 45,
+      "items": [
+        {
+          "value": 1232,
+          "text": "1.232 tỷ yên",
+          "label": "chi phí xây dựng"
+        },
+        {
+          "value": 1440,
+          "text": "~1.440 tỷ yên",
+          "label": "tổng vốn (gồm lãi khi xây)"
+        }
+      ]
+    },
+    {
+      "id": "barsCar",
+      "type": "bars",
+      "pos": [
+        0,
+        0.5,
+        -170
+      ],
+      "rotY": -10,
+      "height": 45,
+      "items": [
+        {
+          "value": 25000,
+          "text": "25.000 xe/ngày",
+          "label": "dự kiến lúc khai trương"
+        },
+        {
+          "value": 10000,
+          "text": "10.000 xe/ngày",
+          "label": "thực tế những năm đầu"
+        }
+      ]
+    },
+    {
+      "id": "barsToll",
+      "type": "bars",
+      "pos": [
+        0,
+        0.5,
+        -170
+      ],
+      "rotY": -10,
+      "height": 45,
+      "items": [
+        {
+          "value": 11.8,
+          "text": "11,8 tỷ yên",
+          "label": "thu phí kế hoạch"
+        },
+        {
+          "value": 5.3,
+          "text": "5,3 tỷ yên",
+          "label": "thu phí thực tế"
+        }
+      ]
+    },
+    {
+      "id": "barsGrow",
+      "type": "bars",
+      "pos": [
+        0,
+        0.5,
+        -170
+      ],
+      "rotY": -10,
+      "height": 45,
+      "items": [
+        {
+          "value": 20772,
+          "text": "20.772 xe/ngày",
+          "label": "năm tài khóa 2008"
+        },
+        {
+          "value": 51760,
+          "text": "51.760 xe/ngày",
+          "label": "năm tài khóa 2022"
+        }
+      ]
+    },
+    {
+      "id": "barsJam",
+      "type": "bars",
+      "pos": [
+        0,
+        0.5,
+        -170
+      ],
+      "rotY": -10,
+      "height": 45,
+      "items": [
+        {
+          "value": 93,
+          "text": "93 lần tắc",
+          "label": "năm 2008"
+        },
+        {
+          "value": 2073,
+          "text": "2.073 lần tắc",
+          "label": "năm 2022"
+        }
+      ]
     }
   ],
   "stages": [
@@ -391,6 +547,11 @@
             "sweep": 10
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -402,7 +563,9 @@
             0.6
           ],
           "camera": {
-            "view": "face"
+            "view": "mid",
+            "startDeg": -20,
+            "sweep": 10
           },
           "overlays": [
             {
@@ -412,6 +575,13 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -431,6 +601,13 @@
               "text": "Đường hầm dưới vịnh Tokyo: siêu dự án từng lỗ nặng",
               "from": 3
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         }
       ]
@@ -466,6 +643,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -490,6 +672,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -517,6 +704,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -548,6 +740,13 @@
               "sub": "Khởi công năm 1989",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -562,7 +761,14 @@
             "startDeg": 14.5,
             "radius": 1255.8,
             "height": 840.0
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         },
         {
           "weight": 1,
@@ -572,7 +778,14 @@
           ],
           "camera": {
             "view": "structureIn"
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         }
       ]
     },
@@ -595,7 +808,14 @@
             ],
             "fromDist": 38,
             "toDist": 9
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         },
         {
           "weight": 1.2,
@@ -625,6 +845,13 @@
               "text": "Giếng xuất phát",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -639,7 +866,14 @@
             "startDeg": 38.7,
             "radius": 833.0,
             "height": 306.2
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         }
       ]
     },
@@ -670,6 +904,13 @@
               "text": "Sét biển rất yếu",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -700,7 +941,14 @@
               -52.5,
               -15
             ]
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         },
         {
           "weight": 1,
@@ -717,7 +965,14 @@
             ],
             "fromDist": 118.8,
             "toDist": 42.4
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         }
       ]
     },
@@ -748,6 +1003,13 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -767,6 +1029,13 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -786,6 +1055,13 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         }
       ]
@@ -800,8 +1076,17 @@
             0.5
           ],
           "camera": {
-            "view": "front"
-          }
+            "view": "mid",
+            "sweep": 10,
+            "startDeg": 30
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         },
         {
           "weight": 1,
@@ -812,7 +1097,14 @@
           "camera": {
             "view": "mid",
             "sweep": -10
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         }
       ]
     },
@@ -826,14 +1118,15 @@
             0.5
           ],
           "camera": {
-            "view": "face",
+            "preset": "zoomDetail",
+            "target": "tbmA:0",
             "dir": [
-              0.063,
-              0.33,
-              1.14
+              0.8,
+              0.15,
+              0.6
             ],
-            "fromDist": 39.6,
-            "toDist": 18.1
+            "fromDist": 45,
+            "toDist": 24
           },
           "overlays": [
             {
@@ -843,6 +1136,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -866,6 +1166,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         }
       ]
@@ -881,7 +1188,14 @@
           ],
           "camera": {
             "view": "tunnel"
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         },
         {
           "weight": 1,
@@ -898,7 +1212,14 @@
             ],
             "fromDist": 50.9,
             "toDist": 19.8
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         }
       ]
     },
@@ -935,6 +1256,13 @@
               "text": "Ống Nam",
               "from": 3
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -961,6 +1289,13 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -978,7 +1313,14 @@
             ],
             "fromDist": 79.2,
             "toDist": 28.3
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         }
       ]
     },
@@ -1006,6 +1348,13 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -1032,6 +1381,13 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -1061,6 +1417,13 @@
               "text": "Hai khiên gặp nhau",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         }
       ]
@@ -1082,6 +1445,11 @@
             "height": 33.8
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1103,6 +1471,11 @@
             "toDist": 56.2
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1136,6 +1509,13 @@
               "text": "Tháp Gió (Kaze no Tō)",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -1152,6 +1532,11 @@
             "height": 31.8
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1181,6 +1566,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1205,6 +1595,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1230,7 +1625,14 @@
             ],
             "fromDist": 38,
             "toDist": 12
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         },
         {
           "weight": 1,
@@ -1247,7 +1649,14 @@
             ],
             "fromDist": 59.4,
             "toDist": 27.1
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         },
         {
           "weight": 1,
@@ -1272,7 +1681,14 @@
               -52.38666666666667,
               -16.414
             ]
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         },
         {
           "weight": 1,
@@ -1284,6 +1700,11 @@
             "view": "crossWide"
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1300,8 +1721,16 @@
             0.87
           ],
           "camera": {
-            "view": "low",
-            "sweep": -12
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -170
+            ],
+            "radius": 115,
+            "height": 12,
+            "startDeg": -25,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1313,6 +1742,12 @@
               "from": 2,
               "ref": "S1"
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -1333,6 +1768,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -1356,6 +1798,13 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         }
       ]
@@ -1386,6 +1835,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1401,6 +1855,11 @@
             "sweep": 10
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1424,6 +1883,11 @@
             "height": 1.8
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1435,11 +1899,16 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": -10,
-            "startDeg": 44.4,
-            "radius": 491.4,
-            "height": 6.0
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -170
+            ],
+            "radius": 115,
+            "height": 12,
+            "startDeg": -25,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1451,6 +1920,10 @@
             }
           ],
           "hide": [
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1462,10 +1935,16 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "startDeg": 59.6,
-            "radius": 873.6,
-            "height": 315.0
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -170
+            ],
+            "radius": 100,
+            "height": 10,
+            "startDeg": -5,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1477,6 +1956,10 @@
             }
           ],
           "hide": [
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1493,11 +1976,16 @@
             1
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": 12,
-            "startDeg": 73.4,
-            "radius": 88.2,
-            "height": 26.5
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -170
+            ],
+            "radius": 110,
+            "height": 18,
+            "startDeg": 15,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1509,6 +1997,10 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
             "lifeA",
             "lifeB"
           ]
@@ -1535,6 +2027,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1565,6 +2062,13 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
           ]
         },
         {
@@ -1579,7 +2083,14 @@
             "startDeg": -70,
             "radius": 1032.5,
             "height": 68.2
-          }
+          },
+          "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll"
+          ]
         },
         {
           "weight": 1,
@@ -1604,6 +2115,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1620,27 +2136,8 @@
             1
           ],
           "camera": {
-            "view": "front",
-            "from": [
-              -756.0,
-              -31.29,
-              770.0000000000001
-            ],
-            "to": [
-              -252.0,
-              -31.29,
-              770.0000000000001
-            ],
-            "target": [
-              -672.0,
-              -52.5,
-              -15
-            ],
-            "targetEnd": [
-              -336.0,
-              -52.5,
-              -15
-            ]
+            "view": "aerial",
+            "startDeg": -40
           },
           "overlays": [
             {
@@ -1652,6 +2149,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1679,6 +2181,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1711,6 +2218,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1738,6 +2250,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1759,6 +2276,11 @@
             "toDist": 15.8
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1775,11 +2297,16 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": -12,
-            "startDeg": -22.7,
-            "radius": 743.4,
-            "height": 2.6
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -170
+            ],
+            "radius": 105,
+            "height": 20,
+            "startDeg": 10,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1791,6 +2318,10 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1817,6 +2348,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1833,7 +2369,15 @@
             1
           ],
           "camera": {
-            "view": "island",
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -170
+            ],
+            "radius": 130,
+            "height": 25,
+            "startDeg": -50,
             "sweep": 12
           },
           "overlays": [
@@ -1846,6 +2390,10 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1873,6 +2421,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1891,6 +2444,11 @@
             "height": 465.5
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1927,6 +2485,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1954,6 +2517,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1977,6 +2545,11 @@
             "height": 11.5
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -1995,6 +2568,11 @@
             "height": 199.5
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -2012,6 +2590,11 @@
             "height": 42.2
           },
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -2051,6 +2634,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]
@@ -2077,6 +2665,11 @@
             }
           ],
           "hide": [
+            "barsCar",
+            "barsCost",
+            "barsGrow",
+            "barsJam",
+            "barsToll",
             "lifeA",
             "lifeB"
           ]

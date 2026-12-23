@@ -64,6 +64,14 @@ export default function bridgeStrait(p) {
       coastCaps.push([xa, xb, surf(x) - 5, H, 0xf1eee4], [xa, xb, H, H + 2, 0x6f9a4a]);
       box(M(0x6f9a4a), xa, xb, H, H + 2, -far, far);                                         // downs
       for (let k = 0; k < 14; k++) { const zz = -far * 0.8 + k * far * 0.12, xx = x + s * (80 + (k % 3) * 60); box(M(0xd9cbb5), xx - 12, xx + 12, H + 2, H + 9 + (k % 4) * 3, zz - 9, zz + 9); }
+    } else if (kind === 'city') {
+      box(M(0x9c9a93), xa, xb, surf(x) - 5, 4, -far, far);                                   // reclaimed quay
+      coastCaps.push([xa, xb, surf(x) - 5, 4, 0x9c9a93]);
+      for (let k = 0; k < 60; k++) {
+        const zz = -far * 0.9 + (k % 20) * far * 0.09, xx = x + s * (40 + Math.floor(k / 20) * 110 + (k % 3) * 25);
+        if (k % 4 === 0) { const t = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 18, 20), M(0xe6e3da)); t.position.set(xx, 13, zz); group.add(t); }
+        else box(M([0xb9b4aa, 0x8e98a3, 0xd4cfc4, 0x6f7a86][k % 4]), xx - 18, xx + 18, 4, 14 + (k * 7) % 40, zz - 22, zz + 22);
+      }
     } else {
       box(M(0xd9c48f), xa, xb, surf(x) - 5, 3, -far, far);                                   // sand
       coastCaps.push([xa, xb, surf(x) - 5, 3, 0xd9c48f]);
@@ -73,6 +81,21 @@ export default function bridgeStrait(p) {
     return new THREE.Vector3(x + s * 60, H, 0);
   };
   const cl = coast(p.coastL, -1), cr = coast(p.coastR, 1);
+  // optional low sea bridge along x (z = 0) with an artificial island at its start (e.g. Umihotaru)
+  if (p.bridge) {
+    const { x0, x1, y = 12, width = 23, span = 80, island } = p.bridge;
+    for (let x = x0; x < x1; x += span) {
+      box(M(0xd6d3cb), x, Math.min(x + span, x1) + 0.2, y - 3, y, -width / 2, width / 2);
+      box(M(0x2f3236), x, Math.min(x + span, x1) + 0.2, y, y + 0.3, -width / 2 + 1, width / 2 - 1);
+      for (const zz of [-width / 4, width / 4]) box(M(0xbdb9b0), x - 2, x + 2, surf(x) - 2, y - 3, zz - 2, zz + 2);
+    }
+    if (island) {
+      const [ia, ib] = island, iw = p.bridge.islandWidth ?? 100;
+      box(M(0xa7a39a), ia, ib, surf(ia) - 2, 4, -iw / 2, iw / 2); coastCaps.push([ia, ib, surf(ia) - 2, 4, 0xa7a39a]);
+      box(M(0xf0eee8), ia + 40, ib - 40, 4, 22, -iw / 3, iw / 3);
+      box(M(0x7da6c4), ia + 40, ib - 40, 22, 24, -iw / 3, iw / 3);
+    }
+  }
   // ships on the strait (behind the cut plane, z < 0)
   const ships = [], rand = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
   for (let i = 0; i < (p.ships ?? 5); i++) {
