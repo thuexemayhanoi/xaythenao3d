@@ -974,8 +974,9 @@ function stoneArch(B, P) {
   B.obj(water);
   B.updaters.push(p => {
     const k = clamp01((p - 0.97) / 0.03);
-    const len = (last.xEnd - last.x0) * k;
-    water.visible = k > 0 && !B.cut;
+    let len = (last.xEnd - last.x0) * k;
+    if (B.cut && B.cut.axis === 'x') len = Math.min(len, B.cut.offset - last.x0);
+    water.visible = k > 0 && len > 0.1 && !(B.cut && B.cut.axis === 'z');
     water.scale.set(Math.max(0.01, len), chH * 0.55, chW - 0.05);
     water.position.set(last.x0 + len / 2, yC + 0.5 + chH * 0.28, 0);
   });
