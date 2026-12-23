@@ -222,7 +222,16 @@
             1
           ],
           "camera": {
-            "view": "near@island"
+            "preset": "orbit",
+            "center": [
+              837.5,
+              0,
+              0
+            ],
+            "radius": 170,
+            "height": 50,
+            "startDeg": 140,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -272,7 +281,8 @@
             "lifeY"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "status",
@@ -325,7 +335,16 @@
             1
           ],
           "camera": {
-            "view": "far@portal"
+            "preset": "orbit",
+            "center": [
+              150,
+              0,
+              0
+            ],
+            "radius": 1800,
+            "height": 520,
+            "startDeg": 215,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -434,7 +453,20 @@
             1
           ],
           "camera": {
-            "view": "pass@portal"
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 40,
+            "cutTo": 0,
+            "center": [
+              1295.5,
+              -8,
+              0
+            ],
+            "radius": 120,
+            "height": 6,
+            "startDeg": 10,
+            "sweep": 10,
+            "fov": 40
           },
           "overlays": [
             {
@@ -457,7 +489,7 @@
             1
           ],
           "camera": {
-            "view": "top@island"
+            "view": "over@tube"
           },
           "overlays": [
             {
@@ -636,7 +668,7 @@
             "approach:end"
           ],
           "camera": {
-            "view": "side"
+            "view": "pass@approach"
           },
           "overlays": [
             {
@@ -772,7 +804,7 @@
             1
           ],
           "camera": {
-            "view": "foot@portal"
+            "view": "low"
           },
           "overlays": [
             {
@@ -800,7 +832,7 @@
             0.6
           ],
           "camera": {
-            "view": "top"
+            "view": "far@approach"
           },
           "overlays": [
             {
@@ -838,7 +870,7 @@
             1
           ],
           "camera": {
-            "view": "low"
+            "view": "water"
           },
           "overlays": [
             {
@@ -846,8 +878,9 @@
               "label": "Góc tiền bạc",
               "value": "110.217,74 tỷ đồng",
               "note": "Khoảng 4,24 tỷ USD, tăng khoảng 18%. Tổng mức đầu tư sơ bộ",
-              "source": "Báo Đấu thầu [S1]",
-              "from": 1
+              "source": "Báo Đấu thầu",
+              "from": 1,
+              "ref": "S7"
             }
           ],
           "hide": [
@@ -1007,11 +1040,20 @@
         {
           "weight": 1,
           "progress": [
-            "island",
-            "island:end"
+            0.05,
+            0.25
           ],
           "camera": {
-            "view": "near@portal"
+            "preset": "orbit",
+            "center": [
+              750,
+              0,
+              0
+            ],
+            "radius": 400,
+            "height": 200,
+            "startDeg": 300,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1025,11 +1067,24 @@
         {
           "weight": 1,
           "progress": [
-            "island",
-            "island:end"
+            0.3,
+            0.4
           ],
           "camera": {
-            "view": "far@portal"
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 120,
+            "cutTo": 0,
+            "center": [
+              750,
+              -8,
+              0
+            ],
+            "radius": 95,
+            "height": 6,
+            "startDeg": -12,
+            "sweep": 10,
+            "fov": 40
           }
         }
       ]
@@ -1040,11 +1095,20 @@
         {
           "weight": 1,
           "progress": [
-            "island",
-            "island:end"
+            0.5592,
+            0.5792
           ],
           "camera": {
-            "view": "pass@island"
+            "preset": "orbit",
+            "center": [
+              1115.5,
+              -2,
+              0
+            ],
+            "radius": 230,
+            "height": 55,
+            "startDeg": 25,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1065,11 +1129,20 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.7326,
+            0.7476
           ],
           "camera": {
-            "view": "hero"
+            "preset": "orbit",
+            "center": [
+              1475.5,
+              -2,
+              0
+            ],
+            "radius": 140,
+            "height": 60,
+            "startDeg": 200,
+            "sweep": 14
           },
           "hide": [
             "lifeF",
@@ -1084,7 +1157,7 @@
             1
           ],
           "camera": {
-            "view": "under"
+            "view": "pass@tube"
           },
           "overlays": [
             {
@@ -1113,7 +1186,20 @@
             1
           ],
           "camera": {
-            "view": "near@portal"
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 30,
+            "cutTo": 0,
+            "center": [
+              1115.5,
+              -8,
+              0
+            ],
+            "radius": 200,
+            "height": 6,
+            "startDeg": 6,
+            "sweep": 8,
+            "fov": 44
           },
           "overlays": [
             {
@@ -1137,7 +1223,20 @@
             1
           ],
           "camera": {
-            "view": "cutZ"
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 1515.5,
+            "cutTo": 1474.5,
+            "center": [
+              1385.5,
+              -7.3,
+              0
+            ],
+            "radius": 60,
+            "height": 0,
+            "startDeg": 80,
+            "sweep": 2,
+            "fov": 46
           },
           "overlays": [
             {
@@ -1166,7 +1265,7 @@
             1
           ],
           "camera": {
-            "view": "near@pylon1"
+            "view": "pass@tube"
           },
           "overlays": [
             {
@@ -1195,7 +1294,23 @@
             1
           ],
           "camera": {
-            "view": "pass@pylon1"
+            "preset": "dolly",
+            "from": [
+              627.5,
+              30,
+              -11
+            ],
+            "to": [
+              797.5,
+              9,
+              -11
+            ],
+            "target": [
+              957.5,
+              -10,
+              -6
+            ],
+            "fov": 50
           },
           "overlays": [
             {
@@ -1224,7 +1339,16 @@
             1
           ],
           "camera": {
-            "view": "over@pylon1"
+            "preset": "orbit",
+            "center": [
+              837.5,
+              0,
+              0
+            ],
+            "radius": 130,
+            "height": 50,
+            "startDeg": 230,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -1247,7 +1371,16 @@
             1
           ],
           "camera": {
-            "view": "up@pylon1"
+            "preset": "orbit",
+            "center": [
+              750,
+              5,
+              0
+            ],
+            "radius": 300,
+            "height": 90,
+            "startDeg": 250,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1276,7 +1409,7 @@
             1
           ],
           "camera": {
-            "view": "wide"
+            "view": "endOn"
           },
           "overlays": [
             {
@@ -1300,7 +1433,7 @@
             1
           ],
           "camera": {
-            "view": "top"
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -1329,7 +1462,7 @@
             1
           ],
           "camera": {
-            "view": "aerial"
+            "view": "side"
           },
           "overlays": [
             {
@@ -1536,7 +1669,8 @@
             "lifeY"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ]
 }

@@ -72,14 +72,14 @@ export default function buildTerraces(P = {}) {
   // annular sector, outer radius 1, inner radius fi, bottom origin; lathe phi 0 = +z
   const ringGeo = fi => new THREE.LatheGeometry([new THREE.Vector2(fi, 0), new THREE.Vector2(1, 0), new THREE.Vector2(1, 1), new THREE.Vector2(fi, 1), new THREE.Vector2(fi, 0)], 48, -span / 2, span);
   parts.geo('wall', boxGeo(), { cap: 0x9e988d });
-  parts.geo('drain', boxGeo(), { cap: 0x8c8780 });
+  parts.geo('drain', new THREE.CylinderGeometry(0.5, 0.5, 1, 64).translate(0, 0.5, 0), { cap: 0x8c8780 });
   parts.geo('house', boxGeo(), { cap: 0x9e988d });
   parts.geo('roof', (() => { const s = new THREE.Shape([new THREE.Vector2(-0.5, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(0, 1)]); return new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false }).translate(0, 0, -0.5); })(), { cap: 0xb8913f });
 
   // Foundation: deep drainage fill of crushed granite under the plateau, then levelled.
   for (let l = 0; l < 5; l++) {
     const t0 = lerp(st.foundation, l / 5), t1 = lerp(st.foundation, (l + 1) / 5);
-    const m = { x: 0, y: H - 9 + l * 1.8, z: 0, sx: Rp * ratio * 1.6, sy: 1.8, sz: Rp * 1.6, color: l === 4 ? 0x9cc46a : l % 2 ? 0xb0aaa0 : 0x9d978d, t0, t1, mode: 'grow', jitter: 0 };
+    const m = { x: 0, y: H - 9 + l * 1.8, z: 0, sx: Rp * ratio * 1.98, sy: l === 4 ? 1.95 : 1.8, sz: Rp * 1.98, color: l === 4 ? 0x9cc46a : l % 2 ? 0xb0aaa0 : 0x9d978d, t0, t1, mode: 'grow', jitter: 0 };
     parts.add('drain', m);
   }
   // Terraces, bottom up. Each: retaining wall courses on the outer arc, then fill: stones, gravel, sand, topsoil.

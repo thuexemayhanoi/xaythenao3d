@@ -2,7 +2,8 @@
 // groundAt(x) (building.ground in episode.json), so pier footings always sit on the terrain. Water is a flat
 // sheet at y = 0 (river, sea or muddy delta water). Optional trees and houses on dry land.
 // { "id": "water", "type": "bridge_water", "size": 6000, "depth": 4000, "color": "river|sea|red|mekong|0xRRGGBB",
-//   "land": "grass|rock|dry", "meander": 120, "rough": 6, "trees": 500, "houses": 80, "coastZ": null }
+//   "land": "grass|rock|dry", "meander": 120, "rough": 6, "trees": 500, "houses": 80, "coastZ": null,
+//   "clear": [[x, z, r]] }
 import * as THREE from 'three';
 import { fbm, rng } from '../kit/noise.js';
 
@@ -82,7 +83,8 @@ export default function bridgeWater(p) {
   group.add(water);
   // soft lighter band where water meets land (reads as shallow water at the shoreline)
   const rand = rng(seed + 3);
-  const keep = (x, z) => Math.abs(z) > corridor * 0.9 || x < (b?.xMin ?? -1e9) - 40 || x > (b?.xMax ?? 1e9) + 40;
+  const clear = p.clear ?? []; // [[x, z, r], ...] zones kept free of trees and houses (charts, props)
+  const keep = (x, z) => !clear.some(([cx, cz, r]) => (x - cx) ** 2 + (z - cz) ** 2 < r * r) && (Math.abs(z) > corridor * 0.9 || x < (b?.xMin ?? -1e9) - 40 || x > (b?.xMax ?? 1e9) + 40);
 
   if (p.trees) {
     const trunk = [], crown = [];

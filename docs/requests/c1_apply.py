@@ -12,8 +12,13 @@ LIFE = ("life", "lifeCar", "lifeTop", "lifeTop2")
 def bars_view(pid, h, deg=0, r=2.6, sweep=20):
     return {"preset": "orbit", "center": f"{pid}:0", "radius": h * r, "height": h * 0.45, "startDeg": deg, "sweep": sweep, "fov": 40}
 
+def hall_views(i):
+    return {f"{i}View": {"preset": "orbit", "center": f"{i}:0", "radius": 22, "height": 2.5, "startDeg": 200, "sweep": 25, "fov": 60},
+            f"{i}Counters": {"preset": "zoomDetail", "target": f"{i}:1", "dir": [1, 0.4, 1], "fromDist": 26, "toDist": 14, "fovFrom": 55, "fovTo": 48},
+            f"{i}Cut": {"preset": "orbit", "center": f"{i}:2", "radius": 70, "height": 5, "startDeg": 75, "sweep": 15, "fov": 50}}
 
-def apply(code, MAP, props=(), views=None, hide_far=("city", "town"), default_hide=()):
+
+def apply(code, MAP, props=(), views=None, hide_far=("city", "town"), default_hide=(), sky=None):
     f = ROOT / "episodes" / code / "episode.json"
     e = json.loads(f.read_text(encoding="utf-8"))
     have = {p["id"] for p in e["props"]}
@@ -26,6 +31,10 @@ def apply(code, MAP, props=(), views=None, hide_far=("city", "town"), default_hi
         if not m:
             continue
         assert len(m) == len(s["parts"]), (s["id"], len(m), len(s["parts"]))
+        if sky and s["id"] in sky:
+            s["sky"] = sky[s["id"]]
+            for p in s["parts"]:
+                p["sky"] = sky[s["id"]]
         for p, (v, a, b, *ex) in zip(s["parts"], m):
             cam = dict(ex[0]) if ex else {}
             show = set(cam.pop("show", []))
@@ -50,4 +59,4 @@ def apply(code, MAP, props=(), views=None, hide_far=("city", "town"), default_hi
 if __name__ == "__main__":
     for c in sys.argv[1:]:
         mod = importlib.import_module(f"c1_map_{c}")
-        apply(c, mod.MAP, getattr(mod, "PROPS", ()), getattr(mod, "VIEWS", None), default_hide=getattr(mod, "DEFAULT_HIDE", ()))
+        apply(c, mod.MAP, getattr(mod, "PROPS", ()), getattr(mod, "VIEWS", None), default_hide=getattr(mod, "DEFAULT_HIDE", ()), sky=getattr(mod, "SKY", None))
