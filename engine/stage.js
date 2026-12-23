@@ -84,8 +84,13 @@ const stages = Object.fromEntries([...(building?.stages || []), ...(ep.stages ||
 const views = { ...(building?.views || {}), ...(ep.views || {}) };
 const progressOf = pr => {
   if (pr == null) return [1, 1];
-  if (typeof pr === 'string') { if (!stages[pr]) throw new Error(`No stage ${pr}`); return [stages[pr].from, stages[pr].to]; }
-  return pr.map(x => (typeof x === 'string' ? (x.endsWith(':end') ? stages[x.slice(0, -4)].to : stages[x].from) : x));
+  const at = (x, end) => {  // "stage" = đầu giai đoạn, "stage:end" = cuối giai đoạn
+    const id = x.endsWith(':end') ? x.slice(0, -4) : x;
+    if (!stages[id]) throw new Error(`No stage ${id}`);
+    return x.endsWith(':end') || end ? stages[id].to : stages[id].from;
+  };
+  if (typeof pr === 'string') return pr.endsWith(':end') ? [at(pr), at(pr)] : [at(pr), at(pr, true)];  // "x:end" = đứng ở cuối giai đoạn
+  return pr.map(x => (typeof x === 'string' ? at(x) : x));
 };
 const cameraOf = c => {
   if (!c?.view) return c;
