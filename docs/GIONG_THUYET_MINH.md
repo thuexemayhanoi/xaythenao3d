@@ -7,6 +7,7 @@
 | Mục | Giá trị |
 |---|---|
 | Giọng | **Hải Đăng** (nam, miền Bắc, phong cách tự nhiên) |
+| Tên người dẫn trong phim | **Nguyễn Tú** (được dùng, không bắt buộc) |
 | Công cụ | VieNeu-TTS v3 Turbo, chạy trên CPU, miễn phí |
 | Số giọng mỗi tập | Một giọng từ đầu đến cuối, không đổi giữa các tập |
 
@@ -14,19 +15,25 @@
 
 "Hải Đăng" chỉ là tên cài đặt của giọng đọc. Người xem nghe giọng này, nhưng không nghe và không thấy tên đó.
 
-Tên giọng, tên người dẫn và tên công cụ TTS **không được có** trong:
+Tên giọng và tên công cụ TTS **không được có** trong:
 
 - lời đọc: không có câu "Xin chào, mình là Hải Đăng", "Hải Đăng xin chào các bạn", "giọng đọc Hải Đăng";
 - phụ đề `.srt` và chữ lời dẫn trên hình;
 - tiêu đề, nhãn, thẻ số liệu, phần kết trong phim;
 - thumbnail, tiêu đề, mô tả và thẻ của video.
 
-Người dẫn xưng "chúng ta" hoặc "ta", không tự giới thiệu.
+### Cần xưng tên thì dùng Nguyễn Tú
+
+Tên người dẫn duy nhất được dùng là **Nguyễn Tú**, chủ kênh. Giọng đọc vẫn là Hải Đăng.
+
+- Xưng tên nhiều nhất hai lần mỗi tập: một lần sau câu hỏi mở đầu, một lần ở lời chào cuối.
+- Không đặt câu xưng tên lên trước câu hỏi mở đầu.
+- Không xưng tên cũng được. Phần còn lại của tập xưng "chúng ta" hoặc "ta".
 
 | Không viết | Viết |
 |---|---|
-| Xin chào, mình là Hải Đăng. Hôm nay chúng ta dựng lại Kim Tự Tháp. | Hôm nay, chúng ta dựng lại Đại Kim Tự Tháp Giza, từng lớp một. |
-| Hải Đăng cảm ơn các bạn đã xem. | Cảm ơn các bạn đã xem. |
+| Mình là Hải Đăng. Hôm nay, chúng ta dựng lại Đại Kim Tự Tháp Giza. | Mình là Nguyễn Tú. Hôm nay, chúng ta dựng lại Đại Kim Tự Tháp Giza. |
+| Hải Đăng cảm ơn các bạn đã xem. | Nguyễn Tú cảm ơn các bạn đã xem. |
 
 ### Ngoại lệ: tập XTN11
 
@@ -55,7 +62,7 @@ Mô tả video ghi: "Giọng đọc và lời dẫn có sử dụng AI." Không 
 
 - [ ] Cả tập dùng giọng Hải Đăng.
 - [ ] Tìm "Hải Đăng" trong `script.md`, `.srt` và phần SEO: không có kết quả (riêng XTN11 chỉ được là ngọn hải đăng).
-- [ ] Không có câu tự giới thiệu tên người dẫn.
+- [ ] Nếu có xưng tên thì chỉ là Nguyễn Tú, nhiều nhất hai lần.
 - [ ] Mô tả video có nhãn AI.
 
 ## Tình trạng
