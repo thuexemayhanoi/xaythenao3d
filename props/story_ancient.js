@@ -3,6 +3,9 @@
 //   forest    { count: 60, spread: 80, inner: 0 }                  rừng nhiệt đới / cây rải rác
 //   forest    palm: true → cây cọ (thân mảnh, tán xòe dẹt)
 //   rats      { count: 40, spread: 8 }                             chuột Polynesia gặm hạt cọ trên mặt đất
+//   kiln      { }                                                   lò nung cắt đôi: buồng lửa, tượng bên trong, khói
+//   well      { }                                                   giếng làng giữa ruộng, ống xuống tới đầu tượng dưới đất
+//   coil      { }                                                   tượng cắt dọc: chân đặc, thân rỗng gồm vòng đất cuộn
 //   elephants { count: 2, path: [[x,z],...], speed: 1.2, load: 'log'|'stone' }  voi kéo gỗ/đá, có quản tượng
 //   oxcarts   { count: 3, path, speed: 1.5 }                        xe bò chở đá
 //   rafts     { count: 4, path, speed: 1.5, y: 0 }                  bè tre chở khối đá trên kênh/hào
@@ -69,7 +72,54 @@ function movers(g, rand, { count, path, speed }, make, poseKind) {
   };
 }
 
+const CLAY = 0x9c7a5e;
+function figure(h = 1.85, c = CLAY) {
+  const f = new THREE.Group();
+  for (const x of [-0.13, 0.13]) f.add(box(0.2, h * 0.42, 0.22, c, x, 0, 0));
+  const robe = mesh(new THREE.CylinderGeometry(0.24, 0.36, h * 0.38, 10), mat(c)); robe.position.y = h * 0.6; f.add(robe);
+  const head = mesh(new THREE.SphereGeometry(0.13, 10, 8), mat(c)); head.position.y = h * 0.87; f.add(head);
+  return f;
+}
+
 const PARTS = {
+  kiln(g) {
+    // half of a dome kiln cut on the x = 0 plane, seen from +x: fire box at the front, chamber with figures, chimney
+    const brick = 0x9a5a40, inner = 0x5a2e22;
+    const shell = mesh(new THREE.SphereGeometry(5, 20, 12, Math.PI, Math.PI, 0, Math.PI / 2), mat(brick, { side: THREE.DoubleSide })); g.add(shell);
+    g.add(box(0.2, 0.3, 10, inner, -0.1, 0, 0));
+    const fire = new THREE.Group(); g.add(fire);
+    for (let k = 0; k < 7; k++) { const f = mesh(new THREE.ConeGeometry(0.35, 1.4, 6), new THREE.MeshBasicMaterial({ color: k % 2 ? 0xff7a1a : 0xffc23a, toneMapped: false })); f.position.set(-1.2, 0.7, -3.2 + k * 0.4); fire.add(f); }
+    g.add(box(2.4, 0.6, 3.2, 0x3a2a22, -1.4, 0, -2.6));
+    for (let k = 0; k < 3; k++) { const f = figure(1.6); f.position.set(-2.4, 0.3, 0.5 + k * 1.3); g.add(f); }
+    const glow = new THREE.PointLight(0xff8a30, 30, 12); glow.position.set(-1.5, 2, 0); g.add(glow);
+    const chim = mesh(new THREE.CylinderGeometry(0.6, 0.8, 4, 10), mat(brick)); chim.position.set(-1, 6, 4); g.add(chim);
+    const smoke = new THREE.Group(); g.add(smoke);
+    for (let k = 0; k < 6; k++) smoke.add(mesh(new THREE.SphereGeometry(0.6, 8, 6), mat(0x9a9a9a, { transparent: true, opacity: 0.5 })));
+    return {
+      update: t => { fire.children.forEach((f, k) => f.scale.y = 0.8 + 0.4 * Math.abs(Math.sin(t * 7 + k))); smoke.children.forEach((s, k) => { const u = (t * 0.25 + k / 6) % 1; s.position.set(-1 + u * 2, 8 + u * 8, 4); s.scale.setScalar(0.6 + u * 2); }); },
+      anchor: () => g.localToWorld(new THREE.Vector3(-1.5, 1.5, 0)),
+    };
+  },
+  well(g, rand) {
+    const ring = mesh(new THREE.CylinderGeometry(1, 1, 0.9, 16, 1, true), mat(0x9a8a76, { side: THREE.DoubleSide })); ring.position.y = 0.45; g.add(ring);
+    g.add(box(0.15, 2.2, 0.15, PALETTE.wood, -1.1, 0, 0)); g.add(box(0.15, 2.2, 0.15, PALETTE.wood, 1.1, 0, 0)); g.add(box(2.4, 0.15, 0.15, PALETTE.wood, 0, 2.2, 0));
+    const shaft = mesh(new THREE.CylinderGeometry(0.9, 0.9, 5, 16, 1, true), mat(0x6a5038, { side: THREE.BackSide })); shaft.position.y = -2.5; g.add(shaft);
+    const head = figure(1.85); head.position.set(0.3, -6.6, 0); g.add(head);
+    for (let k = 0; k < 3; k++) { const w = person(rand, { hat: 'cloth' }); w.position.set(2 + k * 0.8, 0, 1 + (k % 2)); w.rotation.y = -1.8; g.add(w); }
+    for (let r = 0; r < 5; r++) g.add(box(30, 0.08, 1.2, 0x6f9c3a, 0, 0, -8 + r * 4)); // furrows of the wheat field
+    return { update() {}, anchor: i => g.localToWorld(new THREE.Vector3(0, i ? -5 : 1, 0)) };
+  },
+  coil(g) {
+    // one figure cut lengthwise: solid legs, hollow torso of stacked clay coils, head
+    for (const x of [-0.35, 0.35]) g.add(box(0.5, 2.4, 0.55, CLAY, x, 0, 0));
+    for (let k = 0; k < 12; k++) {
+      const r = 0.95 - k * 0.02, ring = mesh(new THREE.TorusGeometry(r, 0.09, 6, 20, Math.PI), mat(k % 2 ? 0xa8836a : 0x8e6c52));
+      ring.rotation.x = Math.PI / 2; ring.position.y = 2.5 + k * 0.18; g.add(ring);
+    }
+    const head = mesh(new THREE.SphereGeometry(0.42, 14, 10, 0, Math.PI), mat(CLAY, { side: THREE.DoubleSide })); head.rotation.y = Math.PI / 2; head.position.y = 5.2; g.add(head);
+    g.add(box(1.4, 0.3, 1, 0x7a6048, 0, -0.3, 0));
+    return { update() {}, anchor: () => g.localToWorld(new THREE.Vector3(0, 2.8, 0)) };
+  },
   forest(g, rand, { count = 60, spread = 80, inner = 0, palm = false }) {
     const trunk = new THREE.CylinderGeometry(palm ? 0.22 : 0.4, palm ? 0.35 : 0.6, 1, 6).translate(0, 0.5, 0), crown = palm ? new THREE.ConeGeometry(1, 0.35, 9) : new THREE.SphereGeometry(1, 9, 7);
     const ti = new THREE.InstancedMesh(trunk, mat(0x7a5232), count), ci = new THREE.InstancedMesh(crown, mat(0xffffff), count);
