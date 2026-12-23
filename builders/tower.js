@@ -407,18 +407,19 @@ export default function buildTower(params = {}) {
     const gm = reg(new THREE.MeshStandardMaterial({ color: 0xdff1ff, transparent: true, opacity: 0.07, depthWrite: false, roughness: 0.4 }));
     const items = [];
     floors.forEach((fl, f) => fl.fp.forEach(pc => items.push({ pc, f })));
-    ghost = { items, ims: {} };
+    ghost = { items, ims: {}, group: new THREE.Group() };
+    group.add(ghost.group);
     for (const g of new Set(items.map(i => i.pc.g))) {
       const its = items.filter(i => i.pc.g === g);
       const im = new THREE.InstancedMesh(geoFor(g), gm, its.length);
       im.frustumCulled = false; im.renderOrder = 2;
-      group.add(im);
+      ghost.group.add(im);
       ghost.ims[g] = { im, its };
     }
     if (spireH) {
       ghost.spire = new THREE.Mesh(new THREE.CylinderGeometry(P.spire.r * 0.1, P.spire.r, spireH, 12), gm);
       ghost.spire.position.y = structTop + spireH / 2;
-      group.add(ghost.spire);
+      ghost.group.add(ghost.spire);
     }
   }
 
@@ -624,6 +625,7 @@ export default function buildTower(params = {}) {
       clipPlanes.length = 0; clipPlanes.push(...planes);
       for (const m of [...mats, ...api.clipTargets]) m.clippingPlanes = clipPlanes.length ? clipPlanes : null;
     },
+    ghostGroup: ghost?.group ?? null, // props/tower_ghost.js đưa nhóm này ra làm đạo cụ để ẩn được theo cảnh
     clipTargets: [], // vật liệu của đạo cụ muốn bị cắt cùng công trình (vd. khối đất props/tower_soil)
     // Dao động gió (props/tower_sway): lệch đỉnh dx (m) và quả lắc ngược pha.
     setSway(dx = 0, damp = 0) {
@@ -675,6 +677,7 @@ export default function buildTower(params = {}) {
     cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: R * 0.35, cutTo: 0, center: [0, Math.min(cy, R * 2.2), 0], radius: Math.min(big * 1.4, R * 5 + 60), height: R * 0.5, startDeg: 5, sweep: 14, fov: 40 },
     cutTop: { preset: 'sectionCut', axis: 'x', cutFrom: R * 0.35, cutTo: 0, center: [0, Hs * 0.82, 0], radius: R * 3.6 + 50, height: 6, startDeg: 80, sweep: 10, fov: 40 },
     topDown: { preset: 'orbit', center: [0, 0, 0], radius: R * 0.25 + 4, height: H * 1.15 + 120, startDeg: 30, sweep: 40, fov: 38 },
+    designWide: { preset: 'orbit', center: [0, topY * 0.45, 0], radius: topY * 1.45, height: -topY * 0.3, startDeg: 30, sweep: 20, fov: 38 }, // toàn bộ thiết kế (cả phần bóng mờ)
     foundation2: { preset: 'sectionCut', axis: 'z', cutFrom: 0.01, cutTo: 0, center: [0, -(F.pileL ?? raftT * 3) * 0.5, 0], radius: R * 2 + 25, height: R * 0.4 + 10, startDeg: 10, sweep: 18, fov: 42 },
     coreClose: { preset: 'zoomDetail', target: 'frontier', dir: [-0.8, 0.35, 0.6], fromDist: R * 1.7 + 25, toDist: R * 0.8 + 12, fovFrom: 45, fovTo: 38 },
   };
