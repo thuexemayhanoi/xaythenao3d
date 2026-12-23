@@ -681,6 +681,9 @@ export default function buildTower(params = {}) {
   if (P.damper) {
     const dy = floorY[P.damper.floor] + 5;
     api.views.damper = { preset: 'sectionCut', axis: 'x', cutFrom: 0.01, cutTo: 0, center: [0, dy, 0], radius: 70, height: 4, startDeg: 70, sweep: 12, fov: 40 };
+    api.views.damper2 = { preset: 'sectionCut', axis: 'z', cutFrom: 0.01, cutTo: 0, center: [0, dy + 2, 0], radius: 34, height: -3, startDeg: 330, sweep: 14, fov: 50 };
+    api.views.damperWide = { preset: 'sectionCut', axis: 'x', cutFrom: 0.01, cutTo: 0, center: [0, dy, 0], radius: 190, height: 50, startDeg: 120, sweep: 10, fov: 40 };
+    api.views.damperUp = { preset: 'sectionCut', axis: 'x', cutFrom: 0.01, cutTo: 0, center: [0, dy + 6, 0], radius: 26, height: -10, startDeg: 40, sweep: 16, fov: 55 };
   }
   api.setProgress(1);
   return api;
