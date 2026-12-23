@@ -27,7 +27,7 @@ Mỗi cảnh trong `script.md` có dòng `// Hình: …` tả hình cần có. �
 
 | type | Dùng cho |
 |---|---|
-| `bars` | Cột tiền, sản lượng, so sánh số: "biểu đồ cột 3D". Cột mờ `ghost` cho số ước tính. Số trên cột phải đúng số lời đọc nói; `check_all.py` báo lỗi nếu script.md không có số đó |
+| `bars` | Cột tiền, sản lượng, so sánh số: "biểu đồ cột 3D". Cột mờ `ghost` cho số ước tính. Chiều cao cột (`value`) phải đúng tỉ lệ theo sources.md, kể cả cột mờ và khi đổi đơn vị; không đặt chiều cao áng chừng, không để nhãn "?". Số trên cột phải đúng số lời đọc nói; `check_all.py` báo lỗi nếu script.md không có số đó. Cột chỉ mọc ở đoạn đầu tiên quay nó, các đoạn sau của cùng phần giữ nguyên |
 | `village` | Làng, tái định cư, ruộng lúa, dân cư (`viet`, `modern`, `ancient`) |
 | `site_life` | Tốp thợ, máy xúc, xe bồn, xe ben, giàn giáo |
 | `giza_kit` | `boats` thuyền chở đá, `quarry` mỏ đá, `town` làng thợ có lò bánh |

@@ -40,9 +40,9 @@ export default function bars({ items, height = 40, max, start = 0.1, each = 0.18
   return {
     group: g,
     anchor: i => g.localToWorld(i ? tmp.set(cols[(i - 1) % n].x, cols[(i - 1) % n].h, 0) : tmp.set(0, height * 0.5, 0)).clone(),
-    update({ u }) {
+    update({ u, shown }) { // shown: đoạn trước đã cho cột mọc xong
       cols.forEach((c, i) => {
-        const k = THREE.MathUtils.clamp((u - start - i * each * (n > 5 ? 4 / n : 1)) / 0.22, 0, 1), e = 1 - (1 - k) ** 3;
+        const k = shown ? 1 : THREE.MathUtils.clamp((u - start - i * each * (n > 5 ? 4 / n : 1)) / 0.22, 0, 1), e = 1 - (1 - k) ** 3;
         c.col.scale.y = Math.max(0.001, c.h * e);
         c.val.visible = k > 0.15;
         c.val.position.set(c.x, height * 0.05 + c.h * e + height * 0.09, 0);
