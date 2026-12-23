@@ -1,7 +1,8 @@
 // Mặt cắt đất nền đảo nhân tạo trên đáy vịnh (kiểu Kansai), chiều đứng phóng đại: nước, sét mềm, các tầng đất cứng;
 // thảm cát phủ đáy, lưới giếng cát xuyên sét (nước thoát lên), đất đắp phía trên lún dần, vạch cao độ cũ mờ.
 // { type: 'water_soil', id, pos, rotY, width: 120, vScale: 2, water: 18, clay: 20, mode: 'seabed'|'mat'|'drains'|'settle'|'deep',
-//   grow: [p0, p1] (progress; bỏ trống = theo u), settle: 9.8 (m lún cuối), fill: 33 (m đất đắp) }
+//   grow: [p0, p1] (progress; bỏ trống = theo u), settle: 9.8 (m lún cuối), fill: 33 (m đất đắp),
+//   labels: false | [nhãn lớp nước, nhãn lớp giữa, nhãn lớp dưới], clayColor }
 // seabed: chỉ nước + các lớp đất. mat: sà lan rải thảm cát 1,5 m. drains: giếng cát mọc theo lưới, giọt nước thoát lên.
 // settle: đất đắp đã có, lún dần, vạch cao độ ban đầu mờ. deep: thêm các tầng Pleistocene sâu tới ~400 m (nén tỷ lệ).
 // Mặt cắt quay về +z. Neo ":0" giữa mặt cắt, ":1" một giếng cát, ":2" mặt đất đắp, ":3" đáy sâu, ":4" sà lan.
@@ -28,13 +29,14 @@ export default function waterSoil(p) {
   let y = -Hc;
   strata.forEach(([c, h]) => { layer(y - h, y, c); y -= h; });
   const bottom = y;
-  const clay = layer(-Hc, 0, 0xc9a982);
+  const clay = layer(-Hc, 0, p.clayColor ?? 0xc9a982);
   // layer labels + boundary lines on the cut face
-  const lab = (txt, yy) => { const t = textPlane(txt, 4.5); t.position.set(W / 2 - 18, yy, 0.4); group.add(t); };
+  const lab = (txt, yy) => { const t = textPlane(txt, 4.5); t.position.set(W * 0.22, yy, 0.4); group.add(t); };
   const line = yy => { const l = mesh(new THREE.BoxGeometry(W, 0.5, 0.3), mat(0x3b2f24)); l.position.set(0, yy, 0.2); group.add(l); };
   if (p.labels !== false) {
-    lab(`nước sâu ~${p.water ?? 18} m`, Hw * 0.5); lab(`sét mềm ~${p.clay ?? 20} m`, -Hc * 0.5);
-    lab(deep ? 'các tầng Pleistocene, tới ~400 m' : 'đất cứng', deep ? (bottom - Hc) / 2 : -Hc - 12);
+    const LT = Array.isArray(p.labels) ? p.labels : [`nước sâu ~${p.water ?? 18} m`, `sét mềm ~${p.clay ?? 20} m`, deep ? 'các tầng Pleistocene, tới ~400 m' : 'đất cứng'];
+    lab(LT[0], Hw * 0.5); lab(LT[1], -Hc * 0.5);
+    lab(LT[2], deep ? (bottom - Hc) / 2 : -Hc - 12);
     line(0); line(-Hc); let yy = -Hc; strata.forEach(([, h]) => { yy -= h; line(yy); });
   }
   // water column

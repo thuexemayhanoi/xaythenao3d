@@ -100,7 +100,8 @@
         -14
       ]
     ],
-    "note": "Cầu – hầm Cần Giờ – Vũng Tàu: dự án ĐANG Ở GIAI ĐOẠN ĐỀ XUẤT, chưa có thiết kế được duyệt. Mọi kích thước ở đây là giả định để minh họa phương án cầu dây văng + cầu dẫn đúc hẫng + đảo nhân tạo nối hầm dưới biển (nhịp chính giả định 400 m, tháp chữ A 150 m). Cập nhật theo sources.md trước khi làm phim. Hầm dưới biển chỉ là khối giữ chỗ: phần hầm do phiên hầm bổ sung."
+    "note": "Cầu – hầm Cần Giờ – Vũng Tàu: dự án ĐANG Ở GIAI ĐOẠN ĐỀ XUẤT, chưa có thiết kế được duyệt. Mọi kích thước ở đây là giả định để minh họa phương án cầu dây văng + cầu dẫn đúc hẫng + đảo nhân tạo nối hầm dưới biển (nhịp chính giả định 400 m, tháp chữ A 150 m). Cập nhật theo sources.md trước khi làm phim. Hầm dưới biển chỉ là khối giữ chỗ: phần hầm do phiên hầm bổ sung.",
+    "soilSection": {}
   },
   "props": [
     {
@@ -209,6 +210,74 @@
         }
       ],
       "seed": 41
+    },
+    {
+      "id": "tcut",
+      "type": "bridge_tunnelcut",
+      "pos": [
+        1300,
+        0,
+        500
+      ],
+      "bed": -12,
+      "span": 220,
+      "mode": "done"
+    },
+    {
+      "id": "barsMoney",
+      "type": "bars",
+      "pos": [
+        200,
+        0.3,
+        -260
+      ],
+      "rotY": -15,
+      "height": 45,
+      "items": [
+        {
+          "value": 104.41,
+          "text": "104.410 tỷ đồng",
+          "label": "tiền khả thi 12/2025"
+        },
+        {
+          "value": 93.15964,
+          "text": "93.159,64 tỷ đồng",
+          "label": "chủ trương 6/2026"
+        },
+        {
+          "value": 110.21774,
+          "text": "110.217,74 tỷ đồng",
+          "label": "sau điều chỉnh"
+        }
+      ]
+    },
+    {
+      "id": "barsSplit",
+      "type": "bars",
+      "pos": [
+        200,
+        0.3,
+        -260
+      ],
+      "rotY": -15,
+      "height": 45,
+      "items": [
+        {
+          "value": 25.7,
+          "text": "≈ 25.700 tỷ",
+          "label": "cầu vượt biển"
+        },
+        {
+          "value": 50.221,
+          "text": "> 50.000 tỷ",
+          "label": "hầm vượt biển"
+        },
+        {
+          "value": 33.419,
+          "text": "≈ 33.419 tỷ",
+          "label": "cửa hầm và phụ trợ"
+        }
+      ]
     }
   ],
   "shots": [
@@ -242,9 +311,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -264,6 +336,11 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -276,9 +353,12 @@
             "view": "far@island"
           },
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ],
@@ -303,6 +383,11 @@
               "text": "Đã khởi công: đường dẫn phía Cần Giờ",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -321,6 +406,11 @@
               "text": "Kế hoạch: cầu, hầm, cửa hầm",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         }
       ]
@@ -361,9 +451,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -385,9 +478,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -413,9 +509,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -436,9 +535,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -453,20 +555,23 @@
             1
           ],
           "camera": {
-            "preset": "sectionCut",
-            "axis": "z",
-            "cutFrom": 40,
-            "cutTo": 0,
-            "center": [
-              1295.5,
-              -8,
-              0
+            "preset": "dolly",
+            "from": [
+              1210,
+              -11,
+              500
             ],
-            "radius": 120,
-            "height": 6,
-            "startDeg": 10,
-            "sweep": 10,
-            "fov": 40
+            "to": [
+              1222,
+              -12,
+              500
+            ],
+            "target": [
+              1300,
+              -15,
+              500
+            ],
+            "fov": 50
           },
           "overlays": [
             {
@@ -477,8 +582,10 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -489,7 +596,7 @@
             1
           ],
           "camera": {
-            "view": "over@tube"
+            "view": "near@pylon2"
           },
           "overlays": [
             {
@@ -501,9 +608,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -527,6 +637,11 @@
               "text": "5 dự án thành phần",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -536,12 +651,15 @@
             1
           ],
           "camera": {
-            "view": "top@portal"
+            "view": "over@island"
           },
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -565,6 +683,11 @@
               "text": "Đường dẫn phía Cần Giờ – phần đã khởi công",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -584,6 +707,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         }
       ]
@@ -607,6 +735,11 @@
               "text": "Móng cọc khoan nhồi (minh họa)",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -616,8 +749,22 @@
             "found:end"
           ],
           "camera": {
-            "view": "frontierLow"
-          }
+            "preset": "orbit",
+            "center": [
+              -194,
+              4,
+              0
+            ],
+            "radius": 85,
+            "height": 16,
+            "startDeg": 40,
+            "sweep": 14
+          },
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
+          ]
         },
         {
           "weight": 1,
@@ -626,16 +773,27 @@
             "pylon"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeF:0",
-            "dir": [
-              1,
-              0.35,
-              1
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 1,
+            "cutTo": 0,
+            "center": [
+              -200,
+              -22,
+              0
             ],
-            "fromDist": 26,
-            "toDist": 11
-          }
+            "radius": 110,
+            "height": 2,
+            "startDeg": 12,
+            "sweep": 8,
+            "fov": 45
+          },
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "lifeF",
+            "tcut"
+          ]
         }
       ]
     },
@@ -659,6 +817,11 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -678,6 +841,11 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         }
       ]
@@ -707,6 +875,11 @@
               "text": "Kết cấu thật chưa chốt",
               "from": 4
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -716,7 +889,7 @@
             "pylon:end"
           ],
           "camera": {
-            "view": "up@portal"
+            "view": "near@pylon1"
           },
           "overlays": [
             {
@@ -726,6 +899,11 @@
               "from": 3,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         }
       ]
@@ -741,7 +919,12 @@
           ],
           "camera": {
             "view": "frontier"
-          }
+          },
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
+          ]
         },
         {
           "weight": 1,
@@ -767,6 +950,11 @@
               "from": 5,
               "to": 10
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         }
       ]
@@ -792,9 +980,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -815,9 +1006,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -832,7 +1026,16 @@
             0.6
           ],
           "camera": {
-            "view": "far@approach"
+            "preset": "orbit",
+            "center": [
+              200,
+              20,
+              -260
+            ],
+            "radius": 120,
+            "height": 14,
+            "startDeg": -30,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -842,6 +1045,10 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -851,7 +1058,16 @@
             0.9
           ],
           "camera": {
-            "view": "endOn"
+            "preset": "orbit",
+            "center": [
+              200,
+              20,
+              -260
+            ],
+            "radius": 105,
+            "height": 10,
+            "startDeg": -10,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -861,6 +1077,10 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -870,7 +1090,16 @@
             1
           ],
           "camera": {
-            "view": "water"
+            "preset": "orbit",
+            "center": [
+              200,
+              20,
+              -260
+            ],
+            "radius": 130,
+            "height": 24,
+            "startDeg": -45,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -884,9 +1113,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -910,6 +1141,11 @@
               "text": "PPP – hợp đồng BT",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -929,6 +1165,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -950,9 +1191,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -967,7 +1211,16 @@
             1
           ],
           "camera": {
-            "view": "far@endL"
+            "preset": "orbit",
+            "center": [
+              200,
+              20,
+              -260
+            ],
+            "radius": 120,
+            "height": 14,
+            "startDeg": -25,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -979,9 +1232,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -991,7 +1246,16 @@
             1
           ],
           "camera": {
-            "view": "foot@island"
+            "preset": "orbit",
+            "center": [
+              200,
+              20,
+              -260
+            ],
+            "radius": 100,
+            "height": 10,
+            "startDeg": -5,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1003,9 +1267,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -1015,7 +1281,16 @@
             1
           ],
           "camera": {
-            "view": "over@island"
+            "preset": "orbit",
+            "center": [
+              200,
+              20,
+              -260
+            ],
+            "radius": 125,
+            "height": 20,
+            "startDeg": -40,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1027,9 +1302,11 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -1062,6 +1339,11 @@
               "text": "Đảo nhân tạo (minh họa)",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -1085,7 +1367,12 @@
             "startDeg": -12,
             "sweep": 10,
             "fov": 40
-          }
+          },
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
+          ]
         }
       ]
     },
@@ -1124,6 +1411,11 @@
               "from": 5,
               "to": 9
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -1145,9 +1437,12 @@
             "sweep": 14
           },
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -1157,7 +1452,23 @@
             1
           ],
           "camera": {
-            "view": "pass@tube"
+            "preset": "dolly",
+            "from": [
+              1232,
+              -13,
+              525
+            ],
+            "to": [
+              1242,
+              -14,
+              520
+            ],
+            "target": [
+              1300,
+              -17,
+              500
+            ],
+            "fov": 48
           },
           "overlays": [
             {
@@ -1169,8 +1480,10 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         }
@@ -1186,20 +1499,23 @@
             1
           ],
           "camera": {
-            "preset": "sectionCut",
-            "axis": "z",
-            "cutFrom": 30,
-            "cutTo": 0,
-            "center": [
-              1115.5,
-              -8,
-              0
+            "preset": "dolly",
+            "from": [
+              1200,
+              -15,
+              500
             ],
-            "radius": 200,
-            "height": 6,
-            "startDeg": 6,
-            "sweep": 8,
-            "fov": 44
+            "to": [
+              1215,
+              -16,
+              500
+            ],
+            "target": [
+              1300,
+              -17,
+              500
+            ],
+            "fov": 55
           },
           "overlays": [
             {
@@ -1211,8 +1527,10 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -1223,20 +1541,7 @@
             1
           ],
           "camera": {
-            "preset": "sectionCut",
-            "axis": "x",
-            "cutFrom": 1515.5,
-            "cutTo": 1474.5,
-            "center": [
-              1385.5,
-              -7.3,
-              0
-            ],
-            "radius": 60,
-            "height": 0,
-            "startDeg": 80,
-            "sweep": 2,
-            "fov": 46
+            "view": "top@mid"
           },
           "overlays": [
             {
@@ -1248,9 +1553,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -1265,7 +1573,23 @@
             1
           ],
           "camera": {
-            "view": "pass@tube"
+            "preset": "dolly",
+            "from": [
+              1262,
+              -17,
+              507
+            ],
+            "to": [
+              1275,
+              -17,
+              507
+            ],
+            "target": [
+              1320,
+              -18,
+              506
+            ],
+            "fov": 55
           },
           "overlays": [
             {
@@ -1282,8 +1606,10 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
+            "lifeF",
             "lifeY"
           ]
         },
@@ -1322,9 +1648,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -1359,9 +1688,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -1392,9 +1724,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -1409,7 +1744,7 @@
             1
           ],
           "camera": {
-            "view": "endOn"
+            "view": "top"
           },
           "overlays": [
             {
@@ -1421,9 +1756,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -1433,7 +1771,16 @@
             1
           ],
           "camera": {
-            "view": "aerial"
+            "preset": "orbit",
+            "center": [
+              1150,
+              0,
+              0
+            ],
+            "radius": 700,
+            "height": 260,
+            "startDeg": 200,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1445,9 +1792,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -1474,9 +1824,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -1498,9 +1851,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -1543,6 +1899,11 @@
               "text": "Kế hoạch, chưa xảy ra",
               "from": 4
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -1562,6 +1923,11 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         }
       ]
@@ -1585,6 +1951,11 @@
               "text": "Toàn tuyến: khoảng 14,06 km",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsMoney",
+            "barsSplit",
+            "tcut"
           ]
         },
         {
@@ -1597,9 +1968,12 @@
             "view": "foot@pylon1"
           },
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ]
@@ -1617,9 +1991,12 @@
             "view": "far@mid"
           },
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -1641,9 +2018,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         },
         {
@@ -1664,9 +2044,12 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsMoney",
+            "barsSplit",
             "lifeD",
-            "lifeY"
+            "lifeF",
+            "lifeY",
+            "tcut"
           ]
         }
       ],

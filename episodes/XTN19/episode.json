@@ -71,30 +71,17 @@
     {
       "id": "life",
       "type": "site_life",
-      "era": "modern",
+      "era": "early",
       "follow": "frontier",
       "workers": 9,
       "spread": 6,
       "stacks": 2,
-      "vehicles": [
-        {
-          "kind": "mixer",
-          "from": [
-            -9,
-            7
-          ],
-          "to": [
-            9,
-            7
-          ],
-          "speed": 2
-        }
-      ]
+      "vehicles": []
     },
     {
       "id": "pit",
       "type": "site_life",
-      "era": "modern",
+      "era": "early",
       "pos": [
         -330,
         -15,
@@ -105,7 +92,7 @@
       "stacks": 2,
       "vehicles": [
         {
-          "kind": "excavator",
+          "kind": "steam",
           "from": [
             -8,
             -6
@@ -116,7 +103,7 @@
           ]
         },
         {
-          "kind": "dump",
+          "kind": "train",
           "from": [
             -30,
             8
@@ -149,7 +136,7 @@
     {
       "id": "crew1",
       "type": "site_life",
-      "era": "modern",
+      "era": "early",
       "pos": [
         120,
         18.3,
@@ -160,7 +147,7 @@
       "stacks": 2,
       "vehicles": [
         {
-          "kind": "dump",
+          "kind": "train",
           "from": [
             -25,
             18
@@ -176,7 +163,7 @@
     {
       "id": "crew2",
       "type": "site_life",
-      "era": "modern",
+      "era": "early",
       "pos": [
         -160,
         41.3,
@@ -184,7 +171,8 @@
       ],
       "workers": 10,
       "spread": 8,
-      "stacks": 1
+      "stacks": 1,
+      "vehicles": []
     },
     {
       "id": "prof",
@@ -193,7 +181,8 @@
         0,
         0,
         -4200
-      ]
+      ],
+      "fill": 1200
     },
     {
       "id": "valley",
@@ -293,6 +282,36 @@
           "color": 3844182
         }
       ]
+    },
+    {
+      "id": "culF",
+      "type": "water_culvert",
+      "pos": [
+        4000,
+        0,
+        0
+      ],
+      "mode": "floor"
+    },
+    {
+      "id": "culW",
+      "type": "water_culvert",
+      "pos": [
+        4000,
+        0,
+        1000
+      ],
+      "mode": "wall"
+    },
+    {
+      "id": "culD",
+      "type": "water_culvert",
+      "pos": [
+        4000,
+        0,
+        2000
+      ],
+      "mode": "flood"
     }
   ],
   "shots": [
@@ -327,7 +346,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -358,7 +380,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -388,7 +413,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -429,7 +457,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -451,7 +482,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -486,7 +520,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -496,7 +533,9 @@
             0.1
           ],
           "camera": {
-            "view": "frenchMach2"
+            "view": "frenchMach2",
+            "fromDist": 70,
+            "toDist": 40
           },
           "overlays": [
             {
@@ -516,7 +555,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -537,7 +579,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -572,7 +617,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -602,7 +650,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -613,11 +664,11 @@
         {
           "weight": 1,
           "progress": [
-            0.12,
+            0.16,
             0.19
           ],
           "camera": {
-            "view": "culebraLow"
+            "view": "frenchCamp"
           },
           "hide": [
             "pit",
@@ -628,7 +679,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -657,7 +711,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -692,7 +749,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -702,7 +762,12 @@
             1
           ],
           "camera": {
-            "view": "profileLow"
+            "preset": "orbit",
+            "center": "prof:3",
+            "radius": 780,
+            "height": 150,
+            "startDeg": -14,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -722,7 +787,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -757,7 +825,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -787,7 +858,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -813,7 +887,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -843,7 +920,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -864,7 +944,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -899,7 +982,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -920,7 +1006,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -935,7 +1024,7 @@
             0.35
           ],
           "camera": {
-            "view": "cutClose"
+            "view": "culF"
           },
           "overlays": [
             {
@@ -956,7 +1045,9 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -977,7 +1068,10 @@
             "valley",
             "exp",
             "bars1",
-            "bars2"
+            "bars2",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -998,7 +1092,10 @@
             "valley",
             "exp",
             "bars1",
-            "bars2"
+            "bars2",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1034,7 +1131,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1064,7 +1164,10 @@
             "valley",
             "exp",
             "bars1",
-            "bars2"
+            "bars2",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1079,7 +1182,7 @@
             0.62
           ],
           "camera": {
-            "view": "cutClose"
+            "view": "culW"
           },
           "hide": [
             "pit",
@@ -1091,7 +1194,9 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culD"
           ]
         },
         {
@@ -1113,7 +1218,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1135,7 +1243,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1171,7 +1282,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1201,7 +1315,10 @@
             "valley",
             "exp",
             "bars1",
-            "bars2"
+            "bars2",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1223,7 +1340,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1248,7 +1368,10 @@
             "prof",
             "valley",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1279,7 +1402,10 @@
             "prof",
             "valley",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1307,7 +1433,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1341,7 +1470,10 @@
             "prof",
             "valley",
             "bars1",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1370,7 +1502,10 @@
             "prof",
             "valley",
             "bars1",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1401,7 +1536,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1430,7 +1568,10 @@
             "crew2",
             "prof",
             "valley",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1466,7 +1607,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1485,7 +1629,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1523,7 +1670,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1551,7 +1701,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1566,7 +1719,7 @@
             "flood:end"
           ],
           "camera": {
-            "view": "cutHigh"
+            "view": "culD"
           },
           "hide": [
             "pit",
@@ -1578,7 +1731,9 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW"
           ]
         },
         {
@@ -1606,7 +1761,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1649,7 +1807,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1683,7 +1844,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1717,7 +1881,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1747,7 +1914,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1775,7 +1945,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1810,7 +1983,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1830,7 +2006,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1863,7 +2042,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1892,7 +2074,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1928,7 +2113,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -1938,7 +2126,8 @@
             1
           ],
           "camera": {
-            "view": "stepView"
+            "view": "stepView",
+            "startDeg": 210
           },
           "overlays": [
             {
@@ -1959,7 +2148,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -1994,7 +2186,10 @@
             "valley",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -2024,7 +2219,10 @@
             "valley",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -2059,7 +2257,10 @@
             "valley",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -2089,7 +2290,10 @@
             "valley",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -2117,7 +2321,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -2148,7 +2355,10 @@
             "valley",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         },
         {
@@ -2178,7 +2388,10 @@
             "exp",
             "bars1",
             "bars2",
-            "life"
+            "life",
+            "culF",
+            "culW",
+            "culD"
           ]
         }
       ]
@@ -2343,12 +2556,12 @@
       "preset": "zoomDetail",
       "target": "cut1:4",
       "dir": [
-        -0.8,
         0.6,
-        -0.5
+        0.4,
+        0.8
       ],
-      "fromDist": 60,
-      "toDist": 32
+      "fromDist": 55,
+      "toDist": 30
     },
     "cutSec": {
       "preset": "sectionCut",
@@ -2661,6 +2874,50 @@
       "height": 140,
       "startDeg": 60,
       "sweep": 16
+    },
+    "frenchCamp": {
+      "preset": "zoomDetail",
+      "target": "cut1:4",
+      "dir": [
+        0.3,
+        0.3,
+        1
+      ],
+      "fromDist": 95,
+      "toDist": 60
+    },
+    "culF": {
+      "preset": "zoomDetail",
+      "target": "culF:2",
+      "dir": [
+        0.35,
+        0.2,
+        1
+      ],
+      "fromDist": 45,
+      "toDist": 28
+    },
+    "culW": {
+      "preset": "zoomDetail",
+      "target": "culW:1",
+      "dir": [
+        0.4,
+        0.25,
+        1
+      ],
+      "fromDist": 50,
+      "toDist": 26
+    },
+    "culD": {
+      "preset": "zoomDetail",
+      "target": "culD:0",
+      "dir": [
+        0.15,
+        0.12,
+        1
+      ],
+      "fromDist": 95,
+      "toDist": 75
     }
   }
 }

@@ -213,7 +213,7 @@ function island(B, I, xStart, roadY, timing, finish) {
   const [f0, f1] = win(timing[0], timing[1], 0.55, 0.85);
   const fillGeo = new THREE.CylinderGeometry(1, 1, 1, 48);
   fillGeo.scale(a, 1, b);
-  fill.push({ p: V(cx, -6, 0), s: V(0.98, 12, 0.98), t0: f0, t1: f1, mode: 'grow' });
+  fill.push({ p: V(cx, -5, 0), s: V(0.98, 14, 0.98), t0: f0, t1: f1, mode: 'grow' });
   B.add(GEO.cyl, M(COL.steel, { metalness: 0.3, roughness: 0.5 }), cyl);
   B.add(fillGeo, M(COL.island), fill);
   B.add(new THREE.DodecahedronGeometry(0.6, 0), M(0xffffff, { flatShading: true }), rocks);

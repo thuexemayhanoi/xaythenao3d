@@ -2,6 +2,7 @@
 // No animation loop: every frame is a pure function of (shot, u), so renders are repeatable.
 import * as THREE from 'three';
 import { makeSky } from '../kit/sky.js';
+import { makeFarGround } from '../kit/farground.js';
 import { makeTerrain } from '../kit/terrain.js';
 import { setupLighting, moodSetter } from '../kit/lighting.js';
 import { makeTowerCrane, setCrane } from '../kit/crane.js';
@@ -47,6 +48,8 @@ if (building) scene.add(building.group);
 const subjectRadius = building?.radius ?? 120;
 const lights = setupLighting(scene, { sunDir, subjectRadius, preset: skyPreset });
 const setSky = moodSetter({ scene, sky, lights, sunDir, subjectRadius, base: skyPreset, skies: SKIES });
+
+const farGround = skyPreset === 'space' || world.farGround === false ? null : makeFarGround({ scene, sky, renderer, level: world.groundY ?? 0 });
 
 // Props: static kit pieces and progress-driven site props.
 const props = {}, propSpec = {};
@@ -133,6 +136,11 @@ window.renderAt = (shotId, u) => {
     if (isVN && !ovs.some(o => o.type === 'disclaimer')) ovs.push({ type: 'disclaimer', text: 'Mô phỏng minh họa' });
     updateOverlays = mountOverlays(ovs);
     setSky(shot.sky);
+    if (farGround) {
+      building?.setProgress(1); building?.setCut?.(null);
+      for (const prop of Object.values(props)) { prop.group.visible = true; prop.update({ t: 0, u: 1, progress: 1, building }); }
+      farGround.measure(shot.sky || skyPreset);
+    }
     current = shotId;
   }
   const [p0, p1] = progressOf(shot.progress);
@@ -163,6 +171,7 @@ window.renderAt = (shotId, u) => {
   });
   sky.position.copy(cam.position); // vòm trời đi theo máy quay: công trình dài vài km không ra ngoài vòm
   cam.updateMatrixWorld();
+  farGround?.aim(cam);
   updateOverlays(shot.dur * u, { ...ctx, project: (at, off) => project(at, progress, off) });
   renderer.render(scene, cam);
   return true;
@@ -171,6 +180,22 @@ window.renderAt = (shotId, u) => {
 const probe = Object.assign(document.createElement('canvas'), { width: 160, height: 90 });
 const probeCtx = probe.getContext('2d', { willReadFrequently: true });
 const grab = () => { probeCtx.drawImage(renderer.domElement, 0, 0, 160, 90); return probeCtx.getImageData(0, 0, 160, 90).data; };
+// Nền xa: phần khung dưới đường chân trời không có mô hình, chỉ có nền vẽ sẵn của vòm trời (kit/farground.js).
+const holeAt = () => {
+  const bg = scene.background, clear = renderer.getClearColor(new THREE.Color()), alpha = renderer.getClearAlpha();
+  scene.background = null; sky.visible = false; renderer.setClearColor(0xff00ff, 1);
+  renderer.render(scene, cam);
+  const c = grab(), d = new THREE.Vector3();
+  scene.background = bg; sky.visible = true; renderer.setClearColor(clear, alpha);
+  let n = 0;
+  for (let y = 0; y < 90; y++) for (let x = 0; x < 160; x++) {
+    const i = (y * 160 + x) * 4;
+    if (Math.min(c[i], c[i + 2]) - c[i + 1] < 150) continue;
+    d.set((x + 0.5) / 80 - 1, 1 - (y + 0.5) / 45, 0.5).unproject(cam).sub(cam.position).normalize();
+    if (d.y < -0.05) n++;
+  }
+  return n / 14400;
+};
 window.auditAt = (shotId, u) => {
   window.renderAt(shotId, u);
   const a = grab(), groups = [building?.group, ...Object.values(props).map(p => p.group)].filter(g => g?.visible);
@@ -191,6 +216,6 @@ window.auditAt = (shotId, u) => {
     for (let j = 0; j < 5; j++) for (let k = 0; k < 5; k++) sum += lum(((y * 5 + j) * 160 + x * 5 + k) * 4);
     thumb.push(Math.round(sum / 25));
   }
-  return { subject: subject / 14400, edges: edges / 14400, thumb };
+  return { subject: subject / 14400, edges: edges / 14400, hole: skyPreset === 'space' ? 0 : holeAt(), thumb };
 };
 window.ready = true;
