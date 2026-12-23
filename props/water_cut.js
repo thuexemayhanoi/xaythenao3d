@@ -98,12 +98,24 @@ export default function waterCut(p) {
   const locos = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat(0x1f2328), 6);
   cars.castShadow = loads.castShadow = locos.castShadow = true; group.add(cars, loads, locos);
   const shovels = Array.from({ length: p.shovels ?? 8 }, () => { const s = shovel(); group.add(s); return s; });
-  const french = Array.from({ length: 3 }, () => { const s = shovel(RUST); group.add(s); return s; });
-  const vines = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), mat(0x4f8f3a), 60);
+  const french = Array.from({ length: 3 }, () => { const s = shovel(RUST); s.scale.multiplyScalar(1.4); group.add(s); return s; });
+  const vines = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), mat(0x4f8f3a), 60); vines.castShadow = true;
   group.add(vines);
   const vr = Array.from({ length: 60 }, () => [r(), r(), r()]);
-  // slide: a wedge of earth sliding from one wall onto the floor
-  const slide = mesh(new THREE.CylinderGeometry(1, 1, 1, 7), mat(EARTH2)); group.add(slide);
+  // slide: many rocks and clods tumbling from one wall onto the floor, over a low spreading mound
+  const NS = 70, slide = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), mat(EARTH2), NS); slide.castShadow = true; group.add(slide);
+  const slideMound = mesh(new THREE.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), mat(EARTH2)); group.add(slideMound);
+  const sr = Array.from({ length: NS }, () => [r(), r(), r(), r()]);
+  // French era camp: wooden huts with rusty roofs, a derelict flatcar on a short track
+  const huts = new THREE.Group(); group.add(huts);
+  for (let i = 0; i < 4; i++) {
+    const h = new THREE.Group(); h.position.set(-L * 0.2 + [-24, -8, 10, 26][i], 0, [12, 18, 14, 10][i]); h.rotation.y = i * 0.3; huts.add(h);
+    const w = mesh(new THREE.BoxGeometry(10, 4, 7), mat(0x8a6a44)); w.position.y = 2; h.add(w);
+    const roof = mesh(new THREE.BoxGeometry(11, 0.4, 8.4), mat(RUST)); roof.position.y = 4.4; roof.rotation.z = 0.12; h.add(roof);
+    const door = mesh(new THREE.BoxGeometry(1.6, 2.6, 0.2), mat(0x3a2a1a)); door.position.set(0, 1.3, 3.6); h.add(door);
+  }
+  const fc = mesh(new THREE.BoxGeometry(9, 1.4, 3.2), mat(RUST)); fc.position.set(-L * 0.2 + 40, 1.2, -26); fc.rotation.z = 0.15; huts.add(fc);
+  const tr = mesh(new THREE.BoxGeometry(40, 0.3, 2), mat(0x4a3a2a)); tr.position.set(-L * 0.2 + 40, 0.15, -26); huts.add(tr);
   // measuring rod (64 m, red/white)
   const rod = new THREE.Group();
   for (let i = 0; i < 8; i++) { const m = mesh(new THREE.BoxGeometry(1.6, H / 8, 1.6), mat(i % 2 ? 0xffffff : 0xe8473d)); m.position.y = H / 16 + i * H / 8; rod.add(m); }
@@ -151,17 +163,25 @@ export default function waterCut(p) {
       });
       const fw = p.french ?? [0, 0.2];
       const fv = ctx.progress >= fw[0] && ctx.progress < fw[1];
-      french.forEach((sv, i) => { sv.visible = fv; sv.position.set(-L * 0.2 + i * 90, Math.max(0.5, H - Math.min(d, 6)), (i - 1) * 20); sv.rotation.y = i * 1.1; });
+      french.forEach((sv, i) => { sv.visible = fv; sv.position.set(-L * 0.2 + [0, 40, -45][i], Math.max(0.5, H - Math.min(d, 6)), [-6, -24, -18][i]); sv.rotation.set(0.06 * (i - 1), i * 1.1, 0.08); });
+      huts.visible = fv; huts.position.y = Math.max(0.5, H - Math.min(d, 6));
       const vg = THREE.MathUtils.clamp((ctx.progress - 0.1) / 0.1, 0, 1) * (fv ? 1 : 0);
       for (let i = 0; i < 60; i++) {
-        const sz = vg * (1.5 + vr[i][2] * 2.5), sv = french[i % 3];
-        m4.makeScale(sz, sz, sz); m4.setPosition(sv.position.x + (vr[i][0] - 0.5) * 12, sv.position.y + vr[i][1] * 6, sv.position.z + (vr[i][2] - 0.5) * 12); vines.setMatrixAt(i, m4);
+        const sz = vg * (1.5 + vr[i][2] * 2.5), onHut = i % 4 === 3, sv = onHut ? null : french[i % 3];
+        const bx0 = onHut ? huts.children[i % 4].position : sv.position, by0 = onHut ? huts.position.y : sv.position.y;
+        m4.makeScale(sz, sz, sz); m4.setPosition(bx0.x + (vr[i][0] - 0.5) * 12, by0 + vr[i][1] * 6, bx0.z + (vr[i][2] - 0.5) * 12); vines.setMatrixAt(i, m4);
       }
       vines.instanceMatrix.needsUpdate = true; vines.visible = vg > 0.01;
       const sw = p.slide ?? [0.26, 0.3], sg = THREE.MathUtils.clamp((ctx.progress - sw[0]) / (sw[1] - sw[0]), 0, 1);
-      slide.visible = sg > 0.02 && d > 10;
-      slide.scale.set(Math.max(1, 70 * sg), Math.max(1, d * 0.45 * sg), 160); slide.rotation.set(0, 0, Math.PI / 2); slide.rotation.x = Math.PI / 2;
-      slide.position.set(L * 0.1, H - d + d * 0.2 * sg, W0 * 0.5 - 30 * sg + 25);
+      const son = sg > 0.02 && d > 10; slide.visible = slideMound.visible = son;
+      const wallZ = notchHW(H - d * 0.4, H - d), floorY = H - d;
+      for (let i = 0; i < NS; i++) {
+        const [a, b, c, e] = sr[i], f = THREE.MathUtils.clamp(sg * 1.6 - a * 0.6, 0, 1), sz = 2 + c * 5;
+        const z = wallZ - f * (wallZ - W0 * 0.1 - b * 30), y = floorY + (d * (0.25 + 0.5 * e)) * (1 - f) ** 2 + sz * 0.5;
+        m4.makeRotationFromEuler(new THREE.Euler(f * 4 + a * 6, b * 6, f * 3)); m4.scale(new THREE.Vector3(sz, sz * 0.8, sz)); m4.setPosition(L * 0.1 + (a - 0.5) * 150, y, z); slide.setMatrixAt(i, m4);
+      }
+      slide.instanceMatrix.needsUpdate = true;
+      slideMound.scale.set(90, Math.max(0.5, d * 0.22 * sg), Math.max(1, 40 * sg)); slideMound.position.set(L * 0.1, floorY, W0 * 0.45 + 20 - 20 * sg);
       rod.visible = !!p.rod;
     },
     anchor(i) {
