@@ -217,3 +217,34 @@ export function focusViews(foc, W) {
   }
   return out;
 }
+
+// Layered ground block for section cuts: a wall of soil layers that fills the frame below the ground line,
+// with a translucent water band where the ground is below water. axis 'z': wall in the xy-plane at z = at,
+// spanning x in [a0, a1]; axis 'x': wall in the yz-plane at x = at, spanning z in [a0, a1] (ground at that x).
+// layers: [[thickness m, color], ...] from the ground surface down.
+export const STRATA = {
+  river: [[6, 0x4f3f30], [20, 0x6b5440], [30, 0x8a6a4a], [30, 0xc9a66b], [120, 0x7f776e]],
+  plain: [[1.5, 0x7a6a4a], [16, 0x5e4a3a], [17, 0xc9a66b], [60, 0x857a6e]],
+};
+export function strataWall(groundAt, { axis = 'z', at = 0, a0, a1, layers = STRATA.plain, chunk = 15, waterLevel = 0, thick = 1.5 }) {
+  const g = new THREE.Group();
+  const mats = layers.map(([, c]) => new THREE.MeshStandardMaterial({ color: c, roughness: 1 }));
+  const wat = new THREE.MeshStandardMaterial({ color: 0x4aa6cf, transparent: true, opacity: 0.6, roughness: 0.3, depthWrite: false });
+  const geo = new THREE.BoxGeometry(1, 1, 1);
+  for (let u = a0; u < a1; u += chunk) {
+    const c = Math.min(chunk, a1 - u), um = u + c / 2;
+    const top = axis === 'z' ? groundAt(um) : groundAt(at);
+    let y = top;
+    layers.forEach(([t], i) => {
+      const m = new THREE.Mesh(geo, mats[i]);
+      if (axis === 'z') { m.scale.set(c + 0.05, t, thick); m.position.set(um, y - t / 2, at); } else { m.scale.set(thick, t, c + 0.05); m.position.set(at, y - t / 2, um); }
+      g.add(m); y -= t;
+    });
+    if (top < waterLevel - 0.2) {
+      const w = new THREE.Mesh(geo, wat), h = waterLevel - top;
+      if (axis === 'z') { w.scale.set(c + 0.05, h, thick); w.position.set(um, top + h / 2, at); } else { w.scale.set(thick, h, c + 0.05); w.position.set(at, top + h / 2, um); }
+      w.renderOrder = 2; g.add(w);
+    }
+  }
+  return g;
+}
