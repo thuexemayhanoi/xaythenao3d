@@ -1,0 +1,35 @@
+from c1_apply import bars_view
+H = 40
+PROPS = [{"id": "village", "type": "village", "style": "modern", "pos": [1750, 0, 250], "houses": 14, "spread": 60, "fields": 6, "people": 8, "seed": 53},
+         {"id": "barsCoal", "type": "bars", "pos": [-80, 0, 60], "height": H, "items": [{"value": 240578, "text": "240.578 NDT", "label": "GDP/người Ordos 2012"}, {"value": 115000, "text": "chưa tới một nửa", "label": "Bắc Kinh, Thượng Hải", "ghost": True}]},
+         {"id": "barsPrice", "type": "bars", "pos": [80, 0, 60], "height": H, "items": [{"value": 20000, "text": "~20.000 NDT/m²", "label": "2011"}, {"value": 4500, "text": "4.000–5.000", "label": "sau khi vỡ"}]},
+         {"id": "barsDebt", "type": "bars", "pos": [-80, 0, -60], "rotY": 180, "height": H, "items": [{"value": 300, "text": "~300 tỷ NDT", "label": "nợ Ordos (ước tính)", "ghost": True}, {"value": 100, "text": "~1/3", "label": "phần Kangbashi", "ghost": True}]},
+         {"id": "barsPop", "type": "bars", "pos": [80, 0, -60], "rotY": 180, "height": H, "items": [{"value": 30000, "text": "~30.000", "label": "2009–2010"}, {"value": 118796, "text": "118.796", "label": "2020"}, {"value": 124500, "text": "124.500", "label": "2022"}, {"value": 126900, "text": "126.900", "label": "2023"}, {"value": 131300, "text": "131.300", "label": "2025"}]},
+         {"id": "barsRatio", "type": "bars", "pos": [0, 0, 95], "height": H, "items": [{"value": 1000000, "text": "1 triệu", "label": "mốc lõi đô thị", "ghost": True}, {"value": 300000, "text": "300.000", "label": "quy hoạch 2020"}, {"value": 131300, "text": "131.300", "label": "2025 (44%)"}]}]
+VIEWS = {"barsCoal": bars_view("barsCoal", H, -12), "barsPrice": bars_view("barsPrice", H, -12), "barsDebt": bars_view("barsDebt", H, 168),
+         "barsPop": bars_view("barsPop", H, 168), "barsRatio": bars_view("barsRatio", H, -12),
+         "villageView": {"preset": "zoomDetail", "target": "village:0", "dir": [-1, 0.6, 0.6], "fromDist": 140, "toDist": 80}}
+MAP = {
+ "hook": [("hero", 1, 1), ("city", 1, 1), ("aerial", 1, 1)],
+ "map": [("aerial", 1, 1, {"startDeg": 120}), ("city", 1, 1, {"startDeg": 200}), ("profile", 1, 1)],
+ "coal": [("barsCoal", 0, 0.6), ("barsCoal", 1, 1, {"startDeg": 20, "radius": 85}), ("foundation2", 0, 0, {"startDeg": 20})],
+ "plan": [("topDown", 0.12, 0.12), ("city", 0.3, 0.3, {"startDeg": 60}), ("aerial", 0.3, 0.3, {"startDeg": 300})],
+ "start": [("villageView", 0, 0), ("lifeCar", 0, 0.02), ("life", 0.01, 0.03)],
+ "ground": [("foundation", 0.03, 0.05), ("pilesClose", 0.04, 0.05), ("life", 0.05, 0.05, {"dir": [0.3, 0.5, 1]})],
+ "block": [("frontier", 0.1, 0.4), ("coreClose", 0.2, 0.4), ("cutZ", 0.3, 0.3)],
+ "boom": [("city", 0.15, 0.8, {"startDeg": 30}), ("aerial", 0.3, 0.7, {"startDeg": 150}), ("street", 0.4, 0.8)],
+ "gov": [("baseClose", 0.5, 0.5), ("hero", 0.5, 0.5, {"startDeg": 250}), ("low", 0.5, 0.5)],
+ "cut": [("cut", 1, 1), ("cutZ", 1, 1, {"startDeg": 20}), ("cutWide", 1, 1)],
+ "empty": [("street", 1, 1, {"startDeg": 100}), ("low", 1, 1, {"startDeg": 200}), ("midClose", 1, 1)],
+ "money": [("city", 1, 1, {"startDeg": 300}), ("profile", 1, 1, {"startDeg": 100}), ("lifeTop2", 0.3, 0.4), ("top", 1, 1)],
+ "lending": [("aerial", 0.6, 0.6, {"startDeg": 220}), ("city", 0.6, 0.6, {"startDeg": 250}), ("baseClose", 0.6, 0.6, {"startDeg": 60})],
+ "burst": [("barsPrice", 0, 0.6), ("barsPrice", 1, 1, {"startDeg": 20, "radius": 85}), ("crown", 0.7, 0.7)],
+ "court": [("midClose", 0.85, 0.85, {"startDeg": 150}), ("low", 0.85, 0.85, {"startDeg": 330})],
+ "leave": [("cutTop", 1, 1), ("street", 0.9, 0.9, {"startDeg": 250}), ("aerial", 0.9, 0.9, {"startDeg": 330})],
+ "debt": [("barsDebt", 0, 0.6), ("barsDebt", 1, 1, {"startDeg": 200, "radius": 85})],
+ "ghostname": [("street", 1, 1, {"startDeg": 20}), ("baseClose", 1, 1, {"startDeg": 200}), ("hero", 1, 1, {"startDeg": 100})],
+ "grow": [("barsPop", 0, 1), ("barsPop", 1, 1, {"startDeg": 200, "radius": 85}), ("top", 1, 1, {"startDeg": 100})],
+ "ratio": [("barsRatio", 0, 0.6), ("barsRatio", 1, 1, {"startDeg": 20, "radius": 85}), ("wide", 1, 1)],
+ "lesson": [("riseDolly", 1, 1), ("facade", 1, 1), ("low", 1, 1, {"startDeg": 60})],
+ "outro": [("city", 1, 1, {"startDeg": 120}), ("wide", 1, 1, {"startDeg": 250}), ("aerial", 1, 1, {"startDeg": 60})],
+}
