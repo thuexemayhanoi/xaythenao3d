@@ -1,0 +1,32 @@
+from c1_apply import bars_view
+PROPS = [{"id": "barsRecord", "type": "bars", "pos": [330, 0, -260], "height": 120, "items": [{"value": 508, "text": "508 m", "label": "Taipei 101"}, {"value": 828, "text": "828 m", "label": "Burj Khalifa"}]},
+         {"id": "barsMoney", "type": "bars", "pos": [-330, 0, 260], "rotY": 180, "height": 120, "items": [{"value": 1.5, "text": "~1,5 tỷ USD", "label": "xây tháp"}, {"value": 26, "text": "~26 tỷ USD", "label": "nợ Dubai World"}]}]
+VIEWS = {"barsRecord": bars_view("barsRecord", 120, -12), "barsMoney": bars_view("barsMoney", 120, 168)}
+MAP = {
+ "hook": [("riseDolly", 1, 1), ("hero", 1, 1), ("low", 1, 1)],
+ "map": [("aerial", 1, 1), ("hero", 0.3, 1, {"startDeg": 200}), ("profile", 1, 1)],
+ "record": [("barsRecord", 0, 1), ("barsRecord", 1, 1, {"startDeg": 25, "radius": 240})],
+ "height": [("cutWide", 1, 1), ("cutTop", 1, 1, {"startDeg": 120}), ("profile", 1, 1, {"startDeg": 30})],
+ "ground": [("foundation", 0.02, 0.06), ("pilesClose", 0.03, 0.06), ("foundation2", 0.04, 0.08)],
+ "weight": [("cut", 1, 1), ("cutZ", 1, 1), ("low", 1, 1, {"startDeg": 60})],
+ "cut": [("topDown", 1, 1), ("cutTop", 1, 1), ("midClose", 1, 1)],
+ "wind": [("midClose", 1, 1, {"startDeg": 200}), ("baseClose", 1, 1), ("aerial", 1, 1, {"startDeg": 60})],
+ "team": [("lifeCar", 0.01, 0.03), ("lifeTop", 0.01, 0.02), ("life", 0.01, 0.03, {"dir": [-1, 0.4, 0.4]})],
+ "piles": [("pilesClose", 0.03, 0.07), ("foundation", 0.04, 0.07, {"startDeg": 100}), ("lifeTop", 0.04, 0.07)],
+ "whypiles": [("pilesClose", 0.07, 0.07, {"startDeg": 110}), ("lifeTop2", 0.07, 0.07)],
+ "podium": [("pilesClose", 0.12, 0.12, {"startDeg": 60}), ("foundation2", 0.12, 0.12, {"startDeg": 340})],
+ "raft": [("foundation", 0.09, 0.12, {"startDeg": 130}), ("topDown", 0.12, 0.12), ("lifeCar", 0.1, 0.12, {"dir": [0.4, 0.5, -1]})],
+ "core": [("frontier", 0.16, 0.38), ("lifeTop", 0.2, 0.3)],
+ "pump": [("coreClose", 0.25, 0.35), ("cut", 0.3, 0.3, {"startDeg": 100})],
+ "money": [("barsMoney", 0, 0.5), ("low", 1, 1, {"startDeg": 150}), ("street", 1, 1)],
+ "loan": [("cutZ", 1, 1, {"startDeg": 345}), ("cut", 1, 1, {"startDeg": 110}), ("top", 1, 1)],
+ "crisis": [("aerial", 1, 1, {"startDeg": 179}), ("barsMoney", 1, 1, {"startDeg": 200, "radius": 240}), ("profile", 1, 1, {"startDeg": 200})],
+ "floors": [("facade", 0.45, 0.6), ("lifeTop", 0.5, 0.6)],
+ "workers": [("lifeTop2", 0.55, 0.65), ("life", 0.5, 0.55, {"dir": [0.3, 0.5, 1]})],
+ "materials": [("cut", 0.6, 0.6, {"startDeg": 110}), ("coreClose", 0.6, 0.7, {"dir": [0.8, 0.35, -0.6]}), ("frontier", 0.5, 0.6, {"dir": [-1, 0.45, 0.5]})],
+ "topout": [("frontier", 0.8, 0.9), ("coreClose", 0.85, 0.9)],
+ "spire": [("spireUp", 0.9, 1), ("crown", 0.92, 1)],
+ "rename": [("hero", 1, 1, {"startDeg": 179}), ("low", 1, 1, {"startDeg": 300})],
+ "recap": [("foundation", 1, 1), ("cutWide", 1, 1, {"startDeg": 90}), ("crown", 1, 1, {"startDeg": 60})],
+ "outro": [("wide", 1, 1), ("profile", 1, 1, {"startDeg": 100})],
+}
