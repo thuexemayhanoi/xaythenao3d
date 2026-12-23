@@ -713,7 +713,14 @@
             0.03
           ],
           "camera": {
-            "view": "cross"
+            "view": "streetV",
+            "center": [
+              0,
+              -15,
+              -20
+            ],
+            "radius": 120,
+            "height": 25
           },
           "hide": [
             "brunel",
@@ -875,7 +882,9 @@
             0.5
           ],
           "camera": {
-            "view": "mid"
+            "view": "mid",
+            "startDeg": 60,
+            "radius": 40
           },
           "overlays": [
             {
@@ -974,14 +983,10 @@
             0.05
           ],
           "camera": {
-            "view": "frontier",
-            "dir": [
-              0.742,
-              0.27,
-              0.716
-            ],
-            "fromDist": 48.0,
-            "toDist": 14.4
+            "view": "portalA",
+            "startDeg": 20,
+            "radius": 70,
+            "height": 35
           },
           "overlays": [
             {
@@ -994,6 +999,16 @@
               "text": "Giếng xuất phát",
               "from": 1
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         },
         {
@@ -1003,7 +1018,10 @@
             "shaft:end"
           ],
           "camera": {
-            "view": "structureIn"
+            "view": "portalA",
+            "startDeg": -25,
+            "radius": 90,
+            "height": 50
           },
           "overlays": [
             {
@@ -1016,6 +1034,16 @@
               "text": "Tường vây bê tông",
               "from": 1
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         },
         {
@@ -1033,8 +1061,18 @@
               1
             ],
             "fromDist": 38,
-            "toDist": 9
-          }
+            "toDist": 15
+          },
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
+          ]
         }
       ]
     },
@@ -1048,14 +1086,10 @@
             "launch:end"
           ],
           "camera": {
-            "view": "faceHigh",
-            "dir": [
-              0.721,
-              1.65,
-              0.493
-            ],
-            "fromDist": 32.0,
-            "toDist": 16.0
+            "view": "portalA",
+            "startDeg": 10,
+            "radius": 45,
+            "height": 15
           },
           "overlays": [
             {
@@ -1221,7 +1255,16 @@
             ],
             "fromDist": 72.0,
             "toDist": 21.6
-          }
+          },
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "ratioBars"
+          ]
         },
         {
           "weight": 1,
@@ -1230,15 +1273,14 @@
             0.52
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:2",
+            "view": "face",
             "dir": [
-              -0.6,
-              0.6,
+              0.4,
+              0.3,
               1
             ],
-            "fromDist": 26,
-            "toDist": 15
+            "fromDist": 18,
+            "toDist": 11
           },
           "overlays": [
             {
@@ -1247,6 +1289,15 @@
               "text": "Đất đầy buồng, áp suất đẩy ngược vào gương hầm",
               "from": 1
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "ratioBars"
           ]
         },
         {
@@ -1256,8 +1307,18 @@
             0.55
           ],
           "camera": {
-            "view": "tunnel"
-          }
+            "view": "mid",
+            "startDeg": -20
+          },
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "ratioBars"
+          ]
         }
       ]
     },
@@ -1346,6 +1407,16 @@
               "sub": "Segment erector",
               "from": 1
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         },
         {
@@ -1355,21 +1426,11 @@
             0.5
           ],
           "camera": {
-            "view": "tunnel",
-            "from": [
-              -80.0,
-              -20.015555555555554,
-              0.85
-            ],
-            "to": [
-              -44.0,
-              -20.215555555555557,
-              0.85
-            ],
-            "target": [
-              31.0,
-              -20.97222222222222,
-              -0.68
+            "view": "behind",
+            "dir": [
+              0.3,
+              0.4,
+              1
             ]
           },
           "overlays": [
@@ -1380,6 +1441,16 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         },
         {
@@ -1389,8 +1460,9 @@
             0.55
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10
+            "view": "mid",
+            "startDeg": 30,
+            "radius": 50
           },
           "overlays": [
             {
@@ -1400,6 +1472,16 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         }
       ]
@@ -1414,8 +1496,14 @@
             0.55
           ],
           "camera": {
-            "view": "flank",
-            "sweep": 10
+            "view": "face",
+            "dir": [
+              0.8,
+              0.25,
+              1
+            ],
+            "fromDist": 30,
+            "toDist": 16
           },
           "overlays": [
             {
@@ -1425,6 +1513,16 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         },
         {
@@ -1444,6 +1542,16 @@
               "sub": "Số của Crossrail, cả vòng khoảng 24 tấn",
               "from": 1
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         },
         {
@@ -1455,7 +1563,17 @@
           "camera": {
             "view": "low",
             "sweep": 12
-          }
+          },
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
+          ]
         }
       ]
     },
@@ -1488,7 +1606,14 @@
             0.52
           ],
           "camera": {
-            "view": "mid"
+            "view": "groutV",
+            "dir": [
+              0.6,
+              0.2,
+              1
+            ],
+            "fromDist": 40,
+            "toDist": 26
           },
           "overlays": [
             {
@@ -1543,26 +1668,11 @@
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.5
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "tunnel",
-            "from": [
-              -152.0,
-              -20.015555555555554,
-              0.85
-            ],
-            "to": [
-              -116.0,
-              -20.215555555555557,
-              0.85
-            ],
-            "target": [
-              -41.0,
-              -20.97222222222222,
-              -0.68
-            ]
+            "view": "cross"
           },
           "overlays": [
             {
@@ -1571,6 +1681,16 @@
               "text": "Mặt cắt ngang",
               "from": 1
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         },
         {
@@ -1590,6 +1710,16 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         },
         {
@@ -1599,31 +1729,25 @@
             0.95
           ],
           "camera": {
-            "view": "front",
-            "from": [
-              64.8,
-              -10.8,
-              198.00000000000003
+            "view": "streetV",
+            "center": [
+              0,
+              -14,
+              -10
             ],
-            "to": [
-              194.4,
-              -10.8,
-              198.00000000000003
-            ],
-            "target": [
-              86.4,
-              -21,
-              0
-            ],
-            "targetEnd": [
-              172.8,
-              -21,
-              0
-            ]
+            "radius": 70,
+            "height": 6,
+            "startDeg": 20
           },
           "hide": [
-            "lifeA",
-            "lifeB"
+            "brunel",
+            "channel",
+            "compare",
+            "crew",
+            "grout",
+            "owner",
+            "press",
+            "ratioBars"
           ]
         }
       ]
@@ -1713,14 +1837,8 @@
             1
           ],
           "camera": {
-            "view": "faceHigh",
-            "dir": [
-              0.856,
-              2.2,
-              0.172
-            ],
-            "fromDist": 28.0,
-            "toDist": 14.0
+            "view": "mid",
+            "startDeg": 40
           },
           "hide": [
             "brunel",
@@ -1771,14 +1889,7 @@
             1
           ],
           "camera": {
-            "view": "inside",
-            "dir": [
-              -0.475,
-              0.08,
-              0.888
-            ],
-            "fromDist": 28.0,
-            "toDist": 9.8
+            "view": "frontier"
           },
           "overlays": [
             {
