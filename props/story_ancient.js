@@ -7,6 +7,9 @@
 //   rubble    { piles: [[x,z,r],...] }                              các đống đá vụn thải ra quanh hố
 //   footprint { w: 69.5, d: 30.9, cols: [17, 8] }                  mặt bằng đền Hy Lạp (Parthenon): nền + hàng cột thấp, để so tỉ lệ
 //   rain      { size: [w, h, d], count: 1200 }                      mưa: các vệt nước rơi trong một hộp
+//   polywall  { w: 8, h: 3.2 }                                      tường đá đa giác ghép khít (kiểu Inca) + lưỡi dao không lách vào được
+//   trapdoor  { }                                                   cửa hình thang trong tường dày chân, khối lớn nhất ở hàng dưới
+//   fault     { }                                                   khối đất cắt có mặt đứt gãy đỏ; nửa trên rung và trượt nhẹ
 //   kiln      { }                                                   lò nung cắt đôi: buồng lửa, tượng bên trong, khói
 //   well      { }                                                   giếng làng giữa ruộng, ống xuống tới đầu tượng dưới đất
 //   coil      { }                                                   tượng cắt dọc: chân đặc, thân rỗng gồm vòng đất cuộn
@@ -131,6 +134,53 @@ const PARTS = {
     const seeds = Array.from({ length: count }, () => [(rand() - 0.5) * W, rand() * H, (rand() - 0.5) * D]), m = new THREE.Matrix4();
     g.add(inst);
     return { update: t => { seeds.forEach(([x, y, z], i) => { m.makeTranslation(x, ((y - t * 22) % H + H) % H, z); inst.setMatrixAt(i, m); }); inst.instanceMatrix.needsUpdate = true; }, anchor: () => g.localToWorld(new THREE.Vector3(0, H / 2, 0)) };
+  },
+  polywall(g, rand, { w = 8, h = 3.2, color = 0x9d978a }) {
+    // jittered grid -> each cell an extruded irregular polygon, tiny inset so the joints read as hairlines
+    const nx = Math.round(w / 0.9), ny = Math.round(h / 0.75), V = [];
+    for (let j = 0; j <= ny; j++) { V.push([]); for (let i = 0; i <= nx; i++) { const edge = i === 0 || i === nx || j === 0 || j === ny; V[j].push([i * w / nx + (edge ? 0 : (rand() - 0.5) * 0.5), j * h / ny + (edge && (j === 0 || j === ny) ? 0 : (rand() - 0.5) * 0.35)]); } }
+    const c = new THREE.Color();
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const q = [V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]], cx = q.reduce((a, p) => a + p[0], 0) / 4, cy = q.reduce((a, p) => a + p[1], 0) / 4;
+      const shp = new THREE.Shape(q.map(([x, y]) => new THREE.Vector2(cx + (x - cx) * 0.985, cy + (y - cy) * 0.985)));
+      const geo = new THREE.ExtrudeGeometry(shp, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 1 });
+      const m = mesh(geo, mat(c.setHex(color).offsetHSL(0, 0, (rand() - 0.5) * 0.08).getHex())); m.position.set(-w / 2, 0, 0); m.castShadow = m.receiveShadow = true; g.add(m);
+    }
+    const knife = new THREE.Group(); g.add(knife);
+    knife.add(box(0.02, 0.5, 0.45, 0xd8dde2, 0, 0, 0)); knife.add(box(0.06, 0.35, 0.12, 0x4a3020, 0, 0.5, 0.15));
+    const jx = V[1][3][0] - w / 2, jy = V[1][3][1];
+    return { update: t => { const u = (t * 0.5) % 1; knife.position.set(jx, jy - 0.3, 1.4 - Math.min(u, 0.5) * 0.9); knife.rotation.z = u > 0.5 ? Math.sin(t * 20) * 0.03 : 0; }, anchor: () => g.localToWorld(new THREE.Vector3(jx, jy, 0.9)) };
+  },
+  trapdoor(g, rand, { color = 0x9d978a }) {
+    // wall with a battered (inward-leaning) face; trapezoid opening narrower at the top; big stones on the bottom course
+    const W = 10, H = 4.4, dB = 1.4, dT = 0.9, ob = 1.9, ot = 1.0, oh = 2.9;
+    const courses = [0.9, 0.75, 0.65, 0.6, 0.55, 0.5, 0.45];
+    let y = 0; const c = new THREE.Color();
+    for (let k = 0; k < courses.length && y < H; k++) {
+      const ch = courses[k], f = (y + ch / 2) / H, d = dB + (dT - dB) * f, half = ob / 2 + (ot - ob) / 2 * Math.min(1, (y + ch / 2) / oh);
+      let x = -W / 2;
+      while (x < W / 2 - 0.05) {
+        const len = Math.min(W / 2 - x, (k === 0 ? 1.4 : 0.7) + rand() * (k === 0 ? 0.6 : 0.5));
+        const x2 = x + len, inOpen = y < oh;
+        const pieces = inOpen && x < half && x2 > -half ? [[x, -half], [half, x2]].filter(([a, b]) => b - a > 0.05) : [[x, x2]];
+        for (const [a, b] of pieces) { const m = mesh(new THREE.BoxGeometry(b - a - 0.02, ch - 0.02, d), mat(c.setHex(color).offsetHSL(0, 0, (rand() - 0.5) * 0.08).getHex())); m.position.set((a + b) / 2, y + ch / 2, -d / 2 + (dB - d) * 0.5); m.castShadow = m.receiveShadow = true; g.add(m); }
+        x = x2;
+      }
+      y += ch;
+    }
+    const lintel = box(ot + 1.2, 0.5, 1.1, 0x8f897c, 0, oh, -0.55); g.add(lintel);
+    return { update() {}, anchor: () => g.localToWorld(new THREE.Vector3(0, 1.6, 0)) };
+  },
+  fault(g, rand) {
+    const soil = 0x8a6a48, rock = 0x7d7466;
+    g.add(box(14, 4, 8, rock, 0, -4, 0));
+    const lower = new THREE.Group(); g.add(lower); lower.add(box(7, 4, 8, soil, -3.5, 0, 0)); lower.add(box(7, 0.3, 8, 0x6d9447, -3.5, 4, 0));
+    const upper = new THREE.Group(); g.add(upper); upper.add(box(7, 4, 8, soil, 3.5, 0, 0)); upper.add(box(7, 0.3, 8, 0x6d9447, 3.5, 4, 0));
+    const plane = mesh(new THREE.PlaneGeometry(8.4, 8.4), new THREE.MeshBasicMaterial({ color: 0xd8312a, side: THREE.DoubleSide, transparent: true, opacity: 0.85, toneMapped: false }));
+    plane.rotation.y = Math.PI / 2; plane.position.set(0.02, 0.2, 0); g.add(plane);
+    const wall = new THREE.Group(); upper.add(wall);
+    for (let k = 0; k < 12; k++) wall.add(box(0.9, 0.55, 0.8, 0x9d978a, 1.5 + (k % 4) * 0.95, 4.3 + Math.floor(k / 4) * 0.57, 0));
+    return { update: t => { const s = Math.sin(t * 9) * 0.12 * (0.5 + 0.5 * Math.sin(t * 0.7)); upper.position.set(s, Math.max(0, Math.sin(t * 0.35)) * 0.4, 0); wall.children.forEach((b, k) => b.rotation.z = Math.sin(t * 9 + k) * 0.03); }, anchor: () => g.localToWorld(new THREE.Vector3(0, 3, 0)) };
   },
   kiln(g) {
     // half of a dome kiln cut on the x = 0 plane, seen from +x: fire box at the front, chamber with figures, chimney
