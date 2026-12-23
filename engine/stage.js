@@ -146,16 +146,17 @@ window.renderAt = (shotId, u) => {
   const [p0, p1] = progressOf(shot.progress);
   // Cận cảnh nhóm thợ đi theo chỗ đang thi công: giữ tiến độ ở giữa đoạn, nếu không cả nhóm nhảy từ khối này sang khối khác.
   const crew = String(cameraOf(shot.camera).target ?? '').split(':')[0];
-  const progress = p0 + (p1 - p0) * (propSpec[crew]?.follow === 'frontier' ? 0.5 : u);
+  const crewShot = propSpec[crew]?.follow === 'frontier' ? shotId : null;
+  const progress = p0 + (p1 - p0) * (crewShot ? 0.5 : u);
   const t = starts[shotId] + u * shot.dur;
   const ctx = { t, u, progress, building };
   if (building) building.setProgress(progress);
   building?.setTime?.(t);
   // Đoạn ngay trước của cùng phần đã quay đạo cụ này: biểu đồ giữ nguyên, không mọc lại từ đầu.
   const prev = ep.shots[ep.shots.indexOf(shot) - 1], prevCam = prev && prev.id.split('~')[0] === shotId.split('~')[0] ? JSON.stringify(cameraOf(prev.camera)) : '';
-  for (const [id, prop] of Object.entries(props)) {
+  for (const [id, prop] of Object.entries(props).sort(([a], [b]) => (a === crew) - (b === crew))) {  // nhóm thợ sau cùng: dò mặt đứng trên cảnh đã xong
     prop.group.visible = !(shot.hide || []).includes(id);
-    prop.update({ ...ctx, shown: prevCam.includes(`"${id}:`) });
+    prop.update({ ...ctx, shown: prevCam.includes(`"${id}:`), crewShot: id === crew ? crewShot : null });
   }
   const camSpec = { ...cameraOf(shot.camera) };
   for (const k of ['target', 'center']) if (typeof camSpec[k] === 'string') camSpec[k] = anchor(camSpec[k], progress).toArray();
