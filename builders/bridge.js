@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 import { rng } from '../kit/noise.js';
 import {
-  focusViews, Batch, lineItem, beamItem, boxItem, GEO, sectionGeo, deckSection, sectionMats, simpleCrane, jitter, profileFn,
+  strataWall, STRATA, focusViews, Batch, lineItem, beamItem, boxItem, GEO, sectionGeo, deckSection, sectionMats, simpleCrane, jitter, profileFn,
   clamp01, smooth, lerp,
 } from './bridge_parts.js';
 
@@ -435,12 +435,8 @@ function cableStayed(B, P) {
   const pyls = pylX.map(xp => pylonParts(xp, method === 'launch' ? S.pylons : S.pylon));
   // soil layers behind the pylon foundations, shown only in a lengthwise (z) section cut
   if (P.soilSection) {
-    const soil = new THREE.Group(), zb = -(W / 2 + 12), dep = (P.pileDepth ?? 24) + 20;
-    const layers = P.soilSection.layers ?? [[0, 0.3, 0x8f8068], [0.3, 0.65, 0xa58a5c], [0.65, 1, 0xc2a46a]];
-    for (const xp of pylX) for (const [a, b, c] of layers) {
-      const bed = Math.min(B.groundAt(xp), -2), y0 = bed - a * dep, y1 = bed - b * dep;
-      const o = new THREE.Mesh(GEO.box, M(c, { roughness: 1 })); o.scale.set(160, y0 - y1, 2); o.position.set(xp, (y0 + y1) / 2, zb); soil.add(o);
-    }
+    const span0 = Math.min(...pylX) - 700, span1 = Math.max(...pylX) + 700;
+    const soil = strataWall(B.groundAt, { axis: 'z', at: -(W / 2 + 14), a0: span0, a1: span1, layers: P.soilSection.layers ?? STRATA.river, chunk: 20 });
     B.obj(soil);
     B.updaters.push(() => { soil.visible = !!(B.cut && B.cut.axis === 'z'); });
   }
@@ -1094,11 +1090,7 @@ function trussBridge(B, P) {
   B.add(GEO.box, M(0xffffff), cais.filter(c => !c.chamber));
   B.add(GEO.box, M(0xffffff, { emissive: 0x2a9fc0, emissiveIntensity: 0.6 }), cais.filter(c => c.chamber), { shadow: false });
   if (P.soilSection) { // riverbed layers behind the piers, visible in a lengthwise (z) cut
-    const soil = new THREE.Group(), zb = -(W / 2 + 4);
-    for (const [a, b, c] of [[0, 8, 0x8f7f63], [8, 20, 0xa58a5c], [20, 40, 0xc2a46a]]) {
-      const o = new THREE.Mesh(GEO.box, M(c, { roughness: 1 })); o.scale.set(L + 200, b - a, 2); o.position.set(0, -8 - (a + b) / 2, zb); soil.add(o);
-    }
-    const wat = new THREE.Mesh(GEO.box, M(0x5aa7c8, { transparent: true, opacity: 0.55 })); wat.scale.set(L + 200, 8, 2); wat.position.set(0, -4, zb); soil.add(wat);
+    const soil = strataWall(B.groundAt, { axis: 'z', at: -(W / 2 + 4), a0: -L / 2 - 300, a1: L / 2 + 300, layers: STRATA.river, chunk: 20 });
     B.obj(soil); B.updaters.push(() => { soil.visible = !!(B.cut && B.cut.axis === 'z'); });
   }
   // truss members
