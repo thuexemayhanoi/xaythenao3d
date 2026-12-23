@@ -48,12 +48,17 @@ export default function waterLocks(p) {
   const F = flight(group, { n, L, W, lift, D });
   let R = null;
   if (p.ref) R = flight(group, { n, L: p.ref.length ?? 305, W: p.ref.width ?? 33.5, lift, D: p.ref.depth ?? 13, z: p.ref.offset ?? -(W / 2 + 90), color: 0xc9c2b3 });
-  if (p.pad !== false) { // ground around, flush with the top of the walls
-    const span = F.total + 900, zmin = Math.min(-W, R ? (p.ref.offset ?? -(W / 2 + 90)) - (p.ref.width ?? 33.5) : -W) - 30;
-    for (const [z0, z1] of [[-1400, zmin], [W / 2 + 12, 1400]]) {
-      const g = mesh(new THREE.BoxGeometry(span, 30, z1 - z0), mat(0x7fb35a)); g.position.set(0, n * lift + 3 - 15, (z0 + z1) / 2); g.receiveShadow = true; group.add(g);
+  if (p.pad !== false) { // stepped ground beside each chamber, flush with its wall top; long flat land past the upper end
+    const zr = p.ref ? (p.ref.offset ?? -(W / 2 + 90)) : 0, wr = p.ref ? (p.ref.width ?? 33.5) : 0;
+    const zLo = R ? zr - wr / 2 - 12 : -W / 2 - 12;
+    for (let i = 0; i <= n; i++) {
+      const xa = i === 0 ? F.x0 - 500 : F.cx(i - 1) + L / 2, xb = i === n ? F.x0 + F.total + (p.upperLand ?? 1200) : F.cx(i) + L / 2;
+      const top = Math.min(n, i) * lift + 4;
+      for (const [z0, z1] of [[-1400, zLo], [W / 2 + 12, 1400]]) {
+        const g = mesh(new THREE.BoxGeometry(xb - xa, 40, z1 - z0), mat(i % 2 ? 0x7fb35a : 0x77ab52)); g.position.set((xa + xb) / 2, top - 20, (z0 + z1) / 2); g.receiveShadow = true; group.add(g);
+      }
+      if (R) { const g = mesh(new THREE.BoxGeometry(xb - xa, 40, Math.abs(zr + wr / 2 + 12 - (-W / 2 - 12))), mat(0x7fb35a)); g.position.set((xa + xb) / 2, top - 20, (zr + wr / 2 + 12 - W / 2 - 12) / 2); group.add(g); }
     }
-    if (R) { const zr = p.ref.offset ?? -(W / 2 + 90), wr = p.ref.width ?? 33.5; const g = mesh(new THREE.BoxGeometry(span, 30, Math.abs(zr + wr / 2 + 12 - (-W / 2 - 12))), mat(0x7fb35a)); g.position.set(0, n * lift + 3 - 15, (zr + wr / 2 + 12 + -W / 2 - 12) / 2); group.add(g); }
   }
   const nUnits = 2 * n + 1;
   const stations = [F.x0 - L * 0.6, ...Array.from({ length: n }, (_, i) => F.cx(i) + L / 2), F.x0 + F.total + L * 0.7];
