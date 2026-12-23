@@ -119,7 +119,7 @@
         "id": "s1",
         "cx": -100,
         "cz": 0,
-        "r": 16,
+        "r": 16.75,
         "bottom": -70,
         "dig": [
           0.06,
@@ -130,7 +130,7 @@
         "id": "s2",
         "cx": 258,
         "cz": 0,
-        "r": 16,
+        "r": 16.75,
         "bottom": -70,
         "dig": [
           0.1,
@@ -344,6 +344,193 @@
           "speed": 2
         }
       ]
+    },
+    {
+      "id": "tkIn",
+      "type": "water_gcans",
+      "pos": [
+        6000,
+        0,
+        0
+      ],
+      "mode": "inside"
+    },
+    {
+      "id": "tkB",
+      "type": "water_gcans",
+      "pos": [
+        6000,
+        0,
+        3000
+      ],
+      "mode": "build"
+    },
+    {
+      "id": "tkF",
+      "type": "water_gcans",
+      "pos": [
+        6000,
+        0,
+        -3000
+      ],
+      "mode": "flood"
+    },
+    {
+      "id": "tkC",
+      "type": "water_gcans",
+      "pos": [
+        6000,
+        0,
+        6000
+      ],
+      "mode": "cover"
+    },
+    {
+      "id": "sec",
+      "type": "water_gsec",
+      "pos": [
+        -6000,
+        0,
+        0
+      ],
+      "flood": true
+    },
+    {
+      "id": "secM",
+      "type": "water_gsec",
+      "pos": [
+        -6000,
+        0,
+        3000
+      ],
+      "flood": false,
+      "marks": true
+    },
+    {
+      "id": "town00",
+      "type": "water_floodtown",
+      "pos": [
+        -6000,
+        0,
+        -3000
+      ],
+      "level": [
+        0,
+        1.5
+      ]
+    },
+    {
+      "id": "town06",
+      "type": "water_floodtown",
+      "pos": [
+        -6000,
+        0,
+        -6000
+      ],
+      "level": [
+        0,
+        1.2
+      ],
+      "area": 0.35,
+      "seed": 12
+    },
+    {
+      "id": "shaft",
+      "type": "water_shaft",
+      "pos": [
+        -6000,
+        0,
+        6000
+      ]
+    },
+    {
+      "id": "pumps",
+      "type": "water_engines",
+      "pos": [
+        0,
+        0,
+        6000
+      ],
+      "engines": 4
+    },
+    {
+      "id": "barsM",
+      "type": "bars",
+      "pos": [
+        6220,
+        0.6,
+        6140
+      ],
+      "height": 50,
+      "items": [
+        {
+          "value": 230,
+          "text": "~230 tỷ yên",
+          "label": "tổng chi phí",
+          "color": 3112918
+        },
+        {
+          "value": 120,
+          "text": "~120 tỷ yên",
+          "label": "phần tăng so với kế hoạch",
+          "color": 15222589
+        }
+      ]
+    },
+    {
+      "id": "barsP",
+      "type": "bars",
+      "pos": [
+        5780,
+        0.6,
+        6140
+      ],
+      "height": 60,
+      "items": [
+        {
+          "value": 230,
+          "text": "~230 tỷ yên",
+          "label": "chi phí xây",
+          "color": 3112918
+        },
+        {
+          "value": 148.4,
+          "text": "~148,4 tỷ yên",
+          "label": "thiệt hại đã giảm (18 năm, ước tính)",
+          "color": 3844182
+        },
+        {
+          "value": 743.7,
+          "text": "~743,7 tỷ yên",
+          "label": "dự báo 50 năm (2012)",
+          "color": 3844182,
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "barsF",
+      "type": "bars",
+      "pos": [
+        -5580,
+        0.3,
+        -6000
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 137,
+          "text": "137 ha",
+          "label": "ngập năm 2000",
+          "color": 15222589
+        },
+        {
+          "value": 33,
+          "text": "33 ha",
+          "label": "ngập tháng 12/2006",
+          "color": 3112918
+        }
+      ]
     }
   ],
   "stages": [
@@ -393,15 +580,297 @@
     },
     "shaft": {
       "preset": "orbit",
-      "center": [
-        -100,
-        -35,
-        0
-      ],
-      "radius": 150,
-      "height": 20,
+      "center": "shaft:0",
+      "radius": 90,
+      "height": 60,
       "startDeg": 20,
+      "sweep": 30
+    },
+    "inFly": {
+      "preset": "dolly",
+      "from": [
+        6000,
+        -21,
+        36
+      ],
+      "to": [
+        6000,
+        -19,
+        4
+      ],
+      "target": [
+        6000,
+        -12,
+        -40
+      ]
+    },
+    "inUp": {
+      "preset": "dolly",
+      "from": [
+        6003,
+        -24,
+        12
+      ],
+      "to": [
+        5997,
+        -24,
+        -2
+      ],
+      "target": [
+        6022,
+        -2,
+        -26
+      ]
+    },
+    "inVis": {
+      "preset": "zoomDetail",
+      "target": "tkIn:4",
+      "dir": [
+        1,
+        0.25,
+        0.04
+      ],
+      "fromDist": 18,
+      "toDist": 10
+    },
+    "inWide": {
+      "preset": "dolly",
+      "from": [
+        5974.5,
+        -16,
+        34
+      ],
+      "to": [
+        5974.5,
+        -18,
+        14
+      ],
+      "target": [
+        6030,
+        -14,
+        -30
+      ]
+    },
+    "tkB": {
+      "preset": "orbit",
+      "center": "tkB:0",
+      "radius": 260,
+      "height": 120,
+      "startDeg": 30,
+      "sweep": 20
+    },
+    "tkBlow": {
+      "preset": "zoomDetail",
+      "target": "tkB:0",
+      "dir": [
+        0.7,
+        0.6,
+        0.5
+      ],
+      "fromDist": 120,
+      "toDist": 90
+    },
+    "tkF": {
+      "preset": "dolly",
+      "from": [
+        6000,
+        -9,
+        -2964
+      ],
+      "to": [
+        6000,
+        -10,
+        -2984
+      ],
+      "target": [
+        6000,
+        -16,
+        -3045
+      ]
+    },
+    "tkFw": {
+      "preset": "dolly",
+      "from": [
+        6034,
+        -8,
+        -3036
+      ],
+      "to": [
+        6034,
+        -9,
+        -3016
+      ],
+      "target": [
+        6034,
+        -16,
+        -2950
+      ]
+    },
+    "tkC": {
+      "preset": "zoomDetail",
+      "target": "tkC:0",
+      "dir": [
+        0.15,
+        0.55,
+        1
+      ],
+      "fromDist": 230,
+      "toDist": 170
+    },
+    "tkCf": {
+      "preset": "orbit",
+      "center": "tkC:5",
+      "radius": 200,
+      "height": 90,
+      "startDeg": 30,
+      "sweep": 18
+    },
+    "tkCh": {
+      "preset": "orbit",
+      "center": "tkC:5",
+      "radius": 120,
+      "height": 700,
+      "startDeg": 0,
       "sweep": 16
+    },
+    "sec": {
+      "preset": "zoomDetail",
+      "target": "sec:0",
+      "dir": [
+        0.05,
+        0.12,
+        1
+      ],
+      "fromDist": 560,
+      "toDist": 470
+    },
+    "secS": {
+      "preset": "zoomDetail",
+      "target": "sec:1",
+      "dir": [
+        0.2,
+        0.1,
+        1
+      ],
+      "fromDist": 160,
+      "toDist": 110
+    },
+    "secK": {
+      "preset": "zoomDetail",
+      "target": "sec:3",
+      "dir": [
+        -0.2,
+        0.15,
+        1
+      ],
+      "fromDist": 170,
+      "toDist": 120
+    },
+    "secM": {
+      "preset": "zoomDetail",
+      "target": "secM:0",
+      "dir": [
+        0.05,
+        0.1,
+        1
+      ],
+      "fromDist": 580,
+      "toDist": 490
+    },
+    "t00": {
+      "preset": "orbit",
+      "center": "town00:0",
+      "radius": 260,
+      "height": 160,
+      "startDeg": 20,
+      "sweep": 20
+    },
+    "t00l": {
+      "preset": "zoomDetail",
+      "target": "town00:1",
+      "dir": [
+        0.6,
+        0.55,
+        0.8
+      ],
+      "fromDist": 130,
+      "toDist": 90
+    },
+    "t06": {
+      "preset": "orbit",
+      "center": "town06:0",
+      "radius": 300,
+      "height": 200,
+      "startDeg": 40,
+      "sweep": 18
+    },
+    "shaftIn": {
+      "preset": "zoomDetail",
+      "target": "shaft:1",
+      "dir": [
+        0.2,
+        3,
+        0.3
+      ],
+      "fromDist": 60,
+      "toDist": 35
+    },
+    "pumps": {
+      "preset": "zoomDetail",
+      "target": "pumps:0",
+      "dir": [
+        0.2,
+        0.25,
+        1
+      ],
+      "fromDist": 120,
+      "toDist": 90
+    },
+    "pumpsC": {
+      "preset": "zoomDetail",
+      "target": "pumps:2",
+      "dir": [
+        0.4,
+        0.3,
+        1
+      ],
+      "fromDist": 40,
+      "toDist": 24
+    },
+    "barsM": {
+      "preset": "orbit",
+      "center": "barsM:0",
+      "radius": 140,
+      "height": 22,
+      "startDeg": -10,
+      "sweep": 18
+    },
+    "barsP": {
+      "preset": "orbit",
+      "center": "barsP:0",
+      "radius": 160,
+      "height": 25,
+      "startDeg": 10,
+      "sweep": -18
+    },
+    "barsPb": {
+      "preset": "zoomDetail",
+      "target": "barsP:3",
+      "dir": [
+        -0.3,
+        0.2,
+        1
+      ],
+      "fromDist": 110,
+      "toDist": 70
+    },
+    "barsF": {
+      "preset": "orbit",
+      "center": "barsF:0",
+      "radius": 110,
+      "height": 18,
+      "startDeg": -15,
+      "sweep": 18
     }
   },
   "shots": [
@@ -415,10 +884,21 @@
             0.8
           ],
           "camera": {
-            "view": "structure",
-            "sweep": 10
+            "view": "inFly"
           },
           "hide": [
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "town"
           ],
           "overlays": [
@@ -437,10 +917,21 @@
             0.8
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": -12
+            "view": "inUp"
           },
           "hide": [
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "town"
           ],
           "overlays": [
@@ -460,9 +951,21 @@
             0.8
           ],
           "camera": {
-            "view": "face"
+            "view": "inWide"
           },
           "hide": [
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "town"
           ]
         }
@@ -478,8 +981,7 @@
             1
           ],
           "camera": {
-            "view": "portalA",
-            "sweep": 12
+            "view": "t00"
           },
           "overlays": [
             {
@@ -496,6 +998,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -507,9 +1021,26 @@
             1
           ],
           "camera": {
-            "view": "structureIn"
+            "view": "sec",
+            "dir": [
+              0.4,
+              0.6,
+              1
+            ]
           },
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -521,13 +1052,23 @@
             1
           ],
           "camera": {
-            "view": "structure",
-            "sweep": -10,
-            "startDeg": 61.1,
-            "radius": 220.9,
-            "height": 132.8
+            "view": "tkCh",
+            "startDeg": 60,
+            "height": 900
           },
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -544,7 +1085,8 @@
             "flood:end"
           ],
           "camera": {
-            "view": "cut"
+            "view": "t00",
+            "startDeg": 140
           },
           "overlays": [
             {
@@ -554,6 +1096,20 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
@@ -563,7 +1119,7 @@
             "flood:end"
           ],
           "camera": {
-            "view": "front"
+            "view": "t00l"
           },
           "overlays": [
             {
@@ -573,6 +1129,20 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         }
       ]
@@ -587,15 +1157,7 @@
             "flood:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:0",
-            "dir": [
-              -0.6,
-              0.25,
-              1
-            ],
-            "fromDist": 32,
-            "toDist": 12
+            "view": "sec"
           },
           "overlays": [
             {
@@ -608,6 +1170,20 @@
               "text": "Chứa tạm rồi bơm đi",
               "from": 1
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
@@ -617,15 +1193,7 @@
             "flood:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:0",
-            "dir": [
-              -0.6,
-              0.4,
-              1
-            ],
-            "fromDist": 38,
-            "toDist": 9
+            "view": "secS"
           },
           "overlays": [
             {
@@ -635,6 +1203,20 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
@@ -644,8 +1226,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": -12
+            "view": "secK"
           },
           "overlays": [
             {
@@ -657,6 +1238,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -673,11 +1266,12 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": -34.6,
-            "radius": 839.8,
-            "height": 59.9
+            "view": "secM",
+            "dir": [
+              0.35,
+              0.5,
+              1
+            ]
           },
           "overlays": [
             {
@@ -689,6 +1283,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -700,14 +1306,10 @@
             1
           ],
           "camera": {
-            "view": "structureIn",
-            "dir": [
-              0.021,
-              0.525,
-              1.166
-            ],
-            "fromDist": 127.4,
-            "toDist": 63.7
+            "view": "shaft",
+            "startDeg": 250,
+            "height": 55,
+            "radius": 65
           },
           "overlays": [
             {
@@ -724,6 +1326,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -735,11 +1349,8 @@
             1
           ],
           "camera": {
-            "view": "structure",
-            "sweep": 8,
-            "startDeg": -17.7,
-            "radius": 334.2,
-            "height": 57.5
+            "view": "tkCh",
+            "startDeg": 90
           },
           "overlays": [
             {
@@ -751,6 +1362,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -763,19 +1386,11 @@
         {
           "weight": 1,
           "progress": [
-            0.0,
-            0.08
+            0,
+            0.4
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:0",
-            "dir": [
-              -0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 26,
-            "toDist": 12
+            "view": "shaft"
           },
           "overlays": [
             {
@@ -789,24 +1404,32 @@
               "from": 2,
               "to": 9
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "dig",
-            "dig:end"
+            0.3,
+            0.7
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:2",
-            "dir": [
-              -0.6,
-              0.4,
-              1
-            ],
-            "fromDist": 38,
-            "toDist": 9
+            "view": "shaft",
+            "startDeg": 160,
+            "height": 30
           },
           "overlays": [
             {
@@ -816,17 +1439,45 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.2,
-            0.22
+            0.7,
+            1
           ],
           "camera": {
-            "view": "frontier"
-          }
+            "view": "shaftIn"
+          },
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
+          ]
         }
       ]
     },
@@ -857,6 +1508,21 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsF",
+            "barsM",
+            "barsP",
+            "pumps",
+            "sec",
+            "secM",
+            "shaft",
+            "tkB",
+            "tkC",
+            "tkF",
+            "tkIn",
+            "town00",
+            "town06"
           ]
         },
         {
@@ -876,6 +1542,21 @@
               "sub": "đường kính khoảng 10,6 m",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsF",
+            "barsM",
+            "barsP",
+            "pumps",
+            "sec",
+            "secM",
+            "shaft",
+            "tkB",
+            "tkC",
+            "tkF",
+            "tkIn",
+            "town00",
+            "town06"
           ]
         },
         {
@@ -886,7 +1567,22 @@
           ],
           "camera": {
             "view": "inside"
-          }
+          },
+          "hide": [
+            "barsF",
+            "barsM",
+            "barsP",
+            "pumps",
+            "sec",
+            "secM",
+            "shaft",
+            "tkB",
+            "tkC",
+            "tkF",
+            "tkIn",
+            "town00",
+            "town06"
+          ]
         }
       ]
     },
@@ -910,6 +1606,21 @@
               "sub": "đường kính ngoài 12,14 m",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsF",
+            "barsM",
+            "barsP",
+            "pumps",
+            "sec",
+            "secM",
+            "shaft",
+            "tkB",
+            "tkC",
+            "tkF",
+            "tkIn",
+            "town00",
+            "town06"
           ]
         },
         {
@@ -930,24 +1641,47 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsF",
+            "barsM",
+            "barsP",
+            "pumps",
+            "sec",
+            "secM",
+            "shaft",
+            "tkB",
+            "tkC",
+            "tkF",
+            "tkIn",
+            "town00",
+            "town06"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.6,
-            "tunnel:end"
+            0.66
           ],
           "camera": {
-            "view": "face",
-            "dir": [
-              0.996,
-              0.33,
-              0.557
-            ],
-            "fromDist": 31.4,
-            "toDist": 14.3
-          }
+            "view": "face"
+          },
+          "hide": [
+            "barsF",
+            "barsM",
+            "barsP",
+            "pumps",
+            "sec",
+            "secM",
+            "shaft",
+            "tkB",
+            "tkC",
+            "tkF",
+            "tkIn",
+            "town00",
+            "town06"
+          ]
         }
       ]
     },
@@ -961,8 +1695,12 @@
             0.66
           ],
           "camera": {
-            "view": "hero",
-            "sweep": -12
+            "view": "secM",
+            "dir": [
+              0.3,
+              0.4,
+              1
+            ]
           },
           "overlays": [
             {
@@ -989,6 +1727,20 @@
               "from": 6,
               "to": 12
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
@@ -998,11 +1750,8 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": 8,
-            "startDeg": 67.2,
-            "radius": 385.3,
-            "height": 855.0
+            "view": "tkCh",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -1050,6 +1799,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1062,11 +1823,11 @@
         {
           "weight": 1,
           "progress": [
-            0.05,
-            0.18
+            0,
+            0.5
           ],
           "camera": {
-            "view": "cross"
+            "view": "tkB"
           },
           "overlays": [
             {
@@ -1081,42 +1842,55 @@
               "from": 2,
               "to": 9
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.18,
-            0.34
+            0.4,
+            0.85
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:100",
-            "dir": [
-              -0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 38,
-            "toDist": 9
-          }
+            "view": "tkB",
+            "startDeg": 150
+          },
+          "hide": [
+            "tkIn",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.34,
-            0.42
+            0.8,
+            1
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:100",
-            "dir": [
-              -0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 32,
-            "toDist": 15
+            "view": "tkBlow"
           },
           "overlays": [
             {
@@ -1126,6 +1900,20 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         }
       ]
@@ -1136,14 +1924,30 @@
         {
           "weight": 1,
           "progress": [
-            0.24,
-            0.34
+            0.5,
+            0.85
           ],
           "camera": {
-            "view": "side",
-            "sweep": 8
+            "view": "tkBlow",
+            "dir": [
+              -0.5,
+              1.1,
+              0.7
+            ]
           },
           "hide": [
+            "tkIn",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "town"
           ],
           "overlays": [
@@ -1163,10 +1967,21 @@
             0.42
           ],
           "camera": {
-            "view": "flank",
-            "sweep": -10
+            "view": "inVis"
           },
           "hide": [
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "town"
           ],
           "overlays": [
@@ -1191,7 +2006,7 @@
             1
           ],
           "camera": {
-            "view": "tunnel"
+            "view": "tkC"
           },
           "overlays": [
             {
@@ -1205,6 +2020,16 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1216,10 +2041,19 @@
             1
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": -10
+            "view": "barsM"
           },
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1231,13 +2065,20 @@
             1
           ],
           "camera": {
-            "view": "portalA",
-            "sweep": -10,
-            "startDeg": 8.0,
-            "radius": 69.9,
-            "height": 21.0
+            "view": "barsM",
+            "startDeg": 30
           },
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1249,7 +2090,7 @@
             1
           ],
           "camera": {
-            "view": "crossWide"
+            "view": "tkCf"
           },
           "overlays": [
             {
@@ -1261,6 +2102,16 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1277,8 +2128,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": -12
+            "view": "barsP"
           },
           "overlays": [
             {
@@ -1290,6 +2140,16 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1301,11 +2161,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 49.0,
-            "radius": 503.9,
-            "height": 199.5
+            "view": "barsPb"
           },
           "overlays": [
             {
@@ -1317,6 +2173,16 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1328,11 +2194,8 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": -12,
-            "startDeg": -16.7,
-            "radius": 370.5,
-            "height": 85.5
+            "view": "barsP",
+            "startDeg": 50
           },
           "overlays": [
             {
@@ -1344,6 +2207,16 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1360,21 +2233,11 @@
             1
           ],
           "camera": {
-            "view": "tunnel",
-            "from": [
-              -96.2,
-              -55.44,
-              1.4
-            ],
-            "to": [
-              -155.7,
-              -55.44,
-              1.4
-            ],
-            "target": [
-              -279.7,
-              -56,
-              -1.1199999999999999
+            "view": "secM",
+            "dir": [
+              0.25,
+              0.25,
+              1
             ]
           },
           "overlays": [
@@ -1403,6 +2266,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1414,10 +2289,8 @@
             1
           ],
           "camera": {
-            "view": "cross",
-            "startDeg": 72,
-            "radius": 39.3,
-            "height": 12.6
+            "view": "tkCh",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1429,6 +2302,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1445,11 +2330,12 @@
             "cover:end"
           ],
           "camera": {
-            "view": "structure",
-            "sweep": 12,
-            "startDeg": 75,
-            "radius": 249.2,
-            "height": 168.2
+            "view": "tkC",
+            "dir": [
+              -0.4,
+              0.6,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1462,6 +2348,20 @@
               "text": "Trên mái bể: sân bóng",
               "from": 2
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
@@ -1471,14 +2371,8 @@
             0.7
           ],
           "camera": {
-            "view": "structureIn",
-            "dir": [
-              0.475,
-              0.7,
-              1.065
-            ],
-            "fromDist": 111.5,
-            "toDist": 55.8
+            "view": "tkCf",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -1488,6 +2382,20 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
@@ -1497,13 +2405,26 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": -10,
-            "startDeg": 5.5,
-            "radius": 681.7,
-            "height": 456.0
+            "view": "tkC",
+            "dir": [
+              -0.3,
+              0.4,
+              1
+            ]
           },
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1520,11 +2441,7 @@
             1
           ],
           "camera": {
-            "view": "flank",
-            "sweep": -12,
-            "startDeg": 75,
-            "radius": 370.5,
-            "height": 114.0
+            "view": "pumps"
           },
           "overlays": [
             {
@@ -1536,6 +2453,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1547,27 +2476,7 @@
             1
           ],
           "camera": {
-            "view": "front",
-            "from": [
-              136.8,
-              -39.2,
-              418.00000000000006
-            ],
-            "to": [
-              410.4,
-              -39.2,
-              418.00000000000006
-            ],
-            "target": [
-              182.4,
-              -56,
-              0
-            ],
-            "targetEnd": [
-              364.8,
-              -56,
-              0
-            ]
+            "view": "pumpsC"
           },
           "overlays": [
             {
@@ -1583,6 +2492,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1594,11 +2515,12 @@
             1
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 10,
-            "startDeg": 44.0,
-            "radius": 96.1,
-            "height": 25.2
+            "view": "pumps",
+            "dir": [
+              -0.3,
+              0.3,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1614,6 +2536,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1630,10 +2564,12 @@
             0.88
           ],
           "camera": {
-            "view": "crossWide",
-            "startDeg": 72,
-            "radius": 103.0,
-            "height": 82.5
+            "view": "secS",
+            "dir": [
+              -0.3,
+              0.2,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1646,6 +2582,20 @@
               "text": "Nước lũ đổ vào giếng",
               "from": 1
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
@@ -1655,13 +2605,21 @@
             0.94
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 46.5,
-            "radius": 266.8,
-            "height": 6.0
+            "view": "tkF"
           },
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1673,10 +2631,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "startDeg": 56.8,
-            "radius": 474.2,
-            "height": 171.0
+            "view": "tkFw"
           },
           "overlays": [
             {
@@ -1691,6 +2646,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1707,11 +2674,14 @@
             1
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": -12,
-            "startDeg": 69.1,
-            "radius": 69.9,
-            "height": 21.0
+            "view": "secM",
+            "dir": [
+              -0.25,
+              0.05,
+              1
+            ],
+            "fromDist": 520,
+            "toDist": 450
           },
           "overlays": [
             {
@@ -1738,6 +2708,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1749,14 +2731,14 @@
             1
           ],
           "camera": {
-            "view": "behind",
+            "view": "secM",
             "dir": [
-              0.784,
-              0.375,
-              0.689
+              -0.15,
+              0.2,
+              1
             ],
-            "fromDist": 26.9,
-            "toDist": 17.9
+            "fromDist": 450,
+            "toDist": 380
           },
           "overlays": [
             {
@@ -1782,6 +2764,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1798,14 +2792,7 @@
             "flood:end"
           ],
           "camera": {
-            "view": "inside",
-            "dir": [
-              0.912,
-              0.06,
-              0.15
-            ],
-            "fromDist": 40.3,
-            "toDist": 15.7
+            "view": "t06"
           },
           "overlays": [
             {
@@ -1815,6 +2802,19 @@
               "from": 2,
               "to": 9
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP"
           ]
         },
         {
@@ -1824,14 +2824,7 @@
             1
           ],
           "camera": {
-            "view": "faceHigh",
-            "dir": [
-              0.127,
-              1.65,
-              0.864
-            ],
-            "fromDist": 40.3,
-            "toDist": 22.4
+            "view": "barsF"
           },
           "overlays": [
             {
@@ -1843,6 +2836,17 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
             "lifeA",
             "lifeB"
           ]
@@ -1859,15 +2863,22 @@
             "flood:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:0",
-            "dir": [
-              -0.6,
-              0.6,
-              1
+            "preset": "dolly",
+            "from": [
+              6017,
+              -9,
+              -3034
             ],
-            "fromDist": 38,
-            "toDist": 9
+            "to": [
+              6017,
+              -10,
+              -3016
+            ],
+            "target": [
+              6017,
+              -16,
+              -2955
+            ]
           },
           "overlays": [
             {
@@ -1877,6 +2888,20 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "tkIn",
+            "tkB",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF"
           ]
         },
         {
@@ -1886,11 +2911,12 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": -12,
-            "startDeg": -12.7,
-            "radius": 762.3,
-            "height": 86.5
+            "view": "sec",
+            "dir": [
+              0.2,
+              0.3,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1902,6 +2928,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1918,11 +2956,22 @@
             1
           ],
           "camera": {
-            "view": "structure",
-            "sweep": 10,
-            "startDeg": -36.9,
-            "radius": 368.2,
-            "height": 39.8
+            "preset": "dolly",
+            "from": [
+              5966,
+              -6,
+              -2964
+            ],
+            "to": [
+              5966,
+              -7,
+              -2980
+            ],
+            "target": [
+              5966,
+              -16,
+              -3050
+            ]
           },
           "overlays": [
             {
@@ -1934,6 +2983,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkC",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1945,14 +3006,8 @@
             1
           ],
           "camera": {
-            "view": "structureIn",
-            "dir": [
-              -1.163,
-              0.21,
-              0.15
-            ],
-            "fromDist": 215.1,
-            "toDist": 107.5
+            "view": "t00",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -1967,6 +3022,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -1978,18 +3045,32 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": 10,
-            "startDeg": 71.5,
-            "radius": 385.3,
-            "height": 855.0
+            "view": "t00l",
+            "dir": [
+              -0.6,
+              0.4,
+              0.8
+            ]
           },
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "tkC",
+            "sec",
+            "secM",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
         }
-      ]
+      ],
+      "sky": "storm"
     },
     {
       "id": "outro",
@@ -2001,22 +3082,8 @@
             1
           ],
           "camera": {
-            "view": "tunnel",
-            "from": [
-              -274.7,
-              -55.44,
-              1.4
-            ],
-            "to": [
-              -334.2,
-              -55.44,
-              1.4
-            ],
-            "target": [
-              -458.2,
-              -56,
-              -1.1199999999999999
-            ]
+            "view": "tkCf",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -2028,6 +3095,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -2039,13 +3118,21 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": -12,
-            "startDeg": -2.6,
-            "radius": 582.9,
-            "height": 370.5
+            "view": "tkCh"
           },
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
@@ -2057,11 +3144,9 @@
             1
           ],
           "camera": {
-            "view": "side",
-            "sweep": -12,
-            "startDeg": -70,
-            "radius": 560.5,
-            "height": 37.1
+            "view": "tkCh",
+            "startDeg": 120,
+            "height": 1200
           },
           "overlays": [
             {
@@ -2072,6 +3157,18 @@
             }
           ],
           "hide": [
+            "tkIn",
+            "tkB",
+            "tkF",
+            "sec",
+            "secM",
+            "town00",
+            "town06",
+            "shaft",
+            "pumps",
+            "barsM",
+            "barsP",
+            "barsF",
             "lifeA",
             "lifeB"
           ]
