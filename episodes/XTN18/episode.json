@@ -268,7 +268,8 @@
         }
       }
     ],
-    "gridX": 260
+    "gridX": 260,
+    "world": false
   },
   "props": [
     {
@@ -294,22 +295,6 @@
       "type": "tbm",
       "bore": "south",
       "drive": 1
-    },
-    {
-      "id": "train",
-      "type": "tunnel_traffic",
-      "bore": "south",
-      "kind": "train",
-      "at": 0.95,
-      "cars": 10,
-      "carLen": 26,
-      "carH": 5.0,
-      "carW": 3.6,
-      "dy": -3.1,
-      "lanes": [
-        -0.4
-      ],
-      "speed": 40
     },
     {
       "id": "lifeA",
@@ -340,6 +325,136 @@
       "stacks": 0,
       "work": "stand",
       "vehicles": []
+    },
+    {
+      "id": "strait",
+      "type": "bridge_strait",
+      "layers": [
+        [
+          13218954,
+          {
+            "below": 3
+          }
+        ],
+        [
+          15327944,
+          -80
+        ],
+        [
+          8369878,
+          -112
+        ],
+        [
+          6122112,
+          -140
+        ],
+        [
+          8287632,
+          -170
+        ]
+      ],
+      "coastL": {
+        "x": -560,
+        "kind": "cliff",
+        "height": 55
+      },
+      "coastR": {
+        "x": 560,
+        "kind": "beach"
+      },
+      "ships": 6
+    },
+    {
+      "id": "bores",
+      "type": "bridge_bores",
+      "x0": -480,
+      "x1": 480,
+      "from": 0.88,
+      "items": [
+        {
+          "bore": "north",
+          "kind": "eurostar",
+          "speed": 1,
+          "at": -100,
+          "cars": 10
+        },
+        {
+          "bore": "south",
+          "kind": "shuttle",
+          "speed": -1,
+          "at": -300,
+          "cars": 8
+        },
+        {
+          "bore": "service",
+          "kind": "service",
+          "speed": 1,
+          "at": -198,
+          "move": 4
+        }
+      ],
+      "passages": [
+        -375,
+        -125,
+        125,
+        375
+      ],
+      "between": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "id": "barsCost",
+      "type": "bars",
+      "pos": [
+        0,
+        0.5,
+        -320
+      ],
+      "rotY": -10,
+      "height": 45,
+      "items": [
+        {
+          "value": 2.6,
+          "text": "2,6 tỷ bảng",
+          "label": "dự toán ban đầu (giá 1985)"
+        },
+        {
+          "value": 4.65,
+          "text": "4,65 tỷ bảng",
+          "label": "chi phí thực tế (giá 1985)"
+        }
+      ]
+    },
+    {
+      "id": "barsBasis",
+      "type": "bars",
+      "pos": [
+        0,
+        0.5,
+        -320
+      ],
+      "rotY": -10,
+      "height": 45,
+      "items": [
+        {
+          "value": 4.65,
+          "text": "4,65 tỷ bảng",
+          "label": "giá 1985"
+        },
+        {
+          "value": 9,
+          "text": "9 tỷ bảng",
+          "label": "tiền danh nghĩa"
+        },
+        {
+          "value": 12,
+          "text": "10–12 tỷ bảng",
+          "label": "tiền ngày nay",
+          "ghost": true
+        }
+      ]
     }
   ],
   "stages": [
@@ -429,8 +544,10 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": 10
+            "view": "cut",
+            "startDeg": 30,
+            "radius": 620,
+            "height": 60
           },
           "overlays": [
             {
@@ -441,6 +558,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -452,15 +571,9 @@
             0.48
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:0",
-            "dir": [
-              0.4,
-              0.25,
-              1
-            ],
-            "fromDist": 32,
-            "toDist": 12
+            "view": "mid",
+            "startDeg": 20,
+            "sweep": 10
           },
           "overlays": [
             {
@@ -470,6 +583,10 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -480,7 +597,11 @@
           ],
           "camera": {
             "view": "face"
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         }
       ]
     },
@@ -512,6 +633,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -541,6 +664,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -575,6 +700,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -591,7 +718,16 @@
             0.05
           ],
           "camera": {
-            "view": "cross"
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 1500,
+            "height": 350,
+            "startDeg": -60,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -605,6 +741,10 @@
               "sub": "12 tháng 2 năm 1986",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -614,8 +754,23 @@
             0.08
           ],
           "camera": {
-            "view": "portalA",
-            "sweep": 8
+            "preset": "dolly",
+            "from": [
+              -120,
+              28,
+              -480
+            ],
+            "to": [
+              -160,
+              26,
+              -450
+            ],
+            "target": [
+              -620,
+              25,
+              -150
+            ],
+            "fov": 50
           },
           "overlays": [
             {
@@ -629,6 +784,10 @@
               "sub": "nhượng quyền, nhà nước không bảo lãnh",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -643,8 +802,9 @@
             0.3
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": -10
+            "view": "cut",
+            "startDeg": 0,
+            "radius": 520
           },
           "overlays": [
             {
@@ -657,6 +817,10 @@
               "text": "Nước biển",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -675,7 +839,11 @@
             ],
             "fromDist": 38,
             "toDist": 9
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         },
         {
           "weight": 1,
@@ -697,6 +865,10 @@
               "text": "Lớp sét vôi (chalk marl)",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -724,6 +896,10 @@
               "text": "40–45 m dưới đáy biển",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -747,6 +923,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -788,6 +968,10 @@
               "text": "Hầm dịch vụ",
               "from": 3
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -797,13 +981,12 @@
             0.95
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": 10,
-            "startDeg": 55.7,
-            "radius": 455.0,
-            "height": 937.5
+            "view": "crossWide",
+            "startDeg": 40
           },
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -818,6 +1001,8 @@
             "view": "crossWide"
           },
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -834,15 +1019,16 @@
             0.05
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:5",
-            "dir": [
-              1,
-              0.6,
-              1
+            "preset": "orbit",
+            "center": [
+              -520,
+              10,
+              30
             ],
-            "fromDist": 26,
-            "toDist": 12
+            "radius": 180,
+            "height": 60,
+            "startDeg": -40,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -855,6 +1041,10 @@
               "text": "Năm 1988",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -866,7 +1056,11 @@
           "camera": {
             "view": "side",
             "sweep": -10
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         },
         {
           "weight": 1,
@@ -886,6 +1080,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -911,6 +1109,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -941,6 +1143,10 @@
               "text": "Samphire Hoe, 30 ha",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -955,13 +1161,12 @@
             0.3
           ],
           "camera": {
-            "view": "cross",
-            "startDeg": 72,
-            "radius": 31.2,
-            "height": 6.1
+            "view": "cut",
+            "startDeg": 10
           },
           "hide": [
-            "train"
+            "barsBasis",
+            "barsCost"
           ],
           "overlays": [
             {
@@ -983,13 +1188,13 @@
             0.5
           ],
           "camera": {
-            "view": "crossWide",
-            "startDeg": 72,
-            "radius": 93.6,
-            "height": 60.0
+            "view": "cut",
+            "startDeg": -20,
+            "radius": 450
           },
           "hide": [
-            "train"
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1005,7 +1210,8 @@
             "height": 225.0
           },
           "hide": [
-            "train"
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -1029,6 +1235,10 @@
               "text": "TBM phía Anh",
               "from": 2
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1039,7 +1249,11 @@
           ],
           "camera": {
             "view": "faceHigh"
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         },
         {
           "weight": 1,
@@ -1058,6 +1272,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -1082,6 +1300,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1091,8 +1313,12 @@
             0.5
           ],
           "camera": {
-            "view": "mid",
-            "sweep": -10
+            "view": "behind",
+            "dir": [
+              0.5,
+              0.6,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1102,6 +1328,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1119,7 +1349,11 @@
             ],
             "fromDist": 24.0,
             "toDist": 9.6
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         }
       ]
     },
@@ -1147,6 +1381,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1165,7 +1403,11 @@
             ],
             "fromDist": 26,
             "toDist": 12
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         }
       ]
     },
@@ -1188,7 +1430,11 @@
             ],
             "fromDist": 26,
             "toDist": 12
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         },
         {
           "weight": 1,
@@ -1202,7 +1448,11 @@
             "startDeg": -7.4,
             "radius": 487.5,
             "height": 112.5
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         }
       ]
     },
@@ -1216,11 +1466,9 @@
             0.4
           ],
           "camera": {
-            "view": "flank",
-            "sweep": 12,
-            "startDeg": 75,
-            "radius": 487.5,
-            "height": 150.0
+            "view": "cut",
+            "startDeg": 40,
+            "radius": 700
           },
           "overlays": [
             {
@@ -1233,6 +1481,10 @@
               "text": "Dẫn hướng",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1242,12 +1494,14 @@
             0.5
           ],
           "camera": {
-            "view": "portalA",
-            "sweep": -12,
-            "startDeg": 1.3,
-            "radius": 54.6,
-            "height": 10.1
-          }
+            "view": "mid",
+            "startDeg": -30,
+            "sweep": 10
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         },
         {
           "weight": 1,
@@ -1265,7 +1519,11 @@
             ],
             "fromDist": 38,
             "toDist": 9
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         }
       ]
     },
@@ -1300,6 +1558,10 @@
               "text": "Gặp nhau giữa đáy biển",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1330,7 +1592,11 @@
               -100,
               0
             ]
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         },
         {
           "weight": 1,
@@ -1344,7 +1610,11 @@
             "startDeg": 49.8,
             "radius": 54.6,
             "height": 12.2
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         }
       ]
     },
@@ -1406,14 +1676,16 @@
             0.75
           ],
           "camera": {
-            "view": "face",
-            "dir": [
-              -0.996,
-              0.154,
-              0.557
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -320
             ],
-            "fromDist": 36.0,
-            "toDist": 14.4
+            "radius": 115,
+            "height": 12,
+            "startDeg": -25,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1423,6 +1695,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis"
           ]
         },
         {
@@ -1432,11 +1707,16 @@
             0.75
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": 10,
-            "startDeg": 71.5,
-            "radius": 54.6,
-            "height": 10.1
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -320
+            ],
+            "radius": 100,
+            "height": 8,
+            "startDeg": -5,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1448,6 +1728,9 @@
               "from": 1,
               "ref": "S31"
             }
+          ],
+          "hide": [
+            "barsBasis"
           ]
         },
         {
@@ -1471,6 +1754,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -1499,6 +1786,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1508,11 +1799,16 @@
             1
           ],
           "camera": {
-            "view": "portalA",
-            "sweep": -12,
-            "startDeg": -65.8,
-            "radius": 82.6,
-            "height": 4.4
+            "preset": "orbit",
+            "center": [
+              560,
+              10,
+              -200
+            ],
+            "radius": 420,
+            "height": 60,
+            "startDeg": -60,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1524,6 +1820,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1545,7 +1843,11 @@
             "startDeg": 19.9,
             "radius": 737.5,
             "height": 65.0
-          }
+          },
+          "hide": [
+            "barsBasis",
+            "barsCost"
+          ]
         },
         {
           "weight": 1,
@@ -1568,6 +1870,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1607,6 +1913,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -1621,11 +1931,16 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": -10,
-            "startDeg": -20.6,
-            "radius": 531.0,
-            "height": 2.6
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -320
+            ],
+            "radius": 115,
+            "height": 12,
+            "startDeg": -30,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1637,6 +1952,7 @@
             }
           ],
           "hide": [
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1648,11 +1964,16 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": -12,
-            "startDeg": -55.3,
-            "radius": 1357.0,
-            "height": 260.0
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -320
+            ],
+            "radius": 100,
+            "height": 10,
+            "startDeg": -8,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1664,6 +1985,7 @@
             }
           ],
           "hide": [
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1675,11 +1997,16 @@
             1
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": -12,
-            "startDeg": 4.3,
-            "radius": 82.6,
-            "height": 4.4
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              -320
+            ],
+            "radius": 130,
+            "height": 20,
+            "startDeg": -45,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1691,6 +2018,7 @@
             }
           ],
           "hide": [
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1726,6 +2054,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1744,6 +2074,8 @@
             "height": 332.5
           },
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1779,6 +2111,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1806,6 +2140,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1822,14 +2158,19 @@
             1
           ],
           "camera": {
-            "view": "faceHigh",
-            "dir": [
-              0.721,
-              1.65,
-              0.493
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": -14.5,
+            "cutTo": -15,
+            "center": [
+              -150,
+              -94,
+              -15
             ],
-            "fromDist": 32.0,
-            "toDist": 16.0
+            "radius": 45,
+            "height": 3,
+            "startDeg": 20,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -1841,6 +2182,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1852,14 +2195,19 @@
             1
           ],
           "camera": {
-            "view": "face",
-            "dir": [
-              0.504,
-              0.44,
-              1.024
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": -14.5,
+            "cutTo": -15,
+            "center": [
+              -60,
+              -94,
+              -15
             ],
-            "fromDist": 21.0,
-            "toDist": 8.4
+            "radius": 70,
+            "height": 12,
+            "startDeg": -25,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -1871,6 +2219,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -1904,6 +2254,10 @@
               "sub": "cách nhau 30 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1913,11 +2267,10 @@
             0.9
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": 10,
-            "startDeg": 55.7,
-            "radius": 455.0,
-            "height": 937.5
+            "view": "cross",
+            "startDeg": 80,
+            "radius": 60,
+            "height": 8
           },
           "overlays": [
             {
@@ -1931,6 +2284,10 @@
               "sub": "cách mỗi ống tàu 15 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         }
       ]
@@ -1945,10 +2302,10 @@
             0.92
           ],
           "camera": {
-            "view": "crossWide",
-            "startDeg": 26.5,
-            "radius": 141.6,
-            "height": 26.0
+            "view": "cross",
+            "startDeg": 20,
+            "radius": 90,
+            "height": 20
           },
           "overlays": [
             {
@@ -1962,6 +2319,10 @@
               "sub": "cứ cách 375 m",
               "from": 1
             }
+          ],
+          "hide": [
+            "barsBasis",
+            "barsCost"
           ]
         },
         {
@@ -1978,6 +2339,8 @@
             "height": 5.3
           },
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2012,6 +2375,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2019,17 +2384,18 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.95,
+            0.95
           ],
           "camera": {
-            "view": "portalA",
-            "sweep": 10,
-            "startDeg": 33.6,
-            "radius": 61.6,
-            "height": 12.8
+            "view": "cross",
+            "startDeg": 50,
+            "radius": 70,
+            "height": 4
           },
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2046,11 +2412,8 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": -10,
-            "startDeg": 65.3,
-            "radius": 507.0,
-            "height": 1125.0
+            "view": "cut",
+            "startDeg": -35
           },
           "overlays": [
             {
@@ -2065,6 +2428,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2088,6 +2453,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2099,14 +2466,19 @@
             1
           ],
           "camera": {
-            "view": "inside",
-            "dir": [
-              -0.784,
-              0.06,
-              0.632
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": -14.5,
+            "cutTo": -15,
+            "center": [
+              -120,
+              -94,
+              -15
             ],
-            "fromDist": 32.0,
-            "toDist": 11.2
+            "radius": 30,
+            "height": 1,
+            "startDeg": 5,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -2118,6 +2490,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2134,14 +2508,10 @@
             1
           ],
           "camera": {
-            "view": "behind",
-            "dir": [
-              -0.784,
-              0.175,
-              0.689
-            ],
-            "fromDist": 33.6,
-            "toDist": 19.2
+            "view": "cross",
+            "startDeg": 60,
+            "radius": 70,
+            "height": 10
           },
           "overlays": [
             {
@@ -2153,6 +2523,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2179,6 +2551,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2218,6 +2592,8 @@
             ]
           },
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2229,13 +2605,13 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 75,
-            "radius": 396.0,
-            "height": 7.6
+            "view": "cut",
+            "startDeg": -60,
+            "radius": 900
           },
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]
@@ -2247,11 +2623,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": -12,
-            "startDeg": -6.1,
-            "radius": 805.0,
-            "height": 500.0
+            "view": "side"
           },
           "overlays": [
             {
@@ -2262,6 +2634,8 @@
             }
           ],
           "hide": [
+            "barsBasis",
+            "barsCost",
             "lifeA",
             "lifeB"
           ]

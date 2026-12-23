@@ -35,7 +35,7 @@
     "builder": "tunnel",
     "L": 2000,
     "D": 1400,
-    "bottom": -40,
+    "bottom": -120,
     "surface": [
       [
         -1000,
@@ -98,7 +98,7 @@
       "axis": "z",
       "offset": -20
     },
-    "note": "Mô hình thu gọn: dài 2 km, núi cao ~1 km (hầm thật dài 57,1 km, đá phủ tới 2.300 m). Hai ống đơn Ø ~9 m cách nhau 40 m; ~80% đào bằng 4 TBM tì vách (gripper) Herrenknecht Ø 8,8–9,6 m, phun bê tông + neo ngay sau máy, vỏ bê tông đổ sau; giếng đứng Sedrun sâu 800 m. Nguồn: AlpTransit Gotthard AG, Herrenknecht. Hầm cũ 1872–1882 (khoảng 15 km) vẽ cao trên sườn núi để so sánh.",
+    "note": "Mô hình thu gọn: dài 2 km, núi cao ~1 km (hầm thật dài 57,1 km, đá phủ tới 2.300 m). Hai ống đơn Ø ~9 m cách nhau 40 m; ~80% đào bằng 4 TBM tì vách (gripper) Herrenknecht Ø 8,8–9,6 m, phun bê tông + neo ngay sau máy, vỏ bê tông đổ sau; giếng đứng Sedrun sâu 800 m. Nguồn: AlpTransit Gotthard AG, Herrenknecht.",
     "layers": [
       {
         "color": 6269002,
@@ -254,37 +254,6 @@
             "at": 0.08
           }
         ]
-      },
-      {
-        "id": "old",
-        "z": -20,
-        "R": 4,
-        "method": "tbm",
-        "axis": [
-          [
-            -560,
-            440
-          ],
-          [
-            625,
-            470
-          ]
-        ],
-        "x0": -560,
-        "x1": 625,
-        "drives": [
-          {
-            "from": -560,
-            "to": 625,
-            "start": 0,
-            "end": 0.0001
-          }
-        ],
-        "lining": {
-          "type": "segments",
-          "lag": 0
-        },
-        "ringWidth": 3
       }
     ],
     "pits": [
@@ -319,11 +288,7 @@
     ],
     "gridX": 260,
     "ridge": 650,
-    "gridZ": 70,
-    "world": {
-      "hills": 22,
-      "plain": 8828010
-    }
+    "gridZ": 70
   },
   "props": [
     {
@@ -332,8 +297,7 @@
       "bore": "east",
       "drive": 0,
       "kind": "gripper",
-      "backup": 60,
-      "hideAfter": 0.78
+      "backup": 60
     },
     {
       "id": "tbmN",
@@ -341,8 +305,7 @@
       "bore": "east",
       "drive": 1,
       "kind": "gripper",
-      "backup": 60,
-      "hideAfter": 0.78
+      "backup": 60
     },
     {
       "id": "tbmW",
@@ -350,15 +313,14 @@
       "bore": "west",
       "drive": 0,
       "kind": "gripper",
-      "backup": 60,
-      "hideAfter": 0.78
+      "backup": 60
     },
     {
       "id": "train",
       "type": "tunnel_traffic",
       "bore": "east",
       "kind": "train",
-      "at": 0.95,
+      "at": 0.96,
       "cars": 12,
       "carLen": 25,
       "carH": 4.2,
@@ -374,13 +336,14 @@
       "type": "site_life",
       "pos": [
         -960,
-        1,
-        -45
+        1.1428571428571428,
+        -40
       ],
       "seed": 3,
       "workers": 12,
-      "spread": 10,
+      "spread": 14,
       "stacks": 3,
+      "scaffold": false,
       "vehicles": [
         {
           "kind": "dump",
@@ -412,13 +375,14 @@
       "type": "site_life",
       "pos": [
         965,
-        1,
-        -45
+        1.75,
+        -40
       ],
       "seed": 7,
       "workers": 12,
-      "spread": 10,
+      "spread": 14,
       "stacks": 3,
+      "scaffold": true,
       "vehicles": [
         {
           "kind": "dump",
@@ -443,104 +407,252 @@
             -6
           ]
         }
-      ],
-      "scaffold": true
+      ]
     },
     {
-      "id": "hwy",
-      "type": "tunnel_pass",
-      "part": "road",
-      "x0": -1500,
-      "x1": 1500,
-      "z": 780,
-      "y": -40,
-      "wiggle": 25,
-      "turns": 4,
-      "trucks": 10,
-      "speed": 14
+      "id": "alpB",
+      "type": "water_alpsec",
+      "pos": [
+        0,
+        0,
+        6000
+      ],
+      "mode": "base",
+      "marks": [
+        [
+          -1450,
+          70,
+          "Erstfeld",
+          30
+        ],
+        [
+          1450,
+          70,
+          "Bodio",
+          30
+        ],
+        [
+          0,
+          120,
+          "57,1 km",
+          40
+        ]
+      ]
+    },
+    {
+      "id": "alpO",
+      "type": "water_alpsec",
+      "pos": [
+        0,
+        0,
+        9000
+      ],
+      "mode": "old",
+      "marks": [
+        [
+          -650,
+          520,
+          "tuyến cũ 1872–1882",
+          34
+        ],
+        [
+          300,
+          110,
+          "hầm đáy mới",
+          34
+        ]
+      ]
+    },
+    {
+      "id": "alpH",
+      "type": "water_alpsec",
+      "pos": [
+        0,
+        0,
+        12000
+      ],
+      "mode": "heat",
+      "marks": [
+        [
+          600,
+          300,
+          "đá phủ tới 2.300 m",
+          40
+        ]
+      ]
+    },
+    {
+      "id": "alpP",
+      "type": "water_alpsec",
+      "pos": [
+        0,
+        0,
+        15000
+      ],
+      "mode": "plan",
+      "marks": [
+        [
+          -200,
+          120,
+          "Sedrun",
+          30
+        ],
+        [
+          600,
+          120,
+          "Faido",
+          30
+        ]
+      ]
+    },
+    {
+      "id": "alpD",
+      "type": "water_alpsec",
+      "pos": [
+        0,
+        0,
+        18000
+      ],
+      "mode": "drive"
+    },
+    {
+      "id": "alpE",
+      "type": "water_alpsec",
+      "pos": [
+        0,
+        0,
+        21000
+      ],
+      "mode": "done"
+    },
+    {
+      "id": "bor",
+      "type": "water_bores",
+      "pos": [
+        6000,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "borL",
+      "type": "water_bores",
+      "pos": [
+        6000,
+        0,
+        3000
+      ],
+      "mode": "lining"
     },
     {
       "id": "muck",
-      "type": "tunnel_pass",
-      "part": "muck",
+      "type": "water_muck",
       "pos": [
-        -1350,
-        -40,
-        320
-      ],
-      "y": 0,
-      "ratio": 4.5
+        -6000,
+        0,
+        0
+      ]
     },
     {
-      "id": "barsMoney",
+      "id": "valT",
+      "type": "water_alpvalley",
+      "pos": [
+        -6000,
+        0,
+        4000
+      ],
+      "mode": "trucks"
+    },
+    {
+      "id": "valX",
+      "type": "water_alpvalley",
+      "pos": [
+        -6000,
+        0,
+        8000
+      ],
+      "mode": "transfer"
+    },
+    {
+      "id": "valR",
+      "type": "water_alpvalley",
+      "pos": [
+        -6000,
+        0,
+        12000
+      ],
+      "mode": "rola"
+    },
+    {
+      "id": "barsM",
       "type": "bars",
       "pos": [
-        -300,
-        -40,
-        820
+        -6700,
+        0.3,
+        4200
       ],
-      "height": 80,
+      "height": 50,
       "items": [
         {
           "value": 9.7,
           "text": "9,7 tỷ CHF",
-          "label": "giá năm 1998"
+          "label": "theo giá năm 1998",
+          "color": 9082531
         },
         {
           "value": 12.2,
-          "text": "12,2 tỷ CHF",
-          "label": "giá thực tế"
-        },
-        {
-          "value": 22.8,
-          "text": "22,8 tỷ CHF",
-          "label": "cả dự án xuyên Alps"
+          "text": "~12,2 tỷ CHF",
+          "label": "giá thực tế (gồm lạm phát, lãi)",
+          "color": 15222589
         }
       ]
     },
     {
-      "id": "barsTrucks",
+      "id": "barsT",
       "type": "bars",
       "pos": [
-        300,
-        -40,
-        820
+        -5300,
+        0.3,
+        4200
       ],
-      "height": 70,
+      "height": 50,
       "items": [
         {
           "value": 650000,
           "text": "650.000",
-          "label": "mục tiêu mỗi năm"
+          "label": "mục tiêu lượt xe tải/năm",
+          "color": 3844182
         },
         {
           "value": 1150000,
           "text": "1,1–1,2 triệu",
-          "label": "dự báo",
+          "label": "dự báo nếu không có biện pháp",
+          "color": 15222589,
           "ghost": true
         }
       ]
     },
     {
-      "id": "barsCompare",
+      "id": "barsC",
       "type": "bars",
       "pos": [
-        0,
-        -40,
-        860
+        -6700,
+        0.3,
+        12200
       ],
-      "height": 80,
+      "height": 50,
       "items": [
         {
           "value": 12200,
-          "text": "12,2 tỷ CHF",
-          "label": "chi phí hầm"
+          "text": "~12,2 tỷ CHF",
+          "label": "chi phí xây hầm",
+          "color": 15222589
         },
         {
           "value": 486,
-          "text": "486 triệu CHF",
-          "label": "trợ cấp đề xuất",
-          "ghost": true
+          "text": "~486 triệu CHF",
+          "label": "trợ cấp đề xuất 2027–2035",
+          "color": 3112918
         }
       ]
     }
@@ -577,7 +689,458 @@
       "to": 1
     }
   ],
-  "views": {},
+  "views": {
+    "shaft": {
+      "preset": "orbit",
+      "center": [
+        230,
+        300,
+        -20
+      ],
+      "radius": 1300,
+      "height": 100,
+      "startDeg": 20,
+      "sweep": 10
+    },
+    "rock": {
+      "preset": "zoomDetail",
+      "target": "frontier",
+      "dir": [
+        0.3,
+        0.15,
+        1
+      ],
+      "fromDist": 70,
+      "toDist": 30
+    },
+    "alpBW": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        380,
+        6000
+      ],
+      "dir": [
+        0.06,
+        0.12,
+        1
+      ],
+      "fromDist": 4700,
+      "toDist": 4200
+    },
+    "alpOW": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        380,
+        9000
+      ],
+      "dir": [
+        -0.12,
+        0.12,
+        1
+      ],
+      "fromDist": 4700,
+      "toDist": 4200
+    },
+    "alpHW": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        380,
+        12000
+      ],
+      "dir": [
+        0.15,
+        0.12,
+        1
+      ],
+      "fromDist": 4700,
+      "toDist": 4200
+    },
+    "alpPW": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        380,
+        15000
+      ],
+      "dir": [
+        -0.05,
+        0.12,
+        1
+      ],
+      "fromDist": 4700,
+      "toDist": 4200
+    },
+    "alpDW": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        380,
+        18000
+      ],
+      "dir": [
+        0.1,
+        0.12,
+        1
+      ],
+      "fromDist": 4700,
+      "toDist": 4200
+    },
+    "alpEW": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        380,
+        21000
+      ],
+      "dir": [
+        -0.18,
+        0.12,
+        1
+      ],
+      "fromDist": 4700,
+      "toDist": 4200
+    },
+    "alpBn": {
+      "preset": "zoomDetail",
+      "target": "alpB:1",
+      "dir": [
+        0.4,
+        0.25,
+        1
+      ],
+      "fromDist": 700,
+      "toDist": 450
+    },
+    "alpBhi": {
+      "preset": "zoomDetail",
+      "target": "alpB:0",
+      "dir": [
+        0.2,
+        0.9,
+        1
+      ],
+      "fromDist": 3200,
+      "toDist": 2700
+    },
+    "alpOl": {
+      "preset": "dolly",
+      "from": [
+        -1400,
+        700,
+        9900
+      ],
+      "to": [
+        -300,
+        650,
+        9800
+      ],
+      "target": [
+        -500,
+        450,
+        9000
+      ]
+    },
+    "alpHp": {
+      "preset": "zoomDetail",
+      "target": "alpH:4",
+      "dir": [
+        0.15,
+        0.1,
+        1
+      ],
+      "fromDist": 1300,
+      "toDist": 1000
+    },
+    "alpS": {
+      "preset": "zoomDetail",
+      "target": "alpB:3",
+      "dir": [
+        0.3,
+        0.1,
+        1
+      ],
+      "fromDist": 700,
+      "toDist": 500
+    },
+    "alpSb": {
+      "preset": "zoomDetail",
+      "target": "alpB:7",
+      "dir": [
+        0.25,
+        0.25,
+        1
+      ],
+      "fromDist": 420,
+      "toDist": 300
+    },
+    "alpPc": {
+      "preset": "zoomDetail",
+      "target": "alpP:0",
+      "dir": [
+        -0.1,
+        0.15,
+        1
+      ],
+      "fromDist": 1500,
+      "toDist": 1200
+    },
+    "alpDc": {
+      "preset": "zoomDetail",
+      "target": "alpD:0",
+      "dir": [
+        0.1,
+        0.3,
+        1
+      ],
+      "fromDist": 1400,
+      "toDist": 1100
+    },
+    "alpDm": {
+      "preset": "zoomDetail",
+      "target": "alpD:5",
+      "dir": [
+        0.5,
+        0.3,
+        1
+      ],
+      "fromDist": 300,
+      "toDist": 180
+    },
+    "alpDs": {
+      "preset": "zoomDetail",
+      "target": "alpD:7",
+      "dir": [
+        0.2,
+        0.3,
+        1
+      ],
+      "fromDist": 500,
+      "toDist": 350
+    },
+    "alpEn": {
+      "preset": "zoomDetail",
+      "target": "alpE:1",
+      "dir": [
+        0.5,
+        0.25,
+        1
+      ],
+      "fromDist": 600,
+      "toDist": 380
+    },
+    "alpEs": {
+      "preset": "zoomDetail",
+      "target": "alpE:2",
+      "dir": [
+        -0.5,
+        0.3,
+        1
+      ],
+      "fromDist": 700,
+      "toDist": 450
+    },
+    "bor": {
+      "preset": "zoomDetail",
+      "target": "bor:0",
+      "dir": [
+        0.15,
+        0.1,
+        1
+      ],
+      "fromDist": 140,
+      "toDist": 100
+    },
+    "borF": {
+      "preset": "dolly",
+      "from": [
+        6000,
+        0,
+        20
+      ],
+      "to": [
+        6000,
+        0,
+        -150
+      ],
+      "target": [
+        6000,
+        0,
+        -400
+      ]
+    },
+    "borE": {
+      "preset": "zoomDetail",
+      "target": "bor:1",
+      "dir": [
+        0.2,
+        0.15,
+        1
+      ],
+      "fromDist": 40,
+      "toDist": 20
+    },
+    "borC": {
+      "preset": "zoomDetail",
+      "target": "bor:3",
+      "dir": [
+        0.6,
+        0.2,
+        0.5
+      ],
+      "fromDist": 18,
+      "toDist": 10
+    },
+    "borL": {
+      "preset": "zoomDetail",
+      "target": "borL:4",
+      "dir": [
+        0.8,
+        0.1,
+        0.6
+      ],
+      "fromDist": 14,
+      "toDist": 8
+    },
+    "borL2": {
+      "preset": "zoomDetail",
+      "target": "borL:4",
+      "dir": [
+        0.5,
+        -0.1,
+        1
+      ],
+      "fromDist": 20,
+      "toDist": 12
+    },
+    "muck": {
+      "preset": "orbit",
+      "center": "muck:0",
+      "radius": 900,
+      "height": 260,
+      "startDeg": 20,
+      "sweep": 18
+    },
+    "muckC": {
+      "preset": "zoomDetail",
+      "target": "muck:3",
+      "dir": [
+        0.4,
+        0.4,
+        1
+      ],
+      "fromDist": 300,
+      "toDist": 200
+    },
+    "muckP": {
+      "preset": "zoomDetail",
+      "target": "muck:1",
+      "dir": [
+        -0.6,
+        0.3,
+        1
+      ],
+      "fromDist": 400,
+      "toDist": 300
+    },
+    "valT": {
+      "preset": "orbit",
+      "center": "valT:3",
+      "radius": 260,
+      "height": 70,
+      "startDeg": 30,
+      "sweep": 20
+    },
+    "valTp": {
+      "preset": "zoomDetail",
+      "target": "valT:1",
+      "dir": [
+        -0.8,
+        0.25,
+        0.5
+      ],
+      "fromDist": 300,
+      "toDist": 200
+    },
+    "valX": {
+      "preset": "zoomDetail",
+      "target": "valX:2",
+      "dir": [
+        0.8,
+        0.5,
+        0.6
+      ],
+      "fromDist": 150,
+      "toDist": 110
+    },
+    "valXw": {
+      "preset": "orbit",
+      "center": "valX:0",
+      "radius": 160,
+      "height": 60,
+      "startDeg": 40,
+      "sweep": 18
+    },
+    "valR": {
+      "preset": "zoomDetail",
+      "target": "valR:4",
+      "dir": [
+        0.4,
+        0.3,
+        1
+      ],
+      "fromDist": 120,
+      "toDist": 80
+    },
+    "valRc": {
+      "preset": "zoomDetail",
+      "target": "valR:4",
+      "dir": [
+        -0.5,
+        0.2,
+        0.8
+      ],
+      "fromDist": 60,
+      "toDist": 35
+    },
+    "barsM": {
+      "preset": "orbit",
+      "center": "barsM:0",
+      "radius": 140,
+      "height": 22,
+      "startDeg": -10,
+      "sweep": 18
+    },
+    "barsT": {
+      "preset": "orbit",
+      "center": "barsT:0",
+      "radius": 140,
+      "height": 22,
+      "startDeg": 10,
+      "sweep": -18
+    },
+    "barsC": {
+      "preset": "orbit",
+      "center": "barsC:0",
+      "radius": 140,
+      "height": 22,
+      "startDeg": -15,
+      "sweep": 18
+    },
+    "barsCb": {
+      "preset": "zoomDetail",
+      "target": "barsC:2",
+      "dir": [
+        0.3,
+        0.25,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 60
+    }
+  },
   "shots": [
     {
       "id": "hook",
@@ -585,20 +1148,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.5,
+            0.5
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              0,
-              300,
-              -20
-            ],
-            "radius": 2600,
-            "height": 900,
-            "startDeg": 18,
-            "sweep": 14
+            "view": "alpDc"
           },
           "overlays": [
             {
@@ -616,9 +1170,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -626,52 +1191,42 @@
         {
           "weight": 1,
           "progress": [
-            0.52,
+            0.5,
             0.55
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              0,
-              500,
-              -20
-            ],
-            "radius": 1600,
-            "height": 1400,
-            "startDeg": 20,
-            "sweep": 10,
-            "heightEnd": 200,
-            "radiusEnd": 500
+            "view": "alpDs",
+            "dir": [
+              0.35,
+              0.25,
+              1
+            ]
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.52,
-            0.53
+            0.5,
+            0.55
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              -1,
-              0.05,
-              0.04
-            ],
-            "fromDist": 95,
-            "toDist": 70,
-            "targetOffset": [
-              0,
-              -0.5,
-              0
-            ],
-            "fovFrom": 56,
-            "fovTo": 52
+            "view": "face"
           },
           "overlays": [
             {
@@ -683,9 +1238,21 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         }
       ]
@@ -700,8 +1267,7 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": 10
+            "view": "alpBW"
           },
           "overlays": [
             {
@@ -718,9 +1284,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -732,8 +1309,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 14
+            "view": "alpBn"
           },
           "overlays": [
             {
@@ -745,9 +1321,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -759,20 +1346,23 @@
             1
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "hwy:2",
-            "dir": [
-              1,
-              0.6,
-              0.6
-            ],
-            "fromDist": 60,
-            "toDist": 30
+            "view": "alpBhi"
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -789,16 +1379,7 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              0,
-              450,
-              -20
-            ],
-            "radius": 1300,
-            "height": 120,
-            "startDeg": 12,
-            "sweep": 14
+            "view": "alpOl"
           },
           "overlays": [
             {
@@ -822,9 +1403,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -838,17 +1430,17 @@
           "camera": {
             "preset": "zoomDetail",
             "target": [
-              -560,
-              446,
-              -20
+              -650,
+              470,
+              9000
             ],
             "dir": [
-              -0.6,
-              0.3,
+              -0.2,
+              0.15,
               1
             ],
-            "fromDist": 120,
-            "toDist": 60
+            "fromDist": 1600,
+            "toDist": 1300
           },
           "overlays": [
             {
@@ -860,9 +1452,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -879,7 +1482,19 @@
             1
           ],
           "camera": {
-            "view": "front"
+            "preset": "zoomDetail",
+            "target": [
+              0,
+              300,
+              9000
+            ],
+            "dir": [
+              0.5,
+              0.5,
+              1
+            ],
+            "fromDist": 2600,
+            "toDist": 2300
           },
           "overlays": [
             {
@@ -891,9 +1506,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -905,16 +1531,17 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              0,
-              200,
-              -20
+            "view": "alpOl",
+            "from": [
+              600,
+              500,
+              10000
             ],
-            "radius": 1800,
-            "height": 200,
-            "startDeg": -20,
-            "sweep": 14
+            "to": [
+              -200,
+              450,
+              9900
+            ]
           },
           "overlays": [
             {
@@ -926,9 +1553,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -941,19 +1579,34 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "frontier",
+            "target": [
+              600,
+              60,
+              15000
+            ],
             "dir": [
-              0.1,
-              0.3,
+              0.2,
+              0.15,
               1
             ],
-            "fromDist": 300,
-            "toDist": 180
+            "fromDist": 700,
+            "toDist": 500
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         }
       ]
@@ -968,16 +1621,15 @@
             "portal:end"
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              -910,
-              10,
-              -20
+            "preset": "zoomDetail",
+            "target": "lifeA:0",
+            "dir": [
+              -0.6,
+              0.4,
+              1
             ],
-            "radius": 170,
-            "height": 30,
-            "startDeg": -40,
-            "sweep": 18
+            "fromDist": 38,
+            "toDist": 9
           },
           "overlays": [
             {
@@ -992,9 +1644,21 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
@@ -1005,19 +1669,31 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "lifeA:100",
+            "target": "lifeB:100",
             "dir": [
-              1,
-              0.45,
-              0.8
+              -1,
+              0.6,
+              1
             ],
-            "fromDist": 30,
-            "toDist": 14
+            "fromDist": 26,
+            "toDist": 12
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
@@ -1027,16 +1703,12 @@
             "drive"
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              930,
-              10,
-              -20
-            ],
-            "radius": 170,
-            "height": 30,
-            "startDeg": 40,
-            "sweep": -16
+            "view": "alpBn",
+            "dir": [
+              -0.6,
+              0.4,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1048,9 +1720,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         }
       ]
@@ -1065,16 +1748,7 @@
             "portal:end"
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              230,
-              450,
-              -20
-            ],
-            "radius": 1300,
-            "height": 120,
-            "startDeg": 15,
-            "sweep": 10
+            "view": "alpS"
           },
           "overlays": [
             {
@@ -1090,58 +1764,61 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.2,
+            0.14,
             0.3
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": [
-              230,
-              20,
-              -20
-            ],
-            "dir": [
-              0.3,
-              0.35,
-              1
-            ],
-            "fromDist": 70,
-            "toDist": 35
+            "view": "alpSb"
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
           "weight": 0.9,
           "progress": [
-            0.5,
-            0.5
+            0.3,
+            0.6
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": [
-              230,
-              300,
-              -20
-            ],
+            "view": "alpS",
             "dir": [
-              0.25,
-              0.2,
+              -0.4,
+              0.4,
               1
-            ],
-            "fromDist": 500,
-            "toDist": 260
+            ]
           },
           "overlays": [
             {
@@ -1153,9 +1830,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         }
       ]
@@ -1166,19 +1854,11 @@
         {
           "weight": 1,
           "progress": [
-            0.2,
-            0.25
+            0.12,
+            0.3
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              0.3,
-              0.2,
-              1
-            ],
-            "fromDist": 34,
-            "toDist": 18
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -1193,34 +1873,31 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.35,
-            0.4
+            0.3,
+            0.5
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              -1,
-              0.08,
-              -0.05
-            ],
-            "fromDist": 110,
-            "toDist": 80,
-            "targetOffset": [
-              0,
-              -0.5,
-              0
-            ],
-            "fovFrom": 56,
-            "fovTo": 52
+            "view": "inside"
           },
           "overlays": [
             {
@@ -1236,32 +1913,48 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.5,
-            0.6
+            0.78
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:2",
-            "dir": [
-              -1,
-              0.4,
-              0.8
-            ],
-            "fromDist": 30,
-            "toDist": 14
+            "view": "behind"
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         }
       ]
@@ -1276,17 +1969,19 @@
             0.8
           ],
           "camera": {
-            "view": "cross",
-            "cutFrom": -580,
-            "cutTo": -600,
-            "center": [
-              -600,
-              5,
-              0
+            "preset": "zoomDetail",
+            "target": [
+              -200,
+              200,
+              15000
             ],
-            "radius": 48,
-            "height": 6,
-            "startDeg": 78
+            "dir": [
+              -0.3,
+              0.3,
+              1
+            ],
+            "fromDist": 1800,
+            "toDist": 1500
           },
           "overlays": [
             {
@@ -1298,9 +1993,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
@@ -1310,14 +2016,19 @@
             0.7
           ],
           "camera": {
-            "view": "crossWide",
-            "cutFrom": -560,
-            "cutTo": -600,
-            "center": [
-              -600,
+            "preset": "zoomDetail",
+            "target": [
+              200,
               60,
-              0
-            ]
+              15000
+            ],
+            "dir": [
+              0,
+              0.1,
+              1
+            ],
+            "fromDist": 1100,
+            "toDist": 900
           },
           "overlays": [
             {
@@ -1329,9 +2040,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
@@ -1341,8 +2063,12 @@
             0.76
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "borC",
+            "dir": [
+              -0.6,
+              0.3,
+              0.6
+            ]
           },
           "overlays": [
             {
@@ -1358,9 +2084,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         }
       ]
@@ -1375,8 +2112,7 @@
             0.3
           ],
           "camera": {
-            "view": "side",
-            "sweep": 12
+            "view": "alpHp"
           },
           "overlays": [
             {
@@ -1388,9 +2124,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
@@ -1401,14 +2148,18 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "frontier",
+            "target": [
+              0,
+              200,
+              12000
+            ],
             "dir": [
-              0.2,
-              0.4,
+              -0.45,
+              0.05,
               1
             ],
-            "fromDist": 500,
-            "toDist": 300
+            "fromDist": 3000,
+            "toDist": 2700
           },
           "overlays": [
             {
@@ -1420,39 +2171,58 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.51
+            0.45,
+            0.6
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "frontier",
+            "target": [
+              -800,
+              60,
+              18000
+            ],
             "dir": [
-              -1,
-              0.05,
-              0.04
+              0.2,
+              0.2,
+              1
             ],
-            "fromDist": 120,
-            "toDist": 80,
-            "targetOffset": [
-              -40,
-              -0.5,
-              0
-            ],
-            "fovFrom": 56,
-            "fovTo": 52
+            "fromDist": 900,
+            "toDist": 700
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
@@ -1462,8 +2232,8 @@
             "drive:end"
           ],
           "camera": {
-            "view": "flank",
-            "sweep": -12
+            "view": "mid",
+            "sweep": 8
           },
           "overlays": [
             {
@@ -1475,9 +2245,21 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         }
       ]
@@ -1489,18 +2271,17 @@
           "weight": 1.2,
           "progress": [
             0.3,
-            0.31
+            0.35
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
+            "view": "face",
             "dir": [
-              0.35,
-              0.15,
-              1
+              0.063,
+              0.33,
+              1.14
             ],
-            "fromDist": 28,
-            "toDist": 15
+            "fromDist": 25.8,
+            "toDist": 11.8
           },
           "overlays": [
             {
@@ -1512,34 +2293,38 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.38,
-            0.39
+            0.35,
+            0.45
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
+            "view": "frontier",
             "dir": [
-              -1,
-              0.05,
-              0.04
+              0.742,
+              0.27,
+              0.716
             ],
-            "fromDist": 70,
-            "toDist": 40,
-            "targetOffset": [
-              0,
-              -0.5,
-              0
-            ],
-            "fovFrom": 56,
-            "fovTo": 52
+            "fromDist": 51.5,
+            "toDist": 18.4
           },
           "overlays": [
             {
@@ -1551,34 +2336,38 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.47,
-            0.48
+            0.45,
+            0.5
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
+            "view": "faceHigh",
             "dir": [
-              -1,
-              0.1,
-              0.04
+              0.721,
+              1.65,
+              0.493
             ],
-            "fromDist": 140,
-            "toDist": 90,
-            "targetOffset": [
-              -20,
-              -0.5,
-              0
-            ],
-            "fovFrom": 56,
-            "fovTo": 52
+            "fromDist": 33.1,
+            "toDist": 18.4
           },
           "overlays": [
             {
@@ -1590,9 +2379,21 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         }
       ]
@@ -1603,24 +2404,18 @@
         {
           "weight": 1,
           "progress": [
-            0.42,
-            0.43
+            0.4,
+            0.45
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
+            "view": "inside",
             "dir": [
-              0.15,
-              0.25,
-              1
+              -0.784,
+              0.06,
+              0.632
             ],
-            "fromDist": 40,
-            "toDist": 20,
-            "targetOffset": [
-              -14,
-              0,
-              0
-            ]
+            "fromDist": 33.1,
+            "toDist": 12.9
           },
           "overlays": [
             {
@@ -1631,32 +2426,38 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.47,
-            0.48
+            0.45,
+            0.5
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
+            "view": "behind",
             "dir": [
-              0.2,
-              0.3,
-              1
+              0.276,
+              0.375,
+              1.007
             ],
-            "fromDist": 60,
-            "toDist": 35,
-            "targetOffset": [
-              -40,
-              0,
-              0
-            ]
+            "fromDist": 22.4,
+            "toDist": 14.7
           },
           "overlays": [
             {
@@ -1667,32 +2468,35 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.52,
-            0.53
+            0.5,
+            0.55
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              0.4,
-              0.3,
-              1
-            ],
-            "fromDist": 90,
-            "toDist": 50,
-            "targetOffset": [
-              -60,
-              0,
-              0
-            ]
+            "view": "mid",
+            "sweep": -10,
+            "startDeg": 48.1,
+            "radius": 78.9,
+            "height": 20.7
           },
           "overlays": [
             {
@@ -1704,9 +2508,21 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         }
       ]
@@ -1717,23 +2533,18 @@
         {
           "weight": 1,
           "progress": [
-            0.55,
+            0.5,
             0.55
           ],
           "camera": {
-            "preset": "sectionCut",
-            "axis": "x",
-            "cutFrom": -380,
-            "cutTo": -400,
-            "center": [
-              -400,
-              5,
-              0
+            "view": "bor",
+            "dir": [
+              0.5,
+              0.45,
+              1
             ],
-            "radius": 70,
-            "height": 6,
-            "startDeg": 60,
-            "sweep": 10
+            "fromDist": 210,
+            "toDist": 150
           },
           "overlays": [
             {
@@ -1758,40 +2569,46 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.6,
+            0.55,
             0.6
           ],
           "camera": {
-            "preset": "dolly",
-            "from": [
-              -400,
-              30,
-              60
-            ],
-            "to": [
-              -400,
-              12,
-              20
-            ],
-            "target": [
-              -420,
-              5,
-              0
-            ],
-            "fov": 55
+            "view": "borE"
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         }
       ]
@@ -1806,8 +2623,19 @@
             0.12
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12
+            "preset": "zoomDetail",
+            "target": [
+              0,
+              300,
+              18000
+            ],
+            "dir": [
+              0.35,
+              0.35,
+              1
+            ],
+            "fromDist": 3600,
+            "toDist": 3200
           },
           "overlays": [
             {
@@ -1822,9 +2650,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
@@ -1834,68 +2673,100 @@
             0.45
           ],
           "camera": {
-            "view": "flank",
-            "sweep": 12
+            "view": "face",
+            "dir": [
+              -0.996,
+              0.154,
+              0.557
+            ],
+            "fromDist": 38.6,
+            "toDist": 17.7
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.75
+            0.45,
+            0.8
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              0,
-              300,
-              -20
-            ],
-            "radius": 2600,
-            "height": 300,
-            "startDeg": -60,
-            "sweep": 14
+            "view": "borL",
+            "dir": [
+              0.4,
+              0.4,
+              0.8
+            ]
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.98,
-            0.99
+            0.8,
+            1
           ],
           "camera": {
-            "preset": "dolly",
-            "from": [
-              -700,
-              7,
-              -20.5
-            ],
-            "to": [
-              -640,
-              7,
-              -20.5
-            ],
+            "preset": "zoomDetail",
             "target": [
-              -560,
-              6,
-              -20
+              800,
+              300,
+              21000
             ],
-            "fov": 58
+            "dir": [
+              -0.3,
+              0.2,
+              1
+            ],
+            "fromDist": 2600,
+            "toDist": 2300
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -1912,12 +2783,7 @@
             0.6
           ],
           "camera": {
-            "preset": "orbit",
-            "center": "muck:0",
-            "radius": 170,
-            "height": 40,
-            "startDeg": 20,
-            "sweep": 16
+            "view": "muck"
           },
           "overlays": [
             {
@@ -1929,9 +2795,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
@@ -1941,15 +2818,7 @@
             0.7
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "muck:0",
-            "dir": [
-              -0.6,
-              0.3,
-              1
-            ],
-            "fromDist": 160,
-            "toDist": 90
+            "view": "muckP"
           },
           "overlays": [
             {
@@ -1961,39 +2830,46 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.75,
-            0.76
+            0.7,
+            0.8
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              -1,
-              0.05,
-              0.05
-            ],
-            "fromDist": 120,
-            "toDist": 90,
-            "targetOffset": [
-              -70,
-              -0.5,
-              0
-            ],
-            "fovFrom": 56,
-            "fovTo": 52
+            "view": "muckC"
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         }
       ]
@@ -2008,16 +2884,14 @@
             "meet:end"
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              60,
-              6,
-              -20
+            "view": "alpDm",
+            "dir": [
+              0.2,
+              0.6,
+              1
             ],
-            "radius": 110,
-            "height": 12,
-            "startDeg": 14,
-            "sweep": 10
+            "fromDist": 200,
+            "toDist": 120
           },
           "overlays": [
             {
@@ -2029,31 +2903,37 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.755,
-            0.765
+            "meet:end",
+            0.8
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": [
-              60,
-              5,
-              -20
-            ],
+            "view": "alpDm",
             "dir": [
-              0.25,
+              -0.6,
               0.2,
               1
             ],
-            "fromDist": 45,
-            "toDist": 25
+            "fromDist": 150,
+            "toDist": 90
           },
           "overlays": [
             {
@@ -2069,9 +2949,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         }
       ]
@@ -2086,12 +2977,19 @@
             0.85
           ],
           "camera": {
-            "preset": "orbit",
-            "center": "barsMoney:0",
-            "radius": 190,
-            "height": 35,
-            "startDeg": -10,
-            "sweep": 18
+            "preset": "zoomDetail",
+            "target": [
+              -1000,
+              200,
+              21000
+            ],
+            "dir": [
+              0.4,
+              0.25,
+              1
+            ],
+            "fromDist": 2000,
+            "toDist": 1700
           },
           "overlays": [
             {
@@ -2105,8 +3003,20 @@
             }
           ],
           "hide": [
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
@@ -2116,12 +3026,7 @@
             0.85
           ],
           "camera": {
-            "preset": "orbit",
-            "center": "barsMoney:0",
-            "radius": 160,
-            "height": 20,
-            "startDeg": 25,
-            "sweep": -12
+            "view": "barsM"
           },
           "overlays": [
             {
@@ -2133,8 +3038,18 @@
             }
           ],
           "hide": [
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valX",
+            "valR",
+            "barsC"
           ]
         },
         {
@@ -2144,15 +3059,8 @@
             0.85
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "barsMoney:3",
-            "dir": [
-              0.5,
-              0.35,
-              1
-            ],
-            "fromDist": 160,
-            "toDist": 110
+            "view": "barsM",
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -2164,8 +3072,18 @@
             }
           ],
           "hide": [
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valX",
+            "valR",
+            "barsC"
           ]
         }
       ]
@@ -2180,15 +3098,7 @@
             1
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "hwy:1",
-            "dir": [
-              1,
-              0.5,
-              0.8
-            ],
-            "fromDist": 70,
-            "toDist": 35
+            "view": "valT"
           },
           "overlays": [
             {
@@ -2200,9 +3110,18 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valX",
+            "valR",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2214,12 +3133,7 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": "barsTrucks:0",
-            "radius": 190,
-            "height": 35,
-            "startDeg": -8,
-            "sweep": 18
+            "view": "barsT"
           },
           "overlays": [
             {
@@ -2231,8 +3145,18 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valX",
+            "valR",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2249,20 +3173,23 @@
             1
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "hwy:4",
-            "dir": [
-              -1,
-              0.5,
-              0.8
-            ],
-            "fromDist": 60,
-            "toDist": 30
+            "view": "valX"
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2274,12 +3201,7 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": "hwy:0",
-            "radius": 900,
-            "height": 260,
-            "startDeg": 10,
-            "sweep": 12
+            "view": "valXw"
           },
           "overlays": [
             {
@@ -2291,9 +3213,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2305,23 +3238,12 @@
             1
           ],
           "camera": {
-            "preset": "dolly",
-            "from": [
-              500,
-              7,
-              -20.5
-            ],
-            "to": [
-              420,
-              7,
-              -20.5
-            ],
-            "target": [
-              300,
-              6,
-              -20
-            ],
-            "fov": 58
+            "view": "valX",
+            "dir": [
+              -0.7,
+              0.4,
+              0.7
+            ]
           },
           "overlays": [
             {
@@ -2333,9 +3255,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2352,23 +3285,7 @@
             1
           ],
           "camera": {
-            "preset": "dolly",
-            "from": [
-              -600,
-              7,
-              -18.5
-            ],
-            "to": [
-              -540,
-              7,
-              -18.5
-            ],
-            "target": [
-              -420,
-              6,
-              -20
-            ],
-            "fov": 58
+            "view": "valR"
           },
           "overlays": [
             {
@@ -2390,9 +3307,19 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "barsM",
+            "barsT",
             "lifeA",
             "lifeB"
           ]
@@ -2404,8 +3331,7 @@
             1
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": -12
+            "view": "valRc"
           },
           "overlays": [
             {
@@ -2417,9 +3343,19 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "barsM",
+            "barsT",
             "lifeA",
             "lifeB"
           ]
@@ -2436,12 +3372,7 @@
             0.9
           ],
           "camera": {
-            "preset": "orbit",
-            "center": "barsCompare:0",
-            "radius": 190,
-            "height": 35,
-            "startDeg": 0,
-            "sweep": 18
+            "view": "barsC"
           },
           "overlays": [
             {
@@ -2453,8 +3384,19 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "barsM",
+            "barsT"
           ]
         },
         {
@@ -2464,12 +3406,7 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": "barsCompare:0",
-            "radius": 170,
-            "height": 25,
-            "startDeg": -30,
-            "sweep": 12
+            "view": "barsCb"
           },
           "overlays": [
             {
@@ -2481,8 +3418,19 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "barsM",
+            "barsT",
             "lifeA",
             "lifeB"
           ]
@@ -2500,14 +3448,14 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "lifeA:3",
+            "target": "lifeA:100",
             "dir": [
               -0.6,
               0.4,
               1
             ],
-            "fromDist": 30,
-            "toDist": 13
+            "fromDist": 38,
+            "toDist": 15
           },
           "overlays": [
             {
@@ -2519,39 +3467,54 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.55,
-            0.56
+            0.5,
+            0.6
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
+            "view": "alpSb",
             "dir": [
-              -1,
-              0.05,
-              0.04
-            ],
-            "fromDist": 120,
-            "toDist": 90,
-            "targetOffset": [
-              -60,
               -0.5,
-              0
+              0.2,
+              1
             ],
-            "fovFrom": 56,
-            "fovTo": 52
+            "fromDist": 500,
+            "toDist": 380
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
@@ -2562,14 +3525,14 @@
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "lifeB:0",
+            "target": "lifeB:5",
             "dir": [
-              0.7,
-              0.45,
+              -1,
+              0.6,
               1
             ],
-            "fromDist": 34,
-            "toDist": 16
+            "fromDist": 38,
+            "toDist": 9
           },
           "overlays": [
             {
@@ -2581,9 +3544,21 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         }
       ]
@@ -2594,27 +3569,11 @@
         {
           "weight": 1,
           "progress": [
-            0.86,
-            0.861
+            "lining",
+            "lining:end"
           ],
           "camera": {
-            "preset": "dolly",
-            "from": [
-              -560,
-              6.5,
-              -20.5
-            ],
-            "to": [
-              -530,
-              6.5,
-              -20.5
-            ],
-            "target": [
-              -470,
-              6,
-              -20
-            ],
-            "fov": 58
+            "view": "borL"
           },
           "overlays": [
             {
@@ -2629,36 +3588,46 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.86,
-            0.861
+            "lining:end",
+            "lining:end"
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": [
-              -470,
-              5,
-              -20
-            ],
-            "dir": [
-              0.2,
-              0.35,
-              1
-            ],
-            "fromDist": 60,
-            "toDist": 32
+            "view": "borL2"
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         }
       ]
@@ -2669,27 +3638,16 @@
         {
           "weight": 1,
           "progress": [
-            0.95,
-            0.96
+            "rail",
+            "rail:end"
           ],
           "camera": {
-            "preset": "dolly",
-            "from": [
-              -300,
-              7.5,
-              -20.5
-            ],
-            "to": [
-              -260,
-              7.5,
-              -20.5
-            ],
-            "target": [
-              -180,
-              5,
-              -20
-            ],
-            "fov": 58
+            "view": "borE",
+            "dir": [
+              0.5,
+              0.2,
+              1
+            ]
           },
           "overlays": [
             {
@@ -2713,11 +3671,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
-            "lifeA",
-            "lifeB"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         },
         {
@@ -2727,19 +3694,38 @@
             "rail:end"
           ],
           "camera": {
-            "view": "crossWide",
-            "cutFrom": 260,
-            "cutTo": 200,
-            "center": [
-              200,
-              120,
-              0
+            "view": "borF",
+            "from": [
+              6020,
+              0,
+              20
+            ],
+            "to": [
+              6020,
+              0,
+              -150
+            ],
+            "target": [
+              6020,
+              0,
+              -400
             ]
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare"
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC"
           ]
         }
       ]
@@ -2754,12 +3740,30 @@
             1
           ],
           "camera": {
-            "view": "cut"
+            "view": "bor",
+            "dir": [
+              -0.5,
+              0.05,
+              1
+            ],
+            "fromDist": 90,
+            "toDist": 60
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2771,21 +3775,35 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
+            "preset": "zoomDetail",
+            "target": [
               0,
-              300,
-              -20
+              100,
+              21000
             ],
-            "radius": 2200,
-            "height": 300,
-            "startDeg": -40,
-            "sweep": 18
+            "dir": [
+              0.1,
+              0.05,
+              1
+            ],
+            "fromDist": 1500,
+            "toDist": 1300
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2802,16 +3820,14 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              -910,
-              10,
-              -20
+            "view": "inside",
+            "dir": [
+              -0.912,
+              0.028,
+              0.15
             ],
-            "radius": 200,
-            "height": 26,
-            "startDeg": -55,
-            "sweep": 18
+            "fromDist": 49.7,
+            "toDist": 19.3
           },
           "overlays": [
             {
@@ -2823,11 +3839,23 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
@@ -2837,15 +3865,7 @@
             1
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "train:0",
-            "dir": [
-              -1,
-              0.2,
-              0.35
-            ],
-            "fromDist": 70,
-            "toDist": 40
+            "view": "alpEn"
           },
           "overlays": [
             {
@@ -2857,9 +3877,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2876,15 +3907,7 @@
             1
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "train:0",
-            "dir": [
-              0.35,
-              0.25,
-              1
-            ],
-            "fromDist": 60,
-            "toDist": 32
+            "view": "alpEs"
           },
           "overlays": [
             {
@@ -2896,9 +3919,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2910,13 +3944,28 @@
             1
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": 14
+            "view": "borE",
+            "dir": [
+              -0.2,
+              0.1,
+              1
+            ]
           },
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2933,12 +3982,12 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": "hwy:0",
-            "radius": 1200,
-            "height": 500,
-            "startDeg": -30,
-            "sweep": 14
+            "view": "alpEW",
+            "dir": [
+              -0.1,
+              0.25,
+              1
+            ]
           },
           "overlays": [
             {
@@ -2950,9 +3999,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]
@@ -2964,12 +4024,14 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": "hwy:0",
-            "radius": 600,
-            "height": 200,
-            "startDeg": 40,
-            "sweep": 12
+            "view": "face",
+            "dir": [
+              0.504,
+              0.44,
+              1.024
+            ],
+            "fromDist": 22.5,
+            "toDist": 10.3
           },
           "overlays": [
             {
@@ -2981,11 +4043,23 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         }
       ]
@@ -3000,18 +4074,14 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              -910,
-              60,
-              -20
+            "view": "inside",
+            "dir": [
+              -0.475,
+              0.08,
+              0.888
             ],
-            "radius": 400,
-            "height": 200,
-            "startDeg": -30,
-            "sweep": 20,
-            "radiusEnd": 1400,
-            "heightEnd": 900
+            "fromDist": 29.0,
+            "toDist": 11.3
           },
           "overlays": [
             {
@@ -3023,11 +4093,23 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpB",
+            "alpD",
+            "alpE",
+            "alpH",
+            "alpO",
+            "alpP",
+            "barsC",
+            "barsM",
+            "barsT",
+            "bor",
+            "borL",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "muck",
+            "valR",
+            "valT",
+            "valX"
           ]
         },
         {
@@ -3037,16 +4119,12 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              0,
-              300,
-              0
-            ],
-            "radius": 3000,
-            "height": 1100,
-            "startDeg": -50,
-            "sweep": 16
+            "view": "alpBhi",
+            "dir": [
+              -0.3,
+              1,
+              1
+            ]
           },
           "overlays": [
             {
@@ -3057,9 +4135,20 @@
             }
           ],
           "hide": [
-            "barsMoney",
-            "barsTrucks",
-            "barsCompare",
+            "alpO",
+            "alpH",
+            "alpP",
+            "alpD",
+            "alpE",
+            "bor",
+            "borL",
+            "muck",
+            "valT",
+            "valX",
+            "valR",
+            "barsM",
+            "barsT",
+            "barsC",
             "lifeA",
             "lifeB"
           ]

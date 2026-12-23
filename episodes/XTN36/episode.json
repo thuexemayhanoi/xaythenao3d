@@ -539,6 +539,202 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dockC",
+      "type": "water_drydock",
+      "pos": [
+        6000,
+        0,
+        0
+      ],
+      "cast": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "dockK",
+      "type": "water_drydock",
+      "pos": [
+        6000,
+        0,
+        3000
+      ],
+      "cracks": true
+    },
+    {
+      "id": "dockF",
+      "type": "water_drydock",
+      "pos": [
+        6000,
+        0,
+        -3000
+      ],
+      "flood": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "sgTow",
+      "type": "water_saigon",
+      "pos": [
+        -6000,
+        0,
+        0
+      ],
+      "mode": "tow"
+    },
+    {
+      "id": "sgDr",
+      "type": "water_saigon",
+      "pos": [
+        -6000,
+        0,
+        4000
+      ],
+      "mode": "dredge"
+    },
+    {
+      "id": "sgSink",
+      "type": "water_saigon",
+      "pos": [
+        -6000,
+        0,
+        -4000
+      ],
+      "mode": "sink",
+      "placed": 2
+    },
+    {
+      "id": "sgJoin",
+      "type": "water_saigon",
+      "pos": [
+        -6000,
+        0,
+        8000
+      ],
+      "mode": "join"
+    },
+    {
+      "id": "sgDone",
+      "type": "water_saigon",
+      "pos": [
+        -6000,
+        0,
+        -8000
+      ],
+      "mode": "done",
+      "grow": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "cutT",
+      "type": "bridge_tunnelcut",
+      "pos": [
+        0,
+        0,
+        6000
+      ],
+      "mode": "trench",
+      "span": 700,
+      "depth": 60,
+      "bed": -14,
+      "width": 33,
+      "height": 9
+    },
+    {
+      "id": "cutS",
+      "type": "bridge_tunnelcut",
+      "pos": [
+        0,
+        0,
+        7500
+      ],
+      "mode": "sink",
+      "span": 700,
+      "depth": 60,
+      "bed": -14,
+      "width": 33,
+      "height": 9
+    },
+    {
+      "id": "cutD",
+      "type": "bridge_tunnelcut",
+      "pos": [
+        0,
+        0,
+        9000
+      ],
+      "mode": "done",
+      "span": 700,
+      "depth": 60,
+      "bed": -14,
+      "width": 33,
+      "height": 9
+    },
+    {
+      "id": "barsM",
+      "type": "bars",
+      "pos": [
+        -5700,
+        4.8,
+        -8430
+      ],
+      "height": 60,
+      "items": [
+        {
+          "value": 660.6,
+          "text": "~660,6 triệu USD",
+          "label": "tổng vốn Đại lộ Đông Tây",
+          "color": 9082531
+        },
+        {
+          "value": 456,
+          "text": "~456 triệu USD",
+          "label": "vốn vay ODA Nhật Bản (JICA)",
+          "color": 15222589
+        }
+      ]
+    },
+    {
+      "id": "barsT",
+      "type": "bars",
+      "pos": [
+        -6300,
+        4.8,
+        -8430
+      ],
+      "height": 60,
+      "items": [
+        {
+          "value": 45000,
+          "text": "45.000",
+          "label": "ô tô/ngày thiết kế",
+          "color": 9082531
+        },
+        {
+          "value": 47000,
+          "text": "~47.000",
+          "label": "ô tô/ngày thực tế",
+          "color": 3112918
+        },
+        {
+          "value": 15000,
+          "text": "15.000",
+          "label": "xe máy/ngày thiết kế",
+          "color": 9082531
+        },
+        {
+          "value": 270000,
+          "text": "~270.000",
+          "label": "xe máy/ngày thực tế",
+          "color": 15222589
+        }
+      ]
     }
   ],
   "stages": [
@@ -609,6 +805,320 @@
       "height": 25,
       "startDeg": 12,
       "sweep": 12
+    },
+    "dockW": {
+      "preset": "orbit",
+      "center": "dockC:0",
+      "radius": 520,
+      "height": 240,
+      "startDeg": 30,
+      "sweep": 18
+    },
+    "dockLow": {
+      "preset": "zoomDetail",
+      "target": "dockC:2",
+      "dir": [
+        0.7,
+        0.35,
+        1
+      ],
+      "fromDist": 180,
+      "toDist": 110
+    },
+    "dockCage": {
+      "preset": "zoomDetail",
+      "target": "dockC:3",
+      "dir": [
+        0.5,
+        0.55,
+        1
+      ],
+      "fromDist": 90,
+      "toDist": 55
+    },
+    "dockSize": {
+      "preset": "zoomDetail",
+      "target": "dockK:1",
+      "dir": [
+        0.6,
+        0.35,
+        1
+      ],
+      "fromDist": 75,
+      "toDist": 48
+    },
+    "dockRow": {
+      "preset": "orbit",
+      "center": "dockK:0",
+      "radius": 380,
+      "height": 120,
+      "startDeg": -20,
+      "sweep": 16
+    },
+    "dockCrack": {
+      "preset": "zoomDetail",
+      "target": "dockK:6",
+      "dir": [
+        0.3,
+        1,
+        0.5
+      ],
+      "fromDist": 60,
+      "toDist": 40
+    },
+    "floodW": {
+      "preset": "orbit",
+      "center": "dockF:0",
+      "radius": 420,
+      "height": 160,
+      "startDeg": 60,
+      "sweep": 18
+    },
+    "floodGate": {
+      "preset": "zoomDetail",
+      "target": "dockF:5",
+      "dir": [
+        -0.6,
+        0.5,
+        1
+      ],
+      "fromDist": 220,
+      "toDist": 140
+    },
+    "towW": {
+      "preset": "orbit",
+      "center": "sgTow:1",
+      "radius": 380,
+      "height": 150,
+      "startDeg": 20,
+      "sweep": 22
+    },
+    "towLow": {
+      "preset": "zoomDetail",
+      "target": "sgTow:1",
+      "dir": [
+        0.7,
+        0.18,
+        1
+      ],
+      "fromDist": 200,
+      "toDist": 130
+    },
+    "towTop": {
+      "preset": "orbit",
+      "center": "sgTow:1",
+      "radius": 60,
+      "height": 520,
+      "startDeg": 0,
+      "sweep": 20
+    },
+    "towCity": {
+      "preset": "dolly",
+      "from": [
+        -6700,
+        60,
+        -260
+      ],
+      "to": [
+        -6350,
+        50,
+        -230
+      ],
+      "target": [
+        -6100,
+        10,
+        0
+      ]
+    },
+    "drW": {
+      "preset": "orbit",
+      "center": "sgDr:4",
+      "radius": 300,
+      "height": 120,
+      "startDeg": 40,
+      "sweep": 18
+    },
+    "drTop": {
+      "preset": "orbit",
+      "center": "sgDr:0",
+      "radius": 60,
+      "height": 700,
+      "startDeg": 30,
+      "sweep": 16
+    },
+    "sinkW": {
+      "preset": "orbit",
+      "center": "sgSink:1",
+      "radius": 300,
+      "height": 110,
+      "startDeg": -30,
+      "sweep": 18
+    },
+    "sinkTop": {
+      "preset": "orbit",
+      "center": "sgSink:1",
+      "radius": 50,
+      "height": 420,
+      "startDeg": 0,
+      "sweep": 16
+    },
+    "sinkLow": {
+      "preset": "zoomDetail",
+      "target": "sgSink:1",
+      "dir": [
+        0.6,
+        0.12,
+        1
+      ],
+      "fromDist": 150,
+      "toDist": 100
+    },
+    "joinW": {
+      "preset": "orbit",
+      "center": "sgJoin:0",
+      "radius": 80,
+      "height": 600,
+      "startDeg": 20,
+      "sweep": 16
+    },
+    "joinC": {
+      "preset": "zoomDetail",
+      "target": "sgJoin:1",
+      "dir": [
+        0.8,
+        0.3,
+        0.6
+      ],
+      "fromDist": 140,
+      "toDist": 90
+    },
+    "doneW": {
+      "preset": "orbit",
+      "center": "sgDone:0",
+      "radius": 900,
+      "height": 420,
+      "startDeg": 10,
+      "sweep": 16
+    },
+    "doneCity": {
+      "preset": "orbit",
+      "center": "sgDone:3",
+      "radius": 380,
+      "height": 150,
+      "startDeg": 200,
+      "sweep": 20
+    },
+    "doneTop": {
+      "preset": "orbit",
+      "center": "sgDone:0",
+      "radius": 80,
+      "height": 1600,
+      "startDeg": 0,
+      "sweep": 14
+    },
+    "doneLow": {
+      "preset": "zoomDetail",
+      "target": "sgDone:0",
+      "dir": [
+        -1,
+        0.08,
+        0.18
+      ],
+      "fromDist": 520,
+      "toDist": 320
+    },
+    "cutT": {
+      "preset": "zoomDetail",
+      "target": "cutT:0",
+      "dir": [
+        -1,
+        0.15,
+        0.12
+      ],
+      "fromDist": 120,
+      "toDist": 85
+    },
+    "cutS": {
+      "preset": "zoomDetail",
+      "target": "cutS:0",
+      "dir": [
+        -1,
+        0.12,
+        0.1
+      ],
+      "fromDist": 110,
+      "toDist": 80
+    },
+    "cutSurf": {
+      "preset": "zoomDetail",
+      "target": "cutS:1",
+      "dir": [
+        -1,
+        0.35,
+        0.3
+      ],
+      "fromDist": 160,
+      "toDist": 120
+    },
+    "cutD": {
+      "preset": "zoomDetail",
+      "target": "cutD:0",
+      "dir": [
+        -1,
+        0.1,
+        0.1
+      ],
+      "fromDist": 70,
+      "toDist": 48
+    },
+    "cutDc": {
+      "preset": "zoomDetail",
+      "target": "cutD:0",
+      "dir": [
+        -1,
+        0.05,
+        0.25
+      ],
+      "fromDist": 34,
+      "toDist": 22
+    },
+    "barsM": {
+      "preset": "orbit",
+      "center": "barsM:0",
+      "radius": 160,
+      "height": 25,
+      "startDeg": -10,
+      "sweep": 18
+    },
+    "barsMb": {
+      "preset": "zoomDetail",
+      "target": "barsM:2",
+      "dir": [
+        0.3,
+        0.2,
+        1
+      ],
+      "fromDist": 110,
+      "toDist": 70
+    },
+    "barsT": {
+      "preset": "orbit",
+      "center": "barsT:0",
+      "radius": 190,
+      "height": 30,
+      "startDeg": 10,
+      "sweep": -18
+    },
+    "barsTb": {
+      "preset": "zoomDetail",
+      "target": "barsT:4",
+      "dir": [
+        -0.3,
+        0.2,
+        1
+      ],
+      "fromDist": 120,
+      "toDist": 80
     }
   },
   "shots": [
@@ -622,7 +1132,7 @@
             0.58
           ],
           "camera": {
-            "view": "face"
+            "view": "towLow"
           },
           "overlays": [
             {
@@ -632,6 +1142,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -641,9 +1168,25 @@
             0.58
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": -12
-          }
+            "view": "towW"
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         },
         {
           "weight": 1,
@@ -652,7 +1195,7 @@
             0.58
           ],
           "camera": {
-            "view": "faceHigh"
+            "view": "towCity"
           },
           "overlays": [
             {
@@ -661,6 +1204,23 @@
               "text": "Hầm Thủ Thiêm: đặt hầm bê tông khổng lồ xuống đáy sông Sài Gòn",
               "from": 1
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         }
       ]
@@ -675,8 +1235,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "doneTop"
           },
           "overlays": [
             {
@@ -693,6 +1252,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -704,7 +1276,8 @@
             1
           ],
           "camera": {
-            "view": "tunnel"
+            "view": "doneW",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -716,6 +1289,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -732,8 +1318,14 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": -10
+            "view": "cutD",
+            "dir": [
+              -1,
+              0.45,
+              -0.35
+            ],
+            "fromDist": 150,
+            "toDist": 110
           },
           "overlays": [
             {
@@ -762,6 +1354,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -773,7 +1378,7 @@
             1
           ],
           "camera": {
-            "view": "cross"
+            "view": "doneW"
           },
           "overlays": [
             {
@@ -797,6 +1402,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -809,26 +1427,56 @@
         {
           "weight": 1,
           "progress": [
-            "dock",
-            "dock:end"
+            0.5,
+            0.9
           ],
           "camera": {
-            "view": "inside"
-          }
+            "view": "dockW"
+          },
+          "hide": [
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "float",
-            "float:end"
+            0.6,
+            1
           ],
           "camera": {
-            "view": "mid",
-            "sweep": -10,
-            "startDeg": -44.7,
-            "radius": 127.3,
-            "height": 6.0
-          }
+            "view": "floodW"
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         },
         {
           "weight": 1,
@@ -837,16 +1485,27 @@
             0.46
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:0",
-            "dir": [
-              -0.6,
-              0.25,
-              1
-            ],
-            "fromDist": 32,
-            "toDist": 12
-          }
+            "view": "towW",
+            "startDeg": 330,
+            "radius": 300
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         },
         {
           "weight": 1,
@@ -855,9 +1514,25 @@
             0.48
           ],
           "camera": {
-            "view": "structure",
-            "sweep": -12
-          }
+            "view": "sinkW"
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         }
       ]
     },
@@ -867,11 +1542,13 @@
         {
           "weight": 1,
           "progress": [
-            "dock",
-            "dock:end"
+            0.1,
+            0.5
           ],
           "camera": {
-            "view": "structureIn"
+            "view": "dockW",
+            "startDeg": 120,
+            "radius": 420
           },
           "overlays": [
             {
@@ -881,24 +1558,33 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.15,
-            0.3
+            0.3,
+            0.6
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:100",
-            "dir": [
-              -1,
-              0.6,
-              1
-            ],
-            "fromDist": 26,
-            "toDist": 12
+            "view": "dockLow"
           },
           "overlays": [
             {
@@ -913,21 +1599,51 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.3,
-            0.3
+            0.55,
+            0.62
           ],
           "camera": {
-            "view": "flank",
-            "sweep": 10,
-            "startDeg": -0.6,
-            "radius": 617.5,
-            "height": 34.2
-          }
+            "view": "dockCage"
+          },
+          "hide": [
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         }
       ]
     },
@@ -937,15 +1653,18 @@
         {
           "weight": 1,
           "progress": [
-            0.1,
-            0.2
+            0.56,
+            0.6
           ],
           "camera": {
-            "view": "structure",
-            "sweep": 8,
-            "startDeg": 52.3,
-            "radius": 237.1,
-            "height": 142.5
+            "view": "dockCage",
+            "dir": [
+              0.9,
+              0.3,
+              0.3
+            ],
+            "fromDist": 50,
+            "toDist": 30
           },
           "overlays": [
             {
@@ -955,17 +1674,38 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.2,
-            0.3
+            0.6,
+            0.65
           ],
           "camera": {
-            "view": "portalA",
-            "sweep": -12
+            "view": "dockCage",
+            "dir": [
+              -0.5,
+              0.4,
+              1
+            ]
           },
           "overlays": [
             {
@@ -975,23 +1715,34 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.3,
-            0.3
+            0.85,
+            1
           ],
           "camera": {
-            "view": "structureIn",
-            "dir": [
-              0.021,
-              0.525,
-              1.166
-            ],
-            "fromDist": 136.8,
-            "toDist": 68.4
+            "view": "dockW",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1001,6 +1752,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         }
       ]
@@ -1011,19 +1779,19 @@
         {
           "weight": 1,
           "progress": [
-            0.23,
-            0.25
+            1,
+            1
           ],
           "camera": {
             "preset": "zoomDetail",
-            "target": "lifeA:2",
+            "target": "dockC:7",
             "dir": [
-              -0.6,
-              0.6,
+              0.35,
+              0.12,
               1
             ],
-            "fromDist": 26,
-            "toDist": 15
+            "fromDist": 60,
+            "toDist": 38
           },
           "overlays": [
             {
@@ -1033,6 +1801,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1042,8 +1827,7 @@
             0.3
           ],
           "camera": {
-            "view": "mid",
-            "sweep": 10
+            "view": "dockRow"
           },
           "overlays": [
             {
@@ -1053,6 +1837,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         }
       ]
@@ -1067,8 +1868,7 @@
             0.25
           ],
           "camera": {
-            "view": "side",
-            "sweep": -10
+            "view": "dockCrack"
           },
           "overlays": [
             {
@@ -1090,6 +1890,23 @@
               ],
               "from": 2
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1099,9 +1916,30 @@
             0.3
           ],
           "camera": {
-            "view": "flank",
-            "sweep": -10
-          }
+            "view": "dockCrack",
+            "dir": [
+              -0.4,
+              0.9,
+              0.6
+            ]
+          },
+          "hide": [
+            "dockC",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         }
       ]
     },
@@ -1115,16 +1953,25 @@
             0.27
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:2",
-            "dir": [
-              0.4,
-              0.25,
-              1
-            ],
-            "fromDist": 38,
-            "toDist": 9
-          }
+            "view": "drW"
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         },
         {
           "weight": 1,
@@ -1133,11 +1980,12 @@
             0.33
           ],
           "camera": {
-            "view": "structure",
-            "sweep": -10,
-            "startDeg": -6.6,
-            "radius": 358.7,
-            "height": 61.8
+            "view": "cutT",
+            "dir": [
+              -1,
+              0.5,
+              0.4
+            ]
           },
           "overlays": [
             {
@@ -1147,6 +1995,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1156,8 +2021,25 @@
             0.36
           ],
           "camera": {
-            "view": "cut"
-          }
+            "view": "drTop"
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         }
       ]
     },
@@ -1171,8 +2053,7 @@
             0.36
           ],
           "camera": {
-            "view": "sink",
-            "sweep": 10
+            "view": "cutT"
           },
           "overlays": [
             {
@@ -1187,6 +2068,23 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1196,8 +2094,14 @@
             0.4
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": -12
+            "view": "cutT",
+            "dir": [
+              -1,
+              0.3,
+              -0.2
+            ],
+            "fromDist": 150,
+            "toDist": 110
           },
           "overlays": [
             {
@@ -1207,6 +2111,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         }
       ]
@@ -1229,7 +2150,25 @@
             ],
             "fromDist": 205.2,
             "toDist": 102.6
-          }
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         },
         {
           "weight": 1,
@@ -1238,7 +2177,9 @@
             0.34
           ],
           "camera": {
-            "view": "front"
+            "view": "doneCity",
+            "startDeg": 330,
+            "radius": 250
           },
           "overlays": [
             {
@@ -1253,6 +2194,23 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1262,9 +2220,23 @@
             0.95
           ],
           "camera": {
-            "view": "crossWide"
+            "view": "doneCity",
+            "startDeg": 120
           },
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -1277,12 +2249,12 @@
         {
           "weight": 1,
           "progress": [
-            0.05,
-            0.05
+            1,
+            1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8
+            "view": "floodW",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -1292,6 +2264,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1301,11 +2290,8 @@
             0.1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 58.7,
-            "radius": 503.9,
-            "height": 199.5
+            "view": "dockRow",
+            "startDeg": 100
           },
           "overlays": [
             {
@@ -1315,6 +2301,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         }
       ]
@@ -1329,11 +2332,8 @@
             0.7
           ],
           "camera": {
-            "view": "side",
-            "sweep": -12,
-            "startDeg": -6.8,
-            "radius": 370.5,
-            "height": 85.5
+            "view": "doneCity",
+            "startDeg": 30
           },
           "overlays": [
             {
@@ -1343,6 +2343,21 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1352,11 +2367,7 @@
             0.72
           ],
           "camera": {
-            "view": "flank",
-            "sweep": -10,
-            "startDeg": 75,
-            "radius": 370.5,
-            "height": 114.0
+            "view": "barsM"
           },
           "overlays": [
             {
@@ -1368,6 +2379,21 @@
               "from": 1,
               "ref": "S31"
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1377,12 +2403,23 @@
             0.72
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": 10,
-            "startDeg": 68.6,
-            "radius": 385.3,
-            "height": 855.0
-          }
+            "view": "barsMb"
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         }
       ]
     },
@@ -1392,26 +2429,11 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.2,
+            0.6
           ],
           "camera": {
-            "view": "tunnel",
-            "from": [
-              -228.0,
-              -4.475,
-              1.1125
-            ],
-            "to": [
-              -136.8,
-              -11.315,
-              1.1125
-            ],
-            "target": [
-              53.2,
-              -19,
-              -0.8900000000000001
-            ]
+            "view": "doneCity"
           },
           "overlays": [
             {
@@ -1428,6 +2450,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -1435,15 +2470,12 @@
         {
           "weight": 1,
           "progress": [
-            1,
+            0.6,
             1
           ],
           "camera": {
-            "view": "portalA",
-            "sweep": -10,
-            "startDeg": 10.2,
-            "radius": 55.5,
-            "height": 16.7
+            "view": "doneCity",
+            "startDeg": 260
           },
           "overlays": [
             {
@@ -1455,6 +2487,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -1466,13 +2511,22 @@
             1
           ],
           "camera": {
-            "view": "structure",
-            "sweep": -12,
-            "startDeg": 75,
-            "radius": 267.5,
-            "height": 180.5
+            "view": "doneLow"
           },
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -1489,27 +2543,7 @@
             1
           ],
           "camera": {
-            "view": "front",
-            "from": [
-              136.8,
-              -5.649999999999999,
-              418.00000000000006
-            ],
-            "to": [
-              410.4,
-              -5.649999999999999,
-              418.00000000000006
-            ],
-            "target": [
-              182.4,
-              -19,
-              0
-            ],
-            "targetEnd": [
-              364.8,
-              -19,
-              0
-            ]
+            "view": "barsT"
           },
           "overlays": [
             {
@@ -1521,6 +2555,17 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -1532,11 +2577,7 @@
             1
           ],
           "camera": {
-            "view": "mid",
-            "sweep": -10,
-            "startDeg": 44.9,
-            "radius": 76.4,
-            "height": 20.0
+            "view": "barsTb"
           },
           "overlays": [
             {
@@ -1548,6 +2589,17 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -1559,11 +2611,8 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": -10,
-            "startDeg": 45.0,
-            "radius": 266.8,
-            "height": 6.0
+            "view": "barsT",
+            "startDeg": 40
           },
           "overlays": [
             {
@@ -1575,6 +2624,17 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -1587,19 +2647,12 @@
         {
           "weight": 1,
           "progress": [
-            0.3,
-            0.4
+            0,
+            0.8
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:100",
-            "dir": [
-              -0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 32,
-            "toDist": 9
+            "view": "floodW",
+            "startDeg": 160
           },
           "overlays": [
             {
@@ -1613,24 +2666,51 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.4,
-            0.48
+            0.8,
+            1
           ],
           "camera": {
-            "view": "inside",
-            "dir": [
-              -0.784,
-              0.06,
-              0.632
-            ],
-            "fromDist": 32.0,
-            "toDist": 12.5
-          }
+            "view": "floodGate"
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         }
       ]
     },
@@ -1644,8 +2724,7 @@
             0.42
           ],
           "camera": {
-            "view": "tow",
-            "sweep": -10
+            "view": "towTop"
           },
           "overlays": [
             {
@@ -1655,6 +2734,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1664,11 +2760,9 @@
             0.48
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 6.0,
-            "radius": 681.7,
-            "height": 456.0
+            "view": "towW",
+            "startDeg": 250,
+            "height": 90
           },
           "overlays": [
             {
@@ -1678,6 +2772,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         }
       ]
@@ -1692,10 +2803,8 @@
             0.6
           ],
           "camera": {
-            "view": "cut",
-            "startDeg": 55.3,
-            "radius": 474.2,
-            "height": 171.0
+            "view": "towW",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -1705,6 +2814,23 @@
               "from": 6,
               "to": 11
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1714,11 +2840,26 @@
             0.81
           ],
           "camera": {
-            "view": "crossWide",
-            "startDeg": 72,
-            "radius": 308.9,
-            "height": 247.5
-          }
+            "view": "sinkW",
+            "startDeg": 150
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         }
       ]
     },
@@ -1732,15 +2873,7 @@
             0.5
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:100",
-            "dir": [
-              -0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 26,
-            "toDist": 12
+            "view": "sinkTop"
           },
           "overlays": [
             {
@@ -1750,6 +2883,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1759,15 +2909,8 @@
             0.55
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:100",
-            "dir": [
-              -0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 26,
-            "toDist": 9
+            "view": "sinkW",
+            "startDeg": 90
           },
           "overlays": [
             {
@@ -1777,6 +2920,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         }
       ]
@@ -1791,11 +2951,7 @@
             0.46
           ],
           "camera": {
-            "view": "portalB",
-            "sweep": -12,
-            "startDeg": 67.7,
-            "radius": 55.5,
-            "height": 16.7
+            "view": "cutS"
           },
           "overlays": [
             {
@@ -1805,6 +2961,23 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1814,14 +2987,7 @@
             0.48
           ],
           "camera": {
-            "view": "behind",
-            "dir": [
-              0.276,
-              0.375,
-              1.007
-            ],
-            "fromDist": 22.4,
-            "toDist": 14.2
+            "view": "sinkLow"
           },
           "overlays": [
             {
@@ -1831,6 +2997,23 @@
               "from": 1,
               "to": 5
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1840,10 +3023,9 @@
             0.48
           ],
           "camera": {
-            "view": "cut",
-            "startDeg": -9.5,
-            "radius": 717.4,
-            "height": 74.1
+            "view": "sinkW",
+            "startDeg": 210,
+            "height": 70
           },
           "overlays": [
             {
@@ -1858,6 +3040,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB",
+            "cutS"
           ]
         }
       ]
@@ -1868,15 +3067,11 @@
         {
           "weight": 1,
           "progress": [
-            0.5,
-            0.55
+            0,
+            0.5
           ],
           "camera": {
-            "view": "hero",
-            "sweep": -12,
-            "startDeg": -19.2,
-            "radius": 762.3,
-            "height": 86.5
+            "view": "joinC"
           },
           "overlays": [
             {
@@ -1886,6 +3081,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1895,28 +3107,30 @@
             0.59
           ],
           "camera": {
-            "view": "front",
-            "from": [
-              -410.4,
-              -5.649999999999999,
-              418.00000000000006
-            ],
-            "to": [
-              -136.8,
-              -5.649999999999999,
-              418.00000000000006
-            ],
-            "target": [
-              -364.8,
-              -19,
-              0
-            ],
-            "targetEnd": [
-              -182.4,
-              -19,
-              0
+            "view": "joinC",
+            "dir": [
+              -0.6,
+              0.4,
+              0.8
             ]
-          }
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         }
       ]
     },
@@ -1930,11 +3144,7 @@
             0.85
           ],
           "camera": {
-            "view": "side",
-            "sweep": 12,
-            "startDeg": -70,
-            "radius": 560.5,
-            "height": 37.1
+            "view": "joinW"
           },
           "overlays": [
             {
@@ -1949,6 +3159,23 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1958,12 +3185,26 @@
             0.88
           ],
           "camera": {
-            "view": "flank",
-            "sweep": -12,
-            "startDeg": 16.2,
-            "radius": 560.5,
-            "height": 49.4
-          }
+            "view": "joinW",
+            "startDeg": 160
+          },
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
+          ]
         }
       ]
     },
@@ -1977,10 +3218,14 @@
             0.88
           ],
           "camera": {
-            "view": "crossWide",
-            "startDeg": 27.9,
-            "radius": 467.3,
-            "height": 107.2
+            "view": "cutD",
+            "dir": [
+              -1,
+              0.3,
+              0.2
+            ],
+            "fromDist": 160,
+            "toDist": 120
           },
           "overlays": [
             {
@@ -1990,6 +3235,23 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -1999,24 +3261,27 @@
             0.94
           ],
           "camera": {
-            "view": "tunnel",
-            "from": [
-              -410.4,
-              -4.475,
-              1.1125
-            ],
-            "to": [
-              -319.2,
-              -11.315,
-              1.1125
-            ],
-            "target": [
-              -129.2,
-              -19,
-              -0.8900000000000001
+            "view": "doneLow",
+            "dir": [
+              -1,
+              0.15,
+              -0.25
             ]
           },
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -2033,10 +3298,7 @@
             1
           ],
           "camera": {
-            "view": "cross",
-            "startDeg": 32.6,
-            "radius": 47.3,
-            "height": 4.3
+            "view": "cutD"
           },
           "overlays": [
             {
@@ -2048,6 +3310,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -2059,11 +3334,7 @@
             1
           ],
           "camera": {
-            "view": "aerial",
-            "sweep": -12,
-            "startDeg": 4.7,
-            "radius": 582.9,
-            "height": 370.5
+            "view": "cutDc"
           },
           "overlays": [
             {
@@ -2075,6 +3346,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "sgDone",
+            "cutT",
+            "cutS",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -2091,11 +3375,8 @@
             0.8
           ],
           "camera": {
-            "view": "mid",
-            "sweep": -12,
-            "startDeg": -18.7,
-            "radius": 115.5,
-            "height": 8.7
+            "view": "doneW",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -2133,6 +3414,23 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
+            "lifeA",
+            "lifeB"
           ]
         },
         {
@@ -2142,13 +3440,23 @@
             1
           ],
           "camera": {
-            "view": "portalA",
-            "sweep": 10,
-            "startDeg": -64.9,
-            "radius": 84.0,
-            "height": 7.2
+            "view": "doneTop",
+            "startDeg": 90
           },
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -2165,11 +3473,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": -24.2,
-            "radius": 403.6,
-            "height": 2.6
+            "view": "doneLow"
           },
           "overlays": [
             {
@@ -2181,6 +3485,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -2192,14 +3509,7 @@
             1
           ],
           "camera": {
-            "view": "face",
-            "dir": [
-              -0.996,
-              0.154,
-              0.557
-            ],
-            "fromDist": 37.4,
-            "toDist": 17.1
+            "view": "doneCity"
           },
           "overlays": [
             {
@@ -2211,11 +3521,25 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
         }
-      ]
+      ],
+      "sky": "dusk"
     },
     {
       "id": "outro",
@@ -2227,14 +3551,9 @@
             1
           ],
           "camera": {
-            "view": "faceHigh",
-            "dir": [
-              -0.127,
-              0.77,
-              0.864
-            ],
-            "fromDist": 48.1,
-            "toDist": 26.7
+            "view": "doneW",
+            "startDeg": 200,
+            "height": 600
           },
           "overlays": [
             {
@@ -2246,6 +3565,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
@@ -2257,11 +3589,10 @@
             1
           ],
           "camera": {
-            "view": "structure",
-            "sweep": -12,
-            "startDeg": 36.2,
-            "radius": 212.8,
-            "height": 118.8
+            "view": "doneTop",
+            "startDeg": 200,
+            "radius": 300,
+            "height": 1100
           },
           "overlays": [
             {
@@ -2272,6 +3603,19 @@
             }
           ],
           "hide": [
+            "dockC",
+            "dockK",
+            "dockF",
+            "sgTow",
+            "sgDr",
+            "sgSink",
+            "sgJoin",
+            "cutT",
+            "cutS",
+            "cutD",
+            "barsM",
+            "barsT",
+            "cars",
             "lifeA",
             "lifeB"
           ]
