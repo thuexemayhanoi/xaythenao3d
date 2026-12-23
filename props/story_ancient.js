@@ -10,6 +10,11 @@
 //   polywall  { w: 8, h: 3.2 }                                      tường đá đa giác ghép khít (kiểu Inca) + lưỡi dao không lách vào được
 //   trapdoor  { }                                                   cửa hình thang trong tường dày chân, khối lớn nhất ở hàng dưới
 //   fault     { }                                                   khối đất cắt có mặt đứt gãy đỏ; nửa trên rung và trượt nhẹ
+//   warriors  { rows: 2, cols: 5, gap: 1.6, pose: 'spear'|'crossbow'|'mix', paint: false, explode: 0 }
+//             tượng binh mã chi tiết cho cận cảnh: bệ, giày mũi vuông, xà cạp, áo giáp lá, cổ áo, tay, mặt, búi tóc lệch phải;
+//             explode > 0 tách rời đầu / thân / tay / chân (chế tác từng phần rồi lắp)
+//   weapons   { }                                                   giá vũ khí đồng: nỏ, giáo, kích, bó tên
+//   tombcut   { }                                                   mặt cắt gò lăng: lớp đất nện, địa cung, sông thủy ngân ánh bạc
 //   kiln      { }                                                   lò nung cắt đôi: buồng lửa, tượng bên trong, khói
 //   well      { }                                                   giếng làng giữa ruộng, ống xuống tới đầu tượng dưới đất
 //   coil      { }                                                   tượng cắt dọc: chân đặc, thân rỗng gồm vòng đất cuộn
@@ -86,6 +91,70 @@ function figure(h = 1.85, c = CLAY) {
   const robe = mesh(new THREE.CylinderGeometry(0.24, 0.36, h * 0.38, 10), mat(c)); robe.position.y = h * 0.6; f.add(robe);
   const head = mesh(new THREE.SphereGeometry(0.13, 10, 8), mat(c)); head.position.y = h * 0.87; f.add(head);
   return f;
+}
+
+function crossbow() {
+  const g = new THREE.Group(), wood = 0x6a4a2a, bronze = 0xb08d3a;
+  g.add(box(0.06, 0.06, 0.75, wood, 0, 0, 0));                       // stock along z
+  const bow = mesh(new THREE.TorusGeometry(0.55, 0.025, 5, 16, Math.PI * 0.7), mat(wood)); bow.rotation.set(Math.PI / 2, 0, Math.PI * 0.15 + Math.PI); bow.position.set(0, 0.03, 0.55); g.add(bow);
+  g.add(box(0.95, 0.005, 0.005, 0xe8dcc0, 0, 0.03, 0.2));             // string
+  g.add(box(0.08, 0.08, 0.1, bronze, 0, 0.03, 0.05));                  // bronze trigger box
+  return g;
+}
+
+// Detailed terracotta warrior (~1.9 m with plinth). pose: 'spear' (right hand raised, holding a spear), 'crossbow' (kneeling-less
+// standing archer, crossbow held across), 'none'. explode: pieces pulled apart (made separately, then assembled).
+function warrior(rand, pose = 'spear', paint = false, explode = 0) {
+  const g = new THREE.Group(), e = explode;
+  const clay = new THREE.Color(0x9c7a5e).offsetHSL(0, 0, (rand() - 0.5) * 0.06).getHex();
+  const C = paint ? { coat: [0x8a2f2a, 0x2f5a8a, 0x3f7a4a, 0x7a3a7a][Math.floor(rand() * 4)], armor: 0x3a3430, skin: 0xd9b08a, trou: 0x4a6a8a } : { coat: clay, armor: new THREE.Color(clay).offsetHSL(0, 0, -0.06).getHex(), skin: clay, trou: clay };
+  const part = (y) => { const p = new THREE.Group(); p.position.y = y; g.add(p); return p; };
+  const plinth = part(0); plinth.add(box(0.75, 0.1, 0.65, 0x8e6e54, 0, 0, 0));
+  const legs = part(0.1 + e * 0.1);
+  for (const x of [-0.12, 0.12]) {
+    legs.add(box(0.13, 0.08, 0.3, C.armor, x, 0, 0.04));                                   // square-toed shoe
+    const shin = mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.45, 8), mat(C.trou)); shin.position.set(x, 0.3, 0); legs.add(shin);
+    for (let k = 0; k < 3; k++) { const r = mesh(new THREE.TorusGeometry(0.075, 0.012, 4, 10), mat(C.armor)); r.rotation.x = Math.PI / 2; r.position.set(x, 0.15 + k * 0.1, 0); legs.add(r); } // puttees
+    const thigh = mesh(new THREE.CylinderGeometry(0.085, 0.08, 0.3, 8), mat(C.trou)); thigh.position.set(x, 0.66, 0); legs.add(thigh);
+  }
+  const body = part(0.92 + e * 0.35);
+  const skirt = mesh(new THREE.CylinderGeometry(0.24, 0.33, 0.3, 14), mat(C.coat)); skirt.position.y = 0.0; body.add(skirt);
+  const torso = mesh(new THREE.CylinderGeometry(0.25, 0.24, 0.52, 14), mat(C.coat)); torso.position.y = 0.4; body.add(torso);
+  for (let r = 0; r < 5; r++) for (let c = -3; c <= 3; c++) {                                     // lamellar armour plates on front and sides
+    const a = c * 0.33; const pl = box(0.075, 0.085, 0.02, C.armor, Math.sin(a) * 0.255, 0.18 + r * 0.095, Math.cos(a) * 0.255); pl.rotation.y = a; body.add(pl);
+    const pb = box(0.075, 0.085, 0.02, C.armor, Math.sin(a + Math.PI) * 0.255, 0.18 + r * 0.095, Math.cos(a + Math.PI) * 0.255); pb.rotation.y = a; body.add(pb);
+  }
+  for (const s of [-1, 1]) { const sh = box(0.16, 0.06, 0.22, C.armor, s * 0.27, 0.66, 0); sh.rotation.z = s * -0.35; body.add(sh); } // shoulder guards
+  const collar = mesh(new THREE.TorusGeometry(0.1, 0.035, 6, 12), mat(C.coat)); collar.rotation.x = Math.PI / 2; collar.position.y = 0.7; body.add(collar);
+  const arms = part(0.92 + e * 0.35);
+  for (const s of [-1, 1]) {
+    const arm = new THREE.Group(); arm.position.set(s * (0.31 + e * 0.35), 0.62, 0); arms.add(arm);
+    const up = mesh(new THREE.CylinderGeometry(0.065, 0.06, 0.3, 8), mat(C.coat)); up.position.y = -0.15; arm.add(up);
+    const fore = new THREE.Group(); fore.position.y = -0.3; arm.add(fore);
+    const lo = mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.28, 8), mat(C.coat)); lo.position.y = -0.14; fore.add(lo);
+    const hand = mesh(new THREE.SphereGeometry(0.05, 8, 6).scale(0.9, 1.2, 0.8), mat(C.skin)); hand.position.y = -0.31; fore.add(hand);
+    if (pose === 'spear' && s > 0) { arm.rotation.x = -0.2; fore.rotation.x = -1.35; }
+    else if (pose === 'crossbow') { arm.rotation.x = -0.5; fore.rotation.x = -1.0; arm.rotation.z = -s * 0.25; }
+    else { fore.rotation.x = -0.25; }
+    arm.userData.hand = hand;
+    if (s > 0) arms.userData.right = arm; else arms.userData.left = arm;
+  }
+  const head = part(1.68 + e * 0.6);
+  const neck = mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.08, 8), mat(C.skin)); neck.position.y = -0.04; head.add(neck);
+  const skull = mesh(new THREE.SphereGeometry(0.115, 14, 12).scale(0.95, 1.12, 1), mat(C.skin)); skull.position.y = 0.11; head.add(skull);
+  head.add(box(0.03, 0.05, 0.04, C.skin, 0, 0.1, 0.11));                                        // nose
+  for (const s of [-1, 1]) { head.add(box(0.035, 0.012, 0.01, 0x3a2a20, s * 0.045, 0.15, 0.108)); head.add(box(0.03, 0.05, 0.02, C.skin, s * 0.115, 0.11, 0)); } // eyes (incised), ears
+  head.add(box(0.07, 0.012, 0.01, 0x5a3a2a, 0, 0.055, 0.105));                                  // moustache
+  const hair = mesh(new THREE.SphereGeometry(0.12, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(0.98, 1.1, 1.02), mat(paint ? 0x1e1a18 : C.armor)); hair.position.y = 0.12; head.add(hair);
+  const knot = mesh(new THREE.SphereGeometry(0.05, 10, 8), mat(paint ? 0x1e1a18 : C.armor)); knot.position.set(0.07, 0.26, -0.03); head.add(knot); // topknot, offset to the right
+  if (!e) {
+    const hand = arms.userData.right.userData.hand, wp = new THREE.Vector3();
+    g.updateMatrixWorld(true); hand.getWorldPosition(wp); g.worldToLocal(wp);
+    if (pose === 'spear') { const sp = new THREE.Group(); sp.add(mesh(new THREE.CylinderGeometry(0.018, 0.022, 2.9, 6), mat(0x6a4a2a))); const tip = mesh(new THREE.ConeGeometry(0.04, 0.22, 6), mat(0xb08d3a, { metalness: 0.6, roughness: 0.35 })); tip.position.y = 1.55; sp.add(tip); sp.position.set(wp.x, wp.y + 0.3, wp.z); g.add(sp); }
+    if (pose === 'crossbow') { const xb = crossbow(); xb.position.set(0, wp.y + 0.02, wp.z + 0.05); xb.rotation.y = 0; g.add(xb); }
+  }
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
 }
 
 const PARTS = {
@@ -181,6 +250,50 @@ const PARTS = {
     const wall = new THREE.Group(); upper.add(wall);
     for (let k = 0; k < 12; k++) wall.add(box(0.9, 0.55, 0.8, 0x9d978a, 1.5 + (k % 4) * 0.95, 4.3 + Math.floor(k / 4) * 0.57, 0));
     return { update: t => { const s = Math.sin(t * 9) * 0.12 * (0.5 + 0.5 * Math.sin(t * 0.7)); upper.position.set(s, Math.max(0, Math.sin(t * 0.35)) * 0.4, 0); wall.children.forEach((b, k) => b.rotation.z = Math.sin(t * 9 + k) * 0.03); }, anchor: () => g.localToWorld(new THREE.Vector3(0, 3, 0)) };
+  },
+  warriors(g, rand, { rows = 2, cols = 5, gap = 1.6, pose = 'mix', paint = false, explode = 0 }) {
+    const list = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const w = warrior(rand, pose === 'mix' ? ((r + c) % 2 ? 'crossbow' : 'spear') : pose, paint, explode);
+      w.position.set((c - (cols - 1) / 2) * gap, 0, -r * gap * 1.3); w.rotation.y = (rand() - 0.5) * 0.08; g.add(w); list.push(w);
+    }
+    return { update() {}, anchor: i => list[i % list.length].localToWorld(new THREE.Vector3(0, explode ? 1.4 : 1.6, 0)) };
+  },
+  weapons(g) {
+    const bronze = 0xb08d3a, wood = 0x6a4a2a;
+    g.add(box(3.2, 0.12, 0.6, wood, 0, 1.6, 0)); g.add(box(3.2, 0.12, 0.6, wood, 0, 0.5, 0));
+    for (const x of [-1.5, 1.5]) g.add(box(0.12, 2.2, 0.6, wood, x, 0, 0));
+    for (let k = 0; k < 3; k++) { // spears and halberds leaning on the rack
+      const sp = new THREE.Group(); sp.add(mesh(new THREE.CylinderGeometry(0.025, 0.03, 3.2, 6).translate(0, 1.6, 0), mat(wood)));
+      const tip = mesh(new THREE.ConeGeometry(0.05, 0.3, 6), mat(bronze, { metalness: 0.6, roughness: 0.35 })); tip.position.y = 3.35; sp.add(tip);
+      if (k === 1) { const blade = box(0.25, 0.08, 0.02, bronze, 0.12, 3.0, 0); sp.add(blade); }
+      sp.position.set(-1 + k * 0.6, 0, 0.35); sp.rotation.z = 0.12; g.add(sp);
+    }
+    const xb = crossbow(); xb.position.set(1, 1.75, 0.1); xb.rotation.set(-Math.PI / 2, 0, 0.2); g.add(xb);
+    const xb2 = crossbow(); xb2.position.set(0.4, 0.62, 0.1); xb2.rotation.set(-Math.PI / 2, 0, -0.15); g.add(xb2);
+    for (let k = 0; k < 24; k++) { const a = mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.75, 4), mat(wood)); a.position.set(1.2 + (k % 6) * 0.035, 0.95, -0.1 + Math.floor(k / 6) * 0.035); g.add(a);
+      const h = mesh(new THREE.ConeGeometry(0.014, 0.05, 3), mat(bronze, { metalness: 0.6 })); h.position.set(a.position.x, 1.34, a.position.z); g.add(h); }
+    return { update() {}, anchor: () => g.localToWorld(new THREE.Vector3(0, 1.2, 0)) };
+  },
+  tombcut(g) {
+    // half of a stepped earth mound, cut on z = 0 and seen from +z: rammed layers, the burial palace, mercury rivers on its floor
+    const W = 60, steps = 4, H = 24;
+    for (let k = 0; k < 12; k++) { const y = k * H / 12, w = W - (k / 12) * (W - 18); g.add(box(w, H / 12, w / 2, k % 2 ? 0xa0784e : 0x8c6640, 0, y, -w / 4)); }
+    for (let k = 0; k < steps; k++) { const w = W - k * 10; g.add(box(w, 0.3, w / 2, 0x6f9c3a, 0, H * (k + 1) / steps - 0.2, -w / 4)); }
+    // ground under the mound, cut open on z = 0 around the palace chamber (x ±13, y -15.5..-8.5, 14 deep)
+    const soil = 0x6e5034, GW = 160, GD = 60;
+    g.add(box(GW, 44.5, GD, soil, 0, -60, -GD / 2));                               // below the chamber
+    g.add(box(GW, 8.5, GD, 0x7a5a3c, 0, -8.5, -GD / 2));                            // above the chamber, up to ground level
+    for (const sx of [-1, 1]) g.add(box(GW / 2 - 13, 7, GD, soil, sx * (13 + (GW / 2 - 13) / 2), -15.5, -GD / 2));
+    g.add(box(26, 7, GD - 14, soil, 0, -15.5, -14 - (GD - 14) / 2));
+    g.add(box(26, 0.4, 14, 0x5a4636, 0, -15.5, -7));                                // chamber floor
+    g.add(box(26, 7, 0.3, 0x2e221a, 0, -15.5, -13.9));                              // back wall of the chamber
+    const silver = mat(0xdfe6ee, { metalness: 0.5, roughness: 0.15, emissive: 0x6a7480 });
+    const lamp = new THREE.PointLight(0xffe2b0, 120, 40, 1.5); lamp.position.set(0, -10, 2); g.add(lamp);
+    const rivers = [[[-11, -3], [-6, -8], [-1, -4], [4, -6], [10, -3]], [[-10, -11], [-3, -12], [3, -11], [11, -12]]];
+    for (const pts of rivers) { const cv = new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, -14.9, z))); g.add(mesh(new THREE.TubeGeometry(cv, 40, 0.35, 6), silver)); }
+    g.add(box(4, 2, 2.5, 0x2a1e18, 0, -15.1, -8));                                // coffin chamber
+    return { update() {}, anchor: i => g.localToWorld(new THREE.Vector3(0, i ? -10 : 8, -4)) };
   },
   kiln(g) {
     // half of a dome kiln cut on the x = 0 plane, seen from +x: fire box at the front, chamber with figures, chimney
