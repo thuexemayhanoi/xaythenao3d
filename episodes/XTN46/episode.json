@@ -264,12 +264,12 @@
       "type": "site_life",
       "pos": [
         -705,
-        3,
+        2.2,
         -55
       ],
       "seed": 3,
       "workers": 12,
-      "spread": 10,
+      "spread": 7,
       "stacks": 3,
       "vehicles": [
         {
@@ -302,12 +302,12 @@
       "type": "site_life",
       "pos": [
         705,
-        4,
+        3.6,
         -55
       ],
       "seed": 7,
       "workers": 12,
-      "spread": 10,
+      "spread": 6,
       "stacks": 3,
       "vehicles": [
         {
@@ -335,6 +335,49 @@
         }
       ],
       "scaffold": true
+    },
+    {
+      "id": "lifeT",
+      "type": "site_life",
+      "pos": [
+        30,
+        2.6,
+        -1.8
+      ],
+      "seed": 5,
+      "workers": 8,
+      "spread": 3,
+      "stacks": 1,
+      "work": "stand",
+      "vehicles": [
+        {
+          "kind": "dump",
+          "from": [
+            -14,
+            0
+          ],
+          "to": [
+            14,
+            0
+          ],
+          "speed": 2
+        }
+      ]
+    },
+    {
+      "id": "lifeR",
+      "type": "site_life",
+      "pos": [
+        -470,
+        1.7,
+        -28
+      ],
+      "seed": 6,
+      "workers": 5,
+      "spread": 1.2,
+      "stacks": 0,
+      "work": "stand",
+      "vehicles": []
     },
     {
       "id": "road",
@@ -787,7 +830,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -827,7 +872,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -868,7 +915,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -1092,8 +1141,8 @@
         {
           "weight": 1,
           "progress": [
-            0.30019,
-            0.30058
+            0.30088,
+            0.30127
           ],
           "camera": {
             "preset": "zoomDetail",
@@ -1126,8 +1175,8 @@
         {
           "weight": 1,
           "progress": [
-            0.3001,
-            0.30054
+            0.30078,
+            0.30123
           ],
           "camera": {
             "preset": "zoomDetail",
@@ -1163,8 +1212,8 @@
         {
           "weight": 1,
           "progress": [
-            0.30068,
-            0.30076
+            0.30137,
+            0.30144
           ],
           "camera": {
             "preset": "zoomDetail",
@@ -1196,8 +1245,8 @@
         {
           "weight": 1,
           "progress": [
-            0.30087,
-            0.3012
+            0.30156,
+            0.30189
           ],
           "camera": {
             "preset": "zoomDetail",
@@ -1237,8 +1286,8 @@
         {
           "weight": 1,
           "progress": [
-            0.30117,
-            0.30146
+            0.30185,
+            0.30214
           ],
           "camera": {
             "preset": "zoomDetail",
@@ -1274,26 +1323,19 @@
         {
           "weight": 1,
           "progress": [
-            0.3014,
-            0.30163
+            0.30212,
+            0.30232
           ],
           "camera": {
             "preset": "zoomDetail",
             "target": "crewN:0",
             "dir": [
-              -1,
-              0.08,
-              -0.04000000000000001
+              0.25,
+              0.25,
+              1
             ],
-            "fromDist": 34,
-            "toDist": 19,
-            "fovFrom": 58,
-            "fovTo": 52,
-            "targetOffset": [
-              0,
-              -2.6,
-              0
-            ]
+            "fromDist": 30,
+            "toDist": 17
           },
           "overlays": [
             {
@@ -1314,8 +1356,8 @@
         {
           "weight": 1,
           "progress": [
-            0.30169,
-            0.3019
+            0.30238,
+            0.30259
           ],
           "camera": {
             "preset": "zoomDetail",
@@ -1346,8 +1388,8 @@
         {
           "weight": 1,
           "progress": [
-            0.30175,
-            0.30192
+            0.30243,
+            0.30261
           ],
           "camera": {
             "preset": "zoomDetail",
@@ -1465,18 +1507,18 @@
           "camera": {
             "preset": "dolly",
             "from": [
-              -560,
-              3,
-              -28.5
+              -505,
+              3.2,
+              -28.4
             ],
             "to": [
-              -520,
-              3,
-              -28.5
+              -490,
+              3.2,
+              -28.4
             ],
             "target": [
-              -440,
-              3,
+              -460,
+              2.6,
               -28
             ],
             "fov": 62
@@ -1582,21 +1624,21 @@
           "camera": {
             "preset": "dolly",
             "from": [
-              70,
-              3,
-              3
+              75,
+              5.5,
+              2
             ],
             "to": [
-              48,
-              3,
-              3
+              52,
+              5.5,
+              2
             ],
             "target": [
-              0,
-              8,
+              10,
+              5,
               -2
             ],
-            "fov": 70
+            "fov": 62
           },
           "hide": [
             "barsCapital",
@@ -1722,7 +1764,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -1769,7 +1813,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -1816,7 +1862,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -1954,7 +2002,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -1986,7 +2036,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2018,7 +2070,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2056,7 +2110,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -2104,7 +2160,9 @@
             "barsCompare",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2144,7 +2202,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2187,7 +2247,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -2221,7 +2283,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2245,7 +2309,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2273,7 +2339,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -2310,7 +2378,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2354,7 +2424,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2394,7 +2466,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -2443,7 +2517,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2482,7 +2558,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2511,7 +2589,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -2576,7 +2656,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2627,7 +2709,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2663,7 +2747,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -2700,7 +2786,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2741,7 +2829,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2773,7 +2863,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -2825,7 +2917,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2872,7 +2966,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
@@ -2914,7 +3010,9 @@
             "barsFee",
             "barsTime",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         },
         {
@@ -2945,7 +3043,9 @@
             "barsCompare",
             "barsFee",
             "lifeA",
-            "lifeB"
+            "lifeB",
+            "lifeT",
+            "lifeR"
           ]
         }
       ]
