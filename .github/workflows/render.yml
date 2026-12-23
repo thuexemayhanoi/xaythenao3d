@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       episodes:
-        description: 'Mã tập, cách nhau dấu phẩy (XTN01,XTN04). Tối đa 20 tập mỗi lần.'
+        description: 'Mã tập, cách nhau dấu phẩy (XTN01,XTN04).'
         required: true
       shards:
         description: 'Số máy render mỗi tập (mỗi máy ≤ 6 giờ)'
@@ -33,7 +33,7 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, re
           raw = os.environ.get("EPS") or open("render-queue.txt").read()
-          eps = [e for e in re.findall(r"XTN\d\d", raw)][:20]
+          eps = [e for e in re.findall(r"XTN\d\d", raw)]
           n = max(1, min(20, int(os.environ.get("SHARDS") or 10)))
           print("eps=" + json.dumps(eps))
           print("shards=" + json.dumps(list(range(n))))

@@ -47,3 +47,8 @@ Lỗi hay gặp khi chấm: thợ hoặc xe đứng trên mặt nước; nói l�
 
 Đặt `"sky"` ở một shot (cả cảnh) hoặc ở một phần trong `parts` của episode.json: `day` (mặc định), `golden` (nắng chiều, dùng cho "hoàng hôn", "bình minh"), `dusk` (chạng vạng đỏ), `storm` (trời bão), `night` (đêm). Vòm trời, mây, sương mù và nắng đổi theo.
 Chỉ dùng khi dòng `// Hình:` trong script.md ghi như vậy; thường là hook, outro.
+
+## Nguồn trên thẻ tiền
+
+Mỗi overlay `money` có số phải có `"ref": "S7"` (hoặc `"S11 S12"`): mã dòng trong sources.md chứa đúng số đó, trùng mã lời đọc dẫn. `"source"` là tên nơi đăng ghi ở dòng ấy, hiện trên hình, không kèm [Sx]. `check_all.py` báo lỗi nếu thiếu hoặc lệch.
+Nhãn cột trong `bars` phải đúng nghĩa của con số trong sources.md (ví dụ doanh thu không được ghi là chi phí).
