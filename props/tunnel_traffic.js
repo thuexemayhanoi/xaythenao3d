@@ -20,6 +20,7 @@ export default function trafficProp(p) {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), ps = new THREE.Vector3(), s1 = new THREE.Vector3(1, 1, 1), ZA = new THREE.Vector3(0, 0, 1);
   const zero = new THREE.Matrix4().makeScale(0, 0, 0);
   const x0 = p.x0 ?? bore.x0, x1 = p.x1 ?? bore.x1, span = x1 - x0;
+  const head = new THREE.Vector3();
   function update(ctx) {
     group.visible = ctx.progress >= (p.at ?? 0.95);
     if (!group.visible) return;
@@ -33,9 +34,10 @@ export default function trafficProp(p) {
       q.setFromAxisAngle(ZA, sl);
       ps.set(x, y + dy + h / 2, bore.z + lanes[i % lanes.length]); m4.compose(ps, q, s1);
       body.setMatrixAt(i, m4);
+      if (i === 0 || (kind === 'train' && i === n - 1 && head.x === 0)) head.set(x, y + dy + h, bore.z);
       ps.y -= h * 0.1; m4.compose(ps, q, s1); band.setMatrixAt(i, m4);
     }
     body.instanceMatrix.needsUpdate = band.instanceMatrix.needsUpdate = true;
   }
-  return { group, update };
+  return { group, update, anchor: () => head.clone() };
 }
