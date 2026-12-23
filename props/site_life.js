@@ -2,6 +2,7 @@
 // { type: 'site_life', id, era: 'modern'|'early' (đầu thế kỷ 20: áo sơ mi, mũ vải, xẻng hơi nước, goòng chở đất)|'ancient', pos: [x,y,z], rotY, workers: 14, spread: 16, work: 'mix'|'haul'|'carry'|'stand',
 //   vehicles: [{ kind: 'dump'|'flatbed'|'mixer'|'excavator', from: [x,z], to: [x,z], speed: 4 }], stacks: 3, scaffold: true,
 //   band: 5,               // chỗ hẹp (đỉnh đê, mặt đập): mọi người nằm trong dải rộng band mét dọc trục x của nhóm
+//   probe: true,            // nhóm đứng cố định (pos) trên đất dốc: cũng dò mặt đứng khi quay cận
 //   probe: false,           // tắt dò mặt đứng khi điểm thi công của builder đã đúng mặt sàn mà dò lại trượt
 //   follow: 'frontier' }      // follow: đi theo điểm đang thi công thay vì đứng ở pos
 // Neo cho máy quay/nhãn: "<id>:0" = giữa nhóm (cao 1 m), "<id>:1..n" = từng người, "<id>:100+i" = xe thứ i.
@@ -67,7 +68,7 @@ function makeSpoilTrain() {
 
 const VEHICLES = { dump: () => makeDumpTruck(), flatbed: () => makeFlatbedTruck(), mixer: makeMixer, excavator: makeExcavator, steam: makeSteamShovel, train: makeSpoilTrain };
 
-export default function siteLife({ era = 'modern', workers = 14, spread = 16, work = 'mix', vehicles = [], stacks = 3, scaffold = false, follow, band, probe = true, seed = 21, building } = {}) {
+export default function siteLife({ era = 'modern', workers = 14, spread = 16, work = 'mix', vehicles = [], stacks = 3, scaffold = false, follow, band, probe = follow === 'frontier', seed = 21, building } = {}) {
   const g = new THREE.Group(), rand = rng(seed), people = [], cars = [], piles = [];
   const early = era === 'early', modern = era === 'modern';
   const vests = modern ? [0xf47b20, 0xd8e022, 0xf47b20, PALETTE.shirtBlue] : early ? [PALETTE.shirtWhite, 0x6f8fb0, 0x9c8a6e, 0x4a5a6a] : [PALETTE.shirtWhite, 0xd9b98a, 0xc9a26a];
@@ -176,7 +177,8 @@ export default function siteLife({ era = 'modern', workers = 14, spread = 16, wo
       : i >= 100 && cars.length ? cars[(i - 100) % cars.length].getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 2, 0))
         : people[(i - 1) % people.length].getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 1.2, 0))),
     update({ t, progress, crewShot }) {
-      if (follow === 'frontier' && building?.frontier) { g.position.copy(building.frontier(progress)); if (crewShot && probe) settle(crewShot); else unsettle(); }
+      if (follow === 'frontier' && building?.frontier) g.position.copy(building.frontier(progress));
+      if (crewShot && probe) settle(crewShot); else unsettle();
       for (const w of people) {
         const s = w.userData.site, fit = s.fit, L = fit ? fit.L : s.walk, x = fit ? fit.x : s.x, z = fit ? fit.z : s.z;
         let d = 0, back = false;

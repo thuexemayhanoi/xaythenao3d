@@ -146,8 +146,8 @@ window.renderAt = (shotId, u) => {
   const [p0, p1] = progressOf(shot.progress);
   // Cận cảnh nhóm thợ đi theo chỗ đang thi công: giữ tiến độ ở giữa đoạn, nếu không cả nhóm nhảy từ khối này sang khối khác.
   const crew = String(cameraOf(shot.camera).target ?? '').split(':')[0];
-  const crewShot = propSpec[crew]?.follow === 'frontier' ? shotId : null;
-  const progress = p0 + (p1 - p0) * (crewShot ? 0.5 : u);
+  const follows = propSpec[crew]?.follow === 'frontier', crewShot = follows || propSpec[crew]?.probe === true ? shotId : null;
+  const progress = p0 + (p1 - p0) * (follows ? 0.5 : u);
   const t = starts[shotId] + u * shot.dur;
   const ctx = { t, u, progress, building };
   if (building) building.setProgress(progress);
