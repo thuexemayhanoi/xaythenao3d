@@ -1,6 +1,8 @@
 // Vật thể kể chuyện cho các tập cổ đại (nhóm C5): dựng đơn giản đúng thứ lời dẫn nhắc tới.
 // { type: 'story_ancient', id, part, pos, rotY, ...tham số của part }
 //   forest    { count: 60, spread: 80, inner: 0 }                  rừng nhiệt đới / cây rải rác
+//   forest    palm: true → cây cọ (thân mảnh, tán xòe dẹt)
+//   rats      { count: 40, spread: 8 }                             chuột Polynesia gặm hạt cọ trên mặt đất
 //   elephants { count: 2, path: [[x,z],...], speed: 1.2, load: 'log'|'stone' }  voi kéo gỗ/đá, có quản tượng
 //   oxcarts   { count: 3, path, speed: 1.5 }                        xe bò chở đá
 //   rafts     { count: 4, path, speed: 1.5, y: 0 }                  bè tre chở khối đá trên kênh/hào
@@ -68,19 +70,35 @@ function movers(g, rand, { count, path, speed }, make, poseKind) {
 }
 
 const PARTS = {
-  forest(g, rand, { count = 60, spread = 80, inner = 0 }) {
-    const trunk = new THREE.CylinderGeometry(0.4, 0.6, 1, 6).translate(0, 0.5, 0), crown = new THREE.SphereGeometry(1, 9, 7);
+  forest(g, rand, { count = 60, spread = 80, inner = 0, palm = false }) {
+    const trunk = new THREE.CylinderGeometry(palm ? 0.22 : 0.4, palm ? 0.35 : 0.6, 1, 6).translate(0, 0.5, 0), crown = palm ? new THREE.ConeGeometry(1, 0.35, 9) : new THREE.SphereGeometry(1, 9, 7);
     const ti = new THREE.InstancedMesh(trunk, mat(0x7a5232), count), ci = new THREE.InstancedMesh(crown, mat(0xffffff), count);
     const m = new THREE.Matrix4(), c = new THREE.Color(), q = new THREE.Quaternion();
     for (let i = 0; i < count; i++) {
       const a = rand() * Math.PI * 2, r = inner + Math.sqrt(rand()) * (spread - inner), x = Math.cos(a) * r, z = Math.sin(a) * r, h = 6 + rand() * 9;
-      m.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(1, h * 0.6, 1)); ti.setMatrixAt(i, m);
+      const th = palm ? h : h * 0.6; m.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(1, th, 1)); ti.setMatrixAt(i, m);
       const s = 2.5 + rand() * 2.5;
-      m.compose(new THREE.Vector3(x, h * 0.6 + s * 0.6, z), q, new THREE.Vector3(s, s * 1.1, s)); ci.setMatrixAt(i, m);
+      m.compose(new THREE.Vector3(x, palm ? th : th + s * 0.6, z), q, palm ? new THREE.Vector3(s * 1.2, s, s * 1.2) : new THREE.Vector3(s, s * 1.1, s)); ci.setMatrixAt(i, m);
       ci.setColorAt(i, c.setHex([0x3f8a3a, 0x4f9c45, 0x2f7a35, 0x5aa84a][i % 4]));
     }
     ti.castShadow = ci.castShadow = true; ci.receiveShadow = true; g.add(ti, ci);
     return { update() {}, anchor: () => g.localToWorld(new THREE.Vector3(0, 8, 0)) };
+  },
+  rats(g, rand, { count = 40, spread = 8 }) {
+    const list = [];
+    for (let i = 0; i < count; i++) {
+      const r = new THREE.Group();
+      const body = mesh(new THREE.SphereGeometry(0.16, 8, 6).scale(1, 0.8, 1.7), mat(0x6e625a)); body.position.y = 0.13; r.add(body);
+      const head = mesh(new THREE.SphereGeometry(0.09, 8, 6), mat(0x6e625a)); head.position.set(0, 0.15, 0.27); r.add(head);
+      const tail = mesh(new THREE.CylinderGeometry(0.015, 0.02, 0.4, 4).rotateX(Math.PI / 2 - 0.2), mat(0xc89a8a)); tail.position.set(0, 0.08, -0.42); r.add(tail);
+      const a = rand() * 6.283, d = Math.sqrt(rand()) * spread; r.userData = { x: Math.cos(a) * d, z: Math.sin(a) * d, ph: rand() * 6.283 };
+      g.add(r); list.push(r);
+    }
+    for (let k = 0; k < count * 1.5; k++) { const nut = mesh(new THREE.SphereGeometry(0.1, 6, 5), mat(k % 3 ? 0x7a4a26 : 0xd9c39a)); const a = rand() * 6.283, d = Math.sqrt(rand()) * spread; nut.position.set(Math.cos(a) * d, 0.08, Math.sin(a) * d); g.add(nut); }
+    return {
+      update: t => list.forEach(r => { const u = r.userData, w = t * 0.5 + u.ph; r.position.set(u.x + Math.cos(w) * 0.8, 0, u.z + Math.sin(w * 1.3) * 0.8); r.rotation.y = w + Math.sin(t * 6 + u.ph) * 0.3; }),
+      anchor: () => g.localToWorld(new THREE.Vector3(0, 0.3, 0)),
+    };
   },
   elephants(g, rand, p) {
     return movers(g, rand, { count: p.count ?? 2, path: p.path ?? [[0, -40], [0, 40]], speed: p.speed ?? 1.2 }, () => {
