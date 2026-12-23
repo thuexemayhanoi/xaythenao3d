@@ -42,3 +42,8 @@ Lỗi hay gặp khi chấm: thợ hoặc xe đứng trên mặt nước; nói l�
 ## Kiểm tra cuối
 
 `python3 tools/check_all.py <Mã...>` đạt, `python3 tools/shot_audit.py <Mã...>` đạt mục tiêu, `python3 tools/voice.py --check <Mã...>` đủ. Ghi kết quả vào `docs/requests/v2-<nhóm>.md`.
+
+## Trời theo từng cảnh
+
+Đặt `"sky"` ở một shot (cả cảnh) hoặc ở một phần trong `parts` của episode.json: `day` (mặc định), `golden` (nắng chiều, dùng cho "hoàng hôn", "bình minh"), `dusk` (chạng vạng đỏ), `storm` (trời bão), `night` (đêm). Vòm trời, mây, sương mù và nắng đổi theo.
+Chỉ dùng khi dòng `// Hình:` trong script.md ghi như vậy; thường là hook, outro.

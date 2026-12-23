@@ -5,7 +5,9 @@ import { rng } from './noise.js';
 export const SKIES = {
   day: { top: 0x3d8fe0, horizon: 0xcfe8f7, sun: 0xfff3d0 },
   golden: { top: 0x4a74b8, horizon: 0xffc98a, sun: 0xffb060 },
-  dusk: { top: 0x23305e, horizon: 0xf08a5d, sun: 0xff8040 },
+  dusk: { top: 0x5b6aa8, horizon: 0xffb7a0, sun: 0xff9a60 },
+  storm: { top: 0x55626f, horizon: 0xaab5bd, sun: 0x000000 },
+  night: { top: 0x16213f, horizon: 0x4a5f8f, sun: 0x000000 },
   space: { top: 0x02040c, horizon: 0x08122a, sun: 0xfff8ea },
 };
 
@@ -60,6 +62,6 @@ export function makeSky({ preset = 'day', sunDir = new THREE.Vector3(0.5, 0.6, 0
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, fog: false })));
   }
-  g.userData.sunDir = sunDir.clone().normalize();
+  Object.assign(g.userData, { sunDir: sunDir.clone().normalize(), dome, cloudMat });
   return g;
 }
