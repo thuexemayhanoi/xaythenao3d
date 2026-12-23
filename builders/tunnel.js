@@ -71,8 +71,17 @@ export default function buildTunnel(P = {}) {
   const X0 = -L / 2, X1 = L / 2, Z0 = -D / 2, Z1 = D / 2;
   const surf = profile(P.surface ?? 0);
   const layers = P.layers || [{ color: SOIL.grass, bottom: { below: 2 } }, { color: SOIL.sand, bottom: -20 }, { color: SOIL.clay, bottom: -50 }, { color: SOIL.rock }];
+  // ridge: núi có bề rộng thật: mặt đất hạ dần về ridgeBase khi |z| tăng (mặt cắt z = 0 giữ nguyên dáng núi)
+  const ridgeW = P.ridge ?? 0;
+  let ridgeBase = P.ridgeBase;
+  if (ridgeW && ridgeBase == null) { ridgeBase = Infinity; for (let i = 0; i <= 200; i++) ridgeBase = Math.min(ridgeBase, surf(X0 + L * i / 200)); }
+  const surfZ = !ridgeW ? (x => surf(x)) : ((x, z) => {
+    const a = Math.abs(z), f = 1 - THREE.MathUtils.smoothstep(a, ridgeW * 0.12, ridgeW);
+    const n = 1 + 0.06 * Math.sin(x * 0.011 + z * 0.017) + 0.05 * Math.sin(x * 0.023 - z * 0.009);
+    return ridgeBase + (surf(x) - ridgeBase) * f * (a > ridgeW * 0.12 ? n : 1);
+  });
   const layerBot = layers.map((l, i) => (i === layers.length - 1 ? () => bottom
-    : (l.bottom && typeof l.bottom === 'object' && !Array.isArray(l.bottom) ? (x => surf(x) - l.bottom.below) : profile(l.bottom, bottom))));
+    : (l.bottom && typeof l.bottom === 'object' && !Array.isArray(l.bottom) ? ((x, s0) => (s0 ?? surf(x)) - l.bottom.below) : profile(l.bottom, bottom))));
   const waterLevel = P.water ? (P.water.level ?? 0) : null;
   const NL = layers.length, KF = NL, KW = NL + 1;
   const group = new THREE.Group();
@@ -230,7 +239,7 @@ export default function buildTunnel(P = {}) {
   const bands = Array.from({ length: NL + 2 }, () => [0, 0]);
   const colInfo = { bands, top: 0, topKey: 0, water: null };
   function stack(x, z) {
-    const p = S.p, s0 = surf(x);
+    const p = S.p, s0 = surfZ(x, z);
     let carve = Infinity, fillHi = -Infinity, fillLo = Infinity, dry = false, flood = false;
     for (const pt of pits) {
       const c = pitLevel(pt, x, z, p);
@@ -247,7 +256,7 @@ export default function buildTunnel(P = {}) {
     }
     let hi = Math.min(s0, carve), topKey = -1;
     for (let k = 0; k < NL; k++) {
-      const lo = Math.min(hi, layerBot[k](x));
+      const lo = Math.min(hi, layerBot[k](x, s0));
       bands[k][0] = lo; bands[k][1] = hi;
       if (topKey < 0 && hi - lo > 1e-3) topKey = k;
       hi = lo;
@@ -711,15 +720,50 @@ export default function buildTunnel(P = {}) {
     { id: 'finish', label: 'Hoàn thiện', from: 0.75, to: 1 },
   ];
   const zc = main?.z ?? 0, cy = midY, R = radius;
+  const r0 = main ? (main.shape === 'box' ? main.h / 2 : main.R) : 5;
+  const d0 = main?.drives?.[0], dir0 = d0 ? (Math.sign(d0.to - d0.from) || 1) : 1;
+  const bx0 = main?.x0 ?? X0 * 0.6, bx1 = main?.x1 ?? X1 * 0.6;
+  const yA = main ? main.axisY(bx0) : mainY, yB = main ? main.axisY(bx1) : mainY;
+  const xq = main ? bx0 + (bx1 - bx0) * 0.3 : 0;            // điểm cắt ngang mặc định: 30% chiều dài hầm
+  const sgA = surf(bx0), sgB = surf(bx1);
+  const tunLen = Math.abs(bx1 - bx0);
+  const st0 = structures[0], pit0 = pits[0];
+  const sc0 = st0 ? (st0.type === 'ring' ? [st0.cx, (st0.y0 + st0.y1) / 2, st0.cz] : [(st0.x0 + st0.x1) / 2, (st0.y0 + st0.y1) / 2, (st0.z0 + st0.z1) / 2])
+    : pit0 ? (pit0.shape === 'circle' ? [pit0.cx, -10, pit0.cz] : [(pit0.x0 + pit0.x1) / 2, -10, (pit0.z0 + pit0.z1) / 2]) : null;
+  const ssz = st0 ? (st0.type === 'ring' ? st0.rOut * 2 : Math.max(st0.x1 - st0.x0, st0.z1 - st0.z0)) : pit0 ? (pit0.shape === 'circle' ? pit0.r * 2 : Math.max(pit0.x1 - pit0.x0, pit0.z1 - pit0.z0)) : 60;
+  const Lh = Math.max(L, 200);
   api.views = {
+    // toàn cảnh
     hero: { preset: 'orbit', center: [0, cy, zc], radius: R * 1.7, height: R * 0.35, startDeg: 18, sweep: 18 },
     wide: { preset: 'orbit', center: [0, cy, zc], radius: R * 2.3, height: R * 0.8, startDeg: -25, sweep: 30 },
+    aerial: { preset: 'orbit', center: [0, topY * 0.5, zc - D * 0.15], radius: R * 1.3, height: R * 1.5, startDeg: 35, sweep: 12 },
+    side: { preset: 'orbit', center: [X0 * 0.35, cy, zc], radius: R * 1.25, height: R * 0.15, startDeg: -48, sweep: 12 },
+    flank: { preset: 'orbit', center: [X1 * 0.35, cy, zc], radius: R * 1.25, height: R * 0.2, startDeg: 52, sweep: -12 },
+    front: { preset: 'dolly', from: [-Lh * 0.18, mainY + r0 * 3, Lh * 0.55], to: [Lh * 0.18, mainY + r0 * 3, Lh * 0.55], target: [-Lh * 0.12, mainY, zc], targetEnd: [Lh * 0.12, mainY, zc], fov: 38 },
     low: { preset: 'orbit', center: [0, mainY, zc], radius: R * 0.9, height: 4, startDeg: 10, sweep: 14, lookUp: 0 },
     top: { preset: 'orbit', center: [0, topY, zc], radius: R * 0.4, height: R * 2.2, startDeg: 10, sweep: 20 },
+    // mặt cắt
     cut: { preset: 'sectionCut', axis: 'z', cutFrom: Z1, cutTo: zc, center: [0, cy, zc], radius: R * 1.6, height: R * 0.3, startDeg: 24, sweep: 14 },
-    cross: { preset: 'sectionCut', axis: 'x', cutFrom: 30, cutTo: 0, center: [0, mainY, zc], radius: Math.max(D * 0.55, (main?.R ?? 5) * 12), height: (main?.R ?? 5) * 2, startDeg: 68, sweep: 14 },
-    mid: { preset: 'orbit', center: 'frontier', radius: Math.max(70, (main?.R ?? 5) * 22), height: (main?.R ?? 5) * 3, startDeg: 12, sweep: 10 },
-    frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.25, 0.18, 1], fromDist: Math.max(60, (main?.R ?? 5) * 14), toDist: Math.max(18, (main?.R ?? 5) * 5) },
+    cross: { preset: 'sectionCut', axis: 'x', cutFrom: xq + 30, cutTo: xq, center: [xq, mainY, zc], radius: Math.max(r0 * 9, 40), height: r0 * 1.5, startDeg: 68, sweep: 14 },
+    crossWide: { preset: 'sectionCut', axis: 'x', cutFrom: xq + 60, cutTo: xq, center: [xq, (mainY + Math.max(sgA, sgB, mainY + 20)) / 2, zc], radius: Math.max(D * 0.6, 120), height: Math.max(D * 0.25, 40), startDeg: 60, sweep: -14 },
+    // mũi đào
+    mid: { preset: 'orbit', center: 'frontier', radius: Math.max(70, r0 * 22), height: r0 * 3, startDeg: 12, sweep: 10 },
+    frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.25, 0.18, 1], fromDist: Math.max(60, r0 * 14), toDist: Math.max(18, r0 * 5) },
+    face: { preset: 'zoomDetail', target: 'frontier', dir: [-dir0 * 0.55, 0.22, 1], fromDist: Math.max(30, r0 * 7), toDist: Math.max(12, r0 * 3.2), fovFrom: 42, fovTo: 36 },
+    faceHigh: { preset: 'zoomDetail', target: 'frontier', dir: [dir0 * 0.35, 1.1, 0.8], fromDist: Math.max(40, r0 * 9), toDist: Math.max(20, r0 * 5) },
+    inside: { preset: 'zoomDetail', target: 'frontier', targetOffset: [0, -r0 * 0.15, 0], dir: [-dir0, 0.04, 0.12], fromDist: Math.max(40, r0 * 9), toDist: Math.max(14, r0 * 3.5), fovFrom: 55, fovTo: 50, easing: 'inOut' },
+    behind: { preset: 'zoomDetail', target: 'frontier', targetOffset: [-dir0 * r0 * 6, 0, 0], dir: [-dir0 * 0.3, 0.25, 1], fromDist: Math.max(28, r0 * 6), toDist: Math.max(16, r0 * 4) },
+    // trong lòng hầm (đoạn đã đào): bay dọc ống hầm
+    tunnel: { preset: 'dolly', from: [bx0 + dir0 * tunLen * 0.08, (main ? main.axisY(bx0 + dir0 * tunLen * 0.08) : mainY) + r0 * 0.1, zc + r0 * 0.25],
+      to: [bx0 + dir0 * tunLen * 0.2, (main ? main.axisY(bx0 + dir0 * tunLen * 0.2) : mainY) + r0 * 0.1, zc + r0 * 0.25],
+      target: [bx0 + dir0 * tunLen * 0.45, main ? main.axisY(bx0 + dir0 * tunLen * 0.45) : mainY, zc - r0 * 0.2], fov: 58, easing: 'linear' },
+    // hai cửa hầm / hai đầu
+    portalA: { preset: 'orbit', center: [bx0, Math.max(yA, Math.min(sgA, yA + 30)), zc], radius: Math.max(70, r0 * 16), height: r0 * 2.5, startDeg: -30, sweep: 16 },
+    portalB: { preset: 'orbit', center: [bx1, Math.max(yB, Math.min(sgB, yB + 30)), zc], radius: Math.max(70, r0 * 16), height: r0 * 2.5, startDeg: 35, sweep: -16 },
+    ...(sc0 ? {
+      structure: { preset: 'orbit', center: sc0, radius: Math.max(60, ssz * 1.6), height: Math.max(20, ssz * 0.5), startDeg: 22, sweep: 14 },
+      structureIn: { preset: 'zoomDetail', target: sc0, dir: [-0.6, 0.35, 1], fromDist: Math.max(40, ssz * 0.9), toDist: Math.max(20, ssz * 0.45) },
+    } : {}),
     ...(P.views || {}),
   };
   applyClip();
