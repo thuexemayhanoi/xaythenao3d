@@ -79,7 +79,14 @@
         "z": 520
       },
       "houses": 140,
-      "trees": 900
+      "trees": 900,
+      "clear": [
+        [
+          -600,
+          -145,
+          90
+        ]
+      ]
     },
     {
       "id": "traffic",
@@ -197,6 +204,114 @@
       "showFrom": 0,
       "sync": "shot",
       "syncFrom": 0.55
+    },
+    {
+      "id": "station",
+      "type": "line_kit",
+      "kind": "station",
+      "pos": [
+        350,
+        4,
+        0
+      ],
+      "len": 200,
+      "width": 12,
+      "base": 4,
+      "towers": 30
+    },
+    {
+      "id": "flood",
+      "type": "line_kit",
+      "kind": "flood",
+      "pos": [
+        -110,
+        0.05,
+        0
+      ],
+      "len": 560,
+      "width": 260
+    },
+    {
+      "id": "barsCap",
+      "type": "bars",
+      "pos": [
+        -560,
+        0.2,
+        -150
+      ],
+      "rotY": -20,
+      "height": 40,
+      "items": [
+        {
+          "value": 67,
+          "text": "67 tỷ USD",
+          "label": "tổng vốn sơ bộ"
+        },
+        {
+          "value": 5.6,
+          "text": "5,6 tỷ USD",
+          "label": "mỗi năm, trong 12 năm"
+        }
+      ]
+    },
+    {
+      "id": "barsKm",
+      "type": "bars",
+      "pos": [
+        -560,
+        0.2,
+        -150
+      ],
+      "rotY": -20,
+      "height": 40,
+      "items": [
+        {
+          "value": 21,
+          "text": "17–21 triệu USD/km",
+          "label": "Ngân hàng Thế giới dẫn lại"
+        },
+        {
+          "value": 43.7,
+          "text": "43,7 triệu USD/km",
+          "label": "tuyến Bắc – Nam"
+        }
+      ]
+    },
+    {
+      "id": "barsPay",
+      "type": "bars",
+      "pos": [
+        -560,
+        0.2,
+        -150
+      ],
+      "rotY": -20,
+      "height": 40,
+      "items": [
+        {
+          "value": 17.7,
+          "text": "17,7 năm",
+          "label": "cả dự án, Bộ GTVT"
+        },
+        {
+          "value": 33.61,
+          "text": "33,61 năm",
+          "label": "doanh nghiệp khai thác"
+        }
+      ]
+    },
+    {
+      "id": "drain",
+      "type": "line_kit",
+      "kind": "drainflow",
+      "pos": [
+        -610,
+        0,
+        -20
+      ],
+      "len": 30,
+      "width": 16,
+      "depth": 16
     }
   ],
   "shots": [
@@ -210,7 +325,7 @@
             1
           ],
           "camera": {
-            "view": "frontier"
+            "view": "hero"
           },
           "overlays": [
             {
@@ -221,9 +336,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -256,9 +377,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS1",
             "trainS2"
           ]
@@ -273,9 +400,15 @@
             "view": "frontierLow"
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -293,7 +426,16 @@
             1
           ],
           "camera": {
-            "view": "hero"
+            "preset": "orbit",
+            "center": [
+              -100,
+              10,
+              0
+            ],
+            "radius": 260,
+            "height": 90,
+            "startDeg": 330,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -310,9 +452,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -344,9 +492,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -362,6 +516,12 @@
             "view": "near@portal"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -395,6 +555,12 @@
             }
           ],
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -435,6 +601,12 @@
             }
           ],
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -463,6 +635,12 @@
             }
           ],
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -492,9 +670,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -527,9 +711,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS1",
             "trainS2"
           ]
@@ -561,9 +751,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS1",
             "trainS2"
           ]
@@ -580,7 +776,16 @@
             1
           ],
           "camera": {
-            "view": "far@portal"
+            "preset": "orbit",
+            "center": [
+              -110,
+              8,
+              0
+            ],
+            "radius": 170,
+            "height": 40,
+            "startDeg": 300,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -592,9 +797,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -607,7 +817,16 @@
             1
           ],
           "camera": {
-            "view": "foot@emb"
+            "preset": "orbit",
+            "center": [
+              -420,
+              6,
+              0
+            ],
+            "radius": 90,
+            "height": 16,
+            "startDeg": 320,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -619,9 +838,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -634,12 +858,26 @@
             1
           ],
           "camera": {
-            "view": "along"
+            "preset": "orbit",
+            "center": [
+              -200,
+              6,
+              0
+            ],
+            "radius": 70,
+            "height": 10,
+            "startDeg": 20,
+            "sweep": 12
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -669,9 +907,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -687,9 +931,15 @@
             "view": "top"
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -705,9 +955,15 @@
             "view": "chase"
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -728,6 +984,12 @@
             "view": "frontierLow"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -740,9 +1002,24 @@
             "survey:end"
           ],
           "camera": {
-            "view": "low"
+            "preset": "orbit",
+            "center": [
+              -300,
+              40,
+              0
+            ],
+            "radius": 320,
+            "height": 160,
+            "startDeg": 40,
+            "sweep": 16
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -767,6 +1044,12 @@
             }
           ],
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -795,6 +1078,12 @@
             "toDist": 11
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -818,6 +1107,12 @@
             "toDist": 11
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -833,6 +1128,12 @@
             "view": "foot@emb"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -850,9 +1151,25 @@
             "soil:end"
           ],
           "camera": {
-            "view": "cut"
+            "view": "cutZ",
+            "center": [
+              -610,
+              -3,
+              -10
+            ],
+            "radius": 60,
+            "height": 2,
+            "cutFrom": 1,
+            "cutTo": 0,
+            "startDeg": 10,
+            "sweep": 8
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -876,6 +1193,12 @@
             "toDist": 11
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -891,6 +1214,12 @@
             "view": "frontier"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -911,6 +1240,12 @@
             "view": "foot@via"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -923,9 +1258,24 @@
             "embank:end"
           ],
           "camera": {
-            "view": "foot@emb2"
+            "preset": "orbit",
+            "center": [
+              -600,
+              4,
+              0
+            ],
+            "radius": 60,
+            "height": 10,
+            "startDeg": 250,
+            "sweep": 12
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -949,6 +1299,12 @@
             "toDist": 11
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -969,6 +1325,12 @@
             "view": "frontier"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -984,6 +1346,12 @@
             "view": "cutZ"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -999,6 +1367,12 @@
             "view": "frontierLow"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1028,6 +1402,12 @@
             }
           ],
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1052,6 +1432,12 @@
             }
           ],
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1076,6 +1462,12 @@
             }
           ],
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1099,6 +1491,12 @@
             "toDist": 11
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1119,6 +1517,12 @@
             "view": "pass@portal"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1143,6 +1547,12 @@
             }
           ],
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1155,9 +1565,24 @@
             "tunnel:end"
           ],
           "camera": {
-            "view": "foot@portal"
+            "preset": "orbit",
+            "center": [
+              470,
+              12,
+              0
+            ],
+            "radius": 80,
+            "height": 16,
+            "startDeg": 200,
+            "sweep": 10
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1188,9 +1613,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1203,12 +1634,26 @@
             1
           ],
           "camera": {
-            "view": "far@emb"
+            "preset": "orbit",
+            "center": [
+              -560,
+              18,
+              -150
+            ],
+            "radius": 110,
+            "height": 12,
+            "startDeg": -30,
+            "sweep": 12
           },
           "hide": [
-            "lifeF",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1224,9 +1669,15 @@
             "view": "near@ramp"
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1244,7 +1695,16 @@
             1
           ],
           "camera": {
-            "view": "far@emb2"
+            "preset": "orbit",
+            "center": [
+              -560,
+              18,
+              -150
+            ],
+            "radius": 95,
+            "height": 8,
+            "startDeg": -8,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1256,9 +1716,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1271,7 +1736,16 @@
             1
           ],
           "camera": {
-            "view": "wide"
+            "preset": "orbit",
+            "center": [
+              -560,
+              18,
+              -150
+            ],
+            "radius": 100,
+            "height": 14,
+            "startDeg": -25,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1283,9 +1757,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1301,9 +1780,15 @@
             "view": "top@portal"
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1321,7 +1806,16 @@
             1
           ],
           "camera": {
-            "view": "aerial"
+            "preset": "orbit",
+            "center": [
+              -560,
+              18,
+              -150
+            ],
+            "radius": 105,
+            "height": 10,
+            "startDeg": -35,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1333,9 +1827,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1348,7 +1847,16 @@
             1
           ],
           "camera": {
-            "view": "far@via"
+            "preset": "orbit",
+            "center": [
+              -560,
+              18,
+              -150
+            ],
+            "radius": 90,
+            "height": 16,
+            "startDeg": -5,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1360,9 +1868,14 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1378,9 +1891,15 @@
             "view": "far@ramp"
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1410,9 +1929,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1437,9 +1962,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1455,9 +1986,15 @@
             "view": "up@via"
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1487,9 +2024,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1514,9 +2057,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1532,9 +2081,15 @@
             "view": "over@portal"
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1555,6 +2110,12 @@
             "view": "frontier"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1579,6 +2140,12 @@
             }
           ],
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1594,6 +2161,12 @@
             "view": "frontierTop"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1614,6 +2187,12 @@
             "view": "frontier"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1629,6 +2208,12 @@
             "view": "pass@ramp"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1644,6 +2229,12 @@
             "view": "up@portal"
           },
           "hide": [
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1661,7 +2252,16 @@
             1
           ],
           "camera": {
-            "view": "cutZ"
+            "preset": "orbit",
+            "center": [
+              350,
+              8,
+              0
+            ],
+            "radius": 140,
+            "height": 240,
+            "startDeg": 210,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -1673,8 +2273,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
             "trainS0",
             "trainS1",
@@ -1688,7 +2293,16 @@
             1
           ],
           "camera": {
-            "view": "near@emb"
+            "preset": "orbit",
+            "center": [
+              350,
+              8,
+              0
+            ],
+            "radius": 90,
+            "height": 18,
+            "startDeg": 130,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1700,8 +2314,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
             "trainS0",
             "trainS1",
@@ -1720,7 +2339,16 @@
             1
           ],
           "camera": {
-            "view": "pass@emb"
+            "preset": "orbit",
+            "center": [
+              350,
+              8,
+              0
+            ],
+            "radius": 140,
+            "height": 40,
+            "startDeg": 40,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1732,8 +2360,13 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
             "trainS0",
             "trainS1",
@@ -1767,9 +2400,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS2"
           ]
@@ -1784,9 +2423,15 @@
             "view": "near@emb2"
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1804,14 +2449,34 @@
             1
           ],
           "camera": {
-            "view": "foot@via"
+            "preset": "dolly",
+            "from": [
+              262,
+              12,
+              -9
+            ],
+            "to": [
+              300,
+              12,
+              -9
+            ],
+            "target": [
+              420,
+              9,
+              0
+            ],
+            "fov": 50
           },
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
             "trainS0",
-            "trainS1",
             "trainS2"
           ]
         },
@@ -1834,9 +2499,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1849,7 +2520,16 @@
             1
           ],
           "camera": {
-            "view": "pass@emb2"
+            "preset": "orbit",
+            "center": [
+              0,
+              14,
+              0
+            ],
+            "radius": 120,
+            "height": 30,
+            "startDeg": 60,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1861,9 +2541,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1881,7 +2567,7 @@
             1
           ],
           "camera": {
-            "view": "foot@emb2"
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -1893,9 +2579,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
@@ -1919,9 +2611,15 @@
             }
           ],
           "hide": [
-            "lifeF",
+            "barsCap",
+            "barsKm",
+            "barsPay",
+            "drain",
+            "flood",
             "lifeD",
+            "lifeF",
             "lifeY",
+            "station",
             "trainS0",
             "trainS1",
             "trainS2"
