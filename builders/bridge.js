@@ -104,14 +104,14 @@ export function roadFinish(B, segs, W, lanes, f0, f1, opts = {}) {
   const order = s => clamp01((s.xc - opts.x0) / (opts.x1 - opts.x0 || 1));
   for (const s of segs) {
     const t = lerp(f0, f1 * 0.98 + f0 * 0.02, order(s)), t1 = t + 0.004;
-    asph.push({ p: V(s.xc, s.y + 0.08, 0), s: V(s.len, 0.16, rw), t0: t, t1, mode: 'pop' });
-    for (const z of [-1, 1]) bar.push({ p: V(s.xc, s.y + 0.55, z * (W / 2 - 0.4)), s: V(s.len, 1.0, 0.45), t0: t, t1, mode: 'pop' });
+    asph.push({ p: V(s.xc, s.y + 0.08, 0), s: V(s.len, 0.16, rw), q: s.q, t0: t, t1, mode: 'pop' });
+    for (const z of [-1, 1]) bar.push({ p: V(s.xc, s.y + 0.55, z * (W / 2 - 0.4)), s: V(s.len, 1.0, 0.45), q: s.q, t0: t, t1, mode: 'pop' });
     const per = lanes / 2;
     for (let j = 1; j < lanes; j++) {
       const z = -rw / 2 + j * rw / lanes;
       const solid = j === per;
-      if (solid) { for (const dz of [-0.25, 0.25]) marks.push({ p: V(s.xc, s.y + 0.18, z + dz), s: V(s.len, 0.03, 0.18), t0: t1, t1: t1 + 0.004, mode: 'pop' }); }
-      else marks.push({ p: V(s.xc, s.y + 0.18, z), s: V(s.len * 0.45, 0.03, 0.18), t0: t1, t1: t1 + 0.004, mode: 'pop' });
+      if (solid) { for (const dz of [-0.25, 0.25]) marks.push({ p: V(s.xc, s.y + 0.18, z + dz), s: V(s.len, 0.03, 0.18), q: s.q, t0: t1, t1: t1 + 0.004, mode: 'pop' }); }
+      else marks.push({ p: V(s.xc, s.y + 0.18, z), s: V(s.len * 0.45, 0.03, 0.18), q: s.q, t0: t1, t1: t1 + 0.004, mode: 'pop' });
     }
   }
   const step = opts.lampEvery ?? 48;
@@ -124,8 +124,8 @@ export function roadFinish(B, segs, W, lanes, f0, f1, opts = {}) {
       heads.push({ p: V(s.xc, s.y + 10, z * (W / 2 - 1.4)), s: V(0.6, 0.3, 2), t0: t + 0.004, t1: t + 0.006, mode: 'pop' });
     }
   }
-  B.add(GEO.box, M(COL.asphalt, { roughness: 0.95 }), asph, { shadow: false, receive: false });
-  B.add(GEO.box, M(COL.mark), marks, { shadow: false });
+  B.add(GEO.box, M(COL.asphalt, { roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }), asph, { shadow: false, receive: false });
+  B.add(GEO.box, M(COL.mark, { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -16 }), marks, { shadow: false });
   B.add(GEO.box, M(opts.barrier ?? COL.concrete), bar);
   B.add(GEO.box, M(COL.steel), lamps);
   B.add(GEO.box, M(COL.steelDark), heads, { shadow: false });
@@ -218,18 +218,25 @@ function island(B, I, xStart, roadY, timing, finish) {
   B.add(fillGeo, M(COL.island), fill);
   B.add(new THREE.DodecahedronGeometry(0.6, 0), M(0xffffff, { flatShading: true }), rocks);
   // road ramp down to the portal, portal building, tunnel tube placeholder
-  const xp = cx + dir * a * 0.35, depth = -9;
+  // đường xuống sát mặt đảo rồi chui vào nhà cửa hầm; phần dốc xuống đáy biển nằm khuất trong nhà và dưới cát
+  const xp = cx + dir * a * 0.35, depth = 2.8, asph = [];
   const segN = 16;
   for (let i = 0; i < segN; i++) {
     const xa = xStart + dir * (i / segN) * (xp - xStart) * dir, xb = xStart + dir * ((i + 1) / segN) * (xp - xStart) * dir;
     const ya = lerp(roadY, depth, smooth(i / segN)), yb = lerp(roadY, depth, smooth((i + 1) / segN));
     const q = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.atan((yb - ya) / (xb - xa)));
-    road.push({ p: V((xa + xb) / 2, (ya + yb) / 2 - 0.6, 0), s: V(Math.abs(xb - xa) + 0.5, 1.2, 33), q, t0: finish[0], t1: finish[0] + 0.02, mode: 'pop' });
+    const x = (xa + xb) / 2, y = (ya + yb) / 2, len = Math.abs(xb - xa) + 0.5, tt = { t0: finish[0], t1: finish[0] + 0.02, mode: 'pop' };
+    road.push({ p: V(x, y - 0.6, 0), s: V(len, 1.2, 33), q, ...tt }, { p: V(x, Math.min(ya, yb) / 2 - 0.7, 0), s: V(len, Math.min(ya, yb), 31), ...tt });
+    for (const z of [-1, 1]) road.push({ p: V(x, y + 0.5, z * 16.2), s: V(len, 1.1, 0.5), q, ...tt });
+    asph.push({ p: V(x, y + 0.06, 0), s: V(len, 0.14, 31.5), q, ...tt });
   }
-  for (const z of [-1, 1]) road.push({ p: V((xStart + xp) / 2, 2.5, z * 18), s: V(Math.abs(xp - xStart) * 0.85, 5, 1.2), t0: finish[0], t1: finish[0] + 0.02, mode: 'grow' });
+  for (const z of [-1, 1]) asph.push({ p: V(xp - dir * 5.2, depth + 3.6, z * 8), s: V(0.6, 7, 14), t0: finish[0] + 0.02, t1: finish[0] + 0.05, mode: 'pop' });
   bld.push({ p: V(xp + dir * 30, 9, 0), s: V(70, 18, 70), t0: finish[0] + 0.02, t1: finish[0] + 0.05, mode: 'grow', color: COL.roof });
   bld.push({ p: V(xp + dir * 30, 19, 0), s: V(40, 3, 60), t0: finish[0] + 0.04, t1: finish[0] + 0.06, mode: 'pop', color: COL.glass });
   bld.push({ p: V(xp + dir * 110, 7, 45 * (I.side ?? 1)), s: V(60, 14, 40), t0: finish[0] + 0.04, t1: finish[0] + 0.07, mode: 'grow', color: 0xf0e6d2 });
+  B.add(GEO.box, M(COL.concrete), road);
+  B.add(GEO.box, M(COL.asphalt), asph);
+  B.add(GEO.box, M(0xffffff), bld);
   // immersed tunnel: dredged trench, then box elements floated out and lowered one after another onto the bed,
   // joined end to end; inside, two road bores (visible in section cuts) with traffic once open.
   const nT = I.tubes ?? 6, eL = I.elementLen ?? 180, tW = 37.95, tH = 11.4, bed = I.bed ?? Math.min(B.groundAt(xp + dir * 300), -10);
