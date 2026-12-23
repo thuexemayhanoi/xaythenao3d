@@ -6,6 +6,7 @@
 //   tools     { }                                                   đục, búa, nêm gỗ cắm trong khe đá, gáo rót nước (giả thuyết tách đá)
 //   rubble    { piles: [[x,z,r],...] }                              các đống đá vụn thải ra quanh hố
 //   footprint { w: 69.5, d: 30.9, cols: [17, 8] }                  mặt bằng đền Hy Lạp (Parthenon): nền + hàng cột thấp, để so tỉ lệ
+//   rain      { size: [w, h, d], count: 1200 }                      mưa: các vệt nước rơi trong một hộp
 //   kiln      { }                                                   lò nung cắt đôi: buồng lửa, tượng bên trong, khói
 //   well      { }                                                   giếng làng giữa ruộng, ống xuống tới đầu tượng dưới đất
 //   coil      { }                                                   tượng cắt dọc: chân đặc, thân rỗng gồm vòng đất cuộn
@@ -124,6 +125,12 @@ const PARTS = {
     for (let k = 1; k < nz - 1; k++) { const z = -d / 2 + 2 + k * (d - 4) / (nz - 1); put(-w / 2 + 2, z); put(w / 2 - 2, z); }
     g.add(inst);
     return { update() {}, anchor: () => g.localToWorld(new THREE.Vector3(0, 3, 0)) };
+  },
+  rain(g, rand, { size = [120, 80, 120], count = 1200 }) {
+    const [W, H, D] = size, inst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.04, 0.04, 1.6, 3), new THREE.MeshBasicMaterial({ color: 0xa8c8e8, transparent: true, opacity: 0.6 }), count);
+    const seeds = Array.from({ length: count }, () => [(rand() - 0.5) * W, rand() * H, (rand() - 0.5) * D]), m = new THREE.Matrix4();
+    g.add(inst);
+    return { update: t => { seeds.forEach(([x, y, z], i) => { m.makeTranslation(x, ((y - t * 22) % H + H) % H, z); inst.setMatrixAt(i, m); }); inst.instanceMatrix.needsUpdate = true; }, anchor: () => g.localToWorld(new THREE.Vector3(0, H / 2, 0)) };
   },
   kiln(g) {
     // half of a dome kiln cut on the x = 0 plane, seen from +x: fire box at the front, chamber with figures, chimney
