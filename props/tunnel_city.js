@@ -148,5 +148,6 @@ export default function cityProp(p) {
       for (const im of [park.lawn, park.trees, park.trunks]) im.instanceMatrix.needsUpdate = true;
     }
   }
+  group.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   return { group, update, anchor: i => new THREE.Vector3(p.viaduct ? ((p.viaduct.x0 ?? x0) + (i + 0.5) * (p.viaduct.span ?? 25)) : 0, p.viaduct?.y ?? 10, p.viaduct?.z ?? 0) };
 }

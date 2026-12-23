@@ -268,7 +268,8 @@
         }
       }
     ],
-    "gridX": 260
+    "gridX": 260,
+    "world": false
   },
   "props": [
     {
@@ -570,15 +571,9 @@
             0.48
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:0",
-            "dir": [
-              0.4,
-              0.25,
-              1
-            ],
-            "fromDist": 32,
-            "toDist": 12
+            "view": "mid",
+            "startDeg": 20,
+            "sweep": 10
           },
           "overlays": [
             {
@@ -1193,7 +1188,9 @@
             0.5
           ],
           "camera": {
-            "view": "mid"
+            "view": "cut",
+            "startDeg": -20,
+            "radius": 450
           },
           "hide": [
             "barsBasis",
@@ -1316,8 +1313,12 @@
             0.5
           ],
           "camera": {
-            "view": "mid",
-            "sweep": -10
+            "view": "behind",
+            "dir": [
+              0.5,
+              0.6,
+              1
+            ]
           },
           "overlays": [
             {
@@ -1493,7 +1494,9 @@
             0.5
           ],
           "camera": {
-            "view": "frontier"
+            "view": "mid",
+            "startDeg": -30,
+            "sweep": 10
           },
           "hide": [
             "barsBasis",
@@ -2155,14 +2158,19 @@
             1
           ],
           "camera": {
-            "view": "faceHigh",
-            "dir": [
-              0.721,
-              1.65,
-              0.493
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": -14.5,
+            "cutTo": -15,
+            "center": [
+              -150,
+              -94,
+              -15
             ],
-            "fromDist": 32.0,
-            "toDist": 16.0
+            "radius": 45,
+            "height": 3,
+            "startDeg": 20,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -2187,14 +2195,19 @@
             1
           ],
           "camera": {
-            "view": "face",
-            "dir": [
-              0.504,
-              0.44,
-              1.024
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": -14.5,
+            "cutTo": -15,
+            "center": [
+              -60,
+              -94,
+              -15
             ],
-            "fromDist": 21.0,
-            "toDist": 8.4
+            "radius": 70,
+            "height": 12,
+            "startDeg": -25,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -2453,14 +2466,19 @@
             1
           ],
           "camera": {
-            "view": "inside",
-            "dir": [
-              -0.784,
-              0.06,
-              0.632
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": -14.5,
+            "cutTo": -15,
+            "center": [
+              -120,
+              -94,
+              -15
             ],
-            "fromDist": 32.0,
-            "toDist": 11.2
+            "radius": 30,
+            "height": 1,
+            "startDeg": 5,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -2490,14 +2508,10 @@
             1
           ],
           "camera": {
-            "view": "behind",
-            "dir": [
-              -0.784,
-              0.175,
-              0.689
-            ],
-            "fromDist": 33.6,
-            "toDist": 19.2
+            "view": "cross",
+            "startDeg": 60,
+            "radius": 70,
+            "height": 10
           },
           "overlays": [
             {

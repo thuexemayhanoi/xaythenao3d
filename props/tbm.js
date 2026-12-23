@@ -169,6 +169,7 @@ export default function tbmProp(p) {
     muckIM.instanceMatrix.needsUpdate = true;
   }
 
+  group.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   return {
     group, update,
     anchor(i) {

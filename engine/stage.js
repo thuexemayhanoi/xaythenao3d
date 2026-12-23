@@ -218,4 +218,7 @@ window.auditAt = (shotId, u) => {
   }
   return { subject: subject / 14400, edges: edges / 14400, hole: skyPreset === 'space' ? 0 : holeAt(), thumb };
 };
+// Vùng bao của vật thể nhân bản chỉ được tính một lần, còn bản sao thì di chuyển theo tiến độ: không loại theo khung nhìn,
+// kẻo thợ, tàu, xe, lớp đổ bê tông biến mất giữa cảnh.
+scene.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
 window.ready = true;

@@ -42,8 +42,28 @@ export default function bridgeStrait(p) {
   floor.rotation.x = -Math.PI / 2; floor.position.y = deep - 0.3; group.add(floor);
   // one water body per side (its lower part sits hidden inside the ground)
   let bedMin = 0; for (let i = 0; i <= 40; i++) bedMin = Math.min(bedMin, surf(-L / 2 + L * i / 40));
-  for (const [x0, x1, z0, z1] of [[-far, -L / 2, -far, far], [L / 2, far, -far, far], [-L / 2, L / 2, -far, -D / 2], [-L / 2, L / 2, D / 2, far]]) {
+  if (!p.dry) for (const [x0, x1, z0, z1] of [[-far, -L / 2, -far, far], [L / 2, far, -far, far], [-L / 2, L / 2, -far, -D / 2], [-L / 2, L / 2, D / 2, far]]) {
     const w = box(water, x0, x1, bedMin - 1, sea, z0, z1, false); w.renderOrder = 2;
+  }
+  // dry mode with a town around the block: street grid and blocks of buildings
+  if (p.city) {
+    const c = p.city, R = c.radius ?? 1400, gap = c.margin ?? 30, cell = c.cell ?? 110, hs = c.heights ?? [12, 70];
+    const cols = c.colors ?? [0xb9a48c, 0x9c6b4e, 0xd8cfc0, 0x7f8c99, 0xc9b79a, 0x6e5a4a, 0xa9b4bd];
+    for (let gx = -R; gx < R; gx += cell) for (let gz = -R; gz < R; gz += cell) {
+      const cx = gx + cell / 2, cz = gz + cell / 2;
+      if (Math.abs(cx) < L / 2 + gap + cell / 2 && Math.abs(cz) < D / 2 + gap + cell / 2) continue;
+      if (Math.hypot(cx, cz) > R) continue;
+      const top = surf(cx) + 0.05;
+      box(M(0x56585c), gx, gx + cell, top, top + 0.1, gz, gz + 14, false);               // street
+      box(M(0x56585c), gx, gx + 14, top, top + 0.1, gz, gz + cell, false);
+      const k = Math.abs(Math.round(cx * 7 + cz * 13)) % 97;
+      const n = 2 + (k % 3);
+      for (let i = 0; i < n; i++) {
+        const w = (cell - 24) / n, x0 = gx + 18 + i * w, h = hs[0] + ((k * (i + 3) * 37) % 100) / 100 * (hs[1] - hs[0]) * (Math.hypot(cx, cz) < R * 0.5 ? 1 : 0.5);
+        const b = box(M(cols[(k + i) % cols.length]), x0, x0 + w - 4, top, top + h, gz + 20, gz + cell - 6);
+        if (b && h > 25) box(M(0x2f3b48, { roughness: 0.3 }), x0 + 1, x0 + w - 5, top + h * 0.1, top + h - 2, gz + 19.6, gz + 20.2, false); // glass front
+      }
+    }
   }
   const step = 50;
   column(-far, -L / 2, -far, far, surf(-L / 2));
@@ -118,6 +138,7 @@ export default function bridgeStrait(p) {
       const o = new THREE.Mesh(geo, capMat(c)); o.scale.set(along === 'x' ? a1 - a0 : 0.4, y - yb, along === 'z' ? a1 - a0 : 0.4);
       o.position.set(along === 'x' ? (a0 + a1) / 2 : 0, (y + yb) / 2, along === 'z' ? (a0 + a1) / 2 : 0); g.add(o); y = yb;
     });
+    if (p.dry || top >= sea) return;
     const w = new THREE.Mesh(geo, capWater); w.scale.set(along === 'x' ? a1 - a0 : 0.4, sea - top, along === 'z' ? a1 - a0 : 0.4);
     w.position.set(along === 'x' ? (a0 + a1) / 2 : 0, (sea + top) / 2, along === 'z' ? (a0 + a1) / 2 : 0); w.renderOrder = 3; g.add(w);
   };

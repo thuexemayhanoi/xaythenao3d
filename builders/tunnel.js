@@ -382,7 +382,7 @@ export default function buildTunnel(P = {}) {
     }
     if (b.lining.final) {
       const ft = b.lining.finalT ?? t * 1.4, Ri = b.R - t * 0.98;
-      sets.final = mk(alongX(b.shape === 'horseshoe' ? horseshoeShape(Ri, b.hInv - t * 0.98, ft) : circleShape(Ri, ft), seg * 0.985), TUNNEL_COLORS.final, b.lining.finalAlt ?? 0xcac5b8);
+      sets.final = mk(alongX(b.shape === 'horseshoe' ? horseshoeShape(Ri, b.hInv - t * 0.98, ft) : circleShape(Ri, ft), seg * 0.985), TUNNEL_COLORS.final, b.lining.finalAlt ?? 0xbab4a6);
     }
     if (b.method === 'cutcover') sets.built = mk(alongX(boxShape(b.w, b.h, b.lining.t ?? 1.2, b.cells ?? 2), seg * 0.995), b.color ?? TUNNEL_COLORS.box, b.colorAlt ?? 0xcac6bc);
     // ống vách đá thô sau mọi đoạn đã đào (không để lòng núi rỗng), đèn trần, ống gió thi công
@@ -426,6 +426,20 @@ export default function buildTunnel(P = {}) {
         }
         group.add(fg); return fg;
       });
+    }
+    // máng cáp dọc vách và ray (hầm đường sắt) cho đoạn đã xong
+    if (b.method === 'natm' || b.method === 'tbm') {
+      sets.tray = new THREE.InstancedMesh(new THREE.BoxGeometry(seg * 1.002, 0.35, 0.6), M(0x4b5560), n); group.add(sets.tray);
+      if (b.deck && b.method === 'tbm' && b.deck.rails !== false) {
+        const rg = new THREE.BoxGeometry(seg * 1.002, 0.22, 0.16), r1 = rg.clone().translate(0, 0, -0.75), r2 = rg.clone().translate(0, 0, 0.75);
+        const sl = new THREE.BoxGeometry(0.3, 0.14, 2.6);
+        const merged = new THREE.BufferGeometry();
+        const parts = [r1, r2, ...[-0.4, -0.2, 0, 0.2, 0.4].map(f => sl.clone().translate(f * seg, -0.15, 0))];
+        const pos = [], idx = []; let off = 0;
+        for (const g of parts) { const gi = g.index ? g : g.toNonIndexed(); const a = gi.attributes.position.array; for (let i = 0; i < a.length; i++) pos.push(a[i]); (gi.index ? Array.from(gi.index.array) : []).forEach(v => idx.push(v + off)); off += a.length / 3; }
+        merged.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); merged.setIndex(idx); merged.computeVertexNormals();
+        sets.rail = new THREE.InstancedMesh(merged, M(0x8a96a3, { metalness: 0.4, roughness: 0.4 }), n); group.add(sets.rail);
+      }
     }
     if (b.deck) {
       const dw = b.deck.w ?? (b.shape === 'box' ? b.w - 3 : b.R * 1.5);
@@ -569,6 +583,13 @@ export default function buildTunnel(P = {}) {
           const finished = p >= (b.ductOff ?? (b.lining.final ? b.lining.final[1] : 0.9));
           put(sets.duct, hd && !finished && k % 1 === 0, b.shape === 'horseshoe' ? b.R * 0.62 : b.R * 0.6);
           if (sets.duct && hd && !finished && !skip) { ps.set(x, y + b.R * 0.72, b.z - b.R * 0.62); sc.set(1, 1, 1); m4.compose(ps, q, sc); sets.duct.setMatrixAt(k, m4); }
+          const fin = inAny(st.final, x) || (b.lining.type === 'segments' && inAny(st.lined, x) && p > (b.deck ? b.deck.build[0] : 0.9));
+          if (sets.tray) { if (fin && !skip) { ps.set(x, y + b.R * 0.05, b.z - b.R * 0.86); sc.set(1, 1, 1); m4.compose(ps, q, sc); sets.tray.setMatrixAt(k, m4); } else sets.tray.setMatrixAt(k, zero); }
+          if (sets.rail) {
+            const g = win(p, b.deck.build), xa = b.deck.from ?? b.x0, xb = b.deck.to ?? b.x1;
+            const on = g > 0 && (xa < xb ? x <= xa + (xb - xa) * g : x >= xa + (xb - xa) * g) && !skip;
+            if (on) { ps.set(x, y + (b.deck.dy ?? -b.R * 0.62) + 0.33, b.z); sc.set(1, 1, 1); m4.compose(ps, q, sc); sets.rail.setMatrixAt(k, m4); } else sets.rail.setMatrixAt(k, zero);
+          }
           const lampOn = hd && k % 4 === 0 && !skip;
           if (lampOn) { ps.set(x, y + b.R * 0.8, b.z - b.R * 0.22); sc.set(1, 1, 1); m4.compose(ps, q, sc); sets.lamp.setMatrixAt(k, m4); }
           else sets.lamp.setMatrixAt(k, zero);
@@ -896,6 +917,8 @@ export default function buildTunnel(P = {}) {
     } : {}),
     ...(P.views || {}),
   };
+  // InstancedMesh: vùng bao chỉ tính một lần lúc tạo, các bản sao dời đi theo tiến độ sẽ bị cắt nhầm khỏi khung → tắt.
+  group.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   applyClip();
   api.setProgress(1);
   return api;
