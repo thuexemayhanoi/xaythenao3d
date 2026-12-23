@@ -12,4 +12,5 @@ runs:
         npm ci
         npm install --no-save playwright@1.63.0
         npx playwright install --with-deps chromium
-        sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg mesa-vulkan-drivers
+        echo "XTN_LAVAPIPE=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1)" >> "$GITHUB_ENV"

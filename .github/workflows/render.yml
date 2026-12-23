@@ -45,7 +45,7 @@ jobs:
     if: needs.plan.outputs.eps != '[]'
     strategy:
       fail-fast: false
-      max-parallel: 2 # từng đôi phim xong hẳn rồi mới tới đôi sau, để có phim xem sớm
+      max-parallel: 3 # ba phim một lúc: đủ kín 20 máy, mà vẫn có phim xem sớm
       matrix:
         ep: ${{ fromJSON(needs.plan.outputs.eps) }}
     uses: ./.github/workflows/film.yml

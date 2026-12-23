@@ -33,9 +33,15 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 const port = server.address().port;
 
-// Không dùng --use-angle=swiftshader: cờ đó đẩy cả khâu ghép trang và chụp ảnh qua bộ vẽ mềm, tốn CPU gấp nhiều lần (WebGL vẫn tự dùng SwiftShader).
-// Bỏ --disable-dev-shm-usage của Playwright: có nó, bộ nhớ ảnh nằm trên ổ đĩa thay vì RAM.
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], ignoreDefaultArgs: ['--disable-dev-shm-usage'] });
+// Bộ vẽ WebGL trên CPU. Đo trên máy GitHub, 4 luồng: SwiftShader đi kèm Chromium 804 ms/khung, lavapipe của Mesa 273 ms/khung, hình như nhau.
+// .github/actions/setup cài lavapipe và đặt XTN_LAVAPIPE; máy không có thì dùng SwiftShader.
+// Bỏ --disable-dev-shm-usage của Playwright để bộ nhớ ảnh nằm trong RAM thay vì trên ổ đĩa.
+const lvp = process.env.XTN_LAVAPIPE;
+const browser = await chromium.launch({
+  args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(lvp ? ['--use-gl=angle', '--use-angle=vulkan'] : [])],
+  ignoreDefaultArgs: ['--disable-dev-shm-usage'],
+  env: { ...process.env, ...(lvp ? { VK_DRIVER_FILES: lvp, VK_ICD_FILENAMES: lvp, LP_NUM_THREADS: '0', GALLIVM_PERF: 'no_aos_sampling', LP_PERF: 'no_rast_linear' } : {}) },
+});
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('console', m => m.type() === 'error' && console.error('PAGE', m.text()));
 let failed = null;
