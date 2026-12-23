@@ -1,6 +1,7 @@
 // Người và máy ở công trường, cỡ thật, để quay CẬN CẢNH (ở góc toàn cảnh người 1,75 m gần như không thấy).
 // { type: 'site_life', id, era: 'modern'|'early' (đầu thế kỷ 20: áo sơ mi, mũ vải, xẻng hơi nước, goòng chở đất)|'ancient', pos: [x,y,z], rotY, workers: 14, spread: 16, work: 'mix'|'haul'|'carry'|'stand',
 //   vehicles: [{ kind: 'dump'|'flatbed'|'mixer'|'excavator', from: [x,z], to: [x,z], speed: 4 }], stacks: 3, scaffold: true,
+//   band: 5,               // chỗ hẹp (đỉnh đê, mặt đập): mọi người nằm trong dải rộng band mét dọc trục x của nhóm
 //   follow: 'frontier' }      // follow: đi theo điểm đang thi công thay vì đứng ở pos
 // Neo cho máy quay/nhãn: "<id>:0" = giữa nhóm (cao 1 m), "<id>:1..n" = từng người, "<id>:100+i" = xe thứ i.
 import * as THREE from 'three';
@@ -65,7 +66,7 @@ function makeSpoilTrain() {
 
 const VEHICLES = { dump: () => makeDumpTruck(), flatbed: () => makeFlatbedTruck(), mixer: makeMixer, excavator: makeExcavator, steam: makeSteamShovel, train: makeSpoilTrain };
 
-export default function siteLife({ era = 'modern', workers = 14, spread = 16, work = 'mix', vehicles = [], stacks = 3, scaffold = false, follow, seed = 21, building } = {}) {
+export default function siteLife({ era = 'modern', workers = 14, spread = 16, work = 'mix', vehicles = [], stacks = 3, scaffold = false, follow, band, seed = 21, building } = {}) {
   const g = new THREE.Group(), rand = rng(seed), people = [], cars = [];
   const early = era === 'early', modern = era === 'modern';
   const vests = modern ? [0xf47b20, 0xd8e022, 0xf47b20, PALETTE.shirtBlue] : early ? [PALETTE.shirtWhite, 0x6f8fb0, 0x9c8a6e, 0x4a5a6a] : [PALETTE.shirtWhite, 0xd9b98a, 0xc9a26a];
@@ -76,11 +77,11 @@ export default function siteLife({ era = 'modern', workers = 14, spread = 16, wo
     const x = Math.cos(a) * r + (rand() - 0.5) * 5, z = Math.sin(a) * r + (rand() - 0.5) * 5;
     const kind = work === 'mix' ? ['carry', 'stand', 'walk', 'stand', 'pull'][i % 5] : work === 'haul' ? 'pull' : work;
     if (kind === 'carry') { const load = modern || early ? box(0.5, 0.35, 0.35, PALETTE.wood, 0, 1.95, 0.3) : makeStoneBlock({ w: 0.45, h: 0.3, d: 0.3, color: PALETTE.limestone }); if (!modern && !early) load.position.set(0, 1.8, 0.3); w.add(load); }
-    w.userData.site = { x, z, dir: rand() * Math.PI * 2, kind, ph: rand(), walk: kind === 'walk' || kind === 'carry' ? 4 + rand() * 4 : 0 };
+    w.userData.site = { x, z: band ? Math.max(-band / 2, Math.min(band / 2, z * 0.4)) : z, dir: band ? (rand() > 0.5 ? 1 : -1) * Math.PI / 2 : rand() * Math.PI * 2, kind, ph: rand(), walk: kind === 'walk' || kind === 'carry' ? 4 + rand() * 4 : 0 };
     g.add(w); people.push(w);
   }
   for (let k = 0; k < stacks; k++) {
-    const a = 1 + k * 2.1, x = Math.cos(a) * spread * 0.8, z = Math.sin(a) * spread * 0.8;
+    const a = 1 + k * 2.1, x = Math.cos(a) * spread * 0.8, z = band ? -band / 2 : Math.sin(a) * spread * 0.8;
     for (let i = 0; i < 6; i++) {
       const o = modern || early ? box(5, 0.28, 0.5, k % 2 ? PALETTE.steelDark : PALETTE.wood, x, 0.16 + Math.floor(i / 3) * 0.32, z + (i % 3) * 0.7)
         : makeStoneBlock({ w: 1.5, h: 1.1, d: 1.1, color: PALETTE.limestone });
