@@ -678,7 +678,7 @@
           "x0": -432,
           "x1": -304,
           "zBack": -13.8,
-          "zEdge": -10.8,
+          "zEdge": -12.2,
           "platformY": -23.6,
           "floors": [
             -20,
@@ -686,13 +686,18 @@
             -2
           ],
           "base": -28.8,
-          "people": 50
+          "people": 110,
+          "train": {
+            "z": -10.4,
+            "cars": 5,
+            "carLen": 20
+          }
         },
         {
           "x0": -38,
           "x1": 58,
           "zBack": -13.8,
-          "zEdge": -10.8,
+          "zEdge": -12.2,
           "platformY": -23.6,
           "floors": [
             -20,
@@ -700,7 +705,12 @@
             -2
           ],
           "base": -28.8,
-          "people": 40
+          "people": 90,
+          "train": {
+            "z": -10.4,
+            "cars": 4,
+            "carLen": 20
+          }
         }
       ]
     },
@@ -1335,6 +1345,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         },
         {
@@ -1344,8 +1360,17 @@
             0
           ],
           "camera": {
-            "view": "front"
-          }
+            "view": "streetBT",
+            "radius": 160,
+            "height": 60,
+            "startDeg": -30
+          },
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
+          ]
         },
         {
           "weight": 1,
@@ -1354,15 +1379,14 @@
             0
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:0",
-            "dir": [
-              -0.6,
-              0.4,
-              1
+            "view": "btCut",
+            "center": [
+              250,
+              4,
+              -30
             ],
-            "fromDist": 38,
-            "toDist": 9
+            "radius": 170,
+            "height": 55
           },
           "overlays": [
             {
@@ -1372,6 +1396,12 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         }
       ]
@@ -1576,15 +1606,10 @@
             0.26
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:5",
-            "dir": [
-              -0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 26,
-            "toDist": 12
+            "view": "btCut",
+            "startDeg": 15,
+            "radius": 85,
+            "height": 28
           },
           "overlays": [
             {
@@ -1808,6 +1833,12 @@
               "text": "TBM đào về ga Bến Thành",
               "from": 2
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         },
         {
@@ -1827,6 +1858,12 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         },
         {
@@ -1836,7 +1873,7 @@
             0.86
           ],
           "camera": {
-            "view": "inside"
+            "view": "mid"
           },
           "overlays": [
             {
@@ -1846,6 +1883,12 @@
               "from": 3,
               "to": 8
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         }
       ]
@@ -1860,7 +1903,14 @@
             0.6
           ],
           "camera": {
-            "view": "behind"
+            "view": "frontier",
+            "dir": [
+              0.5,
+              0.3,
+              1
+            ],
+            "fromDist": 30,
+            "toDist": 18
           },
           "overlays": [
             {
@@ -1869,6 +1919,12 @@
               "text": "Khiên đào Ø ~6,8 m",
               "from": 2
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         },
         {
@@ -1889,6 +1945,12 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         },
         {
@@ -1906,7 +1968,13 @@
             ],
             "fromDist": 24.0,
             "toDist": 9.6
-          }
+          },
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
+          ]
         }
       ]
     },
@@ -2123,15 +2191,10 @@
             0.72
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:5",
-            "dir": [
-              1,
-              0.25,
-              1
-            ],
-            "fromDist": 38,
-            "toDist": 12
+            "view": "wrongV",
+            "startDeg": 30,
+            "radius": 90,
+            "height": 30
           },
           "overlays": [
             {
@@ -2437,6 +2500,12 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         },
         {
@@ -2446,11 +2515,10 @@
             0.82
           ],
           "camera": {
-            "view": "hero",
-            "sweep": -12,
-            "startDeg": -17.9,
-            "radius": 922.8,
-            "height": 104.7
+            "view": "streetNH",
+            "startDeg": 30,
+            "radius": 140,
+            "height": 50
           },
           "overlays": [
             {
@@ -2480,6 +2548,12 @@
               ],
               "from": 0
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         }
       ]
@@ -2494,15 +2568,8 @@
             0.82
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeA:100",
-            "dir": [
-              -0.6,
-              0.4,
-              1
-            ],
-            "fromDist": 38,
-            "toDist": 15
+            "view": "portalB",
+            "startDeg": 20
           },
           "overlays": [
             {
@@ -2515,6 +2582,12 @@
               "text": "Tuyến trồi lên, chuyển sang cầu cạn",
               "from": 2
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         },
         {
@@ -2524,15 +2597,10 @@
             0.9
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "lifeB:0",
-            "dir": [
-              -0.6,
-              0.6,
-              1
-            ],
-            "fromDist": 38,
-            "toDist": 9
+            "view": "portalB",
+            "startDeg": -25,
+            "radius": 120,
+            "height": 50
           },
           "overlays": [
             {
@@ -2542,6 +2610,12 @@
               "from": 4,
               "to": 9
             }
+          ],
+          "hide": [
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         }
       ]
@@ -2625,8 +2699,10 @@
             "toDist": 12.8
           },
           "hide": [
-            "lifeA",
-            "lifeB"
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         },
         {
@@ -2636,18 +2712,13 @@
             1
           ],
           "camera": {
-            "view": "face",
-            "dir": [
-              -0.063,
-              0.154,
-              1.14
-            ],
-            "fromDist": 36.0,
-            "toDist": 14.4
+            "view": "front"
           },
           "hide": [
-            "lifeA",
-            "lifeB"
+            "claimBars",
+            "moneyBars",
+            "odaBars",
+            "wrongBars"
           ]
         }
       ]
@@ -2727,7 +2798,10 @@
             1
           ],
           "camera": {
-            "view": "concourseV"
+            "view": "btCut",
+            "startDeg": -10,
+            "radius": 45,
+            "height": -4
           },
           "overlays": [
             {
@@ -2759,12 +2833,7 @@
             1
           ],
           "camera": {
-            "view": "platformV",
-            "dir": [
-              -0.4,
-              0.15,
-              1
-            ]
+            "view": "concourseV"
           },
           "overlays": [
             {
@@ -2789,19 +2858,14 @@
             1
           ],
           "camera": {
-            "view": "concourseV",
-            "target": [
-              -400,
-              -9,
-              -12
-            ],
+            "view": "platformV",
             "dir": [
-              0.4,
-              0.25,
+              -0.5,
+              0.3,
               1
             ],
-            "fromDist": 30,
-            "toDist": 20
+            "fromDist": 32,
+            "toDist": 24
           },
           "overlays": [
             {
