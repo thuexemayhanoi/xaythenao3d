@@ -12,6 +12,11 @@ LIFE = ("life", "lifeCar", "lifeTop", "lifeTop2")
 def bars_view(pid, h, deg=0, r=2.6, sweep=20):
     return {"preset": "orbit", "center": f"{pid}:0", "radius": h * r, "height": h * 0.45, "startDeg": deg, "sweep": sweep, "fov": 40}
 
+def hall_views(i):
+    return {f"{i}View": {"preset": "orbit", "center": f"{i}:0", "radius": 22, "height": 2.5, "startDeg": 200, "sweep": 25, "fov": 60},
+            f"{i}Counters": {"preset": "zoomDetail", "target": f"{i}:1", "dir": [1, 0.4, 1], "fromDist": 26, "toDist": 14, "fovFrom": 55, "fovTo": 48},
+            f"{i}Cut": {"preset": "orbit", "center": f"{i}:2", "radius": 70, "height": 5, "startDeg": 75, "sweep": 15, "fov": 50}}
+
 
 def apply(code, MAP, props=(), views=None, hide_far=("city", "town"), default_hide=()):
     f = ROOT / "episodes" / code / "episode.json"

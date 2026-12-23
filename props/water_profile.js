@@ -1,9 +1,19 @@
 // Mặt cắt dọc toàn tuyến kênh dạng bậc thang (sơ đồ 3D): đất nâu, nước xanh theo từng mức.
-// { type: 'water_profile', id, pos, rotY, steps: [[len, level], ...] (m), base: -20, width: 60, vScale: 6, labels? }
+// { type: 'water_profile', id, pos, rotY, steps: [[len, level], ...] (m), base: -20, width: 60, vScale: 6,
+//   marks: [{ at: k, text: 'Nam Vượng ~42 m' }] (cờ cắm trên đoạn k) }
 // Mặc định: biển → 3 bậc lên → hồ → 3 bậc xuống → biển (Panama). Neo "<id>:k" = mặt nước đoạn thứ k.
 import * as THREE from 'three';
 import { mat, mesh } from '../kit/materials.js';
 import { makeWater, WATER } from './sea.js';
+
+function textPlane(text, h) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), px = 96, font = `800 ${px}px 'Be Vietnam Pro', sans-serif`;
+  g.font = font; c.width = Math.ceil(g.measureText(text).width) + 56; c.height = px * 1.5;
+  g.fillStyle = 'rgba(20,24,30,0.88)'; g.beginPath(); g.roundRect(0, 0, c.width, c.height, 24); g.fill();
+  g.font = font; g.fillStyle = '#ffd21f'; g.textBaseline = 'middle'; g.fillText(text, 28, c.height / 2 + 4);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(new THREE.PlaneGeometry(h * c.width / c.height, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, toneMapped: false, fog: false }));
+}
 
 export default function waterProfile(p) {
   const V = p.vScale ?? 6, wd = p.width ?? 60, base = (p.base ?? -14) * V;
@@ -25,6 +35,11 @@ export default function waterProfile(p) {
     }
     tops.push(new THREE.Vector3(x + len / 2, y + 4, 0));
     x += len;
+  });
+  (p.marks || []).forEach(m => {
+    const tp = tops[m.at] || tops[0], hgt = m.height ?? 60;
+    const pole = mesh(new THREE.CylinderGeometry(0.8, 0.8, hgt, 8), mat(0xe8473d)); pole.position.set(tp.x, tp.y + hgt / 2, wd * 0.2); group.add(pole);
+    const t = textPlane(m.text, m.size ?? 14); t.position.set(tp.x, tp.y + hgt + 8, wd * 0.2); group.add(t);
   });
   return { group, update() {}, anchor(i) { group.updateMatrixWorld(true); return group.localToWorld((tops[i] || tops[0]).clone()); } };
 }
