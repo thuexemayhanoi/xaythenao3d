@@ -90,7 +90,7 @@
       "type": "bars",
       "pos": [
         -120,
-        0,
+        22.5,
         200
       ],
       "height": 40,
@@ -126,7 +126,7 @@
       "type": "bars",
       "pos": [
         60,
-        0,
+        22.5,
         200
       ],
       "height": 40,
@@ -151,7 +151,7 @@
       "type": "bars",
       "pos": [
         220,
-        0,
+        22.5,
         200
       ],
       "height": 40,
@@ -180,7 +180,7 @@
       "type": "bars",
       "pos": [
         -120,
-        0,
+        22.5,
         320
       ],
       "height": 40,
@@ -205,7 +205,7 @@
       "type": "bars",
       "pos": [
         60,
-        0,
+        22.5,
         320
       ],
       "height": 40,
@@ -667,21 +667,22 @@
         {
           "weight": 1,
           "progress": [
-            0.3,
-            0.35
+            0.12,
+            0.16
           ],
           "camera": {
-            "view": "life5"
+            "view": "blockLift"
           },
           "overlays": [],
           "hide": [
-            "eng",
-            "tow",
-            "barsGT",
             "barsC",
+            "barsGT",
             "barsP",
             "barsR",
-            "barsY"
+            "barsY",
+            "eng",
+            "life",
+            "tow"
           ]
         }
       ]
@@ -980,7 +981,8 @@
             "decks:end"
           ],
           "camera": {
-            "view": "side"
+            "view": "deckTop",
+            "startDeg": 60
           },
           "overlays": [],
           "hide": [
@@ -1045,17 +1047,8 @@
             0.9
           ],
           "camera": {
-            "view": "dockWall",
-            "from": [
-              -203.3,
-              40.0,
-              93.12
-            ],
-            "to": [
-              -35.4,
-              38.75,
-              72.98
-            ]
+            "view": "cutX",
+            "startDeg": 140
           },
           "overlays": [],
           "hide": [
@@ -1334,10 +1327,12 @@
             1
           ],
           "camera": {
-            "view": "flood",
-            "startDeg": 365,
-            "radius": 132.48,
-            "height": 15.84
+            "view": "pools",
+            "dir": [
+              0.5,
+              0.8,
+              -0.3
+            ]
           },
           "overlays": [
             {
@@ -1867,14 +1862,16 @@
             1
           ],
           "camera": {
-            "view": "stern",
-            "dir": [
-              0.031,
-              0.297,
-              -1.118
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              0
             ],
-            "fromDist": 199.68,
-            "toDist": 112.32
+            "radius": 430,
+            "height": 70,
+            "startDeg": 215,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1959,7 +1956,8 @@
             "barsY"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     }
   ],
   "world": {

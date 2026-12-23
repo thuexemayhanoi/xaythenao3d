@@ -8,6 +8,7 @@
 
 TRỐNG: công trình + đạo cụ chiếm < 4% khung ở giữa cảnh (tính cả bóng đổ).
 PHẲNG: gần như không có đường nét (mặt đất, mặt tường trơn choán khung).
+NỀN XA: hơn 35% khung là nền xa vẽ sẵn của vòm trời (kit/farground.js): mô hình nhỏ quá hoặc mặt cắt chưa kín khung.
 LẶP:   giữa cảnh gần trùng hình với một cảnh trước đó trong tập.
 """
 import argparse, json, subprocess, sys
@@ -19,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from make_film import timed_episode
 from script_check import text_timeline
 
-EMPTY, FLAT, SAME = 0.04, 0.03, 5.0
+EMPTY, FLAT, SAME, HOLE = 0.04, 0.03, 5.0, 0.35
 
 
 def render(*args):
@@ -40,6 +41,9 @@ def audit(code, sheet=None):
         return code, None, [("", "LỖI", (r.stderr.strip().splitlines() or ["?"])[-1])]
     shots, bad = json.loads(r.stdout.strip().splitlines()[-1]), []
     for i, s in enumerate(shots):
+        hole = max(x["hole"] for x in s["at"])
+        if hole > HOLE:
+            bad.append((s["id"], "NỀN XA", f"{hole:.0%} khung"))
         subj, edge = s["at"][1]["subject"], s["at"][1]["edges"]
         if subj < EMPTY:
             bad.append((s["id"], "TRỐNG", f"{subj:.1%} khung"))
@@ -52,6 +56,7 @@ def audit(code, sheet=None):
                 if diff < SAME:
                     bad.append((s["id"], "LẶP", f"giống {p['id']} ({diff:.1f})"))
                     break
+    (ROOT / "build" / code / "audit" / "hole.json").write_text(json.dumps({s["id"]: max(x["hole"] for x in s["at"]) for s in shots}))
     if sheet:
         r = render("--json", rel, "--sheet", (Path(sheet).resolve() / f"{code}.jpg"), "--w", 1920, "--h", 1080)
         if r.returncode:

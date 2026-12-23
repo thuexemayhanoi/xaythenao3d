@@ -17,7 +17,7 @@ const win = (p, [a, b]) => clamp01((p - a) / (b - a));
 const TUFF = 0xa39686, RED = 0xa4472d, ROCK = 0x9b8f82;
 
 // One moai, origin at the base, facing +z. Height ~4.5 m.
-function makeMoaiMesh(m, red) {
+export function makeMoaiMesh(m, red) {
   const g = new THREE.Group();
   const part = (geo, x, y, z, mm = m) => { const s = new THREE.Mesh(geo, mm); s.position.set(x, y, z); s.castShadow = s.receiveShadow = true; g.add(s); return s; };
   part(new THREE.CylinderGeometry(1.0, 1.25, 2.4, 4, 1).rotateY(Math.PI / 4).scale(1, 1, 0.62).translate(0, 1.2, 0), 0, 0, 0); // torso
@@ -42,13 +42,37 @@ export default function moai(p) {
   // Quarry slope: a wedge of tuff rising toward -x, with niches.
   const QX = -70, slopeLen = 40, slopeH = 18;
   const V = (x, y) => new THREE.Vector2(x, y);
-  const sh = new THREE.Shape([V(QX, 0), V(QX - 25, slopeH), V(QX - 90, slopeH), V(QX - 90, 0)]);
+  const sh = new THREE.Shape([V(QX, 0), V(QX - 25, slopeH), V(QX - 36, slopeH), V(QX - 90, 1), V(QX - 90, 0)]); // narrow crest, back slope under the hill
   const wedge = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 70, bevelEnabled: false }).translate(0, 0, -35), rock);
   wedge.castShadow = wedge.receiveShadow = true; g.add(wedge);
+  // The wedge is the quarry face cut into the flank of the Rano Raraku cone: grassy mounds hide its box edges
+  // (sides and back) so it reads as part of a hill, not a slab standing on the plain.
+  {
+    const hillM = new THREE.MeshStandardMaterial({ color: 0x7f9a52, roughness: 1 });
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (const [x, y, z, r, sy] of [[QX - 46, -9, -46, 42, 0.6], [QX - 46, -9, 46, 42, 0.6], [QX - 88, -16, 0, 62, 0.55], [QX - 80, -12, -78, 50, 0.5], [QX - 80, -12, 78, 50, 0.5]]) {
+      const geo = new THREE.SphereGeometry(r, 40, 20), pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) { const k = 1 + (rnd() - 0.5) * 0.03; pos.setXYZ(i, pos.getX(i) * k, pos.getY(i) * k, pos.getZ(i) * k); }
+      geo.computeVertexNormals();
+      const h = new THREE.Mesh(geo, hillM); h.scale.set(1, sy, 1); h.position.set(x, y, z); h.receiveShadow = true; g.add(h);
+    }
+  }
   const ang = Math.atan2(slopeH, 25);
   // point on the slope at fraction s (0 = foot at x = QX, 1 = top)
   const slopeAt = s => new THREE.Vector3(QX - 25 * s, slopeH * s, 0);
 
+  // Carving niches and half-cut outlines all over the face (darker hollows), so the slope reads as a worked quarry
+  {
+    const nM = new THREE.MeshStandardMaterial({ color: 0x7d7166, roughness: 1 }), nG = new THREE.BoxGeometry(4.8, 0.3, 1.9);
+    const im = new THREE.InstancedMesh(nG, nM, 34), q = new THREE.Quaternion(), e = new THREE.Euler(), m4 = new THREE.Matrix4();
+    let sd = 11; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 34; i++) {
+      const f = 0.12 + r() * 0.8, z = (r() - 0.5) * 62, pos = slopeAt(f);
+      e.set(0, 0, -ang); q.setFromEuler(e); q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (r() - 0.5) * 0.4));
+      m4.compose(new THREE.Vector3(pos.x, pos.y + 0.05, z), q, new THREE.Vector3(0.6 + r() * 0.6, 1, 0.7 + r() * 0.5)); im.setMatrixAt(i, m4);
+    }
+    im.receiveShadow = true; g.add(im);
+  }
   // Static statues in the quarry at different stages (decor): lying in the slope, some upright at its foot
   // (finished there before transport), the ~21.6 m unfinished giant ("El Gigante"), and statues abandoned on the road.
   const quarry = p.quarryStatues ?? [[0.55, -12], [0.55, 13], [0.75, -24], [0.42, 24], [0.85, 4]];

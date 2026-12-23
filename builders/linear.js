@@ -106,10 +106,10 @@ export default function linear(params = {}) {
     const s = secAt(x);
     let y = s.lvl;
     const i = secs.indexOf(s);
-    const prev = secs[i - 1], next = secs[i + 1];
+    const prev = secs[i - 1], next = secs[i + 1], rl = s.ramp ?? rampLen; // a section may set its own ramp length
     if (s.kind !== 'viaduct') {
-      if (next && x > s.x1 - rampLen) y = lerp(y, next.lvl, smooth((x - (s.x1 - rampLen)) / rampLen) * (next.kind === 'viaduct' ? 1 : 0.5));
-      if (prev && x < s.x0 + rampLen) y = lerp(y, prev.lvl, smooth(((s.x0 + rampLen) - x) / rampLen) * (prev.kind === 'viaduct' ? 1 : 0.5));
+      if (next && x > s.x1 - rl) y = lerp(y, next.lvl, smooth((x - (s.x1 - rl)) / rl) * (next.kind === 'viaduct' ? 1 : 0.5));
+      if (prev && x < s.x0 + rl) y = lerp(y, prev.lvl, smooth(((s.x0 + rl) - x) / rl) * (prev.kind === 'viaduct' ? 1 : 0.5));
     }
     return y;
   };
@@ -215,8 +215,12 @@ export default function linear(params = {}) {
   }
   B.add(GEO.box, M(0xffffff), portals);
   for (const s of tun) {
-    const hood = new THREE.Mesh(new THREE.CylinderGeometry(W / 2 + 1.5, W / 2 + 1.5, 16, 24, 1, true, -Math.PI / 2, Math.PI), M(COL.concrete, { side: THREE.DoubleSide }));
-    hood.rotation.z = -Math.PI / 2; hood.position.set(s.x0 - 8, s.lvl + 0.1, 0); hood.castShadow = true;
+    const hood = new THREE.Mesh(new THREE.CylinderGeometry(W / 2 + 1.5, W / 2 + 1.5, 32, 28, 1, true, Math.PI, Math.PI), M(COL.concrete, { side: THREE.DoubleSide }));
+    hood.rotation.z = -Math.PI / 2; hood.position.set(s.x0 - 19, s.lvl + 0.1, 0); hood.castShadow = true;
+    // arch ring at the mouth, and darkness inside (the hill face reaches x0 - 14, so without it the mouth shows grass)
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(W / 2 + 1.6, 0.7, 8, 28, Math.PI).rotateZ(Math.PI / 2), M(COL.concrete)); ring.rotation.x = -Math.PI / 2; ring.position.y = -16; hood.add(ring);
+    const dark = new THREE.Mesh(new THREE.CircleGeometry(W / 2 + 1.4, 28, Math.PI / 2, Math.PI), new THREE.MeshBasicMaterial({ color: 0x0c0e11, side: THREE.DoubleSide })); dark.rotation.x = -Math.PI / 2; dark.position.y = -6; hood.add(dark);
+    if (s.lvl > 0.6 && s.lvl < 7) for (const z of [-1, 1]) { const w = new THREE.Mesh(GEO.box, M(COL.concrete)); w.scale.set(s.lvl + 0.2, 32, 0.8); w.position.set(s.lvl / 2, 0, z * (W / 2 + 1.5)); w.castShadow = true; hood.add(w); } // side walls down to the ground
     const tp = lerp(S.tunnel[0], S.tunnel[1], 0.4) + 0.03;
     obj(hood); B.updaters = B.updaters || []; hood.userData.tp = tp; (B.hoods ||= []).push(hood);
   }

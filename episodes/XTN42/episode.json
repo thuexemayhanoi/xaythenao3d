@@ -49,7 +49,8 @@
       {
         "kind": "embankment",
         "len": 260,
-        "height": 4
+        "height": 4,
+        "ramp": 60
       },
       {
         "kind": "tunnel",
@@ -210,11 +211,11 @@
       "type": "line_kit",
       "kind": "station",
       "pos": [
-        350,
+        368,
         4,
         0
       ],
-      "len": 200,
+      "len": 170,
       "width": 12,
       "base": 4,
       "towers": 30
@@ -1535,7 +1536,16 @@
             "tunnel:end"
           ],
           "camera": {
-            "view": "top@portal"
+            "preset": "orbit",
+            "center": [
+              480,
+              6,
+              0
+            ],
+            "radius": 62,
+            "height": 16,
+            "startDeg": 246,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -2255,7 +2265,7 @@
           "camera": {
             "preset": "orbit",
             "center": [
-              350,
+              368,
               8,
               0
             ],
@@ -2294,16 +2304,23 @@
             1
           ],
           "camera": {
-            "preset": "orbit",
-            "center": [
-              350,
-              8,
+            "preset": "dolly",
+            "from": [
+              452,
+              10,
+              -9
+            ],
+            "to": [
+              420,
+              10,
+              -9
+            ],
+            "target": [
+              300,
+              6,
               0
             ],
-            "radius": 90,
-            "height": 18,
-            "startDeg": 130,
-            "sweep": 12
+            "fov": 50
           },
           "overlays": [
             {
@@ -2342,7 +2359,7 @@
           "camera": {
             "preset": "orbit",
             "center": [
-              350,
+              368,
               8,
               0
             ],
@@ -2452,18 +2469,18 @@
           "camera": {
             "preset": "dolly",
             "from": [
-              262,
-              12,
+              286,
+              8,
               -9
             ],
             "to": [
-              300,
-              12,
+              320,
+              8,
               -9
             ],
             "target": [
-              420,
-              9,
+              440,
+              6,
               0
             ],
             "fov": 50
@@ -2556,7 +2573,8 @@
             "trainS2"
           ]
         }
-      ]
+      ],
+      "sky": "golden"
     },
     {
       "id": "outro",

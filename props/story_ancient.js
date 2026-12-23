@@ -15,7 +15,7 @@
 //             explode > 0 tách rời đầu / thân / tay / chân (chế tác từng phần rồi lắp)
 //   weapons   { }                                                   giá vũ khí đồng: nỏ, giáo, kích, bó tên
 //   tombcut   { }                                                   mặt cắt gò lăng: lớp đất nện, địa cung, sông thủy ngân ánh bạc
-//   haul      { path, speed: 0.8, pullers: 16, stone: [w, h, d], color }  khối đá nằm trên xe trượt gỗ, ray gỗ lót, hai hàng người kéo dây
+//   haul      { path, speed: 0.8, pullers: 16, stone: [w, h, d], color, moai }  khối đá nằm trên xe trượt gỗ, ray gỗ lót, hai hàng người kéo dây
 //   kiln      { }                                                   lò nung cắt đôi: buồng lửa, tượng bên trong, khói
 //   well      { }                                                   giếng làng giữa ruộng, ống xuống tới đầu tượng dưới đất
 //   coil      { }                                                   tượng cắt dọc: chân đặc, thân rỗng gồm vòng đất cuộn
@@ -38,6 +38,7 @@ import { mat, mesh, PALETTE } from '../kit/materials.js';
 import { makeWorker, setWorkerPose } from '../kit/worker.js';
 import { makeStoneBlock } from '../kit/stone.js';
 import { rng } from '../kit/noise.js';
+import { makeMoaiMesh } from './moai.js';
 
 const box = (w, h, d, c, x = 0, y = 0, z = 0) => { const m = mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.position.set(x, y + h / 2, z); return m; };
 const person = (rand, opts = {}) => makeWorker({ shirt: rand() > 0.5 ? PALETTE.shirtWhite : 0xd9b98a, pants: 0xf2ead6, skin: rand() > 0.5 ? PALETTE.skin : PALETTE.skinDark, hat: rand() > 0.5 ? 'cloth' : 'none', ...opts });
@@ -159,20 +160,24 @@ function warrior(rand, pose = 'spear', paint = false, explode = 0) {
 }
 
 const PARTS = {
-  tools(g, rand) {
-    const rock = 0x4a4642, wood = PALETTE.wood, iron = 0x5a5f66;
+  tools(g, rand, { color = 0x4a4642 }) {
+    const rock = color, wood = PALETTE.wood, iron = 0x5a5f66;
     g.add(box(6, 1.6, 3, rock, -1.6, 0, 0)); g.add(box(6, 1.6, 3, rock, 1.6, 0, -0.1));   // two halves of a block, split along a crack
     g.add(box(0.12, 1.2, 3.02, 0x1e1c1a, 0, 0.5, 0));                                   // the crack
     for (let k = 0; k < 4; k++) g.add(box(0.22, 0.6, 0.35, wood, 0, 1.35, -1.1 + k * 0.75)); // wooden wedges in the crack
-    const chisel = mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.7, 6), mat(iron)); chisel.position.set(2.5, 1.95, 0.6); chisel.rotation.z = 0.3; g.add(chisel);
-    const hammer = new THREE.Group(); hammer.add(box(0.35, 0.25, 0.25, iron, 0, 0.55, 0)); hammer.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.6, 6), mat(wood)));
-    hammer.position.set(2.8, 2.2, 0.6); hammer.rotation.z = -0.6; g.add(hammer);
+    // carver kneeling-height on the block: left hand holds the chisel on the crack, right arm swings a mallet
+    const w2 = person(rand); w2.position.set(1.1, 1.6, 0.9); w2.rotation.y = -Math.PI / 2; g.add(w2);
+    const { armL, armR } = w2.userData;
+    armL.rotation.x = -1.2;
+    const chisel = mesh(new THREE.CylinderGeometry(0.03, 0.02, 0.45, 6), mat(iron)); chisel.position.set(0, -0.55, 0.05); chisel.rotation.x = 0.4; armL.add(chisel);
+    const hammer = new THREE.Group(); hammer.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.45, 6), mat(wood))); hammer.add(box(0.12, 0.12, 0.26, iron, 0, 0.2, 0));
+    hammer.position.set(0, -0.5, 0); armR.add(hammer);
     const jug = mesh(new THREE.SphereGeometry(0.3, 10, 8), mat(0xa0583a)); jug.position.set(-0.4, 2.1, 1.4); g.add(jug);
     const drops = new THREE.Group(); g.add(drops);
     for (let k = 0; k < 6; k++) drops.add(mesh(new THREE.SphereGeometry(0.06, 6, 5), mat(0x5ab4ec)));
     const w = person(rand); w.position.set(-1.2, 1.6, 1.6); w.rotation.y = 2.4; g.add(w);
-    const w2 = person(rand); w2.position.set(3.4, 1.6, 0.9); w2.rotation.y = -1.6; g.add(w2);
-    return { update: t => { drops.children.forEach((d, k) => { const u = (t * 1.2 + k / 6) % 1; d.position.set(-0.25 + u * 0.25, 2 - u * 0.6, 1.2 - u * 1.1); }); setWorkerPose(w2, 'pull', t * 0.8); hammer.rotation.z = -0.6 + 0.5 * Math.max(0, Math.sin(t * 5)); }, anchor: () => g.localToWorld(new THREE.Vector3(0, 1.6, 0)) };
+    w.userData.armR.rotation.x = -1.4; w.userData.armL.rotation.x = -1.2;
+    return { update: t => { drops.children.forEach((d, k) => { const u = (t * 1.2 + k / 6) % 1; d.position.set(-0.25 + u * 0.25, 2 - u * 0.6, 1.2 - u * 1.1); }); armR.rotation.x = -2.6 + 1.5 * Math.max(0, Math.sin(t * 5)); }, anchor: () => g.localToWorld(new THREE.Vector3(0, 1.6, 0)) };
   },
   rubble(g, rand, { piles = [[0, 0, 8]] }) {
     const geo = new THREE.DodecahedronGeometry(1, 0);
@@ -296,13 +301,16 @@ const PARTS = {
     g.add(box(4, 2, 2.5, 0x2a1e18, 0, -15.1, -8));                                // coffin chamber
     return { update() {}, anchor: i => g.localToWorld(new THREE.Vector3(0, i ? -10 : 8, -4)) };
   },
-  haul(g, rand, { path = [[0, -40], [0, 40]], speed = 0.8, pullers = 16, stone = [1.1, 0.9, 3], color = 0x7f95a8 }) {
+  haul(g, rand, { path = [[0, -40], [0, 40]], speed = 0.8, pullers = 16, stone = [1.1, 0.9, 3], color = 0x7f95a8, moai = false }) {
     const wood = PALETTE.wood;
     return movers(g, rand, { count: 1, path, speed }, () => {
       const e = new THREE.Group();
       for (const x of [-0.6, 0.6]) e.add(box(0.2, 0.25, stone[2] + 1.2, wood, x, 0.25, 0));          // sledge runners
       for (const z of [-1, 0, 1]) e.add(box(1.6, 0.12, 0.2, wood, 0, 0.5, z * stone[2] * 0.35));
-      const st = makeStoneBlock({ w: stone[0], h: stone[1], d: stone[2], color }); st.position.y = 0.62; e.add(st);
+      let st;
+      if (moai) { st = makeMoaiMesh(mat(color, { flatShading: true })); st.scale.setScalar(stone[2] / 4.5); st.rotation.x = -Math.PI / 2; st.position.set(0, 0.62 + 0.75 * stone[2] / 4.5, stone[2] / 2); }  // lying face up, head to the back
+      else { st = makeStoneBlock({ w: stone[0], h: stone[1], d: stone[2], color }); st.position.y = 0.62; }
+      e.add(st);
       for (let k = -3; k <= 3; k++) e.add(box(2.2, 0.15, 0.25, wood, 0, 0, k * 1.6));               // timber rails under it
       const ws = [];
       const lead = 4 + Math.ceil(pullers / 2) * 1.1;
