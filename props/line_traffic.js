@@ -17,7 +17,7 @@ export default function lineTraffic(p) {
   const yAt = typeof road.y === 'function' ? road.y : () => road.y;
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qr = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
   const v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
-  let update;
+  let update, anchorFn = null;
 
   if (kind === 'cars') {
     const lanes = p.lanes ?? [-1.8, 1.8], per = p.perLane ?? 10;
@@ -66,6 +66,8 @@ export default function lineTraffic(p) {
     const pant = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x3a3f46 }), trains.length);
     body.castShadow = nose.castShadow = true;
     group.add(body, stripe, win, nose, pant);
+    const last = new THREE.Vector3(), lastMid = new THREE.Vector3();
+    anchorFn = i => (i === 1 ? last.clone() : lastMid.clone());
     const speed = p.speed ?? 80, period = Lr + nCars * look.len + 400;
     const zero = new THREE.Matrix4().makeScale(0, 0, 0);
     update = ctx => {
@@ -73,7 +75,9 @@ export default function lineTraffic(p) {
       group.visible = group.visible && on;
       if (!on) return;
       trains.forEach((tr, ti) => {
-        const head = ((tr.off + speed * ctx.t) % period) - 200;
+        // sync 'shot': the first train crosses the frame during each shot (for close tracking shots of the train)
+        const head = p.sync === 'shot' && ti === 0 ? Lr * ((p.syncFrom ?? 0.12) + 0.45 * ctx.u) + nCars * look.len * 0.5 : ((tr.off + speed * ctx.t) % period) - 200;
+        if (ti === 0) { const xh = tr.dir > 0 ? x0 + head : x1 - head; last.set(xh, yAt(xh) + look.h * 0.6, tr.z); lastMid.set(xh - tr.dir * nCars * look.len * 0.35, yAt(xh) + look.h * 0.6, tr.z); }
         for (let k = 0; k < nCars; k++) {
           const d = head - k * (look.len + 0.6), x = tr.dir > 0 ? x0 + d : x1 - d, i = ti * nCars + k;
           const inside = x > x0 - 2 && x < x1 + 2;
@@ -100,6 +104,7 @@ export default function lineTraffic(p) {
   }
   return {
     group, update,
-    anchor: () => { const x = (x0 + x1) / 2; return new THREE.Vector3(x, yAt(x) + 2, 0); },
+    // anchor 0: middle of the route; for trains 1 = nose of the first train, 2 = its middle (as of the last update)
+    anchor: i => { if (i && anchorFn) return anchorFn(i); const x = (x0 + x1) / 2; return new THREE.Vector3(x, yAt(x) + 2, 0); },
   };
 }
