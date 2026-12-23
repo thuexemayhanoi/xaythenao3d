@@ -1,0 +1,30 @@
+// Mặt cắt dọc toàn tuyến kênh dạng bậc thang (sơ đồ 3D): đất nâu, nước xanh theo từng mức.
+// { type: 'water_profile', id, pos, rotY, steps: [[len, level], ...] (m), base: -20, width: 60, vScale: 6, labels? }
+// Mặc định: biển → 3 bậc lên → hồ → 3 bậc xuống → biển (Panama). Neo "<id>:k" = mặt nước đoạn thứ k.
+import * as THREE from 'three';
+import { mat, mesh } from '../kit/materials.js';
+import { makeWater, WATER } from './sea.js';
+
+export default function waterProfile(p) {
+  const V = p.vScale ?? 6, wd = p.width ?? 60, base = (p.base ?? -14) * V;
+  const steps = p.steps ?? [[300, 0], [90, 8.7], [90, 17.4], [600, 26], [90, 17.4], [90, 8.7], [300, 0]];
+  const group = new THREE.Group(), tops = [];
+  const total = steps.reduce((a, s) => a + s[0], 0);
+  let x = -total / 2;
+  steps.forEach(([len, lvl], i) => {
+    const y = lvl * V, depth = (i === 0 || i === steps.length - 1 ? 13 : 13) * V;
+    const ground = mesh(new THREE.BoxGeometry(len, y - depth - base, wd * 1.6), mat(i % 2 ? 0xa8754a : 0x9c6b42));
+    ground.position.set(x + len / 2, base + (y - depth - base) / 2, 0); group.add(ground);
+    const bank = mesh(new THREE.BoxGeometry(len, depth + 3 * V, wd * 0.3), mat(0x7cb35a));
+    bank.position.set(x + len / 2, y - depth + (depth + 3 * V) / 2, -wd * 0.65); group.add(bank);
+    const w = makeWater({ rect: [x, -wd / 2, x + len, wd / 2], depth: 1, color: i === 3 ? WATER.lake : WATER.sea, opacity: 0.92 });
+    w.setSpan(y - depth, y); group.add(w.mesh);
+    if (i > 0 && i < steps.length - 1 && steps[i - 1][1] !== lvl) {
+      const wall = mesh(new THREE.BoxGeometry(6, depth + Math.abs(lvl - steps[i - 1][1]) * V + 3 * V, wd * 1.3), mat(0xdcd8cf));
+      wall.position.set(x, Math.max(y, steps[i - 1][1] * V) - (depth + Math.abs(lvl - steps[i - 1][1]) * V + 3 * V) / 2 + 3 * V, 0); group.add(wall);
+    }
+    tops.push(new THREE.Vector3(x + len / 2, y + 4, 0));
+    x += len;
+  });
+  return { group, update() {}, anchor(i) { group.updateMatrixWorld(true); return group.localToWorld((tops[i] || tops[0]).clone()); } };
+}
