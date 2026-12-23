@@ -144,5 +144,6 @@ export default function passProp(p) {
     anchors.push(() => group.localToWorld(new THREE.Vector3(pb * 0.6, y + hh * 0.5, 0)));
   }
 
+  group.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   return { group, update: ctx => update(ctx), anchor: i => (anchors[i] || anchors[0])() };
 }

@@ -155,6 +155,7 @@ export default function natmProp(p) {
     void blasted;
   }
 
+  group.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   return {
     group, update,
     anchor() {

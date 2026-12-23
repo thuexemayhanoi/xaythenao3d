@@ -39,5 +39,6 @@ export default function trafficProp(p) {
     }
     body.instanceMatrix.needsUpdate = band.instanceMatrix.needsUpdate = true;
   }
+  group.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   return { group, update, anchor: () => head.clone() };
 }
