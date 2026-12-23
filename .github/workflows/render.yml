@@ -16,10 +16,6 @@ on:
         description: 'Số máy render mỗi tập (mỗi máy ≤ 6 giờ)'
         default: '10'
 
-concurrency:
-  group: render-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -99,4 +95,13 @@ jobs:
         with:
           name: film-${{ matrix.ep }}
           path: renders/${{ matrix.ep }}/
-          retention-days: 30
+          retention-days: 90
+      - name: Bản 720p nhẹ để xem duyệt
+        run: |
+          mkdir xem && cp renders/${{ matrix.ep }}/*.md renders/${{ matrix.ep }}/*.jpg renders/${{ matrix.ep }}/*.srt xem/ || true
+          ffmpeg -loglevel error -i renders/${{ matrix.ep }}/${{ matrix.ep }}.mp4 -vf scale=-2:720 -c:v libx264 -preset slow -crf 27 -c:a aac -b:a 112k -movflags +faststart xem/${{ matrix.ep }}_720p.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xem-${{ matrix.ep }}
+          path: xem/
+          retention-days: 90

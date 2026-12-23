@@ -34,8 +34,8 @@
     {
       "id": "ramp",
       "type": "straightRamp",
-      "width": 14,
-      "slope": 0.12,
+      "width": 10,
+      "slope": 0.18,
       "color": 13213030
     },
     {
@@ -82,6 +82,126 @@
           520
         ]
       ]
+    },
+    {
+      "id": "foot",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        165,
+        0,
+        0
+      ],
+      "workers": 20,
+      "spread": 18,
+      "stacks": 4
+    },
+    {
+      "id": "top",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        45,
+        33.6,
+        0
+      ],
+      "workers": 15,
+      "spread": 16,
+      "stacks": 3,
+      "seed": 8
+    },
+    {
+      "id": "boats",
+      "type": "giza_kit",
+      "part": "boats",
+      "pos": [
+        -1100,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "quarry",
+      "type": "giza_kit",
+      "part": "quarry",
+      "pos": [
+        300,
+        0,
+        -330
+      ],
+      "rotY": 90
+    },
+    {
+      "id": "town",
+      "type": "giza_kit",
+      "part": "town",
+      "pos": [
+        330,
+        0,
+        330
+      ],
+      "rotY": 90
+    },
+    {
+      "id": "granite",
+      "type": "giza_kit",
+      "part": "granite",
+      "pos": [
+        215,
+        0,
+        -60
+      ],
+      "rotY": -90
+    },
+    {
+      "id": "inside",
+      "type": "giza_kit",
+      "part": "inside",
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "innerRamp",
+      "type": "giza_kit",
+      "part": "innerRamp",
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "spire",
+      "type": "giza_kit",
+      "part": "spire",
+      "pos": [
+        260,
+        0,
+        -60
+      ]
+    },
+    {
+      "id": "papyrus",
+      "type": "giza_kit",
+      "part": "papyrus",
+      "pos": [
+        200,
+        0,
+        200
+      ]
+    },
+    {
+      "id": "mound",
+      "type": "giza_kit",
+      "part": "mound",
+      "pos": [
+        0,
+        0,
+        0
+      ]
     }
   ],
   "shots": [
@@ -95,9 +215,22 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 20
+            "preset": "dolly",
+            "from": [
+              420,
+              12,
+              170
+            ],
+            "to": [
+              250,
+              34,
+              70
+            ],
+            "target": [
+              0,
+              60,
+              0
+            ]
           },
           "overlays": [
             {
@@ -107,18 +240,41 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.35,
+            0.355
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 140
+            "preset": "zoomDetail",
+            "target": "teams:3",
+            "dir": [
+              1,
+              0.35,
+              0.3
+            ],
+            "fromDist": 40,
+            "toDist": 16
           },
           "overlays": [
             {
@@ -128,18 +284,41 @@
               "from": 1,
               "to": 7
             }
-          ]
+          ],
+          "hide": [
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Mỗi khối trung bình"
         },
         {
           "weight": 1,
           "progress": [
-            1,
+            0.1,
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 260
+            "preset": "orbit",
+            "center": [
+              0,
+              30,
+              0
+            ],
+            "radius": 330,
+            "height": 190,
+            "startDeg": 50,
+            "sweep": 30
           },
           "overlays": [
             {
@@ -148,7 +327,25 @@
               "text": "2,3 triệu khối đá được đưa lên đỉnh Kim Tự Tháp bằng cách nào?",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Câu hỏi là"
         }
       ]
     },
@@ -162,9 +359,23 @@
             0.82
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 30
+            "preset": "dolly",
+            "from": [
+              -1330,
+              42,
+              210
+            ],
+            "to": [
+              -1240,
+              34,
+              170
+            ],
+            "target": [
+              -300,
+              45,
+              0
+            ],
+            "fov": 26
           },
           "overlays": [
             {
@@ -179,6 +390,22 @@
               "sub": "khoảng 2550 TCN",
               "from": 1
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
@@ -188,9 +415,16 @@
             0.83
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 100
+            "preset": "orbit",
+            "center": [
+              0,
+              55,
+              0
+            ],
+            "radius": 250,
+            "height": -40,
+            "startDeg": 68,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -200,7 +434,24 @@
               "from": 2,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Đây là thời của"
         },
         {
           "weight": 1,
@@ -209,10 +460,32 @@
             0.84
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 200
-          }
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              0
+            ],
+            "radius": 560,
+            "height": 230,
+            "startDeg": 125,
+            "sweep": 14
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Các nguồn lệch nhau"
         }
       ]
     },
@@ -226,8 +499,23 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 8
+            "preset": "dolly",
+            "from": [
+              195,
+              3,
+              195
+            ],
+            "to": [
+              172,
+              3,
+              172
+            ],
+            "target": [
+              0,
+              88,
+              0
+            ],
+            "fov": 55
           },
           "overlays": [
             {
@@ -237,6 +525,23 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
@@ -246,9 +551,27 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8,
-            "startDeg": 60
+            "preset": "dolly",
+            "from": [
+              250,
+              16,
+              -150
+            ],
+            "to": [
+              250,
+              16,
+              120
+            ],
+            "target": [
+              112,
+              8,
+              -60
+            ],
+            "targetEnd": [
+              112,
+              8,
+              60
+            ]
           },
           "overlays": [
             {
@@ -258,7 +581,25 @@
               "from": 1,
               "to": 7
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Mỗi cạnh đáy"
         },
         {
           "weight": 1,
@@ -267,9 +608,16 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 8,
-            "startDeg": 10
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 70,
+            "height": 430,
+            "startDeg": 45,
+            "sweep": 20
           },
           "overlays": [
             {
@@ -279,7 +627,25 @@
               "from": 1,
               "to": 7
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Thể tích"
         },
         {
           "weight": 1,
@@ -288,9 +654,16 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 8,
-            "startDeg": 200
+            "preset": "orbit",
+            "center": [
+              0,
+              60,
+              0
+            ],
+            "radius": 360,
+            "height": -45,
+            "startDeg": 88,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -305,13 +678,31 @@
               "at": [
                 0,
                 70,
-                115
+                60
               ],
               "text": "51 độ 50 phút",
               "sub": "độ nghiêng mặt bên",
               "from": 4.5
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Tổng khối lượng"
         }
       ]
     },
@@ -321,12 +712,19 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.45,
+            0.46
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 13
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              1,
+              0.6,
+              0.8
+            ],
+            "fromDist": 90,
+            "toDist": 35
           },
           "overlays": [
             {
@@ -336,18 +734,42 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.55,
+            0.6
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 80
+            "preset": "orbit",
+            "center": [
+              0,
+              30,
+              0
+            ],
+            "radius": 230,
+            "height": 90,
+            "startDeg": 95,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -357,18 +779,46 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Các cách tính khác"
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 14,
-            "startDeg": 20
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 2,
+            "cutTo": 2,
+            "center": [
+              0,
+              50,
+              0
+            ],
+            "radius": 290,
+            "height": 20,
+            "startDeg": 72,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -378,7 +828,24 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Nếu trừ phòng"
         }
       ]
     },
@@ -388,49 +855,84 @@
         {
           "weight": 1,
           "progress": [
-            0.05,
-            0.08
+            0,
+            0.045
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 14
+            "preset": "orbit",
+            "center": [
+              0,
+              5,
+              0
+            ],
+            "radius": 215,
+            "height": 70,
+            "startDeg": 62,
+            "sweep": 16
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                0,
-                8,
-                0
-              ],
+              "at": "mound:0",
               "text": "đồi đá gốc",
               "from": 2
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.08,
-            0.1
+            0.06,
+            0.08
           ],
           "camera": {
-            "view": "low",
-            "sweep": 14,
-            "startDeg": 120
+            "preset": "orbit",
+            "center": "quarry:0",
+            "radius": 85,
+            "height": 28,
+            "startDeg": 105,
+            "sweep": 14
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                60,
-                8,
-                60
-              ],
+              "at": "quarry:2",
               "text": "đá vôi lõi, đẽo thô",
               "from": 2
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Phần xây lên"
         }
       ]
     },
@@ -441,12 +943,15 @@
           "weight": 1,
           "progress": [
             0.9,
-            0.95
+            0.92
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 40
+            "preset": "orbit",
+            "center": "boats:0",
+            "radius": 62,
+            "height": 16,
+            "startDeg": 55,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -461,19 +966,55 @@
               "sub": "chở bằng thuyền trên sông Nile",
               "from": 1
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.95,
-            1
+            0.92,
+            0.95
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 150
-          }
+            "preset": "orbit",
+            "center": "boats:1",
+            "radius": 36,
+            "height": 8,
+            "startDeg": 120,
+            "sweep": 20
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Chúng ta biết điều này"
         },
         {
           "weight": 1,
@@ -482,23 +1023,109 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 250
+            "preset": "orbit",
+            "center": "papyrus:0",
+            "radius": 6.5,
+            "height": 4,
+            "startDeg": 15,
+            "sweep": 22
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                0,
-                20,
-                115
-              ],
+              "at": "papyrus:0",
               "text": "nhật ký Merer",
               "sub": "giấy cói, Wadi al-Jarf",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "mound"
+          ],
+          "say": "Đó là những cuộn giấy"
+        },
+        {
+          "weight": 1,
+          "say": "Một chuyến mất",
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "boats:3",
+            "radius": 48,
+            "height": 11,
+            "startDeg": 300,
+            "sweep": 18
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "extra": true
+        },
+        {
+          "weight": 1,
+          "say": "Nhật ký nói về",
+          "progress": [
+            0.6,
+            0.62
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              25,
+              0
+            ],
+            "radius": 250,
+            "height": 45,
+            "startDeg": 112,
+            "sweep": 12
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "extra": true
         }
       ]
     },
@@ -509,11 +1136,15 @@
           "weight": 1,
           "progress": [
             0.9,
-            1
+            0.95
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "preset": "orbit",
+            "center": "granite:1",
+            "radius": 75,
+            "height": 22,
+            "startDeg": 40,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -528,6 +1159,22 @@
               "sub": "nặng tới khoảng 80 tấn",
               "from": 1
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
@@ -537,9 +1184,12 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 120
+            "preset": "orbit",
+            "center": "boats:2",
+            "radius": 52,
+            "height": 20,
+            "startDeg": 235,
+            "sweep": 22
           },
           "overlays": [
             {
@@ -549,32 +1199,72 @@
               "from": 1,
               "to": 7
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Quãng đường chở"
         },
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10,
-            "startDeg": 10
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 2,
+            "cutTo": 2,
+            "center": [
+              0,
+              40,
+              0
+            ],
+            "radius": 185,
+            "height": -5,
+            "startDeg": 95,
+            "sweep": 6
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                0,
-                45,
-                0
-              ],
+              "at": "inside:0",
               "text": "phòng vua",
               "sub": "đá granit",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Đưa một khối nặng"
         }
       ]
     },
@@ -584,13 +1274,19 @@
         {
           "weight": 1,
           "progress": [
-            0.1,
-            0.2
+            0.12,
+            0.13
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 30
+            "preset": "zoomDetail",
+            "target": "teams:5",
+            "dir": [
+              -0.9,
+              0.4,
+              0.7
+            ],
+            "fromDist": 45,
+            "toDist": 18
           },
           "overlays": [
             {
@@ -600,17 +1296,43 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.2,
-            0.3
+            0.21
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "preset": "zoomDetail",
+            "target": [
+              113,
+              5,
+              50
+            ],
+            "dir": [
+              1,
+              0.18,
+              0.55
+            ],
+            "fromDist": 60,
+            "toDist": 26
           },
           "overlays": [
             {
@@ -620,7 +1342,25 @@
               "from": 1,
               "to": 7
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Các khối ở tầng dưới"
         },
         {
           "weight": 1,
@@ -629,9 +1369,16 @@
             0.4
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 10,
-            "startDeg": 90
+            "preset": "orbit",
+            "center": [
+              0,
+              12,
+              0
+            ],
+            "radius": 200,
+            "height": 75,
+            "startDeg": 115,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -641,7 +1388,24 @@
               "from": 1,
               "to": 7
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Một số khối trong"
         }
       ]
     },
@@ -655,10 +1419,34 @@
             0.35
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 11,
-            "startDeg": 0
-          }
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              0
+            ],
+            "radius": 330,
+            "height": 130,
+            "startDeg": 35,
+            "sweep": 20
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ]
         },
         {
           "weight": 1,
@@ -667,8 +1455,16 @@
             0.65
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 11
+            "preset": "orbit",
+            "center": [
+              0,
+              35,
+              0
+            ],
+            "radius": 300,
+            "height": 8,
+            "startDeg": 86,
+            "sweep": 10
           },
           "overlays": [
             {
@@ -678,7 +1474,25 @@
               "from": 1,
               "to": 9
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Hãy cắt tháp"
         },
         {
           "weight": 1,
@@ -687,10 +1501,35 @@
             0.9
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 180
-          }
+            "preset": "orbit",
+            "center": [
+              0,
+              30,
+              0
+            ],
+            "radius": 150,
+            "height": 330,
+            "startDeg": 20,
+            "sweep": 25
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Càng lên trên"
         }
       ]
     },
@@ -700,12 +1539,19 @@
         {
           "weight": 1,
           "progress": [
-            0.3,
-            0.4
+            0.48804,
+            0.48804
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 12
+            "preset": "zoomDetail",
+            "target": "top:0",
+            "dir": [
+              1,
+              0.45,
+              0.5
+            ],
+            "fromDist": 60,
+            "toDist": 30
           },
           "overlays": [
             {
@@ -715,36 +1561,76 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.4,
-            0.5
+            0.402
           ],
           "camera": {
             "preset": "zoomDetail",
             "target": "frontier",
             "dir": [
               1,
-              0.5,
-              1
+              0.3,
+              -0.5
             ],
-            "fromDist": 80,
-            "toDist": 30
-          }
+            "fromDist": 60,
+            "toDist": 28
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Phép tính này giả định"
         },
         {
           "weight": 1,
           "progress": [
             0.5,
-            0.6
+            0.505
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 200
+            "preset": "zoomDetail",
+            "target": "teams:2",
+            "dir": [
+              1,
+              0.7,
+              -1
+            ],
+            "fromDist": 110,
+            "toDist": 55
           },
           "overlays": [
             {
@@ -754,7 +1640,59 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Tính lại từ"
+        },
+        {
+          "weight": 1,
+          "say": "Nó cho thấy đây",
+          "progress": [
+            0.5,
+            0.5
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "quarry:1",
+            "dir": [
+              1,
+              0.45,
+              0.6
+            ],
+            "fromDist": 50,
+            "toDist": 22
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "extra": true
         }
       ]
     },
@@ -768,74 +1706,133 @@
             0.5
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": 30,
-            "radius": 260,
-            "radiusEnd": 340
+            "preset": "orbit",
+            "center": [
+              0,
+              18,
+              0
+            ],
+            "radius": 270,
+            "height": 28,
+            "startDeg": 140,
+            "sweep": 12
           },
           "overlays": [
             {
               "type": "label",
               "at": [
                 0,
-                80,
+                45,
                 0
               ],
               "text": "Giả thuyết",
               "from": 1
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.5,
-            0.52
+            0.5
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 140
+            "preset": "zoomDetail",
+            "target": "granite:0",
+            "dir": [
+              1,
+              0.35,
+              0.8
+            ],
+            "fromDist": 34,
+            "toDist": 14
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                0,
-                80,
-                0
-              ],
+              "at": "granite:0",
               "text": "Giả thuyết",
               "sub": "đường dốc, xe trượt, con lăn, đòn bẩy",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Các đề xuất gồm"
         },
         {
           "weight": 1,
           "progress": [
             0.52,
-            0.54
+            0.52
           ],
           "camera": {
-            "view": "top",
-            "sweep": 12,
-            "startDeg": 250
+            "preset": "zoomDetail",
+            "target": "foot:4",
+            "dir": [
+              0.5,
+              0.35,
+              1
+            ],
+            "fromDist": 26,
+            "toDist": 11
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                0,
-                80,
-                0
-              ],
+              "at": "foot:4",
               "text": "Giả thuyết",
               "sub": "chưa phải bản dựng đã xác nhận",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Trong cơ cấu thợ"
         }
       ]
     },
@@ -849,15 +1846,16 @@
             0.65
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "teams:1",
-            "dir": [
-              1,
-              0.4,
-              1
+            "preset": "orbit",
+            "center": [
+              0,
+              25,
+              190
             ],
-            "fromDist": 80,
-            "toDist": 30
+            "radius": 340,
+            "height": 95,
+            "startDeg": 62,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -877,6 +1875,21 @@
               "text": "Giả thuyết 1: dốc thẳng",
               "from": 7.5
             }
+          ],
+          "hide": [
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
@@ -886,9 +1899,22 @@
             0.66
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 60
+            "preset": "dolly",
+            "from": [
+              75,
+              120,
+              560
+            ],
+            "to": [
+              45,
+              80,
+              400
+            ],
+            "target": [
+              0,
+              20,
+              240
+            ]
           },
           "overlays": [
             {
@@ -898,7 +1924,23 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Một bài trên"
         },
         {
           "weight": 1,
@@ -907,9 +1949,16 @@
             0.66
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 200
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              150
+            ],
+            "radius": 30,
+            "height": 470,
+            "startDeg": 90,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -922,7 +1971,23 @@
               "text": "Giả thuyết 1: dốc thẳng",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Bài báo còn"
         }
       ]
     },
@@ -932,15 +1997,34 @@
         {
           "weight": 1,
           "progress": [
-            0.3,
-            0.4
+            0.35,
+            0.352
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11
+            "preset": "zoomDetail",
+            "target": "teams:4",
+            "dir": [
+              1,
+              0.06,
+              0
+            ],
+            "fromDist": 62,
+            "toDist": 32
           },
           "hide": [
-            "ramp"
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ],
           "overlays": [
             {
@@ -956,29 +2040,45 @@
           "weight": 1,
           "progress": [
             0.4,
-            0.5
+            0.4
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 11,
-            "startDeg": 120
+            "preset": "zoomDetail",
+            "target": "quarry:1",
+            "dir": [
+              1,
+              0.5,
+              -1
+            ],
+            "fromDist": 60,
+            "toDist": 24
           },
           "hide": [
-            "ramp"
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ],
           "overlays": [
             {
               "type": "label",
-              "at": [
-                0,
-                80,
-                0
-              ],
+              "at": "quarry:1",
               "text": "mỏ đá Hatnub",
               "sub": "không phải ở Giza",
               "from": 1
             }
-          ]
+          ],
+          "say": "Đó là bằng chứng"
         },
         {
           "weight": 1,
@@ -987,12 +2087,33 @@
             0.55
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 240
+            "preset": "orbit",
+            "center": [
+              0,
+              15,
+              0
+            ],
+            "radius": 260,
+            "height": 220,
+            "startDeg": 215,
+            "sweep": 14
           },
           "hide": [
-            "ramp"
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ],
           "overlays": [
             {
@@ -1002,7 +2123,8 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "say": "Nghiên cứu mới"
         }
       ]
     },
@@ -1012,11 +2134,19 @@
         {
           "weight": 1,
           "progress": [
-            0.3,
-            0.4
+            0.6,
+            0.63
           ],
           "camera": {
-            "view": "cut",
+            "preset": "orbit",
+            "center": [
+              0,
+              25,
+              80
+            ],
+            "radius": 310,
+            "height": 55,
+            "startDeg": 38,
             "sweep": 12
           },
           "overlays": [
@@ -1024,48 +2154,90 @@
               "type": "label",
               "at": [
                 0,
-                80,
+                75,
                 0
               ],
               "text": "Giả thuyết 2: dốc ngoài + dốc trong",
               "from": 1
             }
+          ],
+          "hide": [
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.4,
-            0.6
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 150
+            "preset": "orbit",
+            "center": [
+              0,
+              60,
+              0
+            ],
+            "radius": 300,
+            "height": 70,
+            "startDeg": 60,
+            "sweep": 18
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                0,
-                80,
-                0
-              ],
-              "text": "dốc ngoài: một phần ba phía dưới",
+              "at": "innerRamp:0",
+              "text": "dốc trong: hai phần ba phía trên",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Hai phần ba phía trên"
         },
         {
           "weight": 1,
           "progress": [
-            0.6,
-            0.75
+            0.9,
+            0.9
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12,
-            "startDeg": 20
+            "preset": "orbit",
+            "center": [
+              0,
+              70,
+              0
+            ],
+            "radius": 200,
+            "height": 150,
+            "startDeg": 150,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1075,7 +2247,24 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Nhưng Nature"
         }
       ]
     },
@@ -1089,9 +2278,12 @@
             0.71
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 0
+            "preset": "orbit",
+            "center": "town:0",
+            "radius": 105,
+            "height": 55,
+            "startDeg": 70,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1103,18 +2295,40 @@
               "from": 1,
               "to": 9
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.71,
-            0.715
+            0.71
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 90
+            "preset": "zoomDetail",
+            "target": "quarry:2",
+            "dir": [
+              1,
+              0.4,
+              -0.7
+            ],
+            "fromDist": 36,
+            "toDist": 16
           },
           "overlays": [
             {
@@ -1124,18 +2338,48 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "BBC chia ra"
         },
         {
           "weight": 1,
           "progress": [
-            0.715,
+            0.71,
             0.72
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 180
+            "preset": "dolly",
+            "from": [
+              -1560,
+              230,
+              -340
+            ],
+            "to": [
+              -1420,
+              190,
+              -260
+            ],
+            "target": [
+              -700,
+              0,
+              0
+            ]
           },
           "overlays": [
             {
@@ -1145,7 +2389,24 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Ai Cập thời đó"
         },
         {
           "weight": 1,
@@ -1154,9 +2415,12 @@
             0.72
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11,
-            "startDeg": 270
+            "preset": "orbit",
+            "center": "foot:0",
+            "radius": 10,
+            "height": 36,
+            "startDeg": 90,
+            "sweep": 20
           },
           "overlays": [
             {
@@ -1166,7 +2430,24 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Như vậy thợ"
         }
       ]
     },
@@ -1177,35 +2458,60 @@
           "weight": 1,
           "progress": [
             0.5,
-            0.55
+            0.5
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13
+            "preset": "zoomDetail",
+            "target": "town:1",
+            "dir": [
+              1,
+              0.5,
+              -0.6
+            ],
+            "fromDist": 45,
+            "toDist": 18
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                100,
-                5,
-                100
-              ],
+              "at": "town:1",
               "text": "lương thực thay cho tiền",
               "from": 1
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.55,
-            0.58
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13,
-            "startDeg": 130
+            "preset": "zoomDetail",
+            "target": "town:1",
+            "dir": [
+              1,
+              0.55,
+              -0.15
+            ],
+            "fromDist": 12,
+            "toDist": 5.5
           },
           "overlays": [
             {
@@ -1215,32 +2521,75 @@
               "from": 1,
               "to": 9
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Một bản chép lại"
         },
         {
           "weight": 1,
           "progress": [
-            0.58,
-            0.6
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 260
+            "preset": "dolly",
+            "from": [
+              402,
+              12,
+              322
+            ],
+            "to": [
+              368,
+              7,
+              330
+            ],
+            "target": [
+              326,
+              2,
+              334
+            ]
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                100,
-                5,
-                100
-              ],
+              "at": "town:0",
               "text": "không phải nô lệ",
               "sub": "Zahi Hawass",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Ông Zahi"
         }
       ]
     },
@@ -1254,9 +2603,16 @@
             0.63
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "startDeg": 0
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              120
+            ],
+            "radius": 400,
+            "height": 45,
+            "startDeg": 18,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1266,18 +2622,74 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
+        },
+        {
+          "weight": 1,
+          "say": "Nhưng ông viết hơn",
+          "progress": [
+            0.63,
+            0.63
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "foot:7",
+            "dir": [
+              1,
+              0.35,
+              -0.4
+            ],
+            "fromDist": 38,
+            "toDist": 16
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "extra": true
         },
         {
           "weight": 1,
           "progress": [
             0.63,
-            0.66
+            0.632
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10,
-            "startDeg": 90
+            "preset": "zoomDetail",
+            "target": "teams:1",
+            "dir": [
+              1,
+              0.3,
+              0.9
+            ],
+            "fromDist": 40,
+            "toDist": 17
           },
           "overlays": [
             {
@@ -1287,18 +2699,37 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Nhà nghiên cứu Vaclav"
         },
         {
           "weight": 1,
           "progress": [
-            0.66,
-            0.69
+            0.48804,
+            0.48804
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10,
-            "startDeg": 180
+            "preset": "orbit",
+            "center": "top:0",
+            "radius": 45,
+            "height": 40,
+            "startDeg": 130,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -1308,7 +2739,24 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Ông Hawass nêu"
         },
         {
           "weight": 1,
@@ -1317,22 +2765,44 @@
             0.7
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10,
-            "startDeg": 270
+            "preset": "orbit",
+            "center": [
+              60,
+              0,
+              0
+            ],
+            "radius": 640,
+            "height": 330,
+            "startDeg": 60,
+            "sweep": 10
           },
           "overlays": [
             {
               "type": "label",
               "at": [
                 0,
-                80,
+                70,
                 0
               ],
               "text": "các ước tính khác nhau",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Từ dưới 7.000"
         }
       ]
     },
@@ -1343,13 +2813,25 @@
           "weight": 1,
           "progress": [
             0.5,
-            0.55
+            0.51
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13,
-            "radius": 200,
-            "height": 30
+            "preset": "dolly",
+            "from": [
+              475,
+              42,
+              475
+            ],
+            "to": [
+              440,
+              30,
+              440
+            ],
+            "target": [
+              180,
+              15,
+              180
+            ]
           },
           "overlays": [
             {
@@ -1364,18 +2846,80 @@
               "sub": "chủ yếu thuộc thời Khafre và Menkaure",
               "from": 1
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
+        },
+        {
+          "weight": 1,
+          "say": "Khu này chủ yếu",
+          "progress": [
+            0.55,
+            0.55
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              405,
+              14,
+              300
+            ],
+            "to": [
+              372,
+              8,
+              318
+            ],
+            "target": [
+              325,
+              2,
+              326
+            ]
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "extra": true
         },
         {
           "weight": 1,
           "progress": [
             0.55,
-            0.6
+            0.55
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 120
+            "preset": "orbit",
+            "center": "town:0",
+            "radius": 20,
+            "height": 165,
+            "startDeg": 0,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -1385,7 +2929,24 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Nhà khảo cổ Mark"
         },
         {
           "weight": 1,
@@ -1394,23 +2955,43 @@
             0.65
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 13,
-            "startDeg": 240
+            "preset": "orbit",
+            "center": [
+              110,
+              0,
+              40
+            ],
+            "radius": 560,
+            "height": 170,
+            "startDeg": 100,
+            "sweep": 12
           },
           "overlays": [
             {
               "type": "label",
               "at": [
                 0,
-                80,
+                65,
                 0
               ],
               "text": "công trường của cả đất nước",
               "sub": "giả thuyết từ nghiên cứu ADN",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Theo một nghiên cứu ADN"
         }
       ]
     },
@@ -1424,9 +3005,16 @@
             0.35
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 0
+            "preset": "orbit",
+            "center": [
+              0,
+              25,
+              0
+            ],
+            "radius": 400,
+            "height": 35,
+            "startDeg": 102,
+            "sweep": 14
           },
           "overlays": [
             {
@@ -1444,6 +3032,22 @@
               ],
               "from": 0
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
@@ -1453,9 +3057,16 @@
             0.7
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 120
+            "preset": "orbit",
+            "center": [
+              0,
+              25,
+              0
+            ],
+            "radius": 270,
+            "height": 230,
+            "startDeg": 55,
+            "sweep": 16
           },
           "overlays": [
             {
@@ -1473,7 +3084,25 @@
               ],
               "from": 0
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Mô hình tính toán"
         },
         {
           "weight": 1,
@@ -1482,9 +3111,22 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12,
-            "startDeg": 240
+            "preset": "dolly",
+            "from": [
+              330,
+              6,
+              -250
+            ],
+            "to": [
+              260,
+              10,
+              -190
+            ],
+            "target": [
+              0,
+              70,
+              0
+            ]
           },
           "overlays": [
             {
@@ -1502,7 +3144,25 @@
               ],
               "from": 0
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Các phát hiện"
         }
       ]
     },
@@ -1516,22 +3176,71 @@
             0.9
           ],
           "camera": {
-            "view": "hero",
+            "preset": "orbit",
+            "center": "quarry:0",
+            "radius": 190,
+            "height": 52,
+            "startDeg": 128,
             "sweep": 12
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                100,
-                5,
-                0
-              ],
+              "at": "quarry:0",
               "text": "đã biết",
               "sub": "mỏ đá và tuyến thuyền",
               "from": 1
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
+        },
+        {
+          "weight": 1,
+          "say": "Đá vỏ chở",
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "boats:0",
+            "radius": 40,
+            "height": 14,
+            "startDeg": 20,
+            "sweep": 18
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "extra": true
         },
         {
           "weight": 1,
@@ -1540,8 +3249,16 @@
             0.9
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 12
+            "preset": "orbit",
+            "center": [
+              0,
+              70,
+              0
+            ],
+            "radius": 330,
+            "height": -60,
+            "startDeg": 128,
+            "sweep": 10
           },
           "overlays": [
             {
@@ -1555,7 +3272,25 @@
               "sub": "kéo đá lên thân tháp",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Phần chưa chắc"
         },
         {
           "weight": 1,
@@ -1564,9 +3299,16 @@
             0.9
           ],
           "camera": {
-            "view": "top",
-            "sweep": 11,
-            "startDeg": 200
+            "preset": "orbit",
+            "center": [
+              0,
+              50,
+              0
+            ],
+            "radius": 520,
+            "height": 200,
+            "startDeg": 40,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -1589,7 +3331,23 @@
               "text": "chưa chắc",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Điều đáng nói"
         }
       ]
     },
@@ -1603,8 +3361,16 @@
             0.95
           ],
           "camera": {
-            "view": "low",
-            "sweep": 9
+            "preset": "orbit",
+            "center": [
+              0,
+              40,
+              0
+            ],
+            "radius": 250,
+            "height": 30,
+            "startDeg": 22,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1617,32 +3383,77 @@
               "text": "vỏ đá vôi trắng Tura",
               "from": 1
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.95,
-            1
+            0.955,
+            0.96
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 9,
-            "startDeg": 90
+            "preset": "zoomDetail",
+            "target": [
+              108,
+              9,
+              22
+            ],
+            "dir": [
+              1,
+              0.25,
+              0.35
+            ],
+            "fromDist": 42,
+            "toDist": 13
           },
           "overlays": [
             {
               "type": "label",
               "at": [
-                0,
-                20,
-                115
+                108,
+                9,
+                22
               ],
               "text": "vữa thạch cao",
               "sub": "lấp khe giữa các khối",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Các khe giữa"
         },
         {
           "weight": 1,
@@ -1651,9 +3462,23 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "startDeg": 200
+            "preset": "dolly",
+            "from": [
+              165,
+              2,
+              -165
+            ],
+            "to": [
+              142,
+              2,
+              -142
+            ],
+            "target": [
+              0,
+              115,
+              0
+            ],
+            "fov": 50
           },
           "overlays": [
             {
@@ -1663,7 +3488,69 @@
               "from": 1,
               "to": 7
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Hình dung cả tháp"
+        },
+        {
+          "weight": 1,
+          "say": "Ngày nay phần lớn",
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              170,
+              25,
+              150
+            ],
+            "to": [
+              190,
+              40,
+              95
+            ],
+            "target": [
+              60,
+              45,
+              20
+            ]
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "extra": true
         }
       ]
     },
@@ -1677,8 +3564,19 @@
             0.9
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 11
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 115,
+            "cutTo": 2,
+            "center": [
+              0,
+              45,
+              0
+            ],
+            "radius": 330,
+            "height": 80,
+            "startDeg": 70,
+            "sweep": 8
           },
           "overlays": [
             {
@@ -1691,31 +3589,74 @@
               "text": "Đá vôi lõi",
               "from": 1
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.9,
-            0.9
+            0.98,
+            0.98
           ],
           "camera": {
-            "view": "low",
-            "sweep": 11,
-            "startDeg": 120
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 2,
+            "cutTo": 2,
+            "center": [
+              0,
+              22,
+              88
+            ],
+            "radius": 85,
+            "height": 14,
+            "startDeg": 74,
+            "sweep": 8
           },
           "overlays": [
             {
               "type": "label",
               "at": [
-                0,
+                2,
                 20,
-                115
+                94
               ],
               "text": "Vỏ đá vôi trắng",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Vỏ ngoài là"
         },
         {
           "weight": 1,
@@ -1724,22 +3665,79 @@
             0.9
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10,
-            "startDeg": 15
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 2,
+            "cutTo": 2,
+            "center": [
+              0,
+              50,
+              0
+            ],
+            "radius": 110,
+            "height": 12,
+            "startDeg": 82,
+            "sweep": 8
           },
           "overlays": [
             {
               "type": "label",
-              "at": [
-                0,
-                45,
-                0
-              ],
+              "at": "inside:0",
               "text": "Granit Aswan",
               "from": 1
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Trong thân có"
+        },
+        {
+          "weight": 1,
+          "say": "Các loại đá từ",
+          "progress": [
+            0.9,
+            0.9
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              30,
+              0
+            ],
+            "radius": 600,
+            "height": 300,
+            "startDeg": 100,
+            "sweep": 14
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "piles",
+            "foot",
+            "top",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "extra": true
         }
       ]
     },
@@ -1749,33 +3747,20 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "hero",
-            "sweep": 13
-          },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "146,6 m",
-              "text": "chiều cao ban đầu",
-              "from": 1,
-              "to": 8
-            }
-          ]
-        },
-        {
-          "weight": 1,
-          "progress": [
             0.9,
             0.9
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13,
-            "startDeg": 150
+            "preset": "orbit",
+            "center": [
+              0,
+              95,
+              0
+            ],
+            "radius": 190,
+            "height": -20,
+            "startDeg": 62,
+            "sweep": 12
           },
           "overlays": [
             {
@@ -1785,7 +3770,70 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              50,
+              0
+            ],
+            "radius": 360,
+            "height": 100,
+            "startDeg": 120,
+            "sweep": 12
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "146,6 m",
+              "text": "chiều cao ban đầu",
+              "from": 1,
+              "to": 8
+            }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "So với 146,6"
         }
       ]
     },
@@ -1799,9 +3847,16 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 13,
-            "startDeg": 30
+            "preset": "orbit",
+            "center": [
+              0,
+              60,
+              0
+            ],
+            "radius": 720,
+            "height": 60,
+            "startDeg": 95,
+            "sweep": 10
           },
           "overlays": [
             {
@@ -1811,6 +3866,23 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
@@ -1820,9 +3892,16 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 13,
-            "startDeg": 200
+            "preset": "orbit",
+            "center": [
+              130,
+              75,
+              -30
+            ],
+            "radius": 400,
+            "height": 40,
+            "startDeg": 78,
+            "sweep": 10
           },
           "overlays": [
             {
@@ -1832,7 +3911,24 @@
               "from": 1,
               "to": 8
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Kẻ vượt qua"
         }
       ]
     },
@@ -1842,15 +3938,19 @@
         {
           "weight": 1,
           "progress": [
-            1,
-            1
+            0.3,
+            0.302
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12,
-            "startDeg": 0,
-            "height": 60,
-            "heightEnd": 140
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0.6,
+              0.5,
+              1
+            ],
+            "fromDist": 80,
+            "toDist": 30
           },
           "overlays": [
             {
@@ -1860,21 +3960,61 @@
               "from": 1,
               "to": 8
             }
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            1,
+            0,
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 90,
-            "radius": 300,
-            "radiusEnd": 420
-          }
+            "preset": "orbit",
+            "center": [
+              0,
+              30,
+              0
+            ],
+            "radius": 390,
+            "height": 170,
+            "startDeg": 20,
+            "sweep": 70
+          },
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Cách nâng đá"
         },
         {
           "weight": 1,
@@ -1883,11 +4023,22 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 13,
-            "startDeg": 200,
-            "radius": 420,
-            "radiusEnd": 560
+            "preset": "dolly",
+            "from": [
+              240,
+              50,
+              90
+            ],
+            "to": [
+              520,
+              115,
+              230
+            ],
+            "target": [
+              0,
+              60,
+              0
+            ]
           },
           "overlays": [
             {
@@ -1896,7 +4047,25 @@
               "text": "2,3 triệu khối đá được đưa lên đỉnh Kim Tự Tháp bằng cách nào?",
               "from": 2
             }
-          ]
+          ],
+          "hide": [
+            "ramp",
+            "teams",
+            "crowd",
+            "piles",
+            "foot",
+            "top",
+            "boats",
+            "quarry",
+            "town",
+            "granite",
+            "inside",
+            "innerRamp",
+            "spire",
+            "papyrus",
+            "mound"
+          ],
+          "say": "Nếu bạn thích"
         }
       ]
     }
