@@ -140,7 +140,9 @@ def timed_episode(ep_path, tl, out, burn):
                     for c in cues if c["start"] < b and c["end"] > a]
             ep["shots"].append(shot)
     p = out / "episode.timed.json"
-    p.write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp = out / f".timed.{os.getpid()}"  # nhiều tiến trình cùng dựng một tập (tools/strip.py): thay file một lần, không ai đọc phải bản dở
+    tmp.write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(p)
     return p, ep["shots"]
 
 

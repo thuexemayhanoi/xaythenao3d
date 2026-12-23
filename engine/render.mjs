@@ -33,7 +33,9 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 const port = server.address().port;
 
-const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+// Không dùng --use-angle=swiftshader: cờ đó đẩy cả khâu ghép trang và chụp ảnh qua bộ vẽ mềm, tốn CPU gấp nhiều lần (WebGL vẫn tự dùng SwiftShader).
+// Bỏ --disable-dev-shm-usage của Playwright: có nó, bộ nhớ ảnh nằm trên ổ đĩa thay vì RAM.
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], ignoreDefaultArgs: ['--disable-dev-shm-usage'] });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('console', m => m.type() === 'error' && console.error('PAGE', m.text()));
 let failed = null;
