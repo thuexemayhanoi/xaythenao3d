@@ -198,3 +198,22 @@ export function profileFn(pts, fallback = 0) {
     return P[P.length - 1][1];
   };
 }
+
+// Per-subject camera setups '<kind>@<name>' (near, far, up, top, foot, pass, over) for a list of
+// focus points {name, x, y0, y1, s?}: used by bridge.js and linear.js so every episode has many distinct angles.
+export function focusViews(foc, W) {
+  const out = {};
+  for (const F of foc) {
+    const hgt = Math.max(1, F.y1 - F.y0), sc = F.s ?? Math.max(hgt, W * 2.2, 24), ym = (F.y0 + F.y1) / 2;
+    Object.assign(out, {
+      [`near@${F.name}`]: { preset: 'orbit', center: [F.x, F.y0 + hgt * 0.35, 0], radius: sc * 1.15, height: sc * 0.22, startDeg: 38, sweep: 14 },
+      [`far@${F.name}`]: { preset: 'orbit', center: [F.x, ym, 0], radius: sc * 2.8 + 40, height: sc * 0.55, startDeg: 215, sweep: 10 },
+      [`up@${F.name}`]: { preset: 'orbit', center: [F.x, ym, 0], radius: Math.max(22, sc * 0.42), height: -hgt * 0.5 + 3, startDeg: 18, sweep: 10, lookUp: hgt * 0.3, fov: 50 },
+      [`top@${F.name}`]: { preset: 'orbit', center: [F.x, F.y1, 0], radius: Math.max(20, sc * 0.38), height: sc * 0.16 + 5, startDeg: 300, sweep: 12, fov: 44 },
+      [`foot@${F.name}`]: { preset: 'zoomDetail', target: [F.x, F.y0 + 2, 0], dir: [0.75, 0.32, 1], fromDist: Math.max(40, sc * 0.6), toDist: Math.max(18, sc * 0.25) },
+      [`pass@${F.name}`]: { preset: 'dolly', from: [F.x - sc * 1.3, ym + hgt * 0.1, sc * 1.1], to: [F.x + sc * 1.3, ym + hgt * 0.1, sc * 1.1], target: [F.x - sc * 0.3, ym, 0], targetEnd: [F.x + sc * 0.3, ym, 0], easing: 'linear', fov: 40 },
+      [`over@${F.name}`]: { preset: 'orbit', center: [F.x, F.y0, 0], radius: sc * 0.25 + 6, height: sc * 1.4 + 30, startDeg: 90, sweep: 18 },
+    });
+  }
+  return out;
+}
