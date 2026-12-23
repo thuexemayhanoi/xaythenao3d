@@ -17,7 +17,7 @@ const win = (p, [a, b]) => clamp01((p - a) / (b - a));
 const TUFF = 0xa39686, RED = 0xa4472d, ROCK = 0x9b8f82;
 
 // One moai, origin at the base, facing +z. Height ~4.5 m.
-function makeMoaiMesh(m, red) {
+export function makeMoaiMesh(m, red) {
   const g = new THREE.Group();
   const part = (geo, x, y, z, mm = m) => { const s = new THREE.Mesh(geo, mm); s.position.set(x, y, z); s.castShadow = s.receiveShadow = true; g.add(s); return s; };
   part(new THREE.CylinderGeometry(1.0, 1.25, 2.4, 4, 1).rotateY(Math.PI / 4).scale(1, 1, 0.62).translate(0, 1.2, 0), 0, 0, 0); // torso
