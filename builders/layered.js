@@ -15,7 +15,8 @@ function pyramidBlocks({ base = 230.3, height = 146.6, courses = 48 }) {
     const w = L / n;
     for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
       const shell = a === 0 || b === 0 || a === n - 1 || b === n - 1 || i === courses - 1;
-      out.push({ x: -L / 2 + (a + 0.5) * w, y: i * h, z: -L / 2 + (b + 0.5) * w, sx: w, sy: h, sz: w, course: i, shell });
+      out.push({ x: -L / 2 + (a + 0.5) * w, y: i * h, z: -L / 2 + (b + 0.5) * w, sx: w, sy: h, sz: w, course: i, shell,
+        ring: Math.min(a, b, n - 1 - a, n - 1 - b) });
     }
   }
   return { blocks: out, courseH: h, radius: base * 0.75 };
@@ -67,7 +68,10 @@ export function buildLayered(params = {}) {
     inst.setColorAt(k, c);
   });
   group.add(inst);
+  // Every block's matrix and colour, in laying order; draw() copies only the visible ones into the mesh.
+  const mats = new Float32Array(blocks.length * 16), cols = inst.instanceColor.array.slice();
 
+  const total = blocks.length;
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
   const Y = new THREE.Vector3(0, 1, 0);
   let cut = null; // { axis: 'x'|'z', offset }: whole blocks beyond the cut are hidden (clean Lego-style section)
@@ -79,9 +83,26 @@ export function buildLayered(params = {}) {
     s.set(b.sx * k0, b.sy * k0, b.sz * k0);
     p.set(b.x, b.y + b.sy / 2 + lift, b.z);
     m4.compose(p, q, s);
-    inst.setMatrixAt(k, m4);
+    m4.toArray(mats, k * 16);
   };
   blocks.forEach((_, k) => place(k));
+
+  // Tens of thousands of core blocks are walled in by their neighbours: skipping them renders many times faster.
+  // Drawn: the two outer rings, the two newest courses, and the slab just behind a section cut.
+  const draw = n => {
+    const top = blocks[Math.min(n, total - 1)].course, M = inst.instanceMatrix.array, C = inst.instanceColor.array;
+    let j = 0;
+    for (let k = 0; k <= n && k < total; k++) {
+      const b = blocks[k];
+      if (isCut(b)) continue;
+      if (b.ring >= 2 && b.course <= top - 2 && !(cut && b[cut.axis] > cut.offset - 2.5 * b.sx)) continue;
+      for (let i = 0; i < 16; i++) M[j * 16 + i] = mats[k * 16 + i];
+      for (let i = 0; i < 3; i++) C[j * 3 + i] = cols[k * 3 + i];
+      j++;
+    }
+    inst.count = j;
+    inst.instanceMatrix.needsUpdate = inst.instanceColor.needsUpdate = true;
+  };
 
   let casingMesh = null;
   const casingClip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
@@ -97,19 +118,18 @@ export function buildLayered(params = {}) {
   }
 
   const BLOCK_SHARE = casingMesh ? 0.9 : 1.0; // last 10% of progress = casing stones, bottom up
-  const total = blocks.length;
   const topY = Math.max(...blocks.map(b => b.y + b.sy));
 
+  let laid = total - 1; // last block drawn
   let lifted = -1; // index of the block currently being hoisted into place
   const api = {
     group, total, radius, courseH, topY, blocks,
     setProgress(pr) {
       const f = THREE.MathUtils.clamp(pr / BLOCK_SHARE, 0, 1) * total;
       const n = Math.floor(f);
-      inst.count = Math.min(total, n + 1);
       if (lifted >= 0 && lifted < total) place(lifted);
       if (n < total) { place(n, (1 - (f - n)) * courseH * 2.5); lifted = n; }
-      inst.instanceMatrix.needsUpdate = true;
+      draw(laid = Math.min(n, total - 1));
       if (casingMesh) {
         const cp = THREE.MathUtils.clamp((pr - BLOCK_SHARE) / (1 - BLOCK_SHARE), 0, 1);
         casingMesh.visible = cp > 0;
@@ -132,7 +152,7 @@ export function buildLayered(params = {}) {
       if (same) return;
       cut = c;
       blocks.forEach((_, k) => place(k));
-      inst.instanceMatrix.needsUpdate = true;
+      draw(laid);
       lifted = -1;
       const n = c && new THREE.Vector3(c.axis === 'x' ? -1 : 0, 0, c.axis === 'z' ? -1 : 0);
       api.setClip(c ? [new THREE.Plane(n, c.offset)] : []);
