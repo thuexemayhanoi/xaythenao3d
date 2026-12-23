@@ -55,13 +55,15 @@ float gn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
       .replace('#include <color_fragment>', `#include <color_fragment>
 {
   vec3 p = vGW;
-  float big = gn(p * 0.018) - 0.5;
-  float peb = gn(p * 0.55 + 7.0), peb2 = gn(p * 0.17 + 3.0);
-  float k = 1.0 + big * 0.16;
-  ${kind === 'top' ? `k *= 1.0 - 0.16 * smoothstep(0.62, 0.7, peb) + 0.1 * smoothstep(0.7, 0.78, peb2);`
-    : `float strata = sin(p.y * 1.7 + gn(p * vec3(0.03, 0.0, 0.03)) * 9.0 + gn(p * 0.08) * 2.5);
-  k *= 1.0 - 0.22 * smoothstep(0.92, 0.985, strata);
-  k *= 1.0 - 0.28 * smoothstep(0.7, 0.76, peb) + 0.14 * smoothstep(0.74, 0.8, peb2);`}
+  float big = gn(p * 0.012) - 0.5;
+  float fine = gn(p * 2.6) - 0.5, fine2 = gn(p * 6.5 + 3.0) - 0.5;
+  float k = 1.0 + big * 0.1 + fine * 0.07 + fine2 * 0.05;
+  ${kind === 'top' ? `k *= 1.0 - 0.07 * smoothstep(0.66, 0.72, gn(p * 0.9 + 7.0));`
+    : `float strata = sin(p.y * 2.3 + gn(p * vec3(0.02, 0.0, 0.02)) * 10.0 + gn(p * 0.15) * 1.6);
+  k *= 1.0 - 0.13 * smoothstep(0.9, 0.99, strata);
+  float strata2 = sin(p.y * 7.1 + gn(p * vec3(0.05, 0.0, 0.05)) * 6.0);
+  k *= 1.0 - 0.06 * smoothstep(0.85, 0.98, strata2);
+  k *= 1.0 - 0.1 * smoothstep(0.8, 0.84, gn(p * 1.4 + 11.0));`}
   diffuseColor.rgb *= mix(1.0, k, grainAmt);
 }`);
   };

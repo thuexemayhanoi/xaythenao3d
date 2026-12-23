@@ -25,7 +25,493 @@
     "builder": "station",
     "note": "Mô hình đơn giản hóa của ISS theo thứ tự lắp ghép chính (1998–2011), kích thước xấp xỉ: giàn khoảng 109 m; số liệu kiểm chứng trong sources.md."
   },
-  "props": [],
+  "props": [
+    {
+      "id": "barsMoney",
+      "type": "bars",
+      "pos": [
+        0,
+        -30,
+        75
+      ],
+      "height": 34,
+      "items": [
+        {
+          "value": 150,
+          "text": "~150 tỷ USD",
+          "label": "cả chương trình, gồm đối tác (ước tính, đến 2015)"
+        },
+        {
+          "value": 118,
+          "text": "~118 tỷ USD",
+          "label": "riêng NASA (đến 2022)"
+        }
+      ]
+    },
+    {
+      "id": "barsPartners",
+      "type": "bars",
+      "pos": [
+        0,
+        -30,
+        75
+      ],
+      "height": 34,
+      "items": [
+        {
+          "value": 12,
+          "text": "12 tỷ USD",
+          "label": "Nga"
+        },
+        {
+          "value": 5,
+          "text": "5 tỷ USD",
+          "label": "châu Âu"
+        },
+        {
+          "value": 5,
+          "text": "5 tỷ USD",
+          "label": "Nhật"
+        },
+        {
+          "value": 2,
+          "text": "2 tỷ USD",
+          "label": "Canada"
+        }
+      ]
+    },
+    {
+      "id": "barsOps",
+      "type": "bars",
+      "pos": [
+        0,
+        -30,
+        75
+      ],
+      "height": 34,
+      "items": [
+        {
+          "value": 4.1,
+          "text": "~4,1 tỷ USD",
+          "label": "mỗi năm, tài khóa 2023–2024"
+        },
+        {
+          "value": 3,
+          "text": "~3 tỷ USD",
+          "label": "mỗi năm, giai đoạn 2013–2023"
+        }
+      ]
+    },
+    {
+      "id": "barsPlan",
+      "type": "bars",
+      "pos": [
+        0,
+        -30,
+        75
+      ],
+      "height": 34,
+      "items": [
+        {
+          "value": 8,
+          "text": "8 tỷ USD",
+          "label": "dự toán năm 1984"
+        },
+        {
+          "value": 16,
+          "text": "16 tỷ USD",
+          "label": "dự toán sau đó"
+        },
+        {
+          "value": 150,
+          "text": "~150 tỷ USD",
+          "label": "ước tính đến 2015",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "id": "rocketWhy",
+      "type": "tower_space",
+      "kind": "rocket",
+      "model": "proton",
+      "cutaway": true,
+      "flame": false,
+      "pos": [
+        -48,
+        -22,
+        30
+      ]
+    },
+    {
+      "id": "rocketP",
+      "type": "tower_space",
+      "kind": "rocket",
+      "model": "proton",
+      "separate": true,
+      "pos": [
+        0,
+        -40,
+        -160
+      ]
+    },
+    {
+      "id": "orbitD",
+      "type": "tower_space",
+      "kind": "orbit",
+      "radius": 40,
+      "pos": [
+        0,
+        120,
+        -700
+      ]
+    },
+    {
+      "id": "badges",
+      "type": "tower_space",
+      "kind": "badges",
+      "radius": 62
+    },
+    {
+      "id": "shuttle",
+      "type": "tower_space",
+      "kind": "shuttle",
+      "pos": [
+        3,
+        -13,
+        22
+      ],
+      "rotY": 90,
+      "payload": null
+    },
+    {
+      "id": "armCore",
+      "type": "tower_space",
+      "kind": "arm",
+      "base": [
+        -1,
+        -9.5,
+        15
+      ],
+      "tip": [
+        0,
+        -3.5,
+        3.5
+      ],
+      "holds": {
+        "len": 5.5,
+        "r": 2.3,
+        "axis": "z",
+        "offset": [
+          0,
+          0,
+          -2
+        ],
+        "color": 14672872
+      }
+    },
+    {
+      "id": "evaC",
+      "type": "tower_space",
+      "kind": "astronaut",
+      "suit": "eva",
+      "pose": "work",
+      "pos": [
+        2.9,
+        1.0,
+        -9.6
+      ],
+      "rotY": -70,
+      "tether": [
+        2.4,
+        2.2,
+        -11
+      ]
+    },
+    {
+      "id": "cables",
+      "type": "tower_space",
+      "kind": "cables",
+      "points": [
+        [
+          2.1,
+          0.6,
+          -13
+        ],
+        [
+          2.7,
+          1.6,
+          -10.5
+        ],
+        [
+          2.6,
+          1.8,
+          -8.5
+        ],
+        [
+          2.4,
+          1.2,
+          -6.2
+        ]
+      ]
+    },
+    {
+      "id": "armR",
+      "type": "tower_space",
+      "kind": "arm",
+      "base": [
+        0,
+        2.4,
+        6
+      ],
+      "tip": [
+        3,
+        6.5,
+        19
+      ],
+      "up": [
+        1,
+        0.2,
+        0
+      ],
+      "holds": {
+        "len": 7.2,
+        "r": 2.2,
+        "axis": "z",
+        "offset": [
+          -3,
+          -6.5,
+          0
+        ]
+      }
+    },
+    {
+      "id": "eva1",
+      "type": "tower_space",
+      "kind": "astronaut",
+      "suit": "eva",
+      "pose": "rail",
+      "pos": [
+        10,
+        6.9,
+        4.6
+      ],
+      "rotY": 20,
+      "tether": [
+        9,
+        6.95,
+        7.1
+      ]
+    },
+    {
+      "id": "armE",
+      "type": "tower_space",
+      "kind": "arm",
+      "base": [
+        2,
+        6.9,
+        7
+      ],
+      "tip": [
+        14,
+        9.5,
+        2.5
+      ],
+      "up": [
+        0,
+        1,
+        0.3
+      ],
+      "holds": {
+        "len": 2.6,
+        "r": 0.7,
+        "axis": "x",
+        "offset": [
+          0,
+          -1.3,
+          0
+        ],
+        "color": 9474192
+      }
+    },
+    {
+      "id": "crewA",
+      "type": "tower_space",
+      "kind": "astronaut",
+      "suit": "crew",
+      "pose": "float",
+      "pos": [
+        -0.5,
+        -1.2,
+        5.0
+      ],
+      "rotY": 90
+    },
+    {
+      "id": "crewB",
+      "type": "tower_space",
+      "kind": "astronaut",
+      "suit": "crew",
+      "pose": "work",
+      "pos": [
+        -0.6,
+        -1.4,
+        13.6
+      ],
+      "rotY": -90
+    },
+    {
+      "id": "crewC",
+      "type": "tower_space",
+      "kind": "astronaut",
+      "suit": "crew",
+      "pose": "float",
+      "pos": [
+        -0.5,
+        -1.0,
+        -26
+      ],
+      "rotY": 90
+    },
+    {
+      "id": "soyuz",
+      "type": "tower_space",
+      "kind": "capsule",
+      "model": "soyuz",
+      "pos": [
+        0,
+        -6.4,
+        -14
+      ]
+    },
+    {
+      "id": "progress",
+      "type": "tower_space",
+      "kind": "capsule",
+      "model": "progress",
+      "pos": [
+        0,
+        -6.5,
+        -27
+      ]
+    },
+    {
+      "id": "tug",
+      "type": "tower_space",
+      "kind": "capsule",
+      "model": "tug",
+      "burn": true,
+      "pos": [
+        0,
+        -2,
+        -42
+      ]
+    },
+    {
+      "id": "reentry",
+      "type": "tower_space",
+      "kind": "reentry",
+      "size": 150,
+      "pos": [
+        30,
+        -6,
+        0
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "tower_space",
+      "kind": "compare",
+      "pos": [
+        0,
+        -42,
+        0
+      ]
+    },
+    {
+      "id": "nightEarth",
+      "type": "tower_space",
+      "kind": "earth",
+      "radius": 6085,
+      "sun": [
+        0.6,
+        -0.05,
+        0.4
+      ],
+      "rot": [
+        0.35,
+        1.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        -6300,
+        0
+      ]
+    },
+    {
+      "id": "streams",
+      "type": "tower_space",
+      "kind": "streams",
+      "to": [
+        0,
+        26,
+        34
+      ],
+      "from": [
+        [
+          50,
+          4.6,
+          6
+        ],
+        [
+          -50,
+          4.6,
+          6
+        ],
+        [
+          20,
+          1,
+          6
+        ],
+        [
+          -20,
+          1,
+          6
+        ],
+        [
+          6,
+          0,
+          13
+        ],
+        [
+          -7.5,
+          0,
+          13
+        ],
+        [
+          0,
+          0,
+          -27
+        ],
+        [
+          0,
+          -10,
+          -4
+        ],
+        [
+          0,
+          2,
+          -14
+        ],
+        [
+          35,
+          4.6,
+          6
+        ]
+      ]
+    }
+  ],
   "shots": [
     {
       "id": "hook",
@@ -37,8 +523,7 @@
             1
           ],
           "camera": {
-            "view": "earth",
-            "sweep": 10
+            "view": "hookRun"
           },
           "overlays": [
             {
@@ -54,6 +539,33 @@
               "from": 5,
               "to": 10
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -63,8 +575,7 @@
             1
           ],
           "camera": {
-            "view": "arrive",
-            "sweep": -12
+            "view": "hero"
           },
           "overlays": [
             {
@@ -74,6 +585,33 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -83,9 +621,36 @@
             1
           ],
           "camera": {
-            "view": "arriveSide",
-            "sweep": 8
-          }
+            "view": "wide",
+            "startDeg": 200
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -95,23 +660,38 @@
         {
           "weight": 1,
           "progress": [
-            0.1,
-            0.16
+            1,
+            1
           ],
           "camera": {
-            "view": "frontier"
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.2,
-            0.5
-          ],
-          "camera": {
-            "view": "below",
-            "sweep": 8
-          }
+            "view": "whyRocket"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
@@ -120,8 +700,43 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": -10
+            "view": "whyWide"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "profile"
           },
           "overlays": [
             {
@@ -131,6 +746,33 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -145,8 +787,7 @@
             1
           ],
           "camera": {
-            "view": "profile",
-            "sweep": -10
+            "view": "orbitView"
           },
           "overlays": [
             {
@@ -156,6 +797,32 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -165,8 +832,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 14
+            "view": "orbitClose"
           },
           "overlays": [
             {
@@ -176,6 +842,32 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -185,11 +877,7 @@
             1
           ],
           "camera": {
-            "view": "below",
-            "sweep": -10,
-            "startDeg": 75,
-            "radius": 54.6,
-            "height": -112.5
+            "view": "below"
           },
           "overlays": [
             {
@@ -199,6 +887,33 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -213,8 +928,8 @@
             1
           ],
           "camera": {
-            "view": "lab",
-            "sweep": 8
+            "view": "hero",
+            "startDeg": 80
           },
           "overlays": [
             {
@@ -224,6 +939,32 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -233,12 +974,34 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": -10,
-            "startDeg": 75,
-            "radius": 136.5,
-            "height": 45.0
-          }
+            "view": "badgeWide"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
@@ -247,9 +1010,35 @@
             1
           ],
           "camera": {
-            "view": "node",
-            "sweep": -10
-          }
+            "view": "lab"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -260,14 +1049,10 @@
           "weight": 1,
           "progress": [
             0,
-            0.02
+            0
           ],
           "camera": {
-            "view": "profile",
-            "sweep": -10,
-            "startDeg": 75,
-            "radius": 105.3,
-            "height": 6.0
+            "view": "protonView"
           },
           "overlays": [
             {
@@ -282,42 +1067,107 @@
               "sub": "20/11/1998",
               "from": 1
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.02,
-            0.06
+            0.034,
+            0.034
           ],
           "camera": {
-            "preset": "zoomDetail",
-            "target": "frontier",
-            "dir": [
-              1,
-              0.4,
-              0.8
-            ],
-            "fromDist": 40,
-            "toDist": 17
-          }
+            "view": "zaryaWings"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.06,
-            0.08
+            0.034,
+            0.034
           ],
           "camera": {
-            "view": "russian",
-            "dir": [
-              -0.6,
-              0.5,
-              -1
-            ],
-            "fromDist": 40,
-            "toDist": 18
-          }
+            "view": "russian"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -327,19 +1177,11 @@
         {
           "weight": 1,
           "progress": [
-            0.08,
-            0.12
+            0.035,
+            0.035
           ],
           "camera": {
-            "view": "arrive",
-            "sweep": 10,
-            "dir": [
-              0.869,
-              -1.05,
-              0.636
-            ],
-            "fromDist": 56.0,
-            "toDist": 24.0
+            "view": "coreShuttle"
           },
           "overlays": [
             {
@@ -349,29 +1191,104 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.12,
-            0.16
+            0.035,
+            0.035
           ],
           "camera": {
-            "view": "array",
-            "sweep": -12
-          }
+            "view": "coreClose"
+          },
+          "hide": [
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.16,
-            0.1667
+            0.075,
+            0.075
           ],
           "camera": {
-            "view": "arrayEdge",
-            "sweep": 8
-          }
+            "view": "portCut"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -381,27 +1298,72 @@
         {
           "weight": 1,
           "progress": [
-            0.1,
-            0.16
+            0.15,
+            0.15
           ],
           "camera": {
-            "view": "trussRun",
-            "sweep": 12
-          }
+            "view": "cablesView"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
           "progress": [
             0.16,
-            0.1667
+            0.16
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 8,
-            "startDeg": 75,
-            "radius": 206.5,
-            "height": 19.5
-          }
+            "view": "cablesWide"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -411,33 +1373,47 @@
         {
           "weight": 1,
           "progress": [
-            0.17,
-            0.25
+            0.35,
+            0.35
           ],
           "camera": {
-            "view": "arriveSide",
-            "sweep": -12,
-            "dir": [
-              -0.689,
-              0.3,
-              0.784
-            ],
-            "fromDist": 60.0,
-            "toDist": 25.6
-          }
+            "view": "robotView"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.25,
-            0.3
+            0.35,
+            0.35
           ],
           "camera": {
-            "view": "array",
-            "sweep": 8,
-            "startDeg": 75,
-            "radius": 37.4,
-            "height": 21.0
+            "view": "robotClose"
           },
           "overlays": [
             {
@@ -447,25 +1423,69 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.3,
+            0.35,
             0.35
           ],
           "camera": {
-            "view": "columbus",
-            "sweep": -10,
-            "dir": [
-              1.219,
-              0.45,
-              0.15
-            ],
-            "fromDist": 30.4,
-            "toDist": 12.8
-          }
+            "view": "robotTip"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -479,11 +1499,7 @@
             0.36
           ],
           "camera": {
-            "view": "low",
-            "sweep": -10,
-            "startDeg": 75,
-            "radius": 84.0,
-            "height": -43.8
+            "view": "crewHatch"
           },
           "overlays": [
             {
@@ -493,6 +1509,32 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -502,9 +1544,35 @@
             0.42
           ],
           "camera": {
-            "view": "russian",
-            "sweep": -10
-          }
+            "view": "russian"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -514,50 +1582,49 @@
         {
           "weight": 1,
           "progress": [
-            "core",
-            "core:end"
+            0.16,
+            0.16
           ],
           "camera": {
-            "view": "arrayEdge",
-            "sweep": 8,
-            "dir": [
-              -1.113,
-              0.175,
-              0.15
-            ],
-            "fromDist": 60.0,
-            "toDist": 28.8
-          }
+            "view": "hero",
+            "startDeg": 70
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "truss",
-            "truss:end"
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "trussRun",
-            "sweep": 10,
-            "from": [
-              -375.0,
-              11,
-              26
-            ],
-            "to": [
-              -225.0,
-              11,
-              26
-            ],
-            "target": [
-              -345.0,
-              4,
-              6
-            ],
-            "targetEnd": [
-              -255.0,
-              4,
-              6
-            ]
+            "view": "trussRun"
           },
           "overlays": [
             {
@@ -567,21 +1634,71 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "power",
-            "power:end"
+            0.88,
+            0.88
           ],
           "camera": {
-            "view": "array",
-            "sweep": 10,
-            "startDeg": 9.2,
-            "radius": 56.6,
-            "height": 9.1
-          }
+            "view": "array"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -591,28 +1708,48 @@
         {
           "weight": 1,
           "progress": [
-            0.17,
+            0.2,
             0.28
           ],
           "camera": {
-            "view": "top",
-            "sweep": 8,
-            "startDeg": -58.1,
-            "radius": 52.0,
-            "height": 76.5
-          }
+            "view": "arrive"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.28,
+            0.3,
             0.4
           ],
           "camera": {
-            "view": "cut",
-            "startDeg": 70.4,
-            "radius": 42.9,
-            "height": 24.0
+            "view": "trussClose"
           },
           "overlays": [
             {
@@ -622,21 +1759,72 @@
               "from": 2,
               "to": 7
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.4,
+            0.45,
             0.54
           ],
           "camera": {
             "view": "hero",
-            "sweep": 12,
-            "startDeg": 75,
-            "radius": 132.0,
-            "height": 85.5
-          }
+            "startDeg": 120
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -650,8 +1838,7 @@
             0.7
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "low"
           },
           "overlays": [
             {
@@ -661,6 +1848,33 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -670,8 +1884,7 @@
             0.85
           ],
           "camera": {
-            "view": "columbus",
-            "sweep": 10
+            "view": "arrayClose"
           },
           "overlays": [
             {
@@ -681,20 +1894,43 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.85,
+            0.88,
             0.92
           ],
           "camera": {
-            "view": "profile",
-            "sweep": 12,
-            "startDeg": 75,
-            "radius": 94.5,
-            "height": 5.0
+            "view": "arrayEdge"
           },
           "overlays": [
             {
@@ -704,6 +1940,33 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -714,26 +1977,11 @@
         {
           "weight": 1,
           "progress": [
-            0.6,
-            0.7
+            0.8,
+            0.8
           ],
           "camera": {
-            "view": "inside",
-            "from": [
-              16.3,
-              0.4,
-              3
-            ],
-            "to": [
-              16.3,
-              0.4,
-              8.5
-            ],
-            "target": [
-              16.0,
-              0,
-              14
-            ]
+            "view": "evaView"
           },
           "overlays": [
             {
@@ -743,29 +1991,104 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.7,
-            0.8
+            0.85,
+            0.85
           ],
           "camera": {
-            "view": "cupola",
-            "sweep": 8
-          }
+            "view": "evaClose"
+          },
+          "hide": [
+            "armCore",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.8,
+            0.9,
             0.9
           ],
           "camera": {
-            "view": "radiator",
-            "sweep": -10
-          }
+            "view": "radiator"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -775,11 +2098,11 @@
         {
           "weight": 1,
           "progress": [
-            0.45,
+            0.5,
             0.5
           ],
           "camera": {
-            "view": "cut"
+            "view": "wide"
           },
           "overlays": [
             {
@@ -789,18 +2112,44 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.5,
-            0.55
+            0.5
           ],
           "camera": {
-            "view": "array",
-            "sweep": -14,
-            "startDeg": -40
+            "view": "hero",
+            "startDeg": 250
           },
           "overlays": [
             {
@@ -817,24 +2166,43 @@
               "from": 6,
               "to": 11
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.55,
-            1
+            0.5,
+            0.5
           ],
           "camera": {
-            "view": "lab",
-            "sweep": 12,
-            "dir": [
-              -0.53,
-              0.675,
-              1.039
-            ],
-            "fromDist": 33.6,
-            "toDist": 14.4
+            "view": "arriveSide"
           },
           "overlays": [
             {
@@ -856,6 +2224,33 @@
               ],
               "from": 1
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -870,12 +2265,34 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 8,
-            "startDeg": 68.9,
-            "radius": 117.0,
-            "height": 67.5
-          }
+            "view": "barsMoney"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
@@ -884,11 +2301,8 @@
             1
           ],
           "camera": {
-            "view": "profile",
-            "sweep": -12,
-            "startDeg": 75,
-            "radius": 118.8,
-            "height": 7.6
+            "view": "hero",
+            "startDeg": 150
           },
           "overlays": [
             {
@@ -900,6 +2314,33 @@
               "from": 1,
               "ref": "S2"
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -909,12 +2350,35 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": -10,
-            "startDeg": 75,
-            "radius": 93.6,
-            "height": -52.5
-          }
+            "view": "frontier"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         }
       ]
     },
@@ -928,15 +2392,7 @@
             1
           ],
           "camera": {
-            "view": "node",
-            "sweep": 10,
-            "dir": [
-              0.636,
-              1.5,
-              0.546
-            ],
-            "fromDist": 28.8,
-            "toDist": 12.0
+            "view": "barsPartners"
           },
           "overlays": [
             {
@@ -948,6 +2404,32 @@
               "from": 1,
               "ref": "S1"
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -957,15 +2439,7 @@
             1
           ],
           "camera": {
-            "view": "lab",
-            "sweep": 12,
-            "dir": [
-              -1.166,
-              0.315,
-              0.15
-            ],
-            "fromDist": 50.4,
-            "toDist": 21.6
+            "view": "node"
           },
           "overlays": [
             {
@@ -977,6 +2451,33 @@
               "from": 1,
               "ref": "S3"
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -986,15 +2487,7 @@
             1
           ],
           "camera": {
-            "view": "russian",
-            "sweep": 12,
-            "dir": [
-              -0.106,
-              0.45,
-              0.15
-            ],
-            "fromDist": 38.4,
-            "toDist": 17.6
+            "view": "russian"
           },
           "overlays": [
             {
@@ -1006,6 +2499,33 @@
               "from": 1,
               "ref": "S6"
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -1020,11 +2540,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": -12,
-            "startDeg": 1.7,
-            "radius": 177.0,
-            "height": 29.2
+            "view": "barsOps"
           },
           "overlays": [
             {
@@ -1036,6 +2552,32 @@
               "from": 1,
               "ref": "S4"
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -1045,11 +2587,7 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 8,
-            "startDeg": -63.7,
-            "radius": 52.0,
-            "height": 76.5
+            "view": "crewCut"
           },
           "overlays": [
             {
@@ -1061,6 +2599,30 @@
               "from": 1,
               "ref": "S37"
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -1070,11 +2632,8 @@
             1
           ],
           "camera": {
-            "view": "below",
-            "sweep": 12,
-            "startDeg": 6.1,
-            "radius": 91.0,
-            "height": -33.8
+            "view": "hero",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -1086,6 +2645,33 @@
               "from": 1,
               "ref": "S7"
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -1096,26 +2682,11 @@
         {
           "weight": 1,
           "progress": [
-            0.2,
-            0.4
+            1,
+            1
           ],
           "camera": {
-            "view": "inside",
-            "from": [
-              8.3,
-              0.4,
-              3
-            ],
-            "to": [
-              8.3,
-              0.4,
-              8.5
-            ],
-            "target": [
-              8.0,
-              0,
-              14
-            ]
+            "view": "barsPlan"
           },
           "overlays": [
             {
@@ -1125,20 +2696,42 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.4,
-            0.6
+            1,
+            1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 8,
-            "startDeg": 42.3,
-            "radius": 105.0,
-            "height": 56.2
+            "view": "top"
           },
           "overlays": [
             {
@@ -1148,6 +2741,33 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -1162,22 +2782,7 @@
             1
           ],
           "camera": {
-            "view": "inside",
-            "from": [
-              -15.7,
-              0.4,
-              3
-            ],
-            "to": [
-              -15.7,
-              0.4,
-              8.5
-            ],
-            "target": [
-              -16.0,
-              0,
-              14
-            ]
+            "view": "cutCrew2"
           },
           "overlays": [
             {
@@ -1187,6 +2792,30 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -1196,16 +2825,35 @@
             1
           ],
           "camera": {
-            "view": "lab",
-            "sweep": 10,
-            "dir": [
-              -0.082,
-              0.9,
-              1.163
-            ],
-            "fromDist": 29.4,
-            "toDist": 12.6
-          }
+            "view": "cut"
+          },
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
         },
         {
           "weight": 1,
@@ -1214,15 +2862,7 @@
             1
           ],
           "camera": {
-            "view": "columbus",
-            "sweep": -10,
-            "dir": [
-              0.477,
-              0.21,
-              1.124
-            ],
-            "fromDist": 45.6,
-            "toDist": 19.2
+            "view": "columbus"
           },
           "overlays": [
             {
@@ -1232,6 +2872,33 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -1246,15 +2913,7 @@
             1
           ],
           "camera": {
-            "view": "cupola",
-            "sweep": -10,
-            "dir": [
-              1.124,
-              -0.825,
-              0.477
-            ],
-            "fromDist": 27.2,
-            "toDist": 10.4
+            "view": "compareView"
           },
           "overlays": [
             {
@@ -1264,6 +2923,32 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -1273,11 +2958,7 @@
             1
           ],
           "camera": {
-            "view": "array",
-            "sweep": 10,
-            "startDeg": 75,
-            "radius": 42.2,
-            "height": 26.6
+            "view": "compareLow"
           },
           "overlays": [
             {
@@ -1287,6 +2968,32 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -1296,15 +3003,7 @@
             1
           ],
           "camera": {
-            "view": "radiator",
-            "sweep": -10,
-            "dir": [
-              1.039,
-              -0.9,
-              0.53
-            ],
-            "fromDist": 32.0,
-            "toDist": 14.4
+            "view": "cupola"
           },
           "overlays": [
             {
@@ -1314,6 +3013,33 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -1328,14 +3054,7 @@
             1
           ],
           "camera": {
-            "view": "frontier",
-            "dir": [
-              -0.246,
-              0.3,
-              1.393
-            ],
-            "fromDist": 121.5,
-            "toDist": 54.0
+            "view": "sensorsView"
           },
           "overlays": [
             {
@@ -1345,6 +3064,32 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "tug"
           ]
         },
         {
@@ -1354,15 +3099,7 @@
             1
           ],
           "camera": {
-            "view": "arrayEdge",
-            "sweep": 8,
-            "dir": [
-              -0.164,
-              0.5,
-              1.106
-            ],
-            "fromDist": 35.0,
-            "toDist": 16.8
+            "view": "sensorsClose"
           },
           "overlays": [
             {
@@ -1372,6 +3109,32 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "tug"
           ]
         }
       ]
@@ -1386,15 +3149,7 @@
             1
           ],
           "camera": {
-            "view": "columbus",
-            "sweep": -10,
-            "dir": [
-              0.0,
-              0.18,
-              1.221
-            ],
-            "fromDist": 51.3,
-            "toDist": 21.6
+            "view": "visitView"
           },
           "overlays": [
             {
@@ -1404,6 +3159,31 @@
               "from": 1,
               "to": 7
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -1413,15 +3193,7 @@
             1
           ],
           "camera": {
-            "view": "columbus",
-            "sweep": -12,
-            "dir": [
-              1.147,
-              0.6,
-              0.15
-            ],
-            "fromDist": 26.6,
-            "toDist": 11.2
+            "view": "visitClose"
           },
           "overlays": [
             {
@@ -1431,6 +3203,31 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -1445,11 +3242,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12,
-            "startDeg": 75,
-            "radius": 122.5,
-            "height": 37.5
+            "view": "endTug"
           },
           "overlays": [
             {
@@ -1466,6 +3259,32 @@
               "from": 7,
               "to": 12
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams"
           ]
         },
         {
@@ -1475,14 +3294,7 @@
             1
           ],
           "camera": {
-            "view": "frontier",
-            "dir": [
-              1.378,
-              0.75,
-              0.318
-            ],
-            "fromDist": 72.0,
-            "toDist": 32.0
+            "view": "endBurn"
           },
           "overlays": [
             {
@@ -1492,6 +3304,31 @@
               "from": 2,
               "to": 8
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams"
           ]
         }
       ]
@@ -1506,10 +3343,8 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "startDeg": 60.5,
-            "radius": 42.9,
-            "height": 24.0
+            "view": "hero",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -1519,6 +3354,32 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -1528,15 +3389,8 @@
             1
           ],
           "camera": {
-            "view": "arrayEdge",
-            "sweep": -10,
-            "dir": [
-              -0.583,
-              0.375,
-              0.954
-            ],
-            "fromDist": 40.0,
-            "toDist": 19.2
+            "view": "badgeWide",
+            "startDeg": 330
           },
           "overlays": [
             {
@@ -1546,6 +3400,32 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -1555,15 +3435,8 @@
             1
           ],
           "camera": {
-            "view": "arrive",
-            "sweep": -12,
-            "dir": [
-              -0.191,
-              -0.49,
-              1.06
-            ],
-            "fromDist": 84.0,
-            "toDist": 36.0
+            "view": "wide",
+            "startDeg": 40
           },
           "overlays": [
             {
@@ -1573,6 +3446,33 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "nightEarth",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -1587,34 +3487,33 @@
             1
           ],
           "camera": {
-            "view": "arriveSide",
-            "sweep": -12,
-            "dir": [
-              -1.007,
-              0.14,
-              0.15
-            ],
-            "fromDist": 90.0,
-            "toDist": 38.4
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "trussRun"
+            "view": "nightView"
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "~150 tỷ USD",
-              "text": "tùy cách tính",
-              "from": 1,
-              "to": 6
-            }
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         },
         {
@@ -1624,15 +3523,53 @@
             1
           ],
           "camera": {
-            "view": "russian",
-            "sweep": 10,
-            "dir": [
-              0.954,
-              0.21,
-              0.15
-            ],
-            "fromDist": 57.6,
-            "toDist": 26.4
+            "view": "hero",
+            "startDeg": 320
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "~150 tỷ USD",
+              "text": "tùy cách tính",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "away"
           },
           "overlays": [
             {
@@ -1641,6 +3578,32 @@
               "text": "Trạm vũ trụ ISS được lắp ráp thế nào khi bay gần 28.000 km/h?",
               "from": 2
             }
+          ],
+          "hide": [
+            "armCore",
+            "armE",
+            "armR",
+            "badges",
+            "barsMoney",
+            "barsOps",
+            "barsPartners",
+            "barsPlan",
+            "cables",
+            "compare",
+            "crewA",
+            "crewB",
+            "crewC",
+            "eva1",
+            "evaC",
+            "orbitD",
+            "progress",
+            "reentry",
+            "rocketP",
+            "rocketWhy",
+            "shuttle",
+            "soyuz",
+            "streams",
+            "tug"
           ]
         }
       ]
@@ -1656,5 +3619,518 @@
     "fogNear": 20000,
     "fogFar": 40000
   },
-  "views": {}
+  "views": {
+    "hookRun": {
+      "preset": "dolly",
+      "from": [
+        -70,
+        9,
+        30
+      ],
+      "to": [
+        65,
+        22,
+        38
+      ],
+      "target": [
+        -30,
+        2,
+        6
+      ],
+      "targetEnd": [
+        40,
+        0,
+        6
+      ],
+      "fov": 46
+    },
+    "whyRocket": {
+      "preset": "orbit",
+      "center": [
+        -48,
+        -8,
+        30
+      ],
+      "radius": 46,
+      "height": 6,
+      "startDeg": 60,
+      "sweep": 14,
+      "fov": 45
+    },
+    "whyWide": {
+      "preset": "orbit",
+      "center": [
+        -20,
+        -8,
+        20
+      ],
+      "radius": 150,
+      "height": 30,
+      "startDeg": 40,
+      "sweep": 14
+    },
+    "orbitView": {
+      "preset": "orbit",
+      "center": [
+        0,
+        120,
+        -700
+      ],
+      "radius": 150,
+      "height": 70,
+      "startDeg": 20,
+      "sweep": 25,
+      "fov": 45
+    },
+    "orbitClose": {
+      "preset": "orbit",
+      "center": [
+        0,
+        120,
+        -700
+      ],
+      "radius": 95,
+      "height": 24,
+      "startDeg": 120,
+      "sweep": 25,
+      "fov": 45
+    },
+    "badgeWide": {
+      "preset": "orbit",
+      "center": [
+        0,
+        6,
+        0
+      ],
+      "radius": 165,
+      "height": 40,
+      "startDeg": 150,
+      "sweep": 25
+    },
+    "protonView": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -40,
+        -160
+      ],
+      "radius": 70,
+      "height": 12,
+      "startDeg": 70,
+      "sweep": 18,
+      "fov": 50
+    },
+    "zaryaWings": {
+      "preset": "orbit",
+      "center": [
+        0,
+        0,
+        -14
+      ],
+      "radius": 34,
+      "height": 10,
+      "startDeg": 50,
+      "sweep": 20
+    },
+    "coreShuttle": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -7,
+        5
+      ],
+      "radius": 70,
+      "height": 22,
+      "startDeg": 60,
+      "sweep": 16
+    },
+    "coreClose": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        -2,
+        -5
+      ],
+      "dir": [
+        1,
+        -0.3,
+        0.6
+      ],
+      "fromDist": 32,
+      "toDist": 18
+    },
+    "portCut": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 0,
+      "cutTo": 0,
+      "center": [
+        0,
+        0,
+        -9
+      ],
+      "radius": 22,
+      "height": 2,
+      "startDeg": 90,
+      "sweep": 6,
+      "fov": 45
+    },
+    "cablesView": {
+      "preset": "zoomDetail",
+      "target": [
+        2.5,
+        1.5,
+        -9.5
+      ],
+      "dir": [
+        1,
+        0.35,
+        0.25
+      ],
+      "fromDist": 9,
+      "toDist": 5.5,
+      "fovFrom": 50,
+      "fovTo": 45
+    },
+    "cablesWide": {
+      "preset": "orbit",
+      "center": [
+        1.5,
+        0.8,
+        -10
+      ],
+      "radius": 20,
+      "height": 6,
+      "startDeg": 40,
+      "sweep": 20
+    },
+    "robotView": {
+      "preset": "orbit",
+      "center": [
+        1,
+        2,
+        13
+      ],
+      "radius": 46,
+      "height": 16,
+      "startDeg": 60,
+      "sweep": 18
+    },
+    "robotClose": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        0,
+        15.5
+      ],
+      "dir": [
+        1,
+        0.25,
+        0.3
+      ],
+      "fromDist": 24,
+      "toDist": 13
+    },
+    "robotTip": {
+      "preset": "zoomDetail",
+      "target": [
+        3,
+        6.5,
+        19
+      ],
+      "dir": [
+        0.6,
+        0.7,
+        1
+      ],
+      "fromDist": 18,
+      "toDist": 10
+    },
+    "crewHatch": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 0,
+      "cutTo": 0,
+      "center": [
+        0,
+        0,
+        6
+      ],
+      "radius": 16,
+      "height": 1.5,
+      "startDeg": 90,
+      "sweep": 8,
+      "fov": 55
+    },
+    "crewCut": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 0,
+      "cutTo": 0,
+      "center": [
+        0,
+        -0.3,
+        9
+      ],
+      "radius": 26,
+      "height": 3,
+      "startDeg": 92,
+      "sweep": 8,
+      "fov": 50
+    },
+    "cutCrew2": {
+      "preset": "sectionCut",
+      "axis": "x",
+      "cutFrom": 0,
+      "cutTo": 0,
+      "center": [
+        0,
+        -0.3,
+        -22
+      ],
+      "radius": 24,
+      "height": 2,
+      "startDeg": 88,
+      "sweep": 8,
+      "fov": 50
+    },
+    "trussClose": {
+      "preset": "zoomDetail",
+      "target": [
+        13.5,
+        4.6,
+        6
+      ],
+      "dir": [
+        0.5,
+        0.6,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 16
+    },
+    "arrayClose": {
+      "preset": "zoomDetail",
+      "target": [
+        42,
+        4.6,
+        14
+      ],
+      "dir": [
+        0.3,
+        1,
+        0.4
+      ],
+      "fromDist": 30,
+      "toDist": 16
+    },
+    "evaView": {
+      "preset": "orbit",
+      "center": [
+        11,
+        7.5,
+        5
+      ],
+      "radius": 14,
+      "height": 4,
+      "startDeg": 30,
+      "sweep": 20,
+      "fov": 50
+    },
+    "evaClose": {
+      "preset": "zoomDetail",
+      "target": [
+        10,
+        7.9,
+        4.6
+      ],
+      "dir": [
+        0.8,
+        0.3,
+        1
+      ],
+      "fromDist": 6,
+      "toDist": 3.6,
+      "fovFrom": 50,
+      "fovTo": 45
+    },
+    "compareView": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -28,
+        -6
+      ],
+      "radius": 170,
+      "height": 95,
+      "startDeg": 30,
+      "sweep": 18
+    },
+    "compareLow": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -30,
+        -10
+      ],
+      "radius": 120,
+      "height": 6,
+      "startDeg": 160,
+      "sweep": 16,
+      "fov": 45
+    },
+    "sensorsView": {
+      "preset": "orbit",
+      "center": [
+        0,
+        10,
+        18
+      ],
+      "radius": 110,
+      "height": 50,
+      "startDeg": 20,
+      "sweep": 18
+    },
+    "sensorsClose": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        20,
+        30
+      ],
+      "dir": [
+        0.4,
+        0.4,
+        1
+      ],
+      "fromDist": 45,
+      "toDist": 28
+    },
+    "visitView": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -4,
+        -18
+      ],
+      "radius": 55,
+      "height": -8,
+      "startDeg": 70,
+      "sweep": 22,
+      "lookUp": 2
+    },
+    "visitClose": {
+      "preset": "zoomDetail",
+      "target": [
+        0,
+        -6,
+        -14
+      ],
+      "dir": [
+        1,
+        -0.25,
+        0.4
+      ],
+      "fromDist": 16,
+      "toDist": 10
+    },
+    "endTug": {
+      "preset": "orbit",
+      "center": [
+        0,
+        -2,
+        -36
+      ],
+      "radius": 40,
+      "height": 6,
+      "startDeg": 120,
+      "sweep": 18
+    },
+    "endBurn": {
+      "preset": "orbit",
+      "center": [
+        10,
+        -4,
+        0
+      ],
+      "radius": 190,
+      "height": 25,
+      "startDeg": 160,
+      "sweep": 14
+    },
+    "nightView": {
+      "preset": "dolly",
+      "from": [
+        45,
+        9,
+        32
+      ],
+      "to": [
+        62,
+        16,
+        46
+      ],
+      "target": [
+        -1400,
+        -360,
+        -1000
+      ],
+      "fov": 50
+    },
+    "away": {
+      "preset": "dolly",
+      "from": [
+        60,
+        15,
+        90
+      ],
+      "to": [
+        180,
+        90,
+        260
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 45
+    },
+    "barsMoney": {
+      "preset": "orbit",
+      "center": "barsMoney:0",
+      "radius": 88.4,
+      "height": 15.3,
+      "startDeg": -15,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsPartners": {
+      "preset": "orbit",
+      "center": "barsPartners:0",
+      "radius": 88.4,
+      "height": 15.3,
+      "startDeg": 15,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsOps": {
+      "preset": "orbit",
+      "center": "barsOps:0",
+      "radius": 88.4,
+      "height": 15.3,
+      "startDeg": -25,
+      "sweep": 20,
+      "fov": 40
+    },
+    "barsPlan": {
+      "preset": "orbit",
+      "center": "barsPlan:0",
+      "radius": 88.4,
+      "height": 15.3,
+      "startDeg": 20,
+      "sweep": 20,
+      "fov": 40
+    }
+  }
 }

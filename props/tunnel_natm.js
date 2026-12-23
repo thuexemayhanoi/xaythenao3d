@@ -74,7 +74,7 @@ export default function natmProp(p) {
   }
   rig.add(smoke);
   // --- công nhân ---
-  const workers = [0, 1].map(i => {
+  const workers = [0, 1, 2, 3, 4].map(i => {
     const w = applyClip(makeWorker({ shirt: C.vest, hat: 'hardhat' }), B.clipPlanes);
     w.rotation.y = Math.PI / 2;
     rig.add(w);
@@ -118,12 +118,12 @@ export default function natmProp(p) {
     const fl = phi >= 0.35 && phi < 0.39 ? (phi - 0.35) / 0.04 : 0;
     flash.visible = fl > 0;
     flash.scale.setScalar(Math.max(0.01, R * 0.9 * Math.sin(fl * Math.PI)));
-    flash.position.set(r * 0.3, R * 0.35, 0);
+    flash.position.set(-r * 0.45, R * 0.35, -0.5);
     const sm = phi >= 0.35 && phi < 0.52 ? (phi - 0.35) / 0.17 : 0;
     smoke.visible = sm > 0;
     smoke.children.forEach(s => {
       const i = s.userData.i;
-      s.position.set(-sm * (6 + i * 3) + r * 0.2, R * 0.3 + (i % 3) * 0.8, -1 - (i % 2));
+      s.position.set(-sm * (6 + i * 3) - r * 0.4, R * 0.3 + (i % 3) * 0.8, -1 - (i % 2));
       s.scale.setScalar(Math.max(0.01, (1.2 + i * 0.3) * Math.sin(Math.min(1, sm * 1.3) * Math.PI) * k * 1.4));
     });
     // đống đá & xúc
@@ -146,8 +146,10 @@ export default function natmProp(p) {
     spray.visible = shot;
     // công nhân: nạp mìn trước khi nổ
     workers.forEach((w, i) => {
-      w.visible = phi >= 0.25 && phi < 0.34;
-      w.position.set(-1.2 - i * 1.5, 0, -1.2 + i * 0.6);
+      const atFace = i < 2 ? (phi >= 0.25 && phi < 0.34) || phi >= 0.86 : false;
+      w.visible = i < 2 ? atFace || phi < 0.25 || phi >= 0.72 : true;
+      if (atFace) w.position.set(-1.2 - i * 1.5, 0, -1.2 + i * 0.6);
+      else w.position.set(-r - 9 - i * 3.2, 0, -2.2 + (i % 3) * 1.4);
       setWorkerPose(w, 'stand', t + i);
     });
     void blasted;
