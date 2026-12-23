@@ -21,7 +21,7 @@ export const surfAt = x => { for (let i = 1; i < SURF.length; i++) if (x <= SURF
 
 export default function waterAlpsec(p) {
   const mode = p.mode ?? 'base', T = 260, BOT = -3000, group = new THREE.Group();
-  const N0 = -1450, S0 = 1450, TY = 30, tunY = x => TY + 20 * (1 - Math.abs(x) / 1450);
+  const N0 = -1450, S0 = 1450, TY = 3, tunY = x => TY + 20 * (1 - Math.abs(x) / 1450);
   // rock block: surface profile extruded back along -z, vertex colours by depth (heat mode turns the deep core orange-red)
   const sh = new THREE.Shape(); sh.moveTo(SURF[0][0], BOT); SURF.forEach(([x, y]) => sh.lineTo(x, y)); sh.lineTo(SURF[SURF.length - 1][0], BOT); sh.lineTo(SURF[0][0], BOT);
   const geo = new THREE.ExtrudeGeometry(sh, { depth: T, bevelEnabled: false, curveSegments: 1, steps: 1 }); geo.translate(0, 0, -T);
@@ -64,7 +64,7 @@ export default function waterAlpsec(p) {
   const secCols = [0xe8473d, 0x3aa856, 0xffc21a];
   const sections = [[N0, -200], [-200, 600], [600, S0]].map(([a, b], i) => { const m = mesh(new THREE.BoxGeometry(b - a, 6, 1.5), mat(secCols[i], { emissive: secCols[i], emissiveIntensity: 0.6 })); m.position.set((a + b) / 2, tunY((a + b) / 2) + 12, 1); group.add(m); return m; });
   // portals (concrete frames at the valley floors)
-  for (const x of [N0, S0]) { const f = mesh(new THREE.BoxGeometry(30, 26, 30), mat(0xd6d1c6)); f.position.set(x + (x < 0 ? -6 : 6), 13, 0); group.add(f); }
+  for (const x of [N0, S0]) { const f = mesh(new THREE.BoxGeometry(30, 30, 40), mat(0xd6d1c6)); f.position.set(x + (x < 0 ? -12 : 12), 15, -14); group.add(f); const hole = mesh(new THREE.BoxGeometry(2, 14, 12), mat(0x111111)); hole.position.set(x + (x < 0 ? 3.2 : -3.2) , 13, 0); group.add(hole); }
   // trains (done)
   const trains = [0, 1].map(i => { const t = mesh(new THREE.BoxGeometry(80, 8, 1.6), mat(i ? 0xe8473d : 0xf3f0e6, { emissive: i ? 0xe8473d : 0xffffff, emissiveIntensity: 0.4 })); group.add(t); return t; });
   // labels
