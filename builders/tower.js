@@ -540,7 +540,7 @@ export default function buildTower(params = {}) {
           if (it.f < 0) {
             if (it.phase === 'raft' || it.phase === 'found') frac = masonry ? cur.fp : clamp01((cur.fp - 0.6) / 0.4);
             else frac = clamp01((cur.fp - +it.phase.slice(4) * 0.55) / 0.05); // cọc khoan lần lượt, từ tâm ra
-          } else frac = clamp01(built(b.k) - it.f);
+          } else frac = api.ruinFloor != null && it.f >= api.ruinFloor ? 0 : clamp01(built(b.k) - it.f);
           b.im.setMatrixAt(i, frac > 0 ? partMatrix(it.pt, it.f, frac) : ZERO);
         });
         b.im.instanceMatrix.needsUpdate = true;
@@ -625,6 +625,7 @@ export default function buildTower(params = {}) {
       clipPlanes.length = 0; clipPlanes.push(...planes);
       for (const m of [...mats, ...api.clipTargets]) m.clippingPlanes = clipPlanes.length ? clipPlanes : null;
     },
+    ruinFloor: null, // props/tower_ruins.js: các tầng từ đây trở lên coi như đã đổ
     ghostGroup: ghost?.group ?? null, // props/tower_ghost.js đưa nhóm này ra làm đạo cụ để ẩn được theo cảnh
     clipTargets: [], // vật liệu của đạo cụ muốn bị cắt cùng công trình (vd. khối đất props/tower_soil)
     // Dao động gió (props/tower_sway): lệch đỉnh dx (m) và quả lắc ngược pha.
