@@ -111,6 +111,33 @@ export default function buildCanal(params = {}) {
     const geo = heightfield({ x0: -XW, x1: XW, z0: -ZW, z1: ZW, nx: 220, nz: 140, h: (x, z) => groundAt(x, z, 0), col: (x, z, y, sl, c) => c.copy(groundCol) });
     const terrain = addMesh(group, geo, M(0xffffff, { vertexColors: true, roughness: 0.95 }), { shadow: false });
     const pos = geo.attributes.position, colA = geo.attributes.color;
+    // dressing: trees / scrub and small houses beside the canal (detail for wide shots)
+    {
+      const tr = rng(P.seed + 41), nT = P.trees ?? (locks ? 1600 : 500), nH = P.houses ?? (locks ? 60 : 40);
+      const keep = (x, z) => Math.abs(z) > Math.max(W * 0.75, lockHalfW + 30 * S) + 10 * S && !(P.upperOpen != null && baseGround(x, z) < (locks ? topLevel : 0) + 1);
+      const tg = locks ? new THREE.ConeGeometry(1, 1, 6) : new THREE.IcosahedronGeometry(1, 0);
+      tg.translate(0, 0.5, 0);
+      const ti = new THREE.InstancedMesh(tg, M(0xffffff, { roughness: 0.9 }), nT), m4t = new THREE.Matrix4(), ct = new THREE.Color();
+      let k = 0;
+      for (let t = 0; t < nT * 5 && k < nT; t++) {
+        const x = (tr() * 2 - 1) * XW, z = (tr() * 2 - 1) * ZW * 0.7;
+        if (!keep(x, z) || baseGround(x, z) < 0.5 * S + (locks ? smoothLevel(x) : 0)) continue;
+        const h = (locks ? 9 + tr() * 9 : 1.5 + tr() * 2.5) * S * (P.treeScale ?? 1);
+        m4t.makeScale(h * (locks ? 0.38 : 1.3), h, h * (locks ? 0.38 : 1.3)); m4t.setPosition(x, baseGround(x, z) - 0.3 * S, z);
+        ti.setMatrixAt(k, m4t); ti.setColorAt(k, ct.set(P.treeColor ?? (locks ? 0x3b7a35 : 0x9a8a55)).offsetHSL((tr() - 0.5) * 0.05, 0, (tr() - 0.5) * 0.12)); k++;
+      }
+      ti.count = k; ti.castShadow = true; group.add(ti);
+      const hi = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xffffff), nH), ri = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 1, 4), M(P.roofColor ?? (locks ? 0xb5523b : 0xd9c08a)), nH);
+      let j = 0;
+      for (let t = 0; t < nH * 20 && j < nH; t++) {
+        const cx = (tr() * 2 - 1) * XW * 0.8, cz = (tr() > 0.5 ? 1 : -1) * (Math.max(W, lockHalfW * 2) * (0.9 + tr() * 1.6));
+        if (!keep(cx, cz)) continue;
+        const w = (8 + tr() * 8) * S, hh = (4 + tr() * 4) * S, y = baseGround(cx, cz);
+        m4t.makeScale(w, hh, w * 0.8); m4t.setPosition(cx, y + hh / 2, cz); hi.setMatrixAt(j, m4t); hi.setColorAt(j, ct.set(locks ? 0xf1e6cf : 0xe9dcc0));
+        m4t.compose(new THREE.Vector3(cx, y + hh + w * 0.2, cz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4), new THREE.Vector3(w * 0.95, w * 0.4, w * 0.75)); ri.setMatrixAt(j, m4t); j++;
+      }
+      hi.count = ri.count = j; hi.castShadow = ri.castShadow = true; group.add(hi, ri);
+    }
     let lastTerrainP = -1;
     const updateTerrain = p => {
       const pq = Math.round(p * 400) / 400; // terrain only changes in small steps
