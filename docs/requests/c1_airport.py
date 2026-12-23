@@ -29,22 +29,27 @@ M49 = {'hook': [('landside', 1, 1), ('underRoof', 1, 1), ('aerial', 1, 1)], 'pla
   'outro': [('hero', 1, 1, 330), ('wide', 1, 1, 110)]}
 CFG = {'XTN41': (M41, [170, 0, -70]), 'XTN49': (M49, [120, 0, -60])}
 
-for code in sys.argv[1:]:
-    M, pos = CFG[code]
-    f = ROOT / 'episodes' / code / 'episode.json'
-    e = json.loads(f.read_text(encoding='utf-8'))
-    ids = {p['id'] for p in e['props']}
-    if 'life' not in ids:
-        e['props'] += [{"id": "life", "type": "site_life", "pos": pos, "workers": 16, "spread": 14, "stacks": 3,
-                        "vehicles": [{"kind": "excavator", "from": [-6, -10], "to": [-6, -10]}, {"kind": "mixer", "from": [-20, 14], "to": [24, 14], "speed": 3},
-                                     {"kind": "dump", "from": [22, -14], "to": [-22, -14], "speed": 4}]},
-                       {"id": "lifeTop", "type": "site_life", "follow": "frontier", "workers": 10, "spread": 7, "stacks": 1}]
-    e.setdefault('views', {}).update(LIFE_VIEWS)
-    for s in e['shots']:
-        for p, m in zip(s['parts'], M[s['id']]):
-            p['camera'] = {'view': m[0], **({'startDeg': m[3]} if len(m) > 3 else {})}
-            p['progress'] = [m[1], m[2]]
-            v = m[0]
-            p['hide'] = ['lifeTop'] if v in ('life', 'lifeCar') else ['life'] if v.startswith('lifeTop') else ['life', 'lifeTop']
-    f.write_text(json.dumps(e, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(code, 'ok')
+def main():
+  for code in sys.argv[1:]:
+      M, pos = CFG[code]
+      f = ROOT / 'episodes' / code / 'episode.json'
+      e = json.loads(f.read_text(encoding='utf-8'))
+      ids = {p['id'] for p in e['props']}
+      if 'life' not in ids:
+          e['props'] += [{"id": "life", "type": "site_life", "pos": pos, "workers": 16, "spread": 14, "stacks": 3,
+                          "vehicles": [{"kind": "excavator", "from": [-6, -10], "to": [-6, -10]}, {"kind": "mixer", "from": [-20, 14], "to": [24, 14], "speed": 3},
+                                       {"kind": "dump", "from": [22, -14], "to": [-22, -14], "speed": 4}]},
+                         {"id": "lifeTop", "type": "site_life", "follow": "frontier", "workers": 10, "spread": 7, "stacks": 1}]
+      e.setdefault('views', {}).update(LIFE_VIEWS)
+      for s in e['shots']:
+          for p, m in zip(s['parts'], M[s['id']]):
+              p['camera'] = {'view': m[0], **({'startDeg': m[3]} if len(m) > 3 else {})}
+              p['progress'] = [m[1], m[2]]
+              v = m[0]
+              p['hide'] = ['lifeTop'] if v in ('life', 'lifeCar') else ['life'] if v.startswith('lifeTop') else ['life', 'lifeTop']
+      f.write_text(json.dumps(e, ensure_ascii=False, indent=2), encoding='utf-8')
+      print(code, 'ok')
+
+
+if __name__ == "__main__":
+    main()
