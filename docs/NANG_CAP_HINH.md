@@ -10,13 +10,30 @@ Bản render đầu cho thấy khoảng hai phần ba số cảnh gần trùng h
 
 Rồi xem bằng mắt: `python3 tools/shot_audit.py <Mã> --sheet previews/v2` và mở `previews/v2/<Mã>.jpg`. Hình phải đúng ý câu lời dẫn: nói móng thì thấy móng, nói tàu thì thấy tàu. Đạt số mà hình sai ý là chưa xong.
 
+Sửa một đoạn thì xem riêng đoạn đó cho nhanh (vài giây): `python3 tools/shot_audit.py <Mã> --still hook~2 --at 0.5 --out a.png`.
+
 ## Cách làm
 
 1. **Thêm góc máy vào builder** (`api.views`), khoảng 12–18 góc khác hẳn nhau và dùng chung cho mọi tập của builder: toàn cảnh, trung cảnh từng bộ phận, cận chi tiết, từ dưới nhìn lên, từ trên xuống, mặt cắt theo hai trục, dolly bay dọc hoặc xuyên qua. Đổi `startDeg` của một vật tròn xoay hay đối xứng không tạo ra hình mới.
 2. **Công trường sống:** đạo cụ `site_life` (`props/site_life.js`, xem chú thích đầu file): tốp thợ, máy xúc, xe bồn, xe ben, giàn giáo, đống vật liệu, cỡ thật. Đặt sát chỗ đang thi công rồi quay CẬN (cách 8–40 m), ví dụ `{"preset": "zoomDetail", "target": "life:3", "dir": [1,0.3,1], "fromDist": 25, "toDist": 10}`. Mỗi tập nên có 6–12 cảnh cận có người hoặc máy. Dùng `hide` để giấu ở cảnh công trình đã hoàn thành. Tập cổ đại đặt `"era": "ancient"`, không có máy móc.
 3. **Sửa `parts` trong `episodes/<Mã>/episode.json`:** đổi `camera`, `progress`, `hide`. Giữ nguyên `overlays` (chữ, số, nguồn), `id` cảnh và số cảnh. Một cảnh dài có thể thêm hoặc bớt `parts`.
+   Muốn cắt cảnh đúng câu: thêm `"say": "vài chữ đầu của câu"` vào phần cảnh (từ phần thứ hai trở đi), phần đó bắt đầu đúng lúc giọng đọc tới câu ấy. Không có `say` thì chia theo `weight`. Số to (`bignum`, `money`) tự hiện lúc giọng đọc tới con số.
 4. Không sửa `script.md`, `sources.md`. Không gọi API trả phí.
 5. **Tốc độ:** mỗi khung 1080p dưới khoảng 1 giây trên máy 4 nhân. Tập nào chậm hơn thì bỏ vẽ phần bị che, dùng `InstancedMesh`, giảm số tam giác (mẫu: hàm `draw` trong `builders/layered.js`).
+
+## Dựng đúng dòng "// Hình:"
+
+Mỗi cảnh trong `script.md` có dòng `// Hình: …` tả hình cần có. Đó là chuẩn để chấm bằng mắt. Kho đạo cụ kể chuyện dùng chung:
+
+| type | Dùng cho |
+|---|---|
+| `bars` | Cột tiền, sản lượng, so sánh số: "biểu đồ cột 3D". Cột mờ `ghost` cho số ước tính |
+| `village` | Làng, tái định cư, ruộng lúa, dân cư (`viet`, `modern`, `ancient`) |
+| `site_life` | Tốp thợ, máy xúc, xe bồn, xe ben, giàn giáo |
+| `giza_kit` | `boats` thuyền chở đá, `quarry` mỏ đá, `town` làng thợ có lò bánh |
+| `ship` | Tàu hàng, sà lan, tàu hút cát, cần cẩu nổi |
+
+Lỗi hay gặp khi chấm: thợ hoặc xe đứng trên mặt nước; nói lúc khởi công mà hình là công trình đã xong; mặt tối đen vì quay phía khuất nắng; máy sát quá không nhận ra vật gì; cùng một toàn cảnh quay lại nhiều lần dù khác góc.
 
 ## Giọng
 

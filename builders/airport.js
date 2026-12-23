@@ -220,6 +220,22 @@ export default function buildAirport(params = {}) {
       target: [-L * 0.3, 0, runways[0].r.z * s], targetEnd: [L * 0.35, 0, runways[0].r.z * s] },
     cut: { preset: 'sectionCut', axis: 'x', cutFrom: TL * 0.6, cutTo: 0, center: [0, H * 0.6, 0], radius: TL * 0.75, height: H * 2.2, startDeg: 60, sweep: 14 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.6, 0.7, 1], fromDist: 260, toDist: 110 },
+    // Đợt 2: thêm góc khác hẳn nhau.
+    landside: { preset: 'orbit', center: [0, H * 0.7, -TD / 2], radius: TD * 1.6 + 60, height: 14, startDeg: 160, sweep: 30, lookUp: 0, fov: 45 },
+    airside: { preset: 'orbit', center: [0, 8, TD / 2 + T.pierLength * s * 0.6], radius: 150, height: 10, startDeg: 20, sweep: 30, fov: 50 },
+    pier: { preset: 'dolly', from: [-TL / 2 + TL / T.piers * 0.5 - 60, 18, TD / 2 + T.pierLength * s + 40], to: [-TL / 2 + TL / T.piers * 0.5 - 50, 12, TD / 2 + 30],
+      target: [-TL / 2 + TL / T.piers * 0.5, 4, TD / 2 + T.pierLength * s * 0.5], targetEnd: [-TL / 2 + TL / T.piers * 0.5 + 30, 6, TD / 2], fov: 50 },
+    roofClose: { preset: 'orbit', center: [-TL * 0.25, H, 0], radius: TD * 0.9, height: H * 0.8, startDeg: 300, sweep: 25, fov: 48 },
+    underRoof: { preset: 'dolly', from: [-TL * 0.4, H * 0.55, -TD * 0.35], to: [TL * 0.1, H * 0.6, -TD * 0.3], target: [-TL * 0.2, H * 0.8, TD * 0.3], targetEnd: [TL * 0.3, H * 0.8, TD * 0.3], fov: 60 },
+    cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: TD * 0.6, cutTo: 0, center: [0, H * 0.5, 0], radius: TD * 1.5 + 40, height: H * 1.2, startDeg: 15, sweep: 14 },
+    towerClose: { preset: 'orbit', center: [tw.x * s, th * 0.6, tw.z * s], radius: th * 1.8 + 30, height: th * 0.2, startDeg: 220, sweep: 30, fov: 45 },
+    runwayLow: { preset: 'dolly', from: [-L * 0.45, 3, runways.at(-1).r.z * s - 12], to: [L * 0.1, 3, runways.at(-1).r.z * s - 12],
+      target: [-L * 0.2, 0, runways.at(-1).r.z * s], targetEnd: [L * 0.4, 0, runways.at(-1).r.z * s], fov: 45 },
+    runwayCut: { preset: 'sectionCut', axis: 'x', cutFrom: 1, cutTo: 0, center: [0, 0, runways[0].r.z * s], radius: 70, height: 14, startDeg: 80, sweep: 16, fov: 45 },
+    aerial: { preset: 'orbit', center: [0, 0, 0], radius: R * 0.9, height: R * 1.4, startDeg: 230, sweep: 20, fov: 45 },
+    profile: { preset: 'orbit', center: [0, H * 0.6, 0], radius: R * 1.3, height: -H * 0.3, startDeg: 180, sweep: 4, fov: 24 },
+    earth: { preset: 'orbit', center: [L * 0.2, 0, 0], radius: R * 0.35, height: 22, startDeg: 300, sweep: 25, lookUp: 10, fov: 50 },
+    gate: { preset: 'orbit', center: [TL * 0.25, 6, TD / 2 + 40], radius: 70, height: 6, startDeg: 330, sweep: 25, fov: 50 },
   };
   api.setProgress(1);
   return api;

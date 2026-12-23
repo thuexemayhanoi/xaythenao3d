@@ -167,6 +167,30 @@
       "density": 0.75,
       "seed": 50,
       "trees": true
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        30,
+        0,
+        11.2
+      ],
+      "workers": 16,
+      "spread": 14,
+      "stacks": 3,
+      "vehicles": []
+    },
+    {
+      "id": "lifeTop",
+      "type": "site_life",
+      "era": "ancient",
+      "follow": "frontier",
+      "workers": 10,
+      "spread": 7,
+      "stacks": 1,
+      "work": "mix"
     }
   ],
   "stages": [
@@ -279,6 +303,50 @@
       "height": 6,
       "startDeg": 90,
       "sweep": 0
+    },
+    "life": {
+      "preset": "zoomDetail",
+      "target": "life:0",
+      "dir": [
+        1,
+        0.35,
+        0.8
+      ],
+      "fromDist": 34,
+      "toDist": 14
+    },
+    "lifeCar": {
+      "preset": "zoomDetail",
+      "target": "life:5",
+      "dir": [
+        -0.7,
+        0.4,
+        1
+      ],
+      "fromDist": 30,
+      "toDist": 13
+    },
+    "lifeTop": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:0",
+      "dir": [
+        1,
+        0.55,
+        0.7
+      ],
+      "fromDist": 40,
+      "toDist": 18
+    },
+    "lifeTop2": {
+      "preset": "zoomDetail",
+      "target": "lifeTop:3",
+      "dir": [
+        -0.6,
+        0.45,
+        -1
+      ],
+      "fromDist": 32,
+      "toDist": 14
     }
   },
   "shots": [
@@ -292,9 +360,12 @@
             1
           ],
           "camera": {
-            "view": "north",
-            "sweep": 12
-          }
+            "view": "hero"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -303,8 +374,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 12
+            "view": "wide"
           },
           "overlays": [
             {
@@ -314,6 +384,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -323,8 +397,7 @@
             1
           ],
           "camera": {
-            "view": "low",
-            "sweep": 12
+            "view": "low"
           },
           "overlays": [
             {
@@ -333,6 +406,10 @@
               "text": "Tháp nghiêng Pisa: sai từ móng, cứu thế nào để không đổ?",
               "from": 2
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -347,8 +424,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "aerial"
           },
           "overlays": [
             {
@@ -363,6 +439,10 @@
               "sub": "UNESCO công nhận năm 1987",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -372,9 +452,13 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
+            "view": "top",
+            "startDeg": 131
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -383,9 +467,12 @@
             1
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
-          }
+            "view": "street"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -394,10 +481,12 @@
       "parts": [
         {
           "weight": 1,
-          "progress": "foundation",
+          "progress": [
+            0.05,
+            0.05
+          ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 10
+            "view": "foundation"
           },
           "overlays": [
             {
@@ -410,14 +499,19 @@
               "text": "Sét mềm",
               "from": 2
             }
+          ],
+          "hide": [
+            "town"
           ]
         },
         {
           "weight": 1,
-          "progress": "foundation",
+          "progress": [
+            0.01,
+            0.05
+          ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "life"
           },
           "overlays": [
             {
@@ -432,12 +526,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.01,
+            0.05
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 10
+            "view": "pilesClose"
           },
           "overlays": [
             {
@@ -461,12 +554,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.01,
+            0.05
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 10
+            "view": "lifeCar"
           },
           "overlays": [
             {
@@ -481,12 +573,11 @@
         {
           "weight": 1,
           "progress": [
-            "foundation",
-            "foundation:end"
+            0.05,
+            0.05
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "cut"
           },
           "overlays": [
             {
@@ -505,11 +596,10 @@
           "weight": 1,
           "progress": [
             0.05,
-            0.1
+            0.05
           ],
           "camera": {
-            "view": "close",
-            "sweep": 10
+            "view": "foundation2"
           },
           "overlays": [
             {
@@ -522,6 +612,9 @@
               "text": "Sét mềm",
               "from": 1
             }
+          ],
+          "hide": [
+            "town"
           ]
         }
       ]
@@ -536,8 +629,7 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "facade"
           },
           "overlays": [
             {
@@ -556,8 +648,7 @@
             1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "lifeTop"
           }
         },
         {
@@ -567,8 +658,7 @@
             1
           ],
           "camera": {
-            "view": "crown",
-            "sweep": 10
+            "view": "midClose"
           },
           "overlays": [
             {
@@ -588,12 +678,11 @@
         {
           "weight": 1,
           "progress": [
-            0.05,
-            0.15
+            0.06,
+            0.25
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "frontier"
           },
           "overlays": [
             {
@@ -612,23 +701,25 @@
         {
           "weight": 1,
           "progress": [
-            0.15,
-            0.22
+            0.25,
+            0.25
           ],
           "camera": {
-            "view": "frontier",
-            "sweep": 10
-          }
+            "view": "midClose",
+            "startDeg": 202
+          },
+          "hide": [
+            "town"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.22,
+            0.06,
             0.25
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "top"
           },
           "overlays": [
             {
@@ -642,6 +733,10 @@
               "sub": "1178",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -656,8 +751,7 @@
             0.3
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "baseClose"
           },
           "overlays": [
             {
@@ -675,23 +769,25 @@
         {
           "weight": 1,
           "progress": [
-            0.3,
-            0.35
+            0.2,
+            0.3
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10
-          }
+            "view": "coreClose"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.35,
-            0.35
+            0.2,
+            0.3
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 10
+            "view": "riseDolly"
           },
           "overlays": [
             {
@@ -701,6 +797,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -710,10 +810,17 @@
       "parts": [
         {
           "weight": 1,
-          "progress": "pause1",
+          "progress": [
+            0.26,
+            0.35
+          ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "frontier",
+            "dir": [
+              0.713,
+              0.45,
+              -1.141
+            ]
           },
           "overlays": [
             {
@@ -726,26 +833,39 @@
               "text": "công trường bỏ dở",
               "from": 1
             }
+          ],
+          "hide": [
+            "town"
           ]
         },
         {
           "weight": 1,
-          "progress": "pause1",
+          "progress": [
+            0.26,
+            0.35
+          ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
+            "view": "crown"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "pause1",
-            "pause1:end"
+            0.35,
+            0.35
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
-          }
+            "view": "cutWide"
+          },
+          "hide": [
+            "life",
+            "lifeTop",
+            "town"
+          ]
         }
       ]
     },
@@ -755,12 +875,12 @@
         {
           "weight": 1,
           "progress": [
-            0.35,
-            0.43
+            0.36,
+            0.55
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "close",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -779,12 +899,12 @@
         {
           "weight": 1,
           "progress": [
-            0.43,
-            0.52
+            0.36,
+            0.55
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "midClose",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -797,17 +917,25 @@
               "text": "Tầng trên xây cao hơn ở phía lún",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.52,
+            0.36,
             0.55
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10
+            "view": "lifeTop",
+            "dir": [
+              0.516,
+              0.55,
+              -1.106
+            ]
           }
         }
       ]
@@ -819,24 +947,26 @@
           "weight": 1,
           "progress": [
             0.55,
-            0.58
+            0.6
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9,
-            "radius": 60,
-            "radiusEnd": 90
-          }
+            "view": "aerial",
+            "startDeg": 108
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            0.58,
+            0.55,
             0.6
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
+            "view": "street",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -850,18 +980,26 @@
               "sub": "những năm 1280",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.6,
+            0.55,
             0.6
           ],
           "camera": {
-            "view": "top",
-            "sweep": 9
-          }
+            "view": "profile",
+            "startDeg": 108
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -870,10 +1008,12 @@
       "parts": [
         {
           "weight": 1,
-          "progress": "bell",
+          "progress": [
+            0.6,
+            0.72
+          ],
           "camera": {
-            "view": "crown",
-            "sweep": 9
+            "view": "riseDolly"
           },
           "overlays": [
             {
@@ -892,12 +1032,16 @@
         {
           "weight": 1,
           "progress": [
-            "bell",
-            "bell:end"
+            0.72,
+            0.72
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "lifeTop2",
+            "dir": [
+              -0.881,
+              0.45,
+              0.765
+            ]
           },
           "overlays": [
             {
@@ -907,6 +1051,9 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "town"
           ]
         }
       ]
@@ -917,23 +1064,27 @@
         {
           "weight": 1,
           "progress": [
-            "lean",
-            "lean:end"
-          ],
-          "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            0.78,
+            0.72,
             0.8
           ],
           "camera": {
             "view": "side",
-            "sweep": 10
+            "startDeg": 0
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.75,
+            0.8
+          ],
+          "camera": {
+            "view": "close",
+            "startDeg": 200
           },
           "overlays": [
             {
@@ -943,6 +1094,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -952,8 +1107,7 @@
             0.8
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "profile"
           },
           "overlays": [
             {
@@ -967,6 +1121,10 @@
               "sub": "7/1/1990",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -978,11 +1136,10 @@
           "weight": 1,
           "progress": [
             0.8,
-            0.8
+            0.82
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "life"
           },
           "overlays": [
             {
@@ -992,17 +1149,20 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
             0.8,
-            0.8
+            0.81
           ],
           "camera": {
-            "view": "close",
-            "sweep": 10
+            "view": "north",
+            "startDeg": 300
           },
           "overlays": [
             {
@@ -1016,6 +1176,10 @@
               "sub": "Burland",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1025,9 +1189,13 @@
             0.8
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
-          }
+            "view": "foundation"
+          },
+          "hide": [
+            "life",
+            "lifeTop",
+            "town"
+          ]
         }
       ]
     },
@@ -1037,12 +1205,12 @@
         {
           "weight": 1,
           "progress": [
-            "rescue",
-            "rescue:end"
+            0.8,
+            0.82
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "wide",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -1053,28 +1221,36 @@
               "source": "tùy nguồn",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "rescue",
-            "rescue:end"
+            0.8,
+            0.82
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
-          }
+            "view": "baseClose",
+            "startDeg": 108
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
           "progress": [
-            "rescue",
-            "rescue:end"
+            0.8,
+            0.82
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "side",
+            "startDeg": 108
           },
           "overlays": [
             {
@@ -1084,18 +1260,26 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "rescue",
-            "rescue:end"
+            0.8,
+            0.82
           ],
           "camera": {
-            "view": "top",
-            "sweep": 10
-          }
+            "view": "north",
+            "startDeg": 108
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1105,12 +1289,11 @@
         {
           "weight": 1,
           "progress": [
-            0.8,
-            0.8
+            0.81,
+            0.82
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "cutZ"
           },
           "overlays": [
             {
@@ -1120,17 +1303,22 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop",
+            "town"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.8,
-            0.8
+            0.82,
+            0.82
           ],
           "camera": {
-            "view": "close",
-            "sweep": 10
+            "view": "side",
+            "startDeg": 40
           },
           "overlays": [
             {
@@ -1140,6 +1328,10 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1150,12 +1342,11 @@
         {
           "weight": 1,
           "progress": [
-            0.8,
-            0.83
+            0.82,
+            0.84
           ],
           "camera": {
-            "view": "low",
-            "sweep": 10
+            "view": "north"
           },
           "overlays": [
             {
@@ -1169,17 +1360,21 @@
               "sub": "1993",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.83,
+            0.84,
             0.86
           ],
           "camera": {
             "view": "north",
-            "sweep": 10
+            "startDeg": 140
           },
           "overlays": [
             {
@@ -1189,17 +1384,20 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.86,
+            0.85,
             0.86
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10
+            "view": "foundation2"
           },
           "overlays": [
             {
@@ -1209,6 +1407,11 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop",
+            "town"
           ]
         }
       ]
@@ -1223,8 +1426,7 @@
             0.8
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "cut"
           },
           "overlays": [
             {
@@ -1237,6 +1439,11 @@
               "text": "Lớp sét mềm phía nam",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop",
+            "town"
           ]
         },
         {
@@ -1246,9 +1453,14 @@
             0.8
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 10
-          }
+            "view": "cutZ",
+            "startDeg": 340
+          },
+          "hide": [
+            "life",
+            "lifeTop",
+            "town"
+          ]
         }
       ]
     },
@@ -1262,8 +1474,8 @@
             0.88
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 12
+            "view": "north",
+            "startDeg": 260
           },
           "overlays": [
             {
@@ -1276,17 +1488,21 @@
               "text": "Cáp an toàn",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.88,
+            0.87,
             0.88
           ],
           "camera": {
-            "view": "close",
-            "sweep": 12
+            "view": "hero",
+            "startDeg": 330
           },
           "overlays": [
             {
@@ -1299,6 +1515,10 @@
               "text": "Đai thép",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1309,12 +1529,11 @@
         {
           "weight": 1,
           "progress": [
-            0.88,
-            0.9
+            0.9,
+            0.94
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "cutZ"
           },
           "overlays": [
             {
@@ -1328,17 +1547,21 @@
               "sub": "xiên 20 đến 30°",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop",
+            "town"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.9,
-            0.92
+            0.93,
+            0.96
           ],
           "camera": {
-            "view": "cutWide",
-            "sweep": 10
+            "view": "foundation"
           },
           "overlays": [
             {
@@ -1348,17 +1571,22 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop",
+            "town"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            0.92,
-            0.95
+            0.94,
+            0.97
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 10
+            "view": "north",
+            "startDeg": 60
           },
           "overlays": [
             {
@@ -1375,6 +1603,10 @@
               "from": 6,
               "to": 10
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1385,12 +1617,11 @@
         {
           "weight": 1,
           "progress": [
-            "rescue",
-            "rescue:end"
+            0.97,
+            0.985
           ],
           "camera": {
-            "view": "side",
-            "sweep": 10
+            "view": "side"
           },
           "overlays": [
             {
@@ -1400,17 +1631,21 @@
               "from": 1,
               "to": 6
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
           "weight": 1,
           "progress": [
-            "rescue",
-            "rescue:end"
+            1,
+            1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 10
+            "view": "close",
+            "startDeg": 120
           },
           "overlays": [
             {
@@ -1423,6 +1658,10 @@
               "text": "độ nghiêng hôm nay: gần 4°",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]
@@ -1437,8 +1676,12 @@
             1
           ],
           "camera": {
-            "view": "close",
-            "sweep": 9
+            "view": "lifeTop2",
+            "dir": [
+              0.906,
+              0.45,
+              0.734
+            ]
           },
           "overlays": [
             {
@@ -1457,8 +1700,7 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9
+            "view": "facade"
           },
           "overlays": [
             {
@@ -1472,6 +1714,11 @@
               "sub": "2001",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop",
+            "town"
           ]
         },
         {
@@ -1481,8 +1728,8 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 9
+            "view": "baseClose",
+            "startDeg": 179
           }
         }
       ]
@@ -1493,12 +1740,11 @@
         {
           "weight": 1,
           "progress": [
-            0.05,
-            0.05
+            1,
+            1
           ],
           "camera": {
-            "view": "cut",
-            "sweep": 10
+            "view": "low"
           },
           "overlays": [
             {
@@ -1511,6 +1757,10 @@
               "text": "Móng quyết định tất cả",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1520,9 +1770,13 @@
             1
           ],
           "camera": {
-            "view": "foundation",
-            "sweep": 10
-          }
+            "view": "hero",
+            "startDeg": 179
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         },
         {
           "weight": 1,
@@ -1532,8 +1786,12 @@
           ],
           "camera": {
             "view": "wide",
-            "sweep": 10
-          }
+            "startDeg": 179
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
         }
       ]
     },
@@ -1547,28 +1805,12 @@
             1
           ],
           "camera": {
-            "view": "hero",
-            "sweep": 9
-          }
-        },
-        {
-          "weight": 1,
-          "progress": [
-            1,
-            1
-          ],
-          "camera": {
-            "view": "low",
-            "sweep": 9
+            "view": "aerial",
+            "startDeg": 179
           },
-          "overlays": [
-            {
-              "type": "bignum",
-              "value": "200 năm",
-              "text": "đứng vững thêm ít nhất (ước tính)",
-              "from": 1,
-              "to": 6
-            }
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         },
         {
@@ -1578,10 +1820,32 @@
             1
           ],
           "camera": {
-            "view": "wide",
-            "sweep": 10,
-            "radius": 70,
-            "radiusEnd": 130
+            "view": "profile",
+            "startDeg": 179
+          },
+          "overlays": [
+            {
+              "type": "bignum",
+              "value": "200 năm",
+              "text": "đứng vững thêm ít nhất (ước tính)",
+              "from": 1,
+              "to": 6
+            }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "street",
+            "startDeg": 179
           },
           "overlays": [
             {
@@ -1590,6 +1854,10 @@
               "text": "Tháp nghiêng Pisa: sai từ móng, cứu thế nào để không đổ?",
               "from": 1
             }
+          ],
+          "hide": [
+            "life",
+            "lifeTop"
           ]
         }
       ]

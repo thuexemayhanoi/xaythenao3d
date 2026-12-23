@@ -25,7 +25,12 @@ export default function buildTerraces(P = {}) {
   const rand = rng(P.seed ?? 3);
 
   // Natural slope core (back side) and plateau: a lathe scaled into an ellipse.
-  const core = solid(clip, new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(R0 + 6, 0), new THREE.Vector2(Rp, H), new THREE.Vector2(0, H)], 64).scale(ratio, 1, 1), 0x7fa85a, 0x8a7a68);
+  // Core: double-sided, back faces (seen only through a section cut) painted as rock instead of grass.
+  const coreMat = clip.mat(0x7fa85a, { side: THREE.DoubleSide });
+  coreMat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'vec4 diffuseColor = vec4( gl_FrontFacing ? diffuse : vec3(0.6, 0.5, 0.4), opacity );').replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = gl_FrontFacing ? emissive : vec3(0.42, 0.33, 0.24);'); };
+  coreMat.customProgramCacheKey = () => 'terraceCore';
+  const core = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0.3), new THREE.Vector2(R0 + 6, 0.3), new THREE.Vector2(Rp, H), new THREE.Vector2(0, H)], 64).scale(ratio, 1, 1), coreMat);
+  core.castShadow = core.receiveShadow = true;
   group.add(core);
 
   const parts = new Parts(clip, { seed: 7 });
@@ -33,7 +38,10 @@ export default function buildTerraces(P = {}) {
   const sector = new THREE.CylinderGeometry(1, 1, 1, 56, 1, false, Math.PI / 2 - span / 2 + Math.PI / 2 - Math.PI / 2, span).translate(0, 0.5, 0);
   // CylinderGeometry theta is measured from +z toward +x... centre the sector on +z:
   sector.rotateY(-span / 2);
-  parts.geo('stones', sector, { cap: 0x6f6a62 }).geo('gravel', sector, { cap: 0xa9a197 }).geo('sandL', sector, { cap: 0xe6cf97 }).geo('soil', sector, { cap: 0x6b4428 });
+  void sector;
+  const LAYER_CAP = { stones: 0x6f6a62, gravel: 0xa9a197, sandL: 0xe6cf97, soil: 0x6b4428 };
+  // annular sector, outer radius 1, inner radius fi, bottom origin; lathe phi 0 = +z
+  const ringGeo = fi => new THREE.LatheGeometry([new THREE.Vector2(fi, 0), new THREE.Vector2(1, 0), new THREE.Vector2(1, 1), new THREE.Vector2(fi, 1), new THREE.Vector2(fi, 0)], 48, -span / 2, span);
   parts.geo('wall', boxGeo(), { cap: 0x9e988d });
   parts.geo('drain', boxGeo(), { cap: 0x8c8780 });
   parts.geo('house', boxGeo(), { cap: 0x9e988d });
@@ -51,8 +59,8 @@ export default function buildTerraces(P = {}) {
     const y0 = k * h, rb = Rp + (N - k) * run;      // outer short radius of terrace k
     const T0 = lerp(st.terraces, k / N), T1 = lerp(st.terraces, (k + 1) / N), dT = T1 - T0;
     // wall courses: granite blocks along the arc
-    const courses = 3;
-    const arcN = Math.max(10, Math.round(span * rb * 1.3 / 2.4));
+    const courses = 2;
+    const arcN = Math.max(10, Math.round(span * rb * 1.3 / 4.2));
     for (let c = 0; c < courses; c++) for (let j = 0; j < arcN; j++) {
       const a = -span / 2 + (j + 0.5) / arcN * span;
       const x = Math.sin(a) * rb * ratio, z = Math.cos(a) * rb;
@@ -62,9 +70,18 @@ export default function buildTerraces(P = {}) {
       parts.add('wall', { x, y: y0 + c * h / courses, z, sx: len * 0.98, sy: h / courses * 0.96, sz: 1.1, ry, color: (j + c) % 3 ? granite : 0xa8a398, t0, t1: t0 + dT * 0.08, mode: 'drop', lift: 1.5, jitter: 0.08 });
     }
     let y = y0;
+    // Each terrace's fill is a band only as wide as the step (plus a little under the next wall): full disks stacked
+    // twelve deep cost a lot of overdraw on the CPU renderer. One ring geometry per terrace, shared by its 4 layers.
+    const fi = Math.max(0, 1 - (run + 2.5) / (rb - 0.6));
+    const ringKey = `ring${k}`;
+    layers.forEach(([key], li) => {
+      if (!parts.geos[`${key}${k}`]) parts.geo(`${key}${k}`, ringGeo(fi), { cap: LAYER_CAP[key] });
+      void li;
+    });
+    void ringKey;
     layers.forEach(([key, th, color], li) => {
       const t0 = T0 + dT * (0.45 + li * 0.13);
-      parts.add(key, { x: 0, y, z: 0, sx: (rb - 0.6) * ratio, sy: th, sz: rb - 0.6, color, t0, t1: t0 + dT * 0.12, mode: 'grow', jitter: 0 });
+      parts.add(`${key}${k}`, { x: 0, y, z: 0, sx: (rb - 0.6) * ratio, sy: th, sz: rb - 0.6, color, t0, t1: t0 + dT * 0.12, mode: 'grow', jitter: 0 });
       y += th;
     });
   }
@@ -122,6 +139,18 @@ export default function buildTerraces(P = {}) {
     city: { preset: 'orbit', center: [0, H + 2, 0], radius: 70, height: 38, startDeg: 30, sweep: 30 },
     cut: { preset: 'sectionCut', axis: 'x', cutFrom: R0 * ratio, cutTo: 0, center: [0, H * 0.5, R0 * 0.3], radius: R0 * 1.6, height: H * 1.1, startDeg: 62, sweep: 12 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [0.6, 0.6, 1], fromDist: 60, toDist: 24 },
+    aerial: { preset: 'orbit', center: [0, H * 0.5, 0], radius: R0 * 1.2, height: H * 6, startDeg: 200, sweep: 25 },
+    below: { preset: 'orbit', center: [0, H * 0.5, R0 * 0.6], radius: R0 * 0.9, height: -H * 0.4, startDeg: 10, sweep: 20, lookUp: H * 0.3, fov: 50 },
+    steps: { preset: 'dolly', from: [-R0 * 0.9, h * 6 + 2, R0 * 0.55], to: [R0 * 0.9, h * 6 + 2, R0 * 0.55], target: [0, h * 5, Rp + N * run * 0.4] },
+    wallClose: { preset: 'zoomDetail', target: [8, h * 3 + 1.5, Rp + (N - 3) * run], dir: [0.3, 0.15, 1], fromDist: 22, toDist: 9 },
+    side: { preset: 'orbit', center: [0, H * 0.4, 0], radius: R0 * 2.2, height: H * 0.4, startDeg: 90, sweep: 20 },
+    plaza: { preset: 'orbit', center: [0, H + 1.7, 0], radius: 8, height: 0.5, startDeg: 0, sweep: 50, fov: 60 },
+    house: { preset: 'zoomDetail', target: [13, H + 3, 6.5], dir: [0.6, 0.4, 1], fromDist: 26, toDist: 12 },
+    sunTemple: { preset: 'zoomDetail', target: [-Rp * ratio * 0.7, H + 3, 8], dir: [-0.5, 0.45, 1], fromDist: 34, toDist: 16 },
+    rooftops: { preset: 'dolly', from: [-50, H + 14, 30], to: [50, H + 14, 30], target: [0, H + 2, 0] },
+    cutZ: { preset: 'sectionCut', axis: 'z', cutFrom: R0, cutTo: R0 * 0.25, center: [0, H * 0.5, 0], radius: R0 * 2.2, height: H * 1.2, startDeg: 15, sweep: 12 },
+    layers: { preset: 'sectionCut', axis: 'x', cutFrom: 0, cutTo: 0, center: [0, h * 4, Rp + (N - 4) * run], radius: 40, height: 6, startDeg: 85, sweep: 10 },
+    drainCut: { preset: 'sectionCut', axis: 'x', cutFrom: 0, cutTo: 0, center: [0, H - 5, 0], radius: 60, height: 12, startDeg: 80, sweep: 12 },
   });
   api.setProgress(1);
   return api;

@@ -173,6 +173,51 @@ export default function buildReclaim(params = {}) {
     addMesh(bg, new THREE.BoxGeometry(30 * S, 2 * V, bl), M(0xcfd3d6)).position.set(0, top + 8 * V, bl / 2);
     for (let i = 0; i <= 12; i++) addMesh(bg, new THREE.BoxGeometry(8 * S, 8 * V - sea, 8 * S), M(0xbfc4c8)).position.set(0, (sea + top + 8 * V) / 2, i * bl / 12);
     bg.position.set(IL * 0.7, 0, IW);
+    // airport detail: parked planes at the gates, apron, hangars, car park; armour units on the seawall; dump piles on the fill
+    {
+      const pr = rng(P.seed + 77), q = new THREE.Quaternion(), Yax = new THREE.Vector3(0, 1, 0), m4 = new THREE.Matrix4();
+      const air = new THREE.Group();
+      const fus = new THREE.CylinderGeometry(1, 1, 1, 10); fus.rotateZ(Math.PI / 2);
+      const nPl = 26, planeF = new THREE.InstancedMesh(fus, M(0xf4f6f8), nPl), planeW = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xd9dee4), nPl * 2);
+      const ps = 60 * S; // plane length
+      let w = 0;
+      for (let i = 0; i < nPl; i++) {
+        const onRun = i >= nPl - 2;
+        const x = onRun ? (i === nPl - 1 ? -IL * 0.5 : IL * 0.2) : -800 * S + (i + 0.5) * (1600 * S / (nPl - 2));
+        const z = onRun ? -IW * 0.45 : IW * 0.42 - 40 * S - ps * 0.55, rot = onRun ? 0 : Math.PI / 2;
+        q.setFromAxisAngle(Yax, rot);
+        m4.compose(new THREE.Vector3(x, 3 * S, z), q, new THREE.Vector3(ps, 3 * S, 3 * S)); planeF.setMatrixAt(i, m4);
+        m4.compose(new THREE.Vector3(x, 2.5 * S, z), q, new THREE.Vector3(ps * 0.18, 0.6 * S, ps * 0.95)); planeW.setMatrixAt(w++, m4);
+        const tx = onRun ? x - ps * 0.42 : x, tz = onRun ? z : z - ps * 0.42;
+        m4.compose(new THREE.Vector3(tx, 4.5 * S, tz), q, new THREE.Vector3(ps * 0.1, 0.5 * S, ps * 0.35)); planeW.setMatrixAt(w++, m4);
+      }
+      planeF.castShadow = planeW.castShadow = true; air.add(planeF, planeW);
+      const apron = new THREE.Mesh(new THREE.BoxGeometry(1750 * S, 0.2, 140 * S), M(0x8a9098)); apron.position.set(0, 0.05, IW * 0.42 - 90 * S); apron.receiveShadow = true; air.add(apron);
+      const hang = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xe3e7ec), 14);
+      for (let i = 0; i < 14; i++) { const big = i < 4, wx = (big ? 120 : 40 + pr() * 40) * S, hy = (big ? 30 : 8 + pr() * 10) * S;
+        m4.makeScale(wx, hy, wx * 0.7); m4.setPosition(big ? IL * 0.6 + i * 140 * S - 200 * S : -IL * 0.85 + i * 70 * S, hy / 2, big ? IW * 0.2 : IW * 0.75); hang.setMatrixAt(i, m4); }
+      hang.castShadow = true; air.add(hang);
+      const cars = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xffffff), 300), cc = new THREE.Color();
+      for (let i = 0; i < 300; i++) { m4.makeScale(4.5 * S, 1.5 * S, 2 * S); m4.setPosition(250 * S + (i % 30) * 6 * S, 0.8 * S, IW * 0.86 + Math.floor(i / 30) * 8 * S); cars.setMatrixAt(i, m4); cars.setColorAt(i, cc.set([0xe8473d, 0x2f7fd6, 0xeeeeee, 0x333333, 0xf2b630][i % 5])); }
+      air.add(cars);
+      group.add(air); extra.air = air;
+      // armour units along the seawall crest (only while the wall is bare)
+      const nA = 900, arm = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(1, 0), M(0x9a9590), nA);
+      const per = 2 * (2 * IL + 2 * IW);
+      for (let i = 0; i < nA; i++) {
+        let d = pr() * per, x, z;
+        if (d < 2 * IL) { x = -IL + d; z = -IW; } else if ((d -= 2 * IL) < 2 * IW) { x = IL; z = -IW + d; } else if ((d -= 2 * IW) < 2 * IL) { x = IL - d; z = IW; } else { d -= 2 * IL; x = -IL; z = IW - d; }
+        const out = 8 * S + pr() * 22 * S, nx = Math.abs(x) >= IL - 0.1 ? Math.sign(x) : 0, nz = nx ? 0 : Math.sign(z);
+        const sz = (2.5 + pr() * 2) * S;
+        m4.compose(new THREE.Vector3(x + nx * out, 0, z + nz * out), q.setFromAxisAngle(new THREE.Vector3(pr(), pr(), pr()).normalize(), pr() * 6), new THREE.Vector3(sz, sz, sz));
+        arm.setMatrixAt(i, m4);
+      }
+      arm.castShadow = true; group.add(arm); extra.armour = arm; extra.armourY = top - 0.5 * S;
+      // dump piles on the fill surface
+      const nP = 160, piles = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), M(0xd2ad6c), nP);
+      for (let i = 0; i < nP; i++) { const r = (10 + pr() * 14) * S; m4.makeScale(r, r * 0.45, r); m4.setPosition((pr() * 2 - 1) * (IL - 80 * S), r * 0.2, (pr() * 2 - 1) * (IW - 70 * S)); piles.setMatrixAt(i, m4); }
+      piles.castShadow = true; group.add(piles); extra.piles = piles;
+    }
     group.add(bg); extra.bridge = bg;
   } else {
     // villas on the fronds, road on the trunk, hotel on the crescent apex
@@ -324,6 +369,9 @@ export default function buildReclaim(params = {}) {
         extra.stripes.position.set(0, top + 0.35 + yOff, extra.runway.position.z);
         extra.terminal.visible = a > 0.45; extra.terminal.scale.y = clamp01((a - 0.45) / 0.4) + 0.001; extra.terminal.position.y = top + yOff;
         extra.tower.visible = a > 0.7; extra.tower.position.y = top + yOff + 43 * S;
+        extra.air.visible = a > 0.55; extra.air.position.y = top + yOff;
+        { const sw = smooth(p, st.seawall[0], st.seawall[1]); extra.armour.visible = sw > 0.6; extra.armour.position.y = THREE.MathUtils.lerp(sea, top, sw) - (p > st.fill[0] ? settle : 0) - 1.5 * S; }
+        { const f = smooth(p, st.fill[0], st.fill[1]); extra.piles.visible = f > 0.6 && a < 0.4; extra.piles.position.y = sea + (crest - sea) * f - settle; }
         extra.bridge.visible = a > 0.15; extra.bridge.scale.z = clamp01((a - 0.15) / 0.5) + 0.001;
         if (p > st.airport[0] && a < 1) frontierV.set(0, top, extra.runway.position.z);
       } else {
@@ -369,11 +417,50 @@ export default function buildReclaim(params = {}) {
     hero: { preset: 'orbit', center: [0, 0, cz], radius: R * (shape === 'palm' ? 1.2 : 0.85), height: R * (shape === 'palm' ? 0.42 : 0.3), startDeg: 200, sweep: 25 },
     wide: { preset: 'orbit', center: [0, 0, cz], radius: R * (shape === 'palm' ? 1.6 : 1.1), height: R * (shape === 'palm' ? 1.25 : 0.8), startDeg: 160, sweep: 30 },
     top: { preset: 'orbit', center: [0, 0, cz], radius: R * 0.05, height: R * 2.4, startDeg: 180, sweep: 10 },
-    low: { preset: 'orbit', center: [0, top, shape === 'palm' ? 150 * S : 0], radius: R * 0.6, height: 70 * S, startDeg: shape === 'palm' ? 35 : 215, sweep: 18 },
+    low: { preset: 'orbit', center: [0, top, shape === 'palm' ? 150 * S : 0], radius: R * 0.6, height: shape === 'palm' ? 70 * S : R * 0.16, startDeg: shape === 'palm' ? 35 : 215, sweep: 18 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [-0.6, 0.8, -1], fromDist: R * 0.7, toDist: R * 0.3 },
     cut: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.6, cutTo: cutX, center: [cutX, sea * 0.5, shape === 'palm' ? -400 * S : 0],
-      radius: R * 0.42, height: 20 * S, startDeg: 80, sweep: 12 },
+      radius: R * (shape === 'palm' ? 0.42 : 0.24), height: shape === 'palm' ? 20 * S : 70 * S, startDeg: 80, sweep: 12 },
   };
+  // wave 2: more distinct angles
+  if (shape === 'palm') {
+    const tl = P.trunkLength * S, z0 = 2000 * S - 50 * S, z1 = z0 - tl, Rc = P.crescentRadius * S, czc = z1 + 900 * S;
+    const fr = els.filter(e => e.frond), f0 = fr[0], f5 = fr[Math.min(9, fr.length - 1)];
+    const mid = e => [(e.a[0] + e.b[0]) / 2, top, (e.a[1] + e.b[1]) / 2];
+    Object.assign(api.views, {
+      crescent: { preset: 'orbit', center: [Rc * 0.5, top, czc - Rc * 0.85], radius: 260 * S, height: 50 * S, startDeg: 200, sweep: 22 },
+      crescentLow: { preset: 'dolly', from: [-Rc * 0.75, 12 * S, czc - Rc * 1.0], to: [-Rc * 0.35, 10 * S, czc - Rc * 1.12], target: [Rc * 0.4, top, czc - Rc * 0.95] },
+      trunk: { preset: 'dolly', from: [0, 60 * S, z0 + 300 * S], to: [0, 45 * S, z0 - tl * 0.15], target: [0, top, z1] },
+      frond: { preset: 'zoomDetail', target: mid(f0), dir: [0.3, 0.6, 1], fromDist: 900 * S, toDist: 520 * S },
+      frondTip: { preset: 'zoomDetail', target: [f5.b[0], top, f5.b[1]], dir: [-0.6, 0.5, -0.8], fromDist: 800 * S, toDist: 460 * S },
+      villas: { preset: 'zoomDetail', target: mid(fr[Math.min(4, fr.length - 1)]), dir: [-0.5, 0.6, 0.8], fromDist: 200 * S, toDist: 110 * S },
+      hotel: { preset: 'zoomDetail', target: [0, top + 50 * S, czc - Rc], dir: [0.1, 0.25, 1], fromDist: 520 * S, toDist: 300 * S },
+      shore: { preset: 'orbit', center: [0, 0, z1 + tl * 0.3], radius: tl * 0.9, height: 70 * S, startDeg: 15, sweep: 18 },
+      lagoon: { preset: 'orbit', center: [Rc * 0.55, top, czc - Rc * 0.3], radius: 480 * S, height: 110 * S, startDeg: 260, sweep: 20 },
+      spray: { preset: 'zoomDetail', target: 'frontier', dir: [0.8, 0.55, -0.6], fromDist: 520 * S, toDist: 260 * S },
+      sprayLow: { preset: 'zoomDetail', target: 'frontier', dir: [-0.9, 0.18, 0.5], fromDist: 420 * S, toDist: 220 * S },
+      fan: { preset: 'orbit', center: [0, 0, z1 + tl * 0.35], radius: 380 * S, height: 900 * S, startDeg: 180, sweep: 15 },
+      cutFrond: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.5, cutTo: f0.b[0] * 0.55, center: [f0.b[0] * 0.55, sea * 0.4, f0.a[1] - 200 * S], radius: R * 0.32, height: 60 * S, startDeg: 70, sweep: 12 },
+    });
+  } else {
+    const IL = P.islandLength * S / 2, IW = P.islandWidth * S / 2;
+    Object.assign(api.views, {
+      seawall: { preset: 'zoomDetail', target: [IL * 0.55, top, -IW], dir: [0.35, 0.4, -1], fromDist: 320 * S, toDist: 160 * S },
+      corner: { preset: 'orbit', center: [IL * 0.85, top, -IW * 0.6], radius: 520 * S, height: 230 * S, startDeg: 135, sweep: 22 },
+      cornerFar: { preset: 'orbit', center: [-IL * 0.8, top, IW * 0.5], radius: 620 * S, height: 300 * S, startDeg: 300, sweep: 20 },
+      runway: { preset: 'dolly', from: [-IL * 1.1, top + 40 * S, -IW * 0.45], to: [-IL * 0.4, top + 25 * S, -IW * 0.45], target: [IL, top, -IW * 0.45] },
+      terminal: { preset: 'zoomDetail', target: [0, top + 10 * V, IW * 0.42], dir: [0.4, 0.35, 1], fromDist: 700 * S, toDist: 380 * S },
+      tower: { preset: 'zoomDetail', target: [IL * 0.55, top + 60 * S, IW * 0.05], dir: [-0.7, 0.2, 1], fromDist: 420 * S, toDist: 230 * S },
+      bridge: { preset: 'dolly', from: [IL * 0.7 + 140 * S, top + 30 * S, shoreZ - 100 * S], to: [IL * 0.7 + 90 * S, top + 26 * S, IW + 400 * S], target: [0, top, 0] },
+      seaLevel: { preset: 'orbit', center: [0, top, 0], radius: IL * 1.5, height: 4 * S, startDeg: 190, sweep: 16, lookUp: 0 },
+      fillFront: { preset: 'zoomDetail', target: 'frontier', dir: [0.5, 0.5, -1], fromDist: 520 * S, toDist: 260 * S },
+      barges: { preset: 'zoomDetail', target: 'frontier', dir: [-0.9, 0.3, -0.4], fromDist: 380 * S, toDist: 200 * S },
+      drains: { preset: 'orbit', center: [-IL * 0.4, sea, 0], radius: 360 * S, height: 120 * S - sea, startDeg: 230, sweep: 16 },
+      mainland: { preset: 'orbit', center: [0, 0, IW + (shoreZ - IW) * 0.5], radius: 900 * S, height: 220 * S, startDeg: 290, sweep: 18 },
+      cutEnd: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.6, cutTo: IL * 0.85, center: [IL * 0.85, sea * 0.5, -IW * 0.7], radius: R * 0.28, height: 15 * S, startDeg: 75, sweep: 10 },
+      cutHigh: { preset: 'sectionCut', axis: 'x', cutFrom: XW * 0.6, cutTo: -IL * 0.3, center: [-IL * 0.3, sea * 0.5, 0], radius: R * 0.5, height: 160 * S, startDeg: 60, sweep: 12 },
+    });
+  }
   api.setProgress(1);
   return api;
 }

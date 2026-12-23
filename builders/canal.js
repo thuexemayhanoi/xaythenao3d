@@ -111,6 +111,33 @@ export default function buildCanal(params = {}) {
     const geo = heightfield({ x0: -XW, x1: XW, z0: -ZW, z1: ZW, nx: 220, nz: 140, h: (x, z) => groundAt(x, z, 0), col: (x, z, y, sl, c) => c.copy(groundCol) });
     const terrain = addMesh(group, geo, M(0xffffff, { vertexColors: true, roughness: 0.95 }), { shadow: false });
     const pos = geo.attributes.position, colA = geo.attributes.color;
+    // dressing: trees / scrub and small houses beside the canal (detail for wide shots)
+    {
+      const tr = rng(P.seed + 41), nT = P.trees ?? (locks ? 1600 : 500), nH = P.houses ?? (locks ? 60 : 40);
+      const keep = (x, z) => Math.abs(z) > Math.max(W * 0.75, lockHalfW + 30 * S) + 10 * S && !(P.upperOpen != null && baseGround(x, z) < (locks ? topLevel : 0) + 1);
+      const tg = locks ? new THREE.ConeGeometry(1, 1, 6) : new THREE.IcosahedronGeometry(1, 0);
+      tg.translate(0, 0.5, 0);
+      const ti = new THREE.InstancedMesh(tg, M(0xffffff, { roughness: 0.9 }), nT), m4t = new THREE.Matrix4(), ct = new THREE.Color();
+      let k = 0;
+      for (let t = 0; t < nT * 5 && k < nT; t++) {
+        const x = (tr() * 2 - 1) * XW, z = (tr() * 2 - 1) * ZW * 0.7;
+        if (!keep(x, z) || baseGround(x, z) < 0.5 * S + (locks ? smoothLevel(x) : 0)) continue;
+        const h = (locks ? 9 + tr() * 9 : 1.5 + tr() * 2.5) * S * (P.treeScale ?? 1);
+        m4t.makeScale(h * (locks ? 0.38 : 1.3), h, h * (locks ? 0.38 : 1.3)); m4t.setPosition(x, baseGround(x, z) - 0.3 * S, z);
+        ti.setMatrixAt(k, m4t); ti.setColorAt(k, ct.set(P.treeColor ?? (locks ? 0x3b7a35 : 0x9a8a55)).offsetHSL((tr() - 0.5) * 0.05, 0, (tr() - 0.5) * 0.12)); k++;
+      }
+      ti.count = k; ti.castShadow = true; group.add(ti);
+      const hi = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xffffff), nH), ri = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 1, 4), M(P.roofColor ?? (locks ? 0xb5523b : 0xd9c08a)), nH);
+      let j = 0;
+      for (let t = 0; t < nH * 20 && j < nH; t++) {
+        const cx = (tr() * 2 - 1) * XW * 0.8, cz = (tr() > 0.5 ? 1 : -1) * (Math.max(W, lockHalfW * 2) * (0.9 + tr() * 1.6));
+        if (!keep(cx, cz)) continue;
+        const w = (8 + tr() * 8) * S, hh = (4 + tr() * 4) * S, y = baseGround(cx, cz);
+        m4t.makeScale(w, hh, w * 0.8); m4t.setPosition(cx, y + hh / 2, cz); hi.setMatrixAt(j, m4t); hi.setColorAt(j, ct.set(locks ? 0xf1e6cf : 0xe9dcc0));
+        m4t.compose(new THREE.Vector3(cx, y + hh + w * 0.2, cz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4), new THREE.Vector3(w * 0.95, w * 0.4, w * 0.75)); ri.setMatrixAt(j, m4t); j++;
+      }
+      hi.count = ri.count = j; hi.castShadow = ri.castShadow = true; group.add(hi, ri);
+    }
     let lastTerrainP = -1;
     const updateTerrain = p => {
       const pq = Math.round(p * 400) / 400; // terrain only changes in small steps
@@ -297,6 +324,7 @@ export default function buildCanal(params = {}) {
         });
         wallInst.instanceMatrix.needsUpdate = true; if (wallInst.instanceColor) wallInst.instanceColor.needsUpdate = true;
         if (last) frontierV.set(last.x, last.y1, last.z);
+        else frontierV.set(x0 + flightL * clamp01((p - st.excavate[0]) / (st.excavate[1] - st.excavate[0])), groundAt(x0 + flightL * 0.5, lockHalfW + 14 * S, p) + 0.3 * S, lockHalfW + 14 * S);
         for (const ch of group.children) if (ch.userData.tau != null) ch.visible = p > ch.userData.tau;
         const gv = smooth(p, st.gates[0], st.gates[1]);
         for (const g of api._gates) {
@@ -333,7 +361,7 @@ export default function buildCanal(params = {}) {
         const xr = p >= st.dig[1] ? XW : front + 15 * S;
         canalW.mesh.scale.x = (xr + XW) / (2 * XW); canalW.mesh.position.x = -XW * (1 - canalW.mesh.scale.x);
         canalW.mesh.visible = xr > -XW + 1;
-        frontierV.set(Math.min(front, Lh), 0, 0);
+        { const zb = sectionAt(p).hw + 22 * S, xf = Math.min(front, Lh); frontierV.set(xf, groundAt(xf, zb, p) + 0.3 * S, zb); }
         const ln = smooth(p, st.line[0], st.line[1]);
         lining.forEach((m, k) => { m.visible = ln > 0.02; m.scale.x = Math.max(0.01, ln); m.position.x = -Lh * (1 - ln); m.position.z = (k ? 1 : -1) * (sectionAt(p).hw - 4 * S); });
       }
@@ -410,6 +438,40 @@ export default function buildCanal(params = {}) {
         radius: flightL * 0.5, height: flightL * 0.1, startDeg: 0, sweep: 14 }
         : { preset: 'sectionCut', axis: 'x', cutFrom: Lh, cutTo: 0, center: [0, -D * 0.4, 0], radius: W * 1.7, height: W * 0.25, startDeg: 78, sweep: 16 },
     };
+    // wave 2: more distinct angles
+    if (locks) {
+      const g1 = x0 + gateL / 2 + (chL + gateL) * Math.min(1, nCh), z1 = laneZ[0], k = Math.max(chW * 2.5, 40 * S);
+      const cxm = i => chamberX(Math.min(i, nCh - 1)) + chL / 2, top = topLevel;
+      Object.assign(api.views, {
+        gate: { preset: 'zoomDetail', target: [g1, top * 0.6 + lift * 0.3, z1], dir: [0.9, 0.55, 0.35], fromDist: k * 2.2, toDist: k * 1.1 },
+        gateLow: { preset: 'zoomDetail', target: [x0 + gateL / 2, D * 0.1, z1], dir: [-1, 0.35, 0.25], fromDist: k * 2, toDist: k * 1.1 },
+        chamber: { preset: 'dolly', from: [chamberX(0) - chL * 0.25, lift + D * 0.4 + 6 * S, z1], to: [chamberX(0) + chL * 0.15, lift + D * 0.3 + 6 * S, z1], target: [cxm(nCh - 1) + chL, top, z1] },
+        wallTop: { preset: 'dolly', from: [x0 - 20 * S, top + 12 * S, z1 - chW / 2 - wt / 2], to: [x0 + flightL * 0.45, top + 10 * S, z1 - chW / 2 - wt / 2], target: [x0 + flightL, top * 0.5, z1 + chW] },
+        lockTop: { preset: 'orbit', center: [cxm(Math.floor(nCh / 2)), 0, 0], radius: Math.max(lockHalfW, 10 * S) * 0.3, height: Math.max(chL * 1.1, 60 * S), startDeg: 0, sweep: 18 },
+        approach: { preset: 'dolly', from: [x0 - Math.max(flightL * 0.9, 300 * S), 18 * S, z1 - chW * 1.5], to: [x0 - Math.max(flightL * 0.35, 120 * S), 14 * S, z1 - chW], target: [x0 + flightL * 0.3, top * 0.6, z1] },
+        lake: { preset: 'orbit', center: [x0 + flightL, top, 0], radius: Math.max(flightL * 0.55, 140 * S), height: Math.max(flightL * 0.12, 22 * S), startDeg: 70, sweep: 22 },
+        sideLow: { preset: 'orbit', center: [lockCX, top * 0.4, lockHalfW], radius: Math.max(flightL * 0.35, 90 * S), height: 4 * S + top * 0.3, startDeg: 15, sweep: 20, lookUp: 4 * S },
+        stepView: { preset: 'orbit', center: [lockCX, top * 0.5, 0], radius: Math.max(flightL * 0.6, 140 * S), height: Math.max(flightL * 0.08, 18 * S), startDeg: -75, sweep: 16 },
+        pit: { preset: 'orbit', center: [lockCX, -D, 0], radius: Math.max(flightL * 0.3, 70 * S), height: Math.max(flightL * 0.35, 80 * S), startDeg: 40, sweep: 20 },
+        wallClose: { preset: 'zoomDetail', target: 'frontier', dir: [0.4, 0.5, -1], fromDist: k * 1.4, toDist: k * 0.6 },
+        cutClose: { preset: 'sectionCut', axis: 'z', cutFrom: ZW * 0.3, cutTo: zc, center: [x0 + gateL + chL * 0.5, -D * 0.5, zc], radius: Math.max(chL * 0.55, 60 * S), height: D * 0.6, startDeg: 12, sweep: 10 },
+        cutHigh: { preset: 'sectionCut', axis: 'z', cutFrom: ZW * 0.4, cutTo: zc, center: [lockCX, 0, zc], radius: flightL * 0.45, height: flightL * 0.32, startDeg: -15, sweep: 12 },
+      });
+    } else {
+      const k = W;
+      Object.assign(api.views, {
+        bank: { preset: 'orbit', center: [0, 0, 0], radius: W * 1.6, height: bank + 6 * S, startDeg: 20, sweep: 16, lookUp: -2 * S },
+        aerial: { preset: 'dolly', from: [-Lh * 0.9, W * 2.2, W * 0.6], to: [-Lh * 0.2, W * 1.6, W * 0.3], target: [Lh * 0.6, 0, 0] },
+        along: { preset: 'dolly', from: [-Lh * 0.6, 14 * S, 0], to: [-Lh * 0.1, 12 * S, 0], target: [Lh, 0, 0] },
+        overhead: { preset: 'orbit', center: [0, 0, 0], radius: W * 0.25, height: W * 3, startDeg: 90, sweep: 15 },
+        desert: { preset: 'orbit', center: [Lh * 0.3, 0, 0], radius: W * 4, height: W * 0.6, startDeg: 160, sweep: 20 },
+        mouth: { preset: 'orbit', center: [-Lh, 0, 0], radius: W * 3, height: W * 1.1, startDeg: 230, sweep: 20 },
+        digFront: { preset: 'zoomDetail', target: 'frontier', dir: [1, 0.5, 0.6], fromDist: k * 1.6, toDist: k * 0.7 },
+        digBack: { preset: 'zoomDetail', target: 'frontier', dir: [-1, 0.35, -0.5], fromDist: k * 1.4, toDist: k * 0.6 },
+        cutWide: { preset: 'sectionCut', axis: 'x', cutFrom: Lh * 0.5, cutTo: -Lh * 0.2, center: [-Lh * 0.2, -D * 0.3, 0], radius: W * 2.6, height: W * 0.8, startDeg: 60, sweep: 14 },
+        cutLow: { preset: 'sectionCut', axis: 'x', cutFrom: Lh * 0.3, cutTo: Lh * 0.1, center: [Lh * 0.1, -D * 0.6, W * 0.25], radius: W * 1.1, height: 2 * S, startDeg: 95, sweep: 10 },
+      });
+    }
     api.setProgress(1);
     return api;
   }
@@ -547,6 +609,17 @@ export default function buildCanal(params = {}) {
     top: { preset: 'orbit', center: [0, 0, 0], radius: R * 0.3, height: R * 2.0, startDeg: 270, sweep: 15 },
     frontier: { preset: 'zoomDetail', target: 'frontier', dir: [-1, 0.6, 0.4], fromDist: 320 * S, toDist: 140 * S },
     cut: { preset: 'sectionCut', axis: 'z', cutFrom: BW / 2 + 50 * S, cutTo: zc, center: [0, -gD * 0.25, zc], radius: 260 * S, height: 30 * S, startDeg: 22, sweep: 12 },
+    pier: { preset: 'zoomDetail', target: [0, crest * 0.4, zOf(Math.floor(nP * 0.3))], dir: [-1, 0.3, 0.45], fromDist: 160 * S, toDist: 85 * S },
+    pierEst: { preset: 'zoomDetail', target: [0, crest * 0.2, zOf(Math.floor(nP * 0.65))], dir: [1, 0.25, -0.5], fromDist: 170 * S, toDist: 95 * S },
+    gate: { preset: 'zoomDetail', target: [-6 * S, crest - 15 * S, zOf(Math.floor(nP / 2)) + span / 2], dir: [-1, 0.15, 0.2], fromDist: 110 * S, toDist: 55 * S },
+    road: { preset: 'dolly', from: [9 * S, crest + 6 * S, -BW / 2 - 40 * S], to: [9 * S, crest + 5 * S, -BW * 0.1], target: [0, crest, BW / 2] },
+    seaSide: { preset: 'orbit', center: [0, crest * 0.3, 0], radius: BW * 0.55, height: 6 * S, startDeg: 262, sweep: 16, lookUp: 4 * S },
+    estuary: { preset: 'orbit', center: [0, crest * 0.3, 0], radius: BW * 0.65, height: 40 * S, startDeg: 80, sweep: 18 },
+    dike: { preset: 'orbit', center: [0, 4 * S, BW / 2 + 180 * S], radius: 260 * S, height: 70 * S, startDeg: 300, sweep: 20 },
+    aerial: { preset: 'dolly', from: [-BW * 0.9, BW * 0.5, -BW * 0.7], to: [-BW * 0.5, BW * 0.38, -BW * 0.2], target: [0, 0, BW * 0.2] },
+    seabed: { preset: 'orbit', center: [0, -gD * 0.6, zOf(Math.floor(nP / 2))], radius: 220 * S, height: gD * 0.75, startDeg: 230, sweep: 14 },
+    placing: { preset: 'zoomDetail', target: 'frontier', dir: [-0.7, 0.45, -0.9], fromDist: 260 * S, toDist: 120 * S },
+    cutWide: { preset: 'sectionCut', axis: 'z', cutFrom: BW / 2 + 50 * S, cutTo: zOf(Math.floor(nP * 0.3)), center: [0, -gD * 0.3, zOf(Math.floor(nP * 0.3))], radius: 420 * S, height: 90 * S, startDeg: -28, sweep: 12 },
   };
   api.setProgress(1);
   return api;
