@@ -142,6 +142,10 @@ QA: 1920×1080, 30 fps, thời lượng, −14 LUFS ±1, true peak, phụ đề,
 
 Thời gian: khoảng 1 khung/giây trên 4 nhân, tập 13 phút khoảng 6–7 giờ một máy. Trên GitHub Actions mỗi tập chia 10 máy (mặc định), xong trong khoảng 10–20 phút nếu đủ máy. Lô đẩy bằng `render-queue.txt` chỉ render khúc (giữ 30 ngày): tải hết `chunks-<Mã>-*` vào `build/<Mã>/script/chunks/` rồi chạy `tools/make_film.py` để ghép. Muốn GitHub ghép luôn ra MP4 thì dùng Actions → Render phim → Run workflow (MP4 ở mục Artifacts, giữ 90 ngày).
 
+## Gói đăng YouTube
+
+`youtube/<Mã>/` có phụ đề `.srt`, ảnh bìa `_thumbnail.jpg` và metadata `.json` (tiêu đề, mô tả có mốc chương, thẻ tag, hashtag) cho cả 55 tập. Cách dùng và làm lại: [youtube/README.md](youtube/README.md).
+
 ## Tạo tập mới
 
 1. **Excel trước.** Thêm hoặc sửa dòng trong `Xay The Nao 3D - 55 video dai.xlsx` (Mã, Công trình, Tiêu đề, Góc tiền bạc, Cần kiểm chứng…).

@@ -147,7 +147,9 @@ def timed_episode(ep_path, tl, out, burn):
 
 
 def write_srt(cues, path):
-    ts = lambda x: f"{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(round(x % 1 * 1000)) % 1000:03d}"
+    def ts(x):
+        ms = round(x * 1000)  # làm tròn cả mốc rồi mới tách: tách trước thì 29,9996 giây thành 29,000
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
     path.write_text("".join(f"{i}\n{ts(c['start'])} --> {ts(c['end'])}\n{c['text']}\n\n" for i, c in enumerate(cues, 1)),
                     encoding="utf-8")
 
