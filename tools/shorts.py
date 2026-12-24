@@ -320,8 +320,27 @@ def make(codes):
         video = render(p, shots, work, os.cpu_count() or 4, size=SIZE)
         bed = music_bed(ROOT / "assets/music/orchestral_wonder.ogg", shots, work, total)
         master(video, bed, OUT / code / "voice.opus", "-9", work, final)
-        bad += not qa(code, final, total)
+        ok = qa(code, final, total)
+        bad += not (ok and light(code, final, total))
     sys.exit(1 if bad else 0)
+
+
+def light(code, final, total):
+    """Bản nhẹ dưới 7 MB (giới hạn tải lên Drive qua kết nối), cùng độ phân giải; đo SSIM với bản gốc."""
+    small = final.with_name(f"{code}_short_drive.mp4")
+    v = ["-c:v", "libx264", "-preset", "slow", "-b:v", f"{int(6.35e6 * 8 / total / 1000 - 128)}k", "-maxrate", "5000k", "-bufsize", "8000k", "-pix_fmt", "yuv420p", "-passlogfile", final.with_suffix("")]
+    run(["ffmpeg", "-v", "error", "-y", "-i", final, *v, "-pass", "1", "-an", "-f", "null", "-"])
+    run(["ffmpeg", "-v", "error", "-y", "-i", final, *v, "-pass", "2", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", small])
+    for f in final.parent.glob(f"{code}_short*.log*"):
+        f.unlink()
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", small, "-i", final, "-lavfi", "[0:v][1:v]ssim", "-f", "null", "-"], capture_output=True, text=True).stderr
+    ssim, mb = float(re.findall(r"All:([\d.]+)", e)[-1]), small.stat().st_size / 1e6
+    ok = ssim >= 0.96 and mb < 6.9
+    line = f"{code} bản Drive {'ĐẠT' if ok else 'CHƯA ĐẠT'} | SSIM {ssim:.3f} | {mb:.2f} MB"
+    with open(final.parent / f"{code}_qa.txt", "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+    print(line, flush=True)
+    return ok
 
 
 def qa(code, final, total):
