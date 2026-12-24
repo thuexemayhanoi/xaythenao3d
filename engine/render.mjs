@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) =>
   (x.startsWith('--') ? [...a, [x.slice(2), all[i + 1]?.startsWith('--') || all[i + 1] === undefined ? true : all[i + 1]]] : a), []));
 const W = +(args.w || 1920), H = +(args.h || 1080);
-if (!(args.shot || args.info || args.check || args.audit || args.stand || args.sheet) || !(args.ep || args.json)) {
+if (!(args.shot || args.stills || args.info || args.check || args.audit || args.stand || args.sheet) || !(args.ep || args.json)) {
   console.error('Cách dùng: node engine/render.mjs --ep XTN01 --shot <id> [--at 0.5 --out file.png | --frames N --outdir dir]  |  --ep XTN01 --info');
   process.exit(2);
 }
@@ -83,6 +83,9 @@ if (args.check) {  // dựng mọi cảnh ở u = 0, 0.5, 1 (không chụp): b�
   await p2.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(5,380px);font:700 15px sans-serif">${cells.map(c =>
     `<div style="position:relative;height:214px"><img src="${c.src}" width="380"><b style="position:absolute;left:4px;top:2px;color:#fff;background:#c00;padding:0 4px">${c.id}</b></div>`).join('')}`);
   await p2.screenshot({ path: args.sheet, type: 'jpeg', quality: 82, fullPage: true });
+} else if (args.stills) {  // nhiều khung một lần mở trang: --stills s1@0.2,s1@0.8 --outdir dir
+  fs.mkdirSync(args.outdir, { recursive: true });
+  for (const x of args.stills.split(',')) { const [id, u] = x.split('@'); await shot(id, +u, path.join(args.outdir, `${id}_${u}.jpg`)); }
 } else if (args.info) {  // what the shot planner may use: named stages, camera views, props
   console.log(JSON.stringify(await page.evaluate(() => ({ stages: window.stageList, views: window.viewList, props: window.propList }))));
 } else if (args.frames) {

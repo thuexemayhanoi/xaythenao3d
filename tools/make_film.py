@@ -154,7 +154,7 @@ def write_srt(cues, path):
                     encoding="utf-8")
 
 
-def render(timed, shots, out, workers, shard=None):
+def render(timed, shots, out, workers, shard=None, size=(1920, 1080)):
     """Render every shot in CHUNK-frame pieces (kept between runs). shard=(i, n): only pieces i, i+n, i+2n...,
     so n machines can share one episode; the run without a shard then finds every piece and only joins them."""
     chunks = out / "chunks"
@@ -183,7 +183,7 @@ def render(timed, shots, out, workers, shard=None):
         for attempt in (1, 2):  # máy CI chậm có lúc quá giờ: thử lại một lần, khung đã render được giữ
             try:
                 run(["node", ROOT / "engine/render.mjs", "--json", rel, "--shot", sid, "--frames", n, "--range", f"{a}:{b}",
-                     "--outdir", tmp], cwd=ROOT, stdout=subprocess.DEVNULL)
+                     "--w", size[0], "--h", size[1], "--outdir", tmp], cwd=ROOT, stdout=subprocess.DEVNULL)
                 break
             except subprocess.CalledProcessError:
                 if attempt == 2:

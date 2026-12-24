@@ -166,7 +166,8 @@ window.renderAt = (shotId, u) => {
   if (camSpec.targetOffset) camSpec.target = camSpec.target.map((x, i) => x + camSpec.targetOffset[i]);
   const c = cameraAt(camSpec, u);
   cam.position.copy(c.pos);
-  cam.fov = c.fov;
+  // Khung dọc (Shorts): mở góc nhìn để công trình không bị cắt hai bên; shot.fit lớn hơn thì thấy rộng hơn.
+  cam.fov = W < H ? 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(c.fov / 2)) * (shot.fit ?? 1.6))) : c.fov;
   cam.updateProjectionMatrix();
   cam.lookAt(c.target);
   if (building) building.setCut(c.cut || null);

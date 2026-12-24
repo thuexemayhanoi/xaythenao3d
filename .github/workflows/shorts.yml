@@ -1,0 +1,40 @@
+# Render Shorts dọc trên GitHub Actions: mỗi máy làm trọn một clip. Chạy khi shorts-queue.txt đổi trên main.
+name: Render Shorts
+on:
+  push:
+    branches: [main]
+    paths: [shorts-queue.txt]
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      eps: ${{ steps.m.outputs.eps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: python3 -c "import json,re;print('eps='+json.dumps(re.findall(r'XTN\d\d',open('shorts-queue.txt').read())))" >> "$GITHUB_OUTPUT"
+
+  short:
+    needs: plan
+    if: needs.plan.outputs.eps != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        ep: ${{ fromJSON(needs.plan.outputs.eps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - env:
+          PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright
+        run: python3 tools/shorts.py make ${{ matrix.ep }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: short-${{ matrix.ep }}
+          path: renders/shorts/
+          retention-days: 14
+          if-no-files-found: ignore

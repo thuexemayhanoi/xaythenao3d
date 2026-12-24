@@ -27,10 +27,10 @@ export function makeFarGround({ scene, sky, renderer, level = 0 }) {
 
   // Ảnh chụp từ trên xuống, phủ ±R mét quanh gốc toạ độ; chỗ trống có màu hồng cánh sen.
   const shoot = R => {
-    const { width: w, height: h } = renderer.domElement, a = w / h, cam = new THREE.OrthographicCamera(-R * a, R * a, R, -R, 1, 60000);
+    const { width: w, height: h } = renderer.domElement, m = Math.min(w, h), cam = new THREE.OrthographicCamera(-R * w / m, R * w / m, R * h / m, -R * h / m, 1, 60000);
     cam.position.set(0, 30000, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0);
     renderer.render(scene, cam);
-    g2.drawImage(renderer.domElement, (w - h) / 2, 0, h, h, 0, 0, S, S);
+    g2.drawImage(renderer.domElement, (w - m) / 2, (h - m) / 2, m, m, 0, 0, S, S);
     return g2.getImageData(0, 0, S, S).data;
   };
   // Mép liền mạch tính từ tâm theo hướng góc a: bán kính (điểm ảnh) và màu ngay trong mép.

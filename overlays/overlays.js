@@ -66,6 +66,11 @@ const BUILD = {
   label: s => el('label3d', `${esc(s.text)}${s.sub ? `<small>${esc(s.sub)}</small>` : ''}`),
   bignum: s => el('bignum', `<div class="n">${esc(s.value)}</div><div class="t">${esc(s.text)}</div>`),
   disclaimer: s => el('disclaimer', esc(s.text || 'Mô phỏng minh họa')),
+  // Shorts dọc: *chữ* tô vàng, con số trong lời tô vàng.
+  shortHead: s => el('short-head', `<span class="k">XÂY THẾ NÀO 3D</span><h1>${esc(s.text).replace(/(\d) (?=\S)/g, '$1\u00a0').replace(/\*(.+?)\*/g, '<em>$1</em>')}</h1>`),
+  shortCap: s => el('short-cap', esc(s.text).replace(/(\d[\d.,–]*\d|\d)/g, '<em>$1</em>')),
+  shortCover: s => el('short-cover', `<span class="k">XÂY THẾ NÀO 3D</span><b class="${s.big.length > 9 ? 'long' : ''}">${esc(s.big)}</b><i>${esc(s.small)}</i>`),
+  shortEnd: s => el('short-end', `<b>ĐĂNG KÝ</b><span>${esc(s.text)}</span>`),
   caption: s => el('caption', esc(s.text)),  // lời dẫn: phim không có giọng đọc máy
 };
 
