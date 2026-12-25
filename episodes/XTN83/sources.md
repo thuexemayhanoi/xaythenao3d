@@ -10,3 +10,11 @@ Cần kiểm chứng (từ Excel): **Chi phí: 8 tỷ SGD (Wikipedia) hay 5,7 t�
 | S4 | Lắp SkyPark | 14 khối thép làm sẵn rồi ghép trên nóc | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Tìm thêm nguồn gốc trước khi đọc số này |
 | S5 | Chi phí | 8 tỷ đô la Singapore | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Tìm thêm nguồn gốc trước khi đọc số này |
 | S6 | Chi phí theo kiến trúc sư | 5,7 tỷ USD | Safdie Architects https://www.safdiearchitects.com/projects/marina-bay-sands-integrated-resort | Chính thức |
+| S7 | SkyPark | sức chứa 3.902 người, phần đua ra là sàn công cộng vươn không chân đỡ lớn nhất thế giới | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Lấy từ trang nguồn |
+| S8 | Vốn cam kết đầu tiên | 3,85 tỷ đô la Singapore, chưa tính 1,2 tỷ tiền đất | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Lấy từ trang nguồn |
+| S9 | Khách sòng bạc | khoảng 25.000 lượt mỗi ngày hai tháng sau khi mở | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Lấy từ trang nguồn |
+| S10 | Phí vào cửa cho dân Singapore | 150 đô la một ngày | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Mức phí thời kỳ mới mở |
+| S11 | Các mốc mở cửa | sòng bạc 27/4/2010; SkyPark 23 và 24/6/2010 | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Lấy từ trang nguồn |
+| S12 | Mở rộng | khoản đầu tư mới 8 tỷ USD, công bố tháng 10/2024, tòa tháp thứ tư | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Lấy từ trang nguồn |
+| S13 | Đấu thầu | Las Vegas Sands thắng ngày 27/5/2006 | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Lấy từ trang nguồn |
+| S14 | Đóng góp dự kiến | 0,8% GDP Singapore vào năm 2015 | Wikipedia: Marina Bay Sands https://en.wikipedia.org/wiki/Marina_Bay_Sands | Dự báo thời điểm đó |

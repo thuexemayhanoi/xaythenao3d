@@ -11,3 +11,10 @@ Cần kiểm chứng (từ Excel): **Tổng chi phí tùy cách tính; số nư�
 | S5 | Dây siêu dẫn | 100.000 km, đủ quấn 2 vòng xích đạo | ITER (trang chính thức) https://www.iter.org/facts-figures | Chính thức |
 | S6 | Thể tích plasma | 830 m³ | ITER (trang chính thức) https://www.iter.org/facts-figures | Chính thức |
 | S7 | Nhiệt độ plasma | 150 triệu độ, gấp khoảng 10 lần tâm Mặt Trời | Wikipedia: ITER https://en.wikipedia.org/wiki/ITER | Tìm thêm nguồn gốc trước khi đọc số này |
+| S8 | Mục tiêu năng lượng | đưa vào plasma 50 MW, tạo 500 MW nhiệt trong 400 đến 600 giây | Wikipedia: ITER https://en.wikipedia.org/wiki/ITER | Lấy từ trang nguồn |
+| S9 | Bảy thành viên | Trung Quốc, EU, Ấn Độ, Nhật Bản, Nga, Hàn Quốc, Hoa Kỳ | Wikipedia: ITER https://en.wikipedia.org/wiki/ITER | Dữ kiện không phải con số |
+| S10 | Lắp ráp | bắt đầu tháng 7/2020; xây dựng từ năm 2013 | Wikipedia: ITER https://en.wikipedia.org/wiki/ITER | Lấy từ trang nguồn |
+| S11 | Plasma lớn nhất hiện nay | 100 m³, máy JT-60SA | ITER (trang chính thức) https://www.iter.org/facts-figures | Lấy từ trang nguồn |
+| S12 | Một gam nhiên liệu | 90.000 kWh, bằng khoảng 11 tấn than | Wikipedia: ITER https://en.wikipedia.org/wiki/ITER | Lấy từ trang nguồn |
+| S13 | ITER không phát điện | chỉ là thí nghiệm | Wikipedia: ITER https://en.wikipedia.org/wiki/ITER | Dữ kiện không phải con số |
+| S14 | Kỷ lục tokamak trước đây | Q = 0,67 ở máy JET | Wikipedia: ITER https://en.wikipedia.org/wiki/ITER | Lấy từ trang nguồn |
