@@ -37,7 +37,7 @@ def stale(code):
 
 
 def find_tool():
-    hits = sorted(glob.glob(os.path.expanduser("~/.claude/plugins/**/vieneu-tts/scripts/vieneu_tts.py"), recursive=True))
+    hits = sorted(h for d in ("plugins", "skills") for h in glob.glob(os.path.expanduser(f"~/.claude/{d}/**/vieneu-tts/scripts/vieneu_tts.py"), recursive=True))
     if not hits:
         sys.exit("[voice] không thấy skill vieneu-tts")
     return hits[0]
@@ -82,7 +82,7 @@ def read(code):
     out.mkdir(parents=True, exist_ok=True)
     (work / "in.txt").write_text("\n\n".join(f"# {i}\n\n" + "\n".join(ls) for i, ls in sc) + "\n", encoding="utf-8")
     py = Path(os.environ.get("VIENEU_TTS_HOME", os.path.expanduser("~/.vieneu-tts"))) / "venv/bin/python"
-    r = subprocess.run([py, find_tool(), "script", work / "in.txt", "-o", work / "out", "--voice", VOICE, "--fps", str(FPS)],
+    r = subprocess.run([py, find_tool(), "script", work / "in.txt", "-o", work / "out", "--voice", VOICE, "--fps", str(FPS), "--lexicon", ROOT / "assets/voice_lexicon.json"],
                        stdout=subprocess.PIPE, text=True)
     if r.returncode:
         print(f"[voice] {code}: QA giọng chưa đạt (mã {r.returncode}), xem {work}/out/qa_report.md", file=sys.stderr)
