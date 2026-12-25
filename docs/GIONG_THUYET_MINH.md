@@ -22,6 +22,10 @@ Tên giọng và tên công cụ TTS **không được có** trong:
 - tiêu đề, nhãn, thẻ số liệu, phần kết trong phim;
 - thumbnail, tiêu đề, mô tả và thẻ của video.
 
+### XTN56–XTN110: không nhắc tên người dẫn nào
+
+55 tập mới không xưng tên trong lời đọc, kể cả Nguyễn Tú. Lời đọc chỉ xưng "chúng ta" hoặc "ta". Phần dưới chỉ áp dụng cho XTN01–XTN55.
+
 ### Cần xưng tên thì dùng Nguyễn Tú
 
 Tên người dẫn duy nhất được dùng là **Nguyễn Tú**, chủ kênh. Giọng đọc vẫn là Hải Đăng.
@@ -63,6 +67,6 @@ Mô tả video ghi: "Giọng đọc và lời dẫn có sử dụng AI." Không 
 
 ## Tình trạng
 
-Câu "Mình là Nguyễn Tú." đã có trong cảnh mở đầu của cả 55 kịch bản. Đọc giọng: `python3 tools/voice.py <Mã>`; `tools/make_film.py` tự lồng giọng vào phim.
+Câu "Mình là Nguyễn Tú." đã có trong cảnh mở đầu của 55 kịch bản XTN01–XTN55. Kịch bản XTN56–XTN110 không có câu xưng tên. Đọc giọng: `python3 tools/voice.py <Mã>`; `tools/make_film.py` tự lồng giọng vào phim.
 
 Nhịp đọc chung cả kênh (`PACE` trong `tools/voice.py`): chậm còn 93%, nghỉ thêm giữa câu và giữa cảnh; tập ngắn nghỉ nhiều hơn để phim đủ 10 phút. Không sửa riêng từng tập.
