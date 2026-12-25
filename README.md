@@ -144,7 +144,7 @@ Thời gian: khoảng 1 khung/giây trên 4 nhân, tập 13 phút khoảng 6–7
 
 ## Gói đăng YouTube
 
-`youtube/<Mã>/` có phụ đề `.srt`, ảnh bìa `_thumbnail.jpg` và metadata `.json` (tiêu đề, mô tả có mốc chương, thẻ tag, hashtag) cho cả 55 tập. Cách dùng và làm lại: [youtube/README.md](youtube/README.md).
+`youtube/<Mã>/` có phụ đề `.srt`, ảnh bìa `_thumbnail.jpg` và metadata `.json` (tiêu đề, mô tả có mốc chương, thẻ tag, hashtag) cho cả 110 tập. Cách dùng và làm lại: [youtube/README.md](youtube/README.md).
 
 ## Tạo tập mới
 
