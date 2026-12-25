@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "code": "XTN90",
+    "priority": "B",
+    "group": "Siêu công trình thế giới",
+    "name": "Tháp Eiffel",
+    "country": "Pháp",
+    "title": "Tháp Eiffel lắp 2,5 triệu đinh tán trong hơn 2 năm thế nào?",
+    "moneyAngle": "Nhà nước chỉ góp 1,5 triệu franc, Eiffel được thu vé 20 năm",
+    "shortsIdea": "Bốn chân tháp gặp nhau ở tầng một",
+    "seoKeywords": [
+      "tháp eiffel",
+      "paris",
+      "gustave eiffel"
+    ],
+    "durationMin": [
+      12
+    ],
+    "status": "Chưa làm",
+    "verify": "Chi phí cuối cùng (dự toán 6,5 triệu franc, nhiều nguồn ghi 7,8 triệu)",
+    "illustrative": false
+  },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.5
+    ],
+    "fogNear": 2000,
+    "fogFar": 7000,
+    "terrain": {
+      "type": "grass",
+      "size": 3000,
+      "segments": 160,
+      "flatRadius": 900
+    }
+  },
+  "building": {
+    "builder": "lattice",
+    "kind": "eiffel",
+    "note": "Nguồn: sources.md của XTN90. Hình mô phỏng minh họa, chi tiết đã đơn giản hoá."
+  },
+  "props": [
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "early",
+      "pos": [
+        60,
+        0.3,
+        90
+      ],
+      "workers": 14,
+      "spread": 12,
+      "work": "mix",
+      "stacks": 2,
+      "seed": 7
+    },
+    {
+      "id": "rivet",
+      "type": "demo_kit",
+      "part": "rivet",
+      "pos": [
+        6000,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tien",
+      "type": "bars",
+      "pos": [
+        6000,
+        0,
+        -600
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 6.5,
+          "text": "6,5 triệu franc",
+          "label": "dự toán",
+          "color": 3112918
+        },
+        {
+          "value": 1.5,
+          "text": "1,5 triệu franc",
+          "label": "nhà nước góp",
+          "color": 16761370
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "xem_hero",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay1",
+      "dur": 6,
+      "progress": [
+        0.27,
+        0.32999999999999996
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay2",
+      "dur": 6,
+      "progress": [
+        0.58,
+        0.62
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_cat",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "joint"
+      }
+    },
+    {
+      "id": "xem_under",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "under"
+      }
+    },
+    {
+      "id": "xem_topV",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "topV"
+      }
+    },
+    {
+      "id": "xem_rivet",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "radius": 36,
+        "height": 11,
+        "startDeg": -14,
+        "sweep": 28,
+        "fov": 42,
+        "center": "rivet:0"
+      }
+    },
+    {
+      "id": "xem_tien_bieudo",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "center": "tien:0",
+        "radius": 104,
+        "height": 16,
+        "startDeg": -12,
+        "sweep": 20,
+        "fov": 40
+      }
+    }
+  ]
+}

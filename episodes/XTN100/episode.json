@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "code": "XTN100",
+    "priority": "B",
+    "group": "Siêu dự án Việt Nam",
+    "name": "Điện hạt nhân Ninh Thuận 1",
+    "country": "Việt Nam",
+    "title": "Việt Nam sẽ xây nhà máy điện hạt nhân đầu tiên thế nào?",
+    "moneyAngle": "Vốn đầu tư và khoản vay chưa công bố: ai trả?",
+    "shortsIdea": "Đặt vỏ lò phản ứng nặng hơn 300 tấn",
+    "seoKeywords": [
+      "điện hạt nhân ninh thuận",
+      "vver-1200",
+      "rosatom"
+    ],
+    "durationMin": [
+      13
+    ],
+    "status": "Chưa làm",
+    "verify": "Tổng vốn, khoản vay Nga và mốc khởi công chưa có nguồn chính thức trong đợt này. Chưa khởi công, phải kể là \"sẽ xây\"",
+    "illustrative": true
+  },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.5
+    ],
+    "fogNear": 2000,
+    "fogFar": 7000
+  },
+  "building": {
+    "builder": "reactor",
+    "note": "Nguồn: sources.md của XTN100. Hình mô phỏng minh họa, chi tiết đã đơn giản hoá."
+  },
+  "props": [
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        40,
+        0,
+        60
+      ],
+      "workers": 14,
+      "spread": 12,
+      "work": "mix",
+      "stacks": 2,
+      "seed": 7,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -18,
+            12
+          ],
+          "to": [
+            18,
+            12
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            -6
+          ],
+          "to": [
+            8,
+            -6
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            20,
+            -13
+          ],
+          "to": [
+            -20,
+            -13
+          ],
+          "speed": 4
+        }
+      ]
+    },
+    {
+      "id": "corecatcher",
+      "type": "demo_kit",
+      "part": "corecatcher",
+      "pos": [
+        6000,
+        0,
+        0
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "xem_hero",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay1",
+      "dur": 6,
+      "progress": [
+        0.31999999999999995,
+        0.38
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay2",
+      "dur": 6,
+      "progress": [
+        0.6,
+        0.64
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_cat",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "xem_vessel",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "vessel"
+      }
+    },
+    {
+      "id": "xem_seaV",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "seaV"
+      }
+    },
+    {
+      "id": "xem_corecatcher",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "radius": 36,
+        "height": 11,
+        "startDeg": -14,
+        "sweep": 28,
+        "fov": 42,
+        "center": "corecatcher:0"
+      }
+    }
+  ]
+}

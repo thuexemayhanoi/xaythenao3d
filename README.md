@@ -48,7 +48,7 @@ kit/          đồ nghề 3D thủ tục dùng chung
   lighting.js   nắng có bóng đổ + ánh sáng trời
   site.js       đạo cụ theo tiến độ: đường dốc, đội kéo đá, đám đông, bãi đá
   section.js    tô màu mặt cắt (cap) cho mọi builder
-builders/       mỗi file một loại công trình, export default, có stages + views (docs/BUILDER_CONTRACT.md)
+builders/       mỗi file một loại công trình, export default, có stages + views (docs/BUILDER_CONTRACT.md); XTN56–XTN110: docs/MO_HINH_56_110.md
   layered.js    xếp lớp: kim tự tháp, tường thành
   airport.js    sân bay: san lấp → đường băng → cột, sàn → mái (hoa sen / phẳng) → kính, tháp, máy bay
   station.js    trạm vũ trụ: từng mô-đun bay tới ghép, cánh pin mở ra, Trái Đất bên dưới

@@ -13,7 +13,9 @@ from pathlib import Path
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
-XLSX = ROOT / "Xay The Nao 3D - 55 video dai.xlsx"
+XLSX = ROOT / "Xay The Nao 3D - 55 video dai.xlsx"                  # XTN01–XTN55
+XLSX2 = ROOT / "Xay The Nao 3D - 55 video moi XTN56-XTN110.xlsx"    # XTN56–XTN110, có thêm sheet nguồn
+SRC_SHEET = "Nguồn kịch bản"
 SHEET = "55 video dài"
 STATUSES = ["Chưa làm", "Kịch bản", "Đang dựng", "Đã đăng"]
 COLS = {  # Excel header -> meta key
@@ -33,6 +35,28 @@ def read_rows(ws):
         vals = {COLS[h]: row[i].value for i, h in enumerate(header) if h in COLS}
         if vals.get("code"):
             yield vals, row[header.index("Trạng thái")]
+
+
+def book_for(code):
+    """File Excel chứa mã tập này."""
+    return XLSX2 if int(re.sub(r"\D", "", code)) > 55 else XLSX
+
+
+def all_rows():
+    """Dòng của cả hai file Excel, theo thứ tự mã."""
+    for book in (XLSX, XLSX2):
+        if book.exists():
+            yield from read_rows(openpyxl.load_workbook(book, data_only=True)[SHEET])
+
+
+def source_table(code):
+    """Các dòng nguồn của tập, lấy từ sheet nguồn của file Excel mới (tập cũ thì rỗng)."""
+    if book_for(code) != XLSX2 or not XLSX2.exists():
+        return ""
+    if not hasattr(source_table, "rows"):
+        source_table.rows = list(openpyxl.load_workbook(XLSX2, data_only=True)[SRC_SHEET].iter_rows(min_row=2, values_only=True))
+    cell = lambda x: str(x or "").replace("|", "/").replace("\n", " ")
+    return "".join(f"| {cell(r[2])} | {cell(r[3])} | {cell(r[4])} | {cell(r[5])} {cell(r[6])} | {cell(r[8] or r[7])} |\n" for r in source_table.rows if r[0] == code)
 
 
 def to_meta(v):
@@ -81,7 +105,7 @@ def sync(rows):
         fmt = {**meta, "dur": "–".join(map(str, meta["durationMin"] or []))}
         for name, tmpl in (("script.md", SCRIPT_TMPL), ("sources.md", SOURCES_TMPL)):
             if not (d / name).exists():
-                (d / name).write_text(tmpl.format(**fmt), "utf-8")
+                (d / name).write_text(tmpl.format(**fmt) + (source_table(meta["code"]) if name == "sources.md" else ""), "utf-8")
     return created
 
 
@@ -89,10 +113,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--status", nargs=2, metavar=("MÃ", "TRẠNG_THÁI"))
     a = ap.parse_args()
-    wb = openpyxl.load_workbook(XLSX)
-    ws = wb[SHEET]
-    rows = list(read_rows(ws))
     if a.status:
+        book = book_for(a.status[0])
+        wb = openpyxl.load_workbook(book)
+        rows = list(read_rows(wb[SHEET]))
         code, status = a.status
         if status not in STATUSES:
             raise SystemExit(f"Trạng thái phải là một trong {STATUSES}")
@@ -100,9 +124,9 @@ def main():
         if cell is None:
             raise SystemExit(f"Không có mã {code} trong Excel")
         cell.value = status
-        wb.save(XLSX)
-        rows = list(read_rows(wb[SHEET]))
+        wb.save(book)
         print(f"{code}: Trạng thái = {status}")
+    rows = list(all_rows())
     n = sync(rows)
     print(f"{len(rows)} tập trong Excel, tạo mới {n} thư mục, đã cập nhật meta.")
 

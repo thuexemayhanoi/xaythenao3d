@@ -263,7 +263,7 @@ def main():
     if passed:
         aw.set_status(passed, "Đang dựng")
         if not a.no_commit:
-            paths = [str(ROOT / "episodes" / c / "episode.json") for c in passed] + [str(aw.XLSX), str(aw.LOG)]
+            paths = [str(ROOT / "episodes" / c / "episode.json") for c in passed] + [str(aw.XLSX), str(aw.XLSX2), str(aw.LOG)]
             paths += [str(ROOT / "previews/shots" / f"{c}.jpg") for c in passed if (ROOT / "previews/shots" / f"{c}.jpg").exists()]
             subprocess.run(["git", "add", "--"] + paths, cwd=ROOT, check=True)
             subprocess.run(["git", "commit", "-q", "-m", f"Cảnh 3D qua Claude API ({a.model}): {', '.join(passed)}\n\n"

@@ -1,0 +1,723 @@
+{
+  "meta": {
+    "code": "XTN97",
+    "priority": "B",
+    "group": "Siêu dự án Việt Nam",
+    "name": "Metro Nhổn – Ga Hà Nội (đoạn ngầm)",
+    "country": "Việt Nam",
+    "title": "Tuyến metro ngầm đầu tiên luồn dưới phố Hà Nội thế nào?",
+    "moneyAngle": "Gần 35.000 tỷ đồng cho 12,5 km",
+    "shortsIdea": "Ga ngầm dưới ga Hà Nội",
+    "seoKeywords": [
+      "metro nhổn ga hà nội",
+      "tàu điện ngầm hà nội",
+      "ga ngầm"
+    ],
+    "durationMin": [
+      12
+    ],
+    "status": "Chưa làm",
+    "verify": "Không xoáy vào máy TBM để tránh lặp XTN26. Cơ cấu vốn vay cần nguồn riêng",
+    "illustrative": true
+  },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.75,
+      0.55
+    ],
+    "fogNear": 2000,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "tunnel",
+    "L": 920,
+    "D": 180,
+    "bottom": -60,
+    "surface": 0,
+    "cut": {
+      "axis": "z",
+      "offset": -8
+    },
+    "note": "Nguồn: sources.md của XTN97. Hình mô phỏng minh họa, chi tiết đã đơn giản hoá.",
+    "layers": [
+      {
+        "color": 10187848,
+        "bottom": {
+          "below": 2
+        }
+      },
+      {
+        "color": 15253872,
+        "bottom": -12
+      },
+      {
+        "color": 13208139,
+        "bottom": -26
+      },
+      {
+        "color": 15253872,
+        "bottom": -40
+      },
+      {
+        "color": 10259054
+      }
+    ],
+    "bores": [
+      {
+        "id": "L",
+        "z": -8,
+        "R": 3.4,
+        "axis": [
+          [
+            -460,
+            -20
+          ],
+          [
+            200,
+            -20
+          ],
+          [
+            260,
+            -15
+          ],
+          [
+            330,
+            -3
+          ],
+          [
+            460,
+            -3
+          ]
+        ],
+        "method": "tbm",
+        "x0": -440,
+        "x1": 230,
+        "drives": [
+          {
+            "from": 226,
+            "to": -440,
+            "start": 0.45,
+            "end": 0.86
+          }
+        ],
+        "skip": [
+          [
+            -445,
+            -300
+          ],
+          [
+            -40,
+            60
+          ]
+        ],
+        "deck": {
+          "build": [
+            0.88,
+            0.95
+          ]
+        }
+      },
+      {
+        "id": "R",
+        "z": 8,
+        "R": 3.4,
+        "axis": [
+          [
+            -460,
+            -20
+          ],
+          [
+            200,
+            -20
+          ],
+          [
+            260,
+            -15
+          ],
+          [
+            330,
+            -3
+          ],
+          [
+            460,
+            -3
+          ]
+        ],
+        "method": "tbm",
+        "x0": -440,
+        "x1": 230,
+        "drives": [
+          {
+            "from": 226,
+            "to": -440,
+            "start": 0.45,
+            "end": 0.86
+          }
+        ],
+        "skip": [
+          [
+            -445,
+            -300
+          ],
+          [
+            -40,
+            60
+          ]
+        ],
+        "deck": {
+          "build": [
+            0.88,
+            0.95
+          ]
+        }
+      },
+      {
+        "id": "ramp",
+        "method": "cutcover",
+        "shape": "box",
+        "w": 22,
+        "h": 9,
+        "z": 0,
+        "axis": [
+          [
+            230,
+            -18
+          ],
+          [
+            260,
+            -14
+          ],
+          [
+            330,
+            2
+          ],
+          [
+            460,
+            2
+          ]
+        ],
+        "cells": 2,
+        "x0": 230,
+        "x1": 340,
+        "drives": [
+          {
+            "from": 230,
+            "to": 340,
+            "start": 0.2,
+            "end": 0.36
+          }
+        ],
+        "lining": {
+          "t": 1.0
+        }
+      }
+    ],
+    "pits": [
+      {
+        "id": "bt",
+        "x0": -436,
+        "x1": -300,
+        "z0": -15,
+        "z1": 15,
+        "bottom": -30.5,
+        "dig": [
+          [
+            0.08,
+            0.12,
+            -3.5
+          ],
+          [
+            0.16,
+            0.36,
+            -30.5
+          ]
+        ],
+        "walls": {
+          "build": [
+            0.02,
+            0.08
+          ],
+          "below": 8
+        },
+        "fill": [
+          0.15,
+          0.18
+        ],
+        "fillBottom": -2
+      },
+      {
+        "id": "nh",
+        "x0": -42,
+        "x1": 62,
+        "z0": -15,
+        "z1": 15,
+        "bottom": -30.5,
+        "dig": [
+          [
+            0.11,
+            0.15,
+            -3.5
+          ],
+          [
+            0.19,
+            0.39,
+            -30.5
+          ]
+        ],
+        "walls": {
+          "build": [
+            0.05,
+            0.11
+          ],
+          "below": 8
+        },
+        "fill": [
+          0.18,
+          0.21
+        ],
+        "fillBottom": -2
+      },
+      {
+        "id": "launch",
+        "x0": 226,
+        "x1": 262,
+        "z0": -15,
+        "z1": 15,
+        "bottom": [
+          [
+            226,
+            -24
+          ],
+          [
+            262,
+            -20
+          ]
+        ],
+        "dig": [
+          0.06,
+          0.2
+        ],
+        "walls": {
+          "build": [
+            0.0,
+            0.06
+          ],
+          "below": 6
+        }
+      },
+      {
+        "id": "ramp",
+        "x0": 262,
+        "x1": 342,
+        "z0": -12,
+        "z1": 12,
+        "bottom": [
+          [
+            262,
+            -20
+          ],
+          [
+            330,
+            -3
+          ],
+          [
+            342,
+            -3
+          ]
+        ],
+        "dig": [
+          0.08,
+          0.2
+        ],
+        "walls": {
+          "build": [
+            0.02,
+            0.08
+          ],
+          "below": 4
+        },
+        "fill": [
+          0.9,
+          0.94
+        ],
+        "fillBottom": [
+          [
+            262,
+            -9
+          ],
+          [
+            330,
+            7
+          ],
+          [
+            342,
+            7
+          ]
+        ]
+      }
+    ],
+    "structures": [
+      {
+        "id": "bt",
+        "type": "box",
+        "x0": -434,
+        "x1": -302,
+        "z0": -15,
+        "z1": 15,
+        "y0": -30,
+        "y1": -2,
+        "t": 1.2,
+        "roof": [
+          0.12,
+          0.15
+        ],
+        "slabs": [
+          {
+            "y": -11,
+            "at": [
+              0.24,
+              0.27
+            ]
+          },
+          {
+            "y": -20,
+            "at": [
+              0.31,
+              0.34
+            ]
+          }
+        ],
+        "base": [
+          0.36,
+          0.4
+        ],
+        "walls": [
+          0.36,
+          0.42
+        ],
+        "wallsDown": true,
+        "pillars": {
+          "nx": 6,
+          "nz": 2,
+          "w": 1,
+          "d": 1,
+          "at": [
+            0.36,
+            0.42
+          ]
+        }
+      },
+      {
+        "id": "nh",
+        "type": "box",
+        "x0": -40,
+        "x1": 60,
+        "z0": -15,
+        "z1": 15,
+        "y0": -30,
+        "y1": -2,
+        "t": 1.2,
+        "roof": [
+          0.15,
+          0.18
+        ],
+        "slabs": [
+          {
+            "y": -11,
+            "at": [
+              0.27,
+              0.30000000000000004
+            ]
+          },
+          {
+            "y": -20,
+            "at": [
+              0.33999999999999997,
+              0.37
+            ]
+          }
+        ],
+        "base": [
+          0.39,
+          0.43000000000000005
+        ],
+        "walls": [
+          0.39,
+          0.44999999999999996
+        ],
+        "wallsDown": true,
+        "pillars": {
+          "nx": 6,
+          "nz": 2,
+          "w": 1,
+          "d": 1,
+          "at": [
+            0.39,
+            0.44999999999999996
+          ]
+        }
+      }
+    ],
+    "gridX": 260
+  },
+  "props": [
+    {
+      "id": "tbmL",
+      "type": "tbm",
+      "bore": "L",
+      "hideAfter": 0.87
+    },
+    {
+      "id": "tbmR",
+      "type": "tbm",
+      "bore": "R",
+      "hideAfter": 0.87,
+      "conveyor": false
+    },
+    {
+      "id": "train",
+      "type": "tunnel_traffic",
+      "bore": "L",
+      "kind": "train",
+      "at": 0.96,
+      "cars": 6,
+      "carLen": 21,
+      "carH": 3.4,
+      "carW": 2.8,
+      "dy": -2.0,
+      "lanes": [
+        -0.3
+      ],
+      "x0": -440,
+      "x1": 340,
+      "dir": -1
+    },
+    {
+      "id": "fit",
+      "type": "station_fitout",
+      "at": 0.9,
+      "seed": 4,
+      "stations": [
+        {
+          "x0": -432,
+          "x1": -304,
+          "zBack": -13.8,
+          "zEdge": -12.2,
+          "platformY": -23.6,
+          "floors": [
+            -20,
+            -11,
+            -2
+          ],
+          "base": -28.8,
+          "people": 110,
+          "train": {
+            "z": -10.4,
+            "cars": 5,
+            "carLen": 20
+          }
+        },
+        {
+          "x0": -38,
+          "x1": 58,
+          "zBack": -13.8,
+          "zEdge": -12.2,
+          "platformY": -23.6,
+          "floors": [
+            -20,
+            -11,
+            -2
+          ],
+          "base": -28.8,
+          "people": 90,
+          "train": {
+            "z": -10.4,
+            "cars": 4,
+            "carLen": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "type": "tunnel_city",
+      "x0": -460,
+      "x1": 460,
+      "seed": 11,
+      "rows": [
+        {
+          "z0": -88,
+          "z1": -36,
+          "minH": 12,
+          "maxH": 70
+        }
+      ],
+      "road": {
+        "z0": -14,
+        "z1": 14,
+        "cutouts": [
+          {
+            "x0": -440,
+            "x1": -296,
+            "from": 0.0,
+            "to": 0.18
+          },
+          {
+            "x0": -46,
+            "x1": 66,
+            "from": 0.03,
+            "to": 0.21
+          },
+          {
+            "x0": 222,
+            "x1": 346,
+            "from": 0.0,
+            "to": 2
+          }
+        ]
+      },
+      "viaduct": {
+        "x0": 340,
+        "x1": 460,
+        "z": 0,
+        "y": 12,
+        "width": 10,
+        "span": 30,
+        "build": [
+          0.5,
+          0.7
+        ],
+        "color": 14078922,
+        "color2": 12565168,
+        "pierColor": 13618372,
+        "trafficOff": -1
+      },
+      "gaps": [
+        [
+          -425,
+          -305
+        ],
+        [
+          -35,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "deadline",
+      "type": "demo_kit",
+      "part": "deadline",
+      "pos": [
+        6000,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "dai",
+      "type": "bars",
+      "pos": [
+        6000,
+        0,
+        -600
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 8.5,
+          "text": "8,5 km",
+          "label": "trên cao",
+          "color": 3112918
+        },
+        {
+          "value": 4,
+          "text": "~4 km",
+          "label": "ngầm",
+          "color": 16761370
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "xem_hero",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay1",
+      "dur": 6,
+      "progress": [
+        0.31999999999999995,
+        0.38
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay2",
+      "dur": 6,
+      "progress": [
+        0.58,
+        0.62
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_cat",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "xem_deadline",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "radius": 36,
+        "height": 11,
+        "startDeg": -14,
+        "sweep": 28,
+        "fov": 42,
+        "center": "deadline:0"
+      }
+    },
+    {
+      "id": "xem_dai_bieudo",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "center": "dai:0",
+        "radius": 104,
+        "height": 16,
+        "startDeg": -12,
+        "sweep": 20,
+        "fov": 40
+      }
+    }
+  ]
+}

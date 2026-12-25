@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "code": "XTN95",
+    "priority": "B",
+    "group": "Siêu dự án Việt Nam",
+    "name": "Sân bay Gia Bình",
+    "country": "Việt Nam",
+    "title": "Sân bay xây kịp APEC 2027 trên nền đất yếu thế nào?",
+    "moneyAngle": "196.378 tỷ đồng, tư nhân đầu tư",
+    "shortsIdea": "Cắm cọc xi măng đất dưới đường băng",
+    "seoKeywords": [
+      "sân bay gia bình",
+      "apec 2027",
+      "bắc ninh"
+    ],
+    "durationMin": [
+      12
+    ],
+    "status": "Chưa làm",
+    "verify": "Mốc khai thác; Thông báo 621 nêu dự án còn chậm. Quy hoạch 8/2025 ghi cấp 4E, hồ sơ sau ghi 4F",
+    "illustrative": true
+  },
+  "world": {
+    "sky": "day",
+    "terrain": {
+      "type": "grass",
+      "flatRadius": 900,
+      "size": 2600
+    },
+    "fogNear": 1500,
+    "fogFar": 3400
+  },
+  "building": {
+    "builder": "airport",
+    "scale": 0.25,
+    "runways": [
+      {
+        "z": -1000,
+        "length": 3500,
+        "width": 60
+      },
+      {
+        "z": 950,
+        "length": 3500,
+        "width": 60
+      }
+    ],
+    "terminal": {
+      "length": 820,
+      "depth": 230,
+      "floors": 3,
+      "floorH": 9,
+      "roof": "box",
+      "piers": 4,
+      "pierLength": 300
+    },
+    "tower": {
+      "x": -280,
+      "z": 560,
+      "height": 84
+    },
+    "planes": 14,
+    "note": "Nguồn: sources.md của XTN95. Hình mô phỏng minh họa, chi tiết đã đơn giản hoá."
+  },
+  "props": [
+    {
+      "id": "life",
+      "type": "site_life",
+      "pos": [
+        120,
+        0,
+        -60
+      ],
+      "workers": 16,
+      "spread": 14,
+      "stacks": 3,
+      "vehicles": [
+        {
+          "kind": "excavator",
+          "from": [
+            -6,
+            -10
+          ],
+          "to": [
+            -6,
+            -10
+          ]
+        },
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            24,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ]
+    },
+    {
+      "id": "lifeTop",
+      "type": "site_life",
+      "follow": "frontier",
+      "workers": 10,
+      "spread": 7,
+      "stacks": 1
+    },
+    {
+      "id": "cdm",
+      "type": "demo_kit",
+      "part": "cdm",
+      "pos": [
+        6000,
+        0,
+        0
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "xem_hero",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay1",
+      "dur": 6,
+      "progress": [
+        0.27,
+        0.32999999999999996
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay2",
+      "dur": 6,
+      "progress": [
+        0.58,
+        0.62
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_cat",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "xem_cdm",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "radius": 36,
+        "height": 11,
+        "startDeg": -14,
+        "sweep": 28,
+        "fov": 42,
+        "center": "cdm:0"
+      }
+    }
+  ]
+}

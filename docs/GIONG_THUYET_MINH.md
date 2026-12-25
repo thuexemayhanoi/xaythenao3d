@@ -1,6 +1,6 @@
 # Giọng thuyết minh của kênh Xây Thế Nào 3D
 
-Áp dụng cho cả 55 tập.
+Áp dụng cho cả kênh, XTN01–XTN110.
 
 ## Đã chốt
 

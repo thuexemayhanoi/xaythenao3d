@@ -142,7 +142,7 @@ if __name__ == "__main__":
     ap.add_argument("codes", nargs="*")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    codes = a.codes or sorted(p.name for p in (ROOT / "episodes").glob("XTN*"))
+    codes = a.codes or sorted(p.name for p in (ROOT / "episodes").glob("XTN*") if "(chưa viết)" not in (p / "script.md").read_text(encoding="utf-8"))
     todo = [c for c in codes if stale(c)]
     if a.check:
         print(f"có giọng: {len(codes) - len(todo)}/{len(codes)}; cần đọc: {' '.join(todo) or 'không'}")

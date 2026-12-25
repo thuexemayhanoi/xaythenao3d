@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "code": "XTN96",
+    "priority": "B",
+    "group": "Siêu dự án Việt Nam",
+    "name": "Cầu Tứ Liên",
+    "country": "Việt Nam",
+    "title": "Tháp cầu 185 m giữa sông Hồng được đẩy lên bằng cách nào?",
+    "moneyAngle": "19.830 tỷ đồng cho 5,15 km",
+    "shortsIdea": "Ván khuôn tự leo: xong một đốt tháp trong 6,5 ngày",
+    "seoKeywords": [
+      "cầu tứ liên",
+      "cầu vượt sông hồng",
+      "hà nội apec"
+    ],
+    "durationMin": [
+      12
+    ],
+    "status": "Chưa làm",
+    "verify": "Tháp \"xoắn\" trong báo cáo cũ chưa thấy nguồn. Vốn ghi 19.830 tỷ hay \"hơn 20.000 tỷ\"",
+    "illustrative": true
+  },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.45
+    ],
+    "fogNear": 1800,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "bridge",
+    "type": "cablestayed",
+    "spans": [
+      90,
+      160,
+      500,
+      160,
+      90
+    ],
+    "pylons": [
+      2,
+      3
+    ],
+    "pylonShape": "A",
+    "pylonHeight": 185,
+    "deckY": 30,
+    "width": 43,
+    "depth": 3.2,
+    "stays": 18,
+    "lanes": 6,
+    "method": "cantilever",
+    "camber": 2,
+    "approach": {
+      "left": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "right": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "endY": 10,
+      "width": 38,
+      "depth": 2.6
+    },
+    "ground": [
+      [
+        -3000,
+        8
+      ],
+      [
+        -900,
+        8
+      ],
+      [
+        -620,
+        6
+      ],
+      [
+        -560,
+        -7
+      ],
+      [
+        520,
+        -8
+      ],
+      [
+        600,
+        5
+      ],
+      [
+        900,
+        8
+      ],
+      [
+        3000,
+        8
+      ]
+    ],
+    "soilSection": {},
+    "note": "Nguồn: sources.md của XTN96. Hình mô phỏng minh họa, chi tiết đã đơn giản hoá."
+  },
+  "props": [
+    {
+      "id": "water",
+      "type": "bridge_water",
+      "size": 5000,
+      "depth": 4000,
+      "color": "red",
+      "land": "grass",
+      "meander": 160,
+      "rough": 1.5,
+      "trees": 900,
+      "treeColor": 4752445,
+      "houses": 260,
+      "housesNear": [
+        -1500,
+        -900
+      ],
+      "houseH": 12,
+      "corridor": 30,
+      "clear": [
+        [
+          -1050,
+          140,
+          90
+        ]
+      ]
+    },
+    {
+      "id": "traffic",
+      "type": "line_traffic",
+      "kind": "cars",
+      "perLane": 12,
+      "lanes": [
+        -16,
+        -11,
+        -6,
+        6,
+        11,
+        16
+      ],
+      "speed": 20,
+      "bikes": 0.3,
+      "showFrom": 0.99
+    },
+    {
+      "id": "climbform",
+      "type": "demo_kit",
+      "part": "climbform",
+      "pos": [
+        6000,
+        0,
+        0
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "xem_hero",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay1",
+      "dur": 6,
+      "progress": [
+        0.31999999999999995,
+        0.38
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay2",
+      "dur": 6,
+      "progress": [
+        0.58,
+        0.62
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_cat",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "xem_climbform",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "radius": 36,
+        "height": 11,
+        "startDeg": -14,
+        "sweep": 28,
+        "fov": 42,
+        "center": "climbform:0"
+      }
+    }
+  ]
+}

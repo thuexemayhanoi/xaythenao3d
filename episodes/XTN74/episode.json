@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "code": "XTN74",
+    "priority": "A",
+    "group": "Siêu công trình thế giới",
+    "name": "Kênh Phù Nam Techo",
+    "country": "Campuchia",
+    "title": "Kênh đào 180 km của Campuchia ảnh hưởng gì tới miền Tây?",
+    "moneyAngle": "1,7 tỷ USD ban đầu, Trung Quốc rót khoảng 1,2 tỷ USD: đổi lại gì?",
+    "shortsIdea": "Âu tàu nối sông Bassac ra biển Kep",
+    "seoKeywords": [
+      "kênh phù nam techo",
+      "kênh đào campuchia",
+      "đồng bằng sông cửu long"
+    ],
+    "durationMin": [
+      13
+    ],
+    "status": "Chưa làm",
+    "verify": "Tổng vốn; thời hạn nhượng quyền; tác động dòng chảy còn tranh cãi. Con số 5 m³/s là phía Campuchia nói, cần thêm ý kiến chuyên gia Việt Nam",
+    "illustrative": false
+  },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.5
+    ],
+    "fogNear": 1800,
+    "fogFar": 5500
+  },
+  "building": {
+    "builder": "canal",
+    "mode": "locks",
+    "length": 2200,
+    "width": 100,
+    "depth": 5.4,
+    "bank": 6,
+    "lanes": 1,
+    "chambers": 1,
+    "chamberLength": 135,
+    "chamberWidth": 18,
+    "lift": 4,
+    "wallThick": 6,
+    "centerWall": 18,
+    "ground": 9420634,
+    "groundHigh": 6266437,
+    "upperOpen": 300,
+    "lowerOpen": 300,
+    "note": "Nguồn: sources.md của XTN74. Hình mô phỏng minh họa, chi tiết đã đơn giản hoá."
+  },
+  "props": [
+    {
+      "id": "ship",
+      "type": "ship",
+      "kind": "cargo",
+      "length": 90,
+      "beam": 14,
+      "slot": 0
+    },
+    {
+      "id": "ship2",
+      "type": "ship",
+      "kind": "barge",
+      "length": 60,
+      "slot": 1
+    },
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -60,
+        7,
+        90
+      ],
+      "workers": 14,
+      "spread": 12,
+      "work": "mix",
+      "stacks": 2,
+      "seed": 7,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -18,
+            12
+          ],
+          "to": [
+            18,
+            12
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            -6
+          ],
+          "to": [
+            8,
+            -6
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            20,
+            -13
+          ],
+          "to": [
+            -20,
+            -13
+          ],
+          "speed": 4
+        }
+      ]
+    },
+    {
+      "id": "ngang",
+      "type": "bars",
+      "pos": [
+        6000,
+        0,
+        -600
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 100,
+          "text": "100 m",
+          "label": "thượng lưu",
+          "color": 3112918
+        },
+        {
+          "value": 80,
+          "text": "80 m",
+          "label": "hạ lưu",
+          "color": 16761370
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "xem_hero",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay1",
+      "dur": 6,
+      "progress": [
+        0.31999999999999995,
+        0.38
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay2",
+      "dur": 6,
+      "progress": [
+        0.58,
+        0.62
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_cat",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "xem_ngang_bieudo",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "center": "ngang:0",
+        "radius": 104,
+        "height": 16,
+        "startDeg": -12,
+        "sweep": 20,
+        "fov": 40
+      }
+    }
+  ]
+}

@@ -76,7 +76,7 @@ if __name__ == "__main__":
     if a.still:
         r = render("--json", timed_path(a.codes[0]), "--shot", a.still, "--at", a.at, "--out", Path(a.out).resolve())
         sys.exit(r.stderr if r.returncode else print(a.out))
-    codes = a.codes or sorted(p.name for p in (ROOT / "episodes").glob("XTN*"))
+    codes = a.codes or sorted(p.name for p in (ROOT / "episodes").glob("XTN*") if "(chưa viết)" not in (p / "script.md").read_text(encoding="utf-8"))
     if a.sheet:
         Path(a.sheet).mkdir(parents=True, exist_ok=True)
     n = tot = 0

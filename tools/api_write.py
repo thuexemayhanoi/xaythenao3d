@@ -18,7 +18,7 @@ from pathlib import Path
 import openpyxl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from excel_sync import SHEET, XLSX, read_rows, sync, to_meta  # noqa: E402
+from excel_sync import SHEET, XLSX, XLSX2, all_rows, book_for, read_rows, sync, to_meta  # noqa: E402
 from script_check import check_script, source_ids  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -119,9 +119,8 @@ def log(msg):
 
 # ─────────────────────────── episode context ───────────────────────────
 def load_episodes(codes=None, priority=None):
-    ws = openpyxl.load_workbook(XLSX, read_only=True)[SHEET]
     out = []
-    for v, _ in read_rows(ws):
+    for v, _ in all_rows():
         meta = to_meta(v)
         if (codes and meta["code"] not in codes) or (priority and meta["priority"] != priority):
             continue
@@ -434,17 +433,17 @@ def write_episodes(client, eps, model, batch, force, script_only=False):
 
 
 def set_status(codes, status):
-    wb = openpyxl.load_workbook(XLSX)
-    rows = list(read_rows(wb[SHEET]))
-    for v, cell in rows:
-        if v["code"] in codes:
-            cell.value = status
-    wb.save(XLSX)
-    sync(list(read_rows(openpyxl.load_workbook(XLSX)[SHEET])))
+    for book in {book_for(c) for c in codes}:
+        wb = openpyxl.load_workbook(book)
+        for v, cell in read_rows(wb[SHEET]):
+            if v["code"] in codes:
+                cell.value = status
+        wb.save(book)
+    sync(list(all_rows()))
 
 
 def commit(codes, model):
-    paths = [str(ROOT / "episodes" / c) for c in codes] + [str(XLSX), str(LOG)]
+    paths = [str(ROOT / "episodes" / c) for c in codes] + [str(XLSX), str(XLSX2), str(LOG)]
     subprocess.run(["git", "add", "--"] + paths, cwd=ROOT, check=True)
     msg = (f"Kịch bản qua Claude API ({model}): {', '.join(codes)}\n\n"
            "Viết bằng tools/api_write.py: sources.md (web search) → script.md + seo.md, đã qua script_check.\n")

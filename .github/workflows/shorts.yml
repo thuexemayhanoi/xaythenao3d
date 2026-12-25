@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: m
-        run: python3 -c "import json,re;print('eps='+json.dumps(re.findall(r'XTN\d\d',open('shorts-queue.txt').read())))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json,re;print('eps='+json.dumps(re.findall(r'XTN\d{2,3}',open('shorts-queue.txt').read())))" >> "$GITHUB_OUTPUT"
 
   short:
     needs: plan

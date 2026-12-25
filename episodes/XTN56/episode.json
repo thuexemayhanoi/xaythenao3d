@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "code": "XTN56",
+    "priority": "B",
+    "group": "Kỳ quan cổ đại",
+    "name": "Chichen Itza (El Castillo)",
+    "country": "Mexico",
+    "title": "Vì sao \"rắn ánh sáng\" bò xuống kim tự tháp Maya mỗi xuân phân?",
+    "moneyAngle": "Lao động và cống nạp của thành bang Maya; du lịch ngày nay",
+    "shortsIdea": "Bóng rắn trườn dọc cầu thang trong 30 giây",
+    "seoKeywords": [
+      "chichen itza",
+      "kim tự tháp maya",
+      "xuân phân",
+      "văn minh maya"
+    ],
+    "durationMin": [
+      12
+    ],
+    "status": "Chưa làm",
+    "verify": "Chưa rõ người Maya cố ý tạo bóng rắn hay chỉ là trùng hợp. 365 bậc là cách cộng 91 × 4 + 1",
+    "illustrative": false
+  },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.5
+    ],
+    "fogNear": 2000,
+    "fogFar": 7000,
+    "terrain": {
+      "type": "grass",
+      "size": 3000,
+      "segments": 160,
+      "flatRadius": 900
+    }
+  },
+  "building": {
+    "builder": "stepped",
+    "kind": "castillo",
+    "note": "Nguồn: sources.md của XTN56. Hình mô phỏng minh họa, chi tiết đã đơn giản hoá."
+  },
+  "props": [
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "ancient",
+      "pos": [
+        44,
+        0,
+        34
+      ],
+      "workers": 14,
+      "spread": 12,
+      "work": "mix",
+      "stacks": 2,
+      "seed": 7
+    },
+    {
+      "id": "serpent",
+      "type": "demo_kit",
+      "part": "serpent",
+      "pos": [
+        6000,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "steps365",
+      "type": "demo_kit",
+      "part": "steps365",
+      "pos": [
+        6000,
+        0,
+        400
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "xem_hero",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay1",
+      "dur": 6,
+      "progress": [
+        0.31999999999999995,
+        0.38
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay2",
+      "dur": 6,
+      "progress": [
+        0.58,
+        0.62
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_cat",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "xem_serpent",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "radius": 36,
+        "height": 11,
+        "startDeg": -14,
+        "sweep": 28,
+        "fov": 42,
+        "center": "serpent:0"
+      }
+    },
+    {
+      "id": "xem_steps365",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "radius": 36,
+        "height": 11,
+        "startDeg": -14,
+        "sweep": 28,
+        "fov": 42,
+        "center": "steps365:0"
+      }
+    }
+  ]
+}

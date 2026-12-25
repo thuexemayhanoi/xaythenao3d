@@ -47,7 +47,7 @@ def wrong_refs(d):
     return bad
 
 
-codes = sys.argv[1:] or sorted(p.name for p in (ROOT / "episodes").glob("XTN*"))
+codes = sys.argv[1:] or sorted(p.name for p in (ROOT / "episodes").glob("XTN*") if "(chưa viết)" not in (p / "script.md").read_text(encoding="utf-8"))
 bad = 0
 for code in codes:
     d = ROOT / "episodes" / code

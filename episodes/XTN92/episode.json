@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "code": "XTN92",
+    "priority": "A",
+    "group": "Siêu dự án Việt Nam",
+    "name": "Đường sắt Lào Cai – Hà Nội – Hải Phòng",
+    "country": "Việt Nam",
+    "title": "Đường sắt 160 km/h nối biên giới Trung Quốc ra biển xây thế nào?",
+    "moneyAngle": "289.339 tỷ đồng, tăng 86.108 tỷ so với ban đầu: ai trả, vay bao nhiêu?",
+    "shortsIdea": "Tàu hàng từ Lào Cai chạy thẳng ra cảng Hải Phòng",
+    "seoKeywords": [
+      "đường sắt lào cai hà nội hải phòng",
+      "đường sắt khổ 1435",
+      "đường sắt việt trung"
+    ],
+    "durationMin": [
+      14
+    ],
+    "status": "Chưa làm",
+    "verify": "Số cũ 203.231 tỷ và 390,9 km đã lỗi thời, dùng số của Nghị quyết 40/2026/QH16. Khoản vay là dự kiến",
+    "illustrative": true
+  },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.4
+    ],
+    "fogNear": 1800,
+    "fogFar": 6000
+  },
+  "building": {
+    "builder": "linear",
+    "kind": "hsr",
+    "length": 1600,
+    "softSoil": true,
+    "sections": [
+      {
+        "kind": "embankment",
+        "len": 300,
+        "height": 4
+      },
+      {
+        "kind": "viaduct",
+        "len": 760,
+        "height": 10
+      },
+      {
+        "kind": "embankment",
+        "len": 240,
+        "height": 4,
+        "ramp": 60
+      },
+      {
+        "kind": "tunnel",
+        "len": 300
+      }
+    ],
+    "hillHeight": 90,
+    "hillColor": 8368218,
+    "note": "Nguồn: sources.md của XTN92. Hình mô phỏng minh họa, chi tiết đã đơn giản hoá."
+  },
+  "props": [
+    {
+      "id": "ground",
+      "type": "line_ground",
+      "size": 5000,
+      "depth": 4200,
+      "seg": 380,
+      "fields": "paddy",
+      "mountains": {
+        "side": -1,
+        "z": 260,
+        "height": 520,
+        "width": 900
+      },
+      "sea": {
+        "side": 1,
+        "z": 520
+      },
+      "houses": 140,
+      "trees": 900,
+      "clear": [
+        [
+          -600,
+          -145,
+          90
+        ]
+      ]
+    },
+    {
+      "id": "traffic",
+      "type": "line_traffic",
+      "kind": "hsr",
+      "cars": 8,
+      "speed": 97,
+      "showFrom": 0.97
+    },
+    {
+      "id": "lifeF",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -604,
+        0,
+        20.0
+      ],
+      "workers": 10,
+      "spread": 5,
+      "work": "mix",
+      "stacks": 1,
+      "seed": 31
+    },
+    {
+      "id": "lifeD",
+      "type": "site_life",
+      "era": "modern",
+      "follow": "frontier",
+      "workers": 8,
+      "spread": 3.5,
+      "work": "mix",
+      "stacks": 0,
+      "seed": 37
+    },
+    {
+      "id": "lifeY",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -550,
+        0,
+        -46.0
+      ],
+      "workers": 14,
+      "spread": 14,
+      "work": "mix",
+      "stacks": 3,
+      "scaffold": true,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -20,
+            14
+          ],
+          "to": [
+            20,
+            14
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            -6
+          ],
+          "to": [
+            8,
+            -6
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            22,
+            -14
+          ],
+          "to": [
+            -22,
+            -14
+          ],
+          "speed": 4
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "id": "ga",
+      "type": "line_kit",
+      "kind": "station",
+      "pos": [
+        368,
+        4,
+        0
+      ],
+      "len": 170,
+      "width": 12,
+      "base": 4,
+      "towers": 30
+    },
+    {
+      "id": "tien",
+      "type": "bars",
+      "pos": [
+        6000,
+        0,
+        -600
+      ],
+      "height": 40,
+      "items": [
+        {
+          "value": 203231,
+          "text": "203.231 tỷ đồng",
+          "label": "vốn trước điều chỉnh",
+          "color": 3112918
+        },
+        {
+          "value": 289339,
+          "text": "289.339 tỷ đồng",
+          "label": "tổng mức đầu tư",
+          "color": 16761370
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "xem_hero",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay1",
+      "dur": 6,
+      "progress": [
+        0.31999999999999995,
+        0.38
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay2",
+      "dur": 6,
+      "progress": [
+        0.58,
+        0.62
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_cat",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cut"
+      }
+    },
+    {
+      "id": "xem_tien_bieudo",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "center": "tien:0",
+        "radius": 104,
+        "height": 16,
+        "startDeg": -12,
+        "sweep": 20,
+        "fov": 40
+      }
+    }
+  ]
+}

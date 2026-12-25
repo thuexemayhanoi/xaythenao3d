@@ -10,6 +10,7 @@ export const COUNTRY_IDS = {
   'Đan Mạch': ['208'], 'Thụy Điển': ['752'], 'Singapore': ['702'], 'Malaysia': ['458'], 'Indonesia': ['360'],
   'Thái Lan': ['764'], 'Lào': ['418'], 'Hy Lạp': ['300'], 'Tây Ban Nha': ['724'], 'Thổ Nhĩ Kỳ': ['792'],
   'Bỉ': ['056'], 'Scotland': ['826'], 'Xcốt-len': ['826'], 'Wales': ['826'], 'Anh Quốc': ['826'], 'Kazakhstan': ['398'], 'Phần Lan': ['246'], 'Nga': ['643'], 'Ba Lan': ['616'], 'Áo': ['040'], 'Brazil': ['076'], 'Úc': ['036'],
+  'Mexico': ['484'], 'Ethiopia': ['231'], 'Đan Mạch – Đức': ['208', '276'],
 };
 
 // Tìm id theo tên; không khớp đúng thì lấy mọi tên quen thuộc xuất hiện trong chuỗi ("Đảo Phục Sinh, Chile" → Chile).

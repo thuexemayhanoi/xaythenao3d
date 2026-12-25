@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "code": "XTN71",
+    "priority": "A",
+    "group": "Siêu công trình thế giới",
+    "name": "Sagrada Família",
+    "country": "Tây Ban Nha",
+    "title": "Vì sao nhà thờ này xây 144 năm vẫn chưa xong?",
+    "moneyAngle": "Không có vốn nhà nước: sống nhờ vé tham quan và quyên góp",
+    "shortsIdea": "Cây thánh giá cuối cùng lên độ cao 172,5 m",
+    "seoKeywords": [
+      "sagrada familia",
+      "gaudi",
+      "nhà thờ cao nhất thế giới",
+      "barcelona"
+    ],
+    "durationMin": [
+      13
+    ],
+    "status": "Chưa làm",
+    "verify": "Năm hoàn thành toàn bộ (nhiều nguồn nói khoảng 2034, chưa xác nhận); ngân sách 25 triệu euro/năm là số cũ",
+    "illustrative": false
+  },
+  "world": {
+    "sky": "day",
+    "sun": [
+      0.5,
+      0.7,
+      0.5
+    ],
+    "fogNear": 2000,
+    "fogFar": 7000,
+    "terrain": {
+      "type": "grass",
+      "size": 3000,
+      "segments": 160,
+      "flatRadius": 900
+    }
+  },
+  "building": {
+    "builder": "gothic",
+    "kind": "sagrada",
+    "note": "Nguồn: sources.md của XTN71. Hình mô phỏng minh họa, chi tiết đã đơn giản hoá."
+  },
+  "props": [
+    {
+      "id": "life",
+      "type": "site_life",
+      "era": "modern",
+      "pos": [
+        -20,
+        0.5,
+        48
+      ],
+      "workers": 14,
+      "spread": 12,
+      "work": "mix",
+      "stacks": 2,
+      "seed": 7,
+      "vehicles": [
+        {
+          "kind": "mixer",
+          "from": [
+            -18,
+            12
+          ],
+          "to": [
+            18,
+            12
+          ],
+          "speed": 3
+        },
+        {
+          "kind": "excavator",
+          "from": [
+            8,
+            -6
+          ],
+          "to": [
+            8,
+            -6
+          ]
+        },
+        {
+          "kind": "dump",
+          "from": [
+            20,
+            -13
+          ],
+          "to": [
+            -20,
+            -13
+          ],
+          "speed": 4
+        }
+      ]
+    },
+    {
+      "id": "prestress",
+      "type": "demo_kit",
+      "part": "prestress",
+      "pos": [
+        6000,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "deadline",
+      "type": "demo_kit",
+      "part": "deadline",
+      "pos": [
+        6000,
+        0,
+        400
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "xem_hero",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay1",
+      "dur": 6,
+      "progress": [
+        0.37,
+        0.43000000000000005
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_xay2",
+      "dur": 6,
+      "progress": [
+        0.78,
+        0.8200000000000001
+      ],
+      "camera": {
+        "view": "hero"
+      }
+    },
+    {
+      "id": "xem_cat",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "naveCut"
+      }
+    },
+    {
+      "id": "xem_cross",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "view": "cross"
+      }
+    },
+    {
+      "id": "xem_prestress",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "radius": 36,
+        "height": 11,
+        "startDeg": -14,
+        "sweep": 28,
+        "fov": 42,
+        "center": "prestress:0"
+      }
+    },
+    {
+      "id": "xem_deadline",
+      "dur": 6,
+      "progress": [
+        1,
+        1
+      ],
+      "camera": {
+        "preset": "orbit",
+        "radius": 36,
+        "height": 11,
+        "startDeg": -14,
+        "sweep": 28,
+        "fov": 42,
+        "center": "deadline:0"
+      }
+    }
+  ]
+}

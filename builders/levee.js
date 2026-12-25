@@ -1,0 +1,35 @@
+// Đô Giang Yển (khoảng 256 TCN): đê "miệng cá" chia sông Mân thành nội giang và ngoại giang, đập tràn Phi Sa, cửa Bảo Bình xẻ núi rộng 20 m bằng lửa và nước,
+// rọ tre nhồi đá. Mặt bằng rút gọn 1:1 quanh 1 km. Nguồn: XTN68 trong bảng nguồn.
+import { THREE, assemble, S, C, landGeo, VC, win, smooth } from '../kit/build.js';
+const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+export default function levee() {
+  // sông chảy theo +x; ngoại giang z ~ +60, nội giang z ~ -45 rồi rẽ qua cửa Bảo Bình tại x = 330
+  const cIn = x => -40 - 45 * sm(40, 300, x), cOut = x => 46 + 40 * sm(40, 340, x), tip = -160;
+  const isl = (x, z) => { if (x < tip) return -1; const wI = 11 + 19 * sm(tip, tip + 160, x); const m = (cIn(x) + cOut(x)) / 2; return Math.min(1, (wI - Math.abs(z - m)) / 7); };
+  const bed = (x, z) => { let y; const a = Math.abs(z - (x < tip ? 0 : cIn(x))), b = Math.abs(z - (x < tip ? 0 : cOut(x))); const wr = x < tip - 60 ? 76 : 0; const d = Math.min(x < tip + 30 ? Math.abs(z) - 74 : 1e3, a - 27, b - (34)); void wr; y = d < 0 ? -7 : Math.min(9, -7 + d * 0.9);
+    const mt = sm(270, 330, x) * sm(-20, -52, z) * 62 * (1 - sm(430, 560, x)) + sm(-120, -260, z) * 70 + sm(210, 420, z) * 40; y += d > 0 ? mt * sm(0, 40, d) : 0; return y + Math.sin(x * 0.05) * Math.cos(z * 0.06) * (y > 6 ? 1.6 : 0.2); };
+  return assemble({ radius: 330, topY: 70, center: [60, 0], stages: S(['river', 'Sông Mân khi chưa có đê', 0, 0.06], ['fire', 'Đốt lửa, dội nước xẻ núi (8 năm)', 0.06, 0.4], ['gate', 'Cửa Bảo Bình rộng 20 m', 0.3, 0.45], ['baskets', 'Thả rọ tre nhồi đá', 0.42, 0.75], ['spill', 'Đập tràn Phi Sa', 0.72, 0.86], ['fields', 'Nước về đồng bằng Thành Đô', 0.84, 1]),
+    views: { hero: { preset: 'orbit', center: [40, 0, 0], radius: 360, height: 190, startDeg: 230, sweep: 30, fov: 42 }, mouth: { preset: 'orbit', center: [-120, 3, 0], radius: 120, height: 40, startDeg: 250, sweep: 40, fov: 42 }, gateV: { preset: 'orbit', center: [345, 12, -85], radius: 120, height: 46, startDeg: 285, sweep: 40, fov: 42 }, plains: { preset: 'orbit', center: [560, 0, -60], radius: 300, height: 130, startDeg: 40, sweep: 40, fov: 42 }, bridgeV: { preset: 'dolly', from: [-240, 22, 90], to: [-190, 18, 40], target: [-90, 6, 0], fov: 44 } } }, K => {
+    const w = K.w;
+    K.mesh(landGeo(1700, 1300, 260, 200, (x, z) => { let y = bed(x, z); if (x > 500) y = y + (2.5 - y) * sm(500, 600, x) * sm(260, 160, Math.abs(z)); const g = Math.abs(z + 85); if (x > 300 && x < 720 && g < 16) y = Math.min(y, -5); return y; }, (x, z, y) => (y < -1 ? 0xb9ab8a : y < 4 ? 0xcdbb8e : y > 26 ? 0x5f8f4c : 0x7fb35a), 260, 0), 0xffffff, [0, 0], { ...VC, mode: 'none' });
+    // khối núi còn nguyên ở cửa Bảo Bình, được đục dần
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) for (let k = 0; k < 4; k++) { const f = ((5 - j) * 9 + i + k * 0.2) / 56; K.box(300 + i * 11, -6 + j * 9, -102 + k * 10.5, 11.4, 9.2, 10.8, [0xb8a994, 0xa39683, 0xc4b59d][(i + j + k) % 3], [0, 0], { r0: w('fire', f * 0.9)[0], r1: w('fire', 0, f * 0.9 + 0.1)[1], out: 'shrink', jitter: 0.15 }); }
+    for (const z of [-118, -53]) for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) K.box(300 + i * 11, -6 + j * 10, z + (z < -100 ? -j * 3 : j * 3), 13 + K.rand() * 6, 12 + K.rand() * 5, 22 + K.rand() * 8, [0xb8a994, 0xa39683, 0xc4b59d][(i * 2 + j) % 3], [0, 0], { jitter: 0.12, ry: K.rand() * 0.5 - 0.25, rz: K.rand() * 0.24 - 0.12 });
+    const fl = []; for (let i = 0; i < 40; i++) fl.push(K.cone(300 + K.rand() * 95, 4, -104 + K.rand() * 38, 5, 9 + K.rand() * 8, 5, [C.orange, C.yellow, C.red][i % 3], w('fire', K.rand() * 0.2, 0.25), { r0: w('fire', 0.75)[0], r1: w('fire', 0, 0.9)[1], mode: 'pop', quiet: true })); fl.forEach(f => { f.h = f.sy; }); K.on(p => { const h = 46 - 48 * win(p, ...w('fire')); fl.forEach((f, i) => { f.y = h; f.sy = f.h * (0.7 + 0.4 * Math.sin(p * 1200 + i)); }); });
+    // đê miệng cá: rọ tre xếp lớp
+    K.def('gab', new THREE.CylinderGeometry(0.5, 0.5, 1, 9).rotateZ(Math.PI / 2).translate(0, 0.5, 0)); const cells = [];
+    for (let x = tip - 6; x < 330; x += 11) for (let l = 0; l < 4; l++) for (const e of [-1, 0, 1]) { const m = x < tip ? 0 : (cIn(x) + cOut(x)) / 2, hw = (x < tip + 4 ? 5 : 11 + 19 * sm(tip, tip + 160, x)) - l * 2.2; cells.push([x + l * 2, -6.5 + l * 3.1, m + e * hw, x]); }
+    cells.sort((a, b) => a[3] - b[3]).forEach(([x, y, z], i) => { const f = i / cells.length * 0.9; K.gab(x, y, z, 11.4, 4, 6, i % 2 ? 0xb8a06a : 0x9d8b63, w('baskets', f, f + 0.1), { mode: 'drop', lift: 14, jitter: 0.25, ry: (i % 5) * 0.05, quiet: i % 7 }); });
+    const isle = []; for (let x = tip; x <= 330; x += 10) isle.push([x, (cIn(x) + cOut(x)) / 2 - (9 + 18 * sm(tip, tip + 160, x))]); for (let x = 330; x >= tip; x -= 10) isle.push([x, (cIn(x) + cOut(x)) / 2 + (9 + 18 * sm(tip, tip + 160, x))]); isle.push([tip - 12, 0]);
+    K.mesh(K.slab(isle, 11.5), 0xb9ab8a, w('baskets', 0.3, 1), { at: [0, -6.6, 0] }); K.mesh(K.slab(isle.map(([x, z]) => [x * 0.985 + 1, z * 0.9]), 1), 0x86ba5c, w('fields', 0, 0.2), { at: [0, 4.9, 0] });
+    for (let i = 0; i < 60; i++) { const x = tip + 30 + K.rand() * 440, z = (cIn(x) + cOut(x)) / 2 + (K.rand() - 0.5) * 30; if (x < 200 || x > 262) K.tree(x, 5.8, z, 8, w('fields', 0.1, 0.4)); }
+    // đập tràn Phi Sa: chỗ đê hạ thấp
+    K.box(232, 2.4, -2 + 8, 56, 4.4, 60, 0xcdbf9d, w('spill', 0, 0.4)); for (let i = 0; i < 7; i++) K.box(208 + i * 8, 6.7, 6, 6, 0.25, 64, C.water, w('spill', 0.5, 1), { jitter: 0 });
+    // cầu treo An Lan
+    for (let i = 0; i <= 8; i++) { const z = -110 + i * 30; K.box(-95, -6, z, 2.4, 18, 2.4, C.woodDark, w('fields', 0, 0.3)); if (i < 8) for (let k = 0; k < 8; k++) { const f = k / 8, y = 9.5 - Math.sin(Math.PI * (f + 0.06)) * 1.6; K.box(-95, y, z + (k + 0.5) * 3.75, 4, 0.5, 3.8, C.wood, w('fields', 0.2, 0.5)); for (const e of [-1, 1]) K.box(-95 + e * 2, y + 0.4, z + (k + 0.5) * 3.75, 0.15, 1.6, 0.3, C.wood, w('fields', 0.2, 0.5)); } }
+    // ruộng, kênh nhánh, làng
+    for (let i = 0; i < 9; i++) for (let j = -4; j <= 4; j++) if (Math.abs(j * 42 + 85 - 0) > 30 || 1) { const x = 640 + i * 44, z = -85 + j * 42 + (j ? Math.sign(j) * 10 : 0); if (j) { K.box(x, 2.6, z, 41, 0.7, 37, [0xb7d957, 0x86c94f, 0xe6d25c, 0x9ed65a][(i * 3 + j + 8) % 4], w('fields', 0.35 + i * 0.05, 0.5 + i * 0.05), { jitter: 0.1 }); } K.box(x, 2.9, -85 + j * 42 + (j ? Math.sign(j) * -11 : 0), 46, 0.3, j ? 4 : 26, C.water, w('fields', 0.25 + i * 0.05, 0.35 + i * 0.05), { jitter: 0, quiet: true }); }
+    for (let i = 0; i < 36; i++) { const x = 650 + K.rand() * 360, z = 110 + K.rand() * 60; K.box(x, 2.5, z, 11, 5, 8, 0xe9dcc0, w('fields', 0.6, 0.9)); K.gable(x, 7.5, z, 13, 4, 10, 0x5d6771, w('fields', 0.6, 0.9)); }
+    const wt = K.mesh(new THREE.PlaneGeometry(1700, 460).rotateX(-Math.PI / 2), C.water, [0, 0], { mode: 'none', cap: null, at: [260, 1, 0], opts: { opacity: 0.82, roughness: 0.2 } }); void wt; K.trees(170, 260, 620, 14, 'cone', (x, z) => bed(x + 60, z) < 12, 14);
+  });
+}
