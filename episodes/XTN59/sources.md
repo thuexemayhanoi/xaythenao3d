@@ -12,3 +12,12 @@ Cần kiểm chứng (từ Excel): **Hồ sơ kéo đá trên băng là năm 155
 | S6 | Số người cần để kéo khối 123 tấn | khoảng 46 người trên băng có nước | Đại học Princeton https://www.princeton.edu/news/2013/11/26/cool-move-300-ton-chinese-stone-carving-likely-transported-ice | Tính toán của nhóm nghiên cứu |
 | S7 | Khối đá chạm rồng lớn nhất | dài 16 m, rộng 3 m, dày 1,7 m, gần 200 tấn | China.org.cn http://keywords.china.org.cn/m/2025-07/02/content_117958771.html | Princeton và BBC ghi khoảng 300 tấn |
 | S8 | Di sản thế giới | ghi danh năm 1987 | UNESCO: Imperial Palaces https://whc.unesco.org/en/list/439 | Chính thức |
+| S9 | Kinh đô dời về phương bắc | Vĩnh Lạc dời đô từ Nam Kinh về Bắc Kinh, khởi công 1406 | Wikipedia: Forbidden City https://en.wikipedia.org/wiki/Forbidden_City | Lấy từ trang nguồn |
+| S10 | Tường thành | cao 7,9 m; chân dày 8,62 m, đỉnh còn 6,66 m | Wikipedia: Forbidden City https://en.wikipedia.org/wiki/Forbidden_City | Lấy từ trang nguồn |
+| S11 | Hào nước | rộng 52 m, sâu 6 m | Wikipedia: Forbidden City https://en.wikipedia.org/wiki/Forbidden_City | Lấy từ trang nguồn |
+| S12 | Góc tháp | 72 cạnh mái | Wikipedia: Forbidden City https://en.wikipedia.org/wiki/Forbidden_City | Lấy từ trang nguồn |
+| S13 | Số hoàng đế | 24 vị, từ 1420 đến 1924 | Wikipedia: Forbidden City https://en.wikipedia.org/wiki/Forbidden_City | Lấy từ trang nguồn |
+| S14 | Không có nước bôi trơn | 338 người trên băng khô cho khối 123 tấn | Đại học Princeton https://www.princeton.edu/news/2013/11/26/cool-move-300-ton-chinese-stone-carving-likely-transported-ice | Lấy từ trang nguồn |
+| S15 | Khối đá chạm lớn | khoảng 100 người kéo nếu có nước trên băng; chuyện kể dân gian nói 20.000 người | Đại học Princeton https://www.princeton.edu/news/2013/11/26/cool-move-300-ton-chinese-stone-carving-likely-transported-ice | Ước tính của nhóm nghiên cứu cho khối 300 tấn |
+| S16 | Gạch vàng và gỗ nam mộc | gạch lát nung ở Tô Châu, gỗ nam mộc từ rừng tây nam | Wikipedia: Forbidden City https://en.wikipedia.org/wiki/Forbidden_City | Dữ kiện không phải con số |
+| S17 | Mỏ đá cách kinh thành | 70 đến 80 km | http://keywords.china.org.cn/m/2025-07/02/content_117958771.html | Lấy từ trang nguồn |

@@ -11,3 +11,10 @@ Cần kiểm chứng (từ Excel): **Đường kính vòm 32,6 hay 32,7–33,5 m
 | S5 | Đường kính vòm | 32,7–33,5 m | Wikipedia: Hagia Sophia https://en.wikipedia.org/wiki/Hagia_Sophia | Mục khác cùng trang ghi 32,6 m |
 | S6 | Các lần hư hại sau | năm 989 và 1346 | Wikipedia: Hagia Sophia https://en.wikipedia.org/wiki/Hagia_Sophia | Tìm thêm nguồn gốc trước khi đọc số này |
 | S7 | Di sản thế giới | ghi danh năm 1985 | UNESCO: Istanbul https://whc.unesco.org/en/list/356 | Chính thức |
+| S8 | Hai người thiết kế | Anthemius xứ Tralles và Isidorus xứ Miletus | Wikipedia: Hagia Sophia https://en.wikipedia.org/wiki/Hagia_Sophia | Dữ kiện không phải con số |
+| S9 | Tiền ban đầu | 4.000 pound La Mã vàng | Wikipedia: Hagia Sophia https://en.wikipedia.org/wiki/Hagia_Sophia | Theo John xứ Lydia; Phocas bị cách chức tháng 10/532 |
+| S10 | Động đất trước khi sập | năm 553 và 557, vòm nứt | Wikipedia: Hagia Sophia https://en.wikipedia.org/wiki/Hagia_Sophia | Lấy từ trang nguồn |
+| S11 | Các giai đoạn sử dụng | nhà thờ 360–1453, bảo tàng 1935–2020 | Wikipedia: Hagia Sophia https://en.wikipedia.org/wiki/Hagia_Sophia | Lấy từ trang nguồn |
+| S12 | Constantinople thất thủ | ngày 29/5/1453 | Wikipedia: Hagia Sophia https://en.wikipedia.org/wiki/Hagia_Sophia | Lấy từ trang nguồn |
+| S13 | Vật liệu đá | đá cẩm thạch và cột đưa về từ khắp Địa Trung Hải | Wikipedia: Hagia Sophia https://en.wikipedia.org/wiki/Hagia_Sophia | Dữ kiện không phải con số |
+| S14 | Trở lại làm nhà thờ Hồi giáo | năm 2020 | Wikipedia: Hagia Sophia https://en.wikipedia.org/wiki/Hagia_Sophia | Lấy từ trang nguồn |

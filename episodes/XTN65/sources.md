@@ -11,3 +11,13 @@ Cần kiểm chứng (từ Excel): **Chi phí khoảng 470 talent là ước tí
 | S5 | Sổ thu chi khắc trên đá | ghi tiền gỗ, tiền công khai thác và chở đá | Bảo tàng Acropolis https://www.theacropolismuseum.gr/en/financial-accounts-construction-parthenon | Rất hợp góc tiền bạc |
 | S6 | Trùng tu hiện đại | duyệt năm 2019: dùng lại 360 khối đá cổ, thêm 90 khối mới | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Tìm thêm nguồn gốc trước khi đọc số này |
 | S7 | Di sản thế giới | ghi danh năm 1987 | UNESCO: Acropolis https://whc.unesco.org/en/list/404 | Chính thức |
+| S8 | Hàng cột | 8 cột ở mặt trước, 17 cột mỗi bên | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Trang ghi "eight columns" và "seventeen columns" |
+| S9 | Sàn cong | vồng lên 10,3 cm trên chiều dài 70 m | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Lấy từ trang nguồn |
+| S10 | Cột phình giữa | tỉ lệ 1/550 đến 1/600 | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Lấy từ trang nguồn |
+| S11 | Vụ nổ | năm 1687, đạn Venice trúng kho thuốc súng Ottoman | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Lấy từ trang nguồn |
+| S12 | Elgin lấy tượng | 1800–1803 | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Lấy từ trang nguồn |
+| S13 | Trùng tu hiện đại | từ năm 1975 | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Lấy từ trang nguồn |
+| S14 | Đền trước đó | khởi công sau trận Marathon, khoảng 490–488 trước Công nguyên, bị quân Ba Tư phá | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Lấy từ trang nguồn |
+| S15 | Vàng trên tượng Athena | 40 talent vàng ròng, tháo ra được | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Theo Thucydides; trang ghi "forty talents" |
+| S16 | Sổ chi tiêu còn lại | khoảng 45 dòng chữ khắc đá | Bảo tàng Acropolis https://www.theacropolismuseum.gr/en/financial-accounts-construction-parthenon | Lấy từ trang nguồn |
+| S17 | Khánh thành | năm 438 trước Công nguyên, trang trí tới năm 432 | Wikipedia: Parthenon https://en.wikipedia.org/wiki/Parthenon | Lấy từ trang nguồn |

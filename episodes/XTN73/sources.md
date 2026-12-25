@@ -11,3 +11,9 @@ Cần kiểm chứng (từ Excel): **Vốn: "hơn 1 nghìn tỷ" hay 1,2 nghìn 
 | S5 | Đường hầm | kế hoạch 4 hầm, mỗi hầm 20 km xuyên núi Namcha Barwa | Wikipedia: Medog Hydropower Station https://en.wikipedia.org/wiki/Medog_Hydropower_Station | Kỹ sư trao đổi với ABC ước đường kính khoảng 10 m |
 | S6 | Sản lượng dự kiến | 300 tỷ kWh mỗi năm | Wikipedia: Medog Hydropower Station https://en.wikipedia.org/wiki/Medog_Hydropower_Station | Tìm thêm nguồn gốc trước khi đọc số này |
 | S7 | Rủi ro | gần tâm trận động đất 8,6 độ năm 1950 | ABC News (Úc) 18/12/2026 https://www.abc.net.au/news/2026-12-18/satellites-show-chinas-mega-hydro-facility-yarlung-tsangpo/107500860 | Vùng hay sạt lở và sập sông băng |
+| S8 | Đường kính hầm | khoảng 10 m, ước tính của một kỹ sư xem ảnh vệ tinh | ABC News (Úc) 18/12/2026 https://www.abc.net.au/news/2026-12-18/satellites-show-chinas-mega-hydro-facility-yarlung-tsangpo/107500860 | Ước tính trên ABC News |
+| S9 | Đập Tam Hiệp | tốn 250 tỷ nhân dân tệ, khoảng 1,4 triệu người phải dời | Wikipedia: Medog Hydropower Station https://en.wikipedia.org/wiki/Medog_Hydropower_Station | Lấy từ trang nguồn |
+| S10 | Núi Namcha Barwa | cao 7.782 m | ABC News (Úc) 18/12/2026 https://www.abc.net.au/news/2026-12-18/satellites-show-chinas-mega-hydro-facility-yarlung-tsangpo/107500860 | Lấy từ trang nguồn |
+| S11 | Dự kiến phát điện | năm 2033 | Wikipedia: Medog Hydropower Station https://en.wikipedia.org/wiki/Medog_Hydropower_Station | Kế hoạch |
+| S12 | Nước hạ lưu | 65–70% lượng nước năm của sông Brahmaputra sinh ra trên đất Ấn Độ | Wikipedia: Medog Hydropower Station https://en.wikipedia.org/wiki/Medog_Hydropower_Station | Lấy từ trang nguồn |
+| S13 | Lo ngại của Bangladesh | sông này góp 70% dòng chảy mùa khô của cả lưu vực | Wikipedia: Medog Hydropower Station https://en.wikipedia.org/wiki/Medog_Hydropower_Station | Theo Malik Fida Khan |

@@ -10,3 +10,9 @@ Cần kiểm chứng (từ Excel): **Thời gian đi: 70 phút còn hơn 1 phút
 | S4 | Chi phí | 2,1 tỷ nhân dân tệ | Wikipedia: Huajiang Canyon Bridge https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge | Tìm thêm nguồn gốc trước khi đọc số này |
 | S5 | Thời gian qua hẻm núi | từ 70 phút còn hơn 1 phút | Wikipedia: Huajiang Canyon Bridge https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge | Tìm thêm nguồn gốc trước khi đọc số này |
 | S6 | Kỷ lục cũ | cầu Duge, cùng bắc qua sông Bắc Bàn, cách 200 km về thượng nguồn | Wikipedia: Huajiang Canyon Bridge https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge | Tìm thêm nguồn gốc trước khi đọc số này |
+| S7 | Hai tháp cầu | tháp bắc 262 m, tháp nam 205 m | Wikipedia: Huajiang Canyon Bridge https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge | Lấy từ trang nguồn |
+| S8 | Bó cáp | 217 bó, trong đó 3 bó gắn sợi quang đo lực | Wikipedia: Huajiang Canyon Bridge https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge | Lấy từ trang nguồn |
+| S9 | Tháp đạt 199 m | ngày 21/4/2023 | Wikipedia: Huajiang Canyon Bridge https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge | Lấy từ trang nguồn |
+| S10 | Thử tải | từ ngày 21/8/2025 | Wikipedia: Huajiang Canyon Bridge https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge | Lấy từ trang nguồn |
+| S11 | Khách tham quan | khoảng 3,3 triệu lượt tính đến tháng 8/2026 | Wikipedia: Huajiang Canyon Bridge https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge | Lấy từ trang nguồn |
+| S12 | Quán cà phê trên đỉnh tháp | cao 800 m so với đáy thung lũng | Wikipedia: Huajiang Canyon Bridge https://en.wikipedia.org/wiki/Huajiang_Canyon_Bridge | Lấy từ trang nguồn |
