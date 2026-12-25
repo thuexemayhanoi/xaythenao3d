@@ -1,6 +1,6 @@
-# Gói đăng YouTube cho 55 tập
+# Gói đăng YouTube cho 110 tập
 
-Mỗi tập một thư mục `XTNxx/`, `index.json` là danh sách cả 55 tập theo thứ tự.
+Mỗi tập một thư mục `XTNxx/`, `index.json` là danh sách cả 110 tập theo thứ tự.
 
 | File | Dùng để |
 |---|---|
@@ -30,5 +30,5 @@ Mỗi tập một thư mục `XTNxx/`, `index.json` là danh sách cả 55 tập
 python3 tools/seo_pack.py ask XTN16      # hỏi Claude API về chương và chữ ảnh bìa (khoảng 0,02 USD một tập, ghi đè chapters.json)
 python3 tools/seo_pack.py build          # ghép .srt và .json, miễn phí
 python3 tools/seo_pack.py thumbs XTN16   # vẽ ảnh bìa, miễn phí
-python3 tools/seo_pack.py check          # kiểm tra cả 55 tập
+python3 tools/seo_pack.py check          # kiểm tra XTN01–55; tập mới thì ghi mã: XTN56 XTN57 …
 ```

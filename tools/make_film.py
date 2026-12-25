@@ -189,8 +189,9 @@ def render(timed, shots, out, workers, shard=None, size=(1920, 1080)):
                 if attempt == 2:
                     raise
                 log(f"khúc {sid} {a}:{b} lỗi, thử lại")
+        # Trần 1.000 kb/s: phim 10 phút dưới 100 MB, vừa giới hạn mỗi file của GitHub và gửi được qua điện thoại; hình phẳng nên mắt thường không thấy khác.
         run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", FPS, "-start_number", a + 1, "-i", tmp / "f_%05d.jpg",
-             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", FPS, mp4.with_suffix(".part.mp4")])
+             "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-maxrate", "1000k", "-bufsize", "4000k", "-pix_fmt", "yuv420p", "-r", FPS, mp4.with_suffix(".part.mp4")])
         mp4.with_suffix(".part.mp4").rename(mp4)
         shutil.rmtree(tmp)
         return mp4
