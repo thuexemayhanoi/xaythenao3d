@@ -208,7 +208,7 @@ Họ quen với nắng cháy và những mùa thiếu nước.
 Dự án đem tới con đường mới và việc làm.
 Thanh niên vào hầm học lái máy, học buộc thép.
 Có nhà phải nhường rẫy cho hồ và đường công vụ.
-Tiếng nổ mìn làm lũ dê giật mình suốt mấy tháng đầu.
+Bụi, tiếng nổ mìn và xe tải cũng là chuyện họ phải sống cùng.
 Người dân mong sau này nước hồ cũng về tới ruộng.
 Nhà máy sẽ sáng đèn cho những thành phố rất xa.
 Công bằng nhất là làng gần nhất cũng được sáng trước.

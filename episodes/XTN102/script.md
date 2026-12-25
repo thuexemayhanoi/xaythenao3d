@@ -221,9 +221,9 @@ Chiếc áo dài nào cũng có người may.
 Thợ nằm ngửa trên giàn cao để hàn mặt dưới ống.
 Tia lửa rơi như mưa xuống lưới chắn.
 Máy bay chở khách đi du lịch lướt qua ngay trên đầu.
-Nhiều người trong số họ chưa từng một lần đi máy bay.
-Có đội mang con tới xem ngày khánh thành.
-Họ chỉ lên trần và nói đoạn cong kia là của bố.
+Có thể trong số họ, có người chưa từng một lần đi máy bay.
+Hãy hình dung một ngày nào đó, người thợ ấy dắt con vào sảnh.
+Anh chỉ lên trần và nói đoạn cong kia là của bố.
 Một câu như thế đáng giá hơn mọi tấm biển đồng.
 
 # Cảnh outro

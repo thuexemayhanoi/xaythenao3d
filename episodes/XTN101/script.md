@@ -108,7 +108,7 @@ Có thợ điện từ các công ty miền Nam bay ra.
 Có bộ đội, công an và cả thanh niên địa phương.
 Người nấu cơm, người chở nước, người dựng lán.
 Tết năm ấy, nhiều người ăn bánh chưng ngay cạnh hố móng.
-Có đội thi đua viết số cột lên bảng mỗi tối.
+Phong trào thi đua chạy dọc suốt tuyến.
 Không khí nghe giống thời dựng thủy điện Hòa Bình.
 Nhưng cũng cần nói thẳng rằng làm gấp thì rất mệt và rất dễ tai nạn.
 Không kỷ lục nào nên được tính mà bỏ quên sự an toàn.

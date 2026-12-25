@@ -200,7 +200,7 @@ Bù lại, giá điện ổn định suốt nhiều chục năm.
 Đây là món đầu tư chỉ hợp với người rất kiên nhẫn.
 
 # Cảnh village
-// Hình: Làng Vĩnh Trường, Thái An: vườn nho, giếng nước, ghe cá, người dân xem bản quy hoạch. Chữ: "Người nhường đất".
+// Hình: Làng biển Vĩnh Trường: vườn nho, giếng nước, ghe cá, người dân xem bản quy hoạch. Chữ: "Người nhường đất".
 Nơi dự kiến đặt nhà máy là vùng làng biển và vườn nho.
 Người dân ở đó đã sống nhiều năm trong chờ đợi.
 Dự án tính làm, rồi dừng, rồi lại làm.
