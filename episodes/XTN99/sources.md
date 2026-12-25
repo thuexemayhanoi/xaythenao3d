@@ -10,3 +10,5 @@ Cần kiểm chứng (từ Excel): **Hoàn thành 5/2031 (Báo Chính phủ) hay
 | S4 | Độ sâu | nhà máy và hầm sâu tới 500 m | EVN 10/2026 https://evn.com.vn/d/vi-VN/news/Thuy-dien-tich-nang-Bac-Ai-Vung-tien-do-vuot-kho-khan-kep-60-13-510132 | Chính thức |
 | S5 | Gặp đứt gãy địa chất | từ 130 m mỗi tháng xuống còn 140 m trong 6 tháng | EVN 10/2026 https://evn.com.vn/d/vi-VN/news/Thuy-dien-tich-nang-Bac-Ai-Vung-tien-do-vuot-kho-khan-kep-60-13-510132 | Hầm VH3A, chi tiết kịch tính |
 | S6 | Mốc phát điện | tổ máy 1 tháng 12/2029, xong toàn bộ 5/2031 | Báo Chính phủ 13/2/2025 https://baochinhphu.vn/ky-ket-goi-thau-thi-cong-xay-lap-cong-trinh-nha-may-thuy-dien-tich-nang-bac-ai-102250213180848958.htm | EVN 3/2026 ghi cuối 2030 |
+| S7 | Khối lượng đào tới 10/2026 | 7.160 trên 17.000 m hầm (42%); nhà máy ngầm 87.835 trên 214.247 m³ (41%) | https://evn.com.vn/d/vi-VN/news/Thuy-dien-tich-nang-Bac-Ai-Vung-tien-do-vuot-kho-khan-kep-60-13-510132 | EVN 27/10/2026 |
+| S8 | Mưa và mặt bằng | mưa kéo dài từ tháng 5/2026; bàn giao mặt bằng chậm gần 4 tháng | https://evn.com.vn/d/vi-VN/news/Thuy-dien-tich-nang-Bac-Ai-Vung-tien-do-vuot-kho-khan-kep-60-13-510132 | EVN 27/10/2026 |
