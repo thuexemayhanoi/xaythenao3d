@@ -1,6 +1,6 @@
 # Mô hình và đạo cụ cho XTN56–XTN110
 
-Cả 55 tập mới đã có mô hình 3D, đạo cụ, bảng nguồn và kịch bản (10–12 phút) trong `episodes/XTNxx/`. **Chưa có** giọng đọc, phân cảnh và phần SEO.
+Cả 55 tập mới đã có mô hình 3D, đạo cụ, bảng nguồn và kịch bản trong `episodes/XTNxx/`, giọng đọc (hơn 10 phút mỗi tập) trong `voice/XTNxx/`. **Chưa có** phân cảnh và phần SEO.
 
 - Khung chung: `kit/build.js` (hàm `assemble` cho builder, `piece` cho đạo cụ).
 - 40 mô hình nhỏ giải thích nguyên lý: `props/demo_kit.js` (serpent, domeforce, iceslide, thermosyphon, fusion, rustcable, piping, stability, coins, deadline...). Mỗi món đứng riêng ở x = 6000.

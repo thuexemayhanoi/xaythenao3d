@@ -67,6 +67,8 @@ Mô tả video ghi: "Giọng đọc và lời dẫn có sử dụng AI." Không 
 
 ## Tình trạng
 
+Cả 110 tập đã có giọng trong `voice/`. Tên nước ngoài và đơn vị đọc theo `assets/voice_lexicon.json`; muốn đổi cách đọc một tên thì sửa ở đó, phụ đề vẫn giữ chữ gốc.
+
 Câu "Mình là Nguyễn Tú." đã có trong cảnh mở đầu của 55 kịch bản XTN01–XTN55. Kịch bản XTN56–XTN110 không có câu xưng tên. Đọc giọng: `python3 tools/voice.py <Mã>`; `tools/make_film.py` tự lồng giọng vào phim.
 
 Nhịp đọc chung cả kênh (`PACE` trong `tools/voice.py`): chậm còn 93%, nghỉ thêm giữa câu và giữa cảnh; tập ngắn nghỉ nhiều hơn để phim đủ 10 phút. Không sửa riêng từng tập.
