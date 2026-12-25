@@ -98,91 +98,1242 @@
         0,
         0
       ]
+    },
+    {
+      "id": "deadline",
+      "type": "demo_kit",
+      "part": "deadline",
+      "pos": [
+        6000,
+        0,
+        1600
+      ],
+      "auto": true
     }
   ],
   "shots": [
     {
-      "id": "xem_hero",
-      "dur": 6,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "id": "hook",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "drum"
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "135.000 chỗ (thiết kế)",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "topDown"
+          },
+          "hide": [
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero"
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Sân vận động 135.000 chỗ ở Hà Nội được xây thế nào?",
+              "from": 1
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "xem_xay1",
-      "dur": 6,
-      "progress": [
-        0.37,
-        0.43000000000000005
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "id": "drum",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "bronzedrum:0",
+            "radius": 36,
+            "height": 11,
+            "startDeg": -14,
+            "sweep": 28,
+            "fov": 42
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Trống đồng Đông Sơn",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 15.84,
+            "height": 957.0,
+            "startDeg": 62,
+            "sweep": -35,
+            "fov": 42
+          },
+          "hide": [
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "bronzedrum:0",
+            "radius": 25,
+            "height": 6,
+            "startDeg": 24,
+            "sweep": -34,
+            "fov": 42
+          },
+          "hide": [
+            "life"
+          ]
+        }
+      ]
     },
     {
-      "id": "xem_xay2",
-      "dur": 6,
-      "progress": [
-        0.66,
-        0.7000000000000001
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "id": "size",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "aerial"
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Trống Đồng",
+                "lon": 105.85,
+                "lat": 20.88
+              },
+              "caption": "SVĐ VinFast – Trống Đồng",
+              "from": 1
+            },
+            {
+              "type": "note",
+              "text": "73,3 ha",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide"
+          },
+          "hide": [
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "top"
+          },
+          "hide": [
+            "life"
+          ]
+        }
+      ]
     },
     {
-      "id": "xem_cat",
-      "dur": 6,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cutZ"
-      }
+      "id": "ground",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.0,
+            0.04
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 26.84,
+            "height": 446.6,
+            "startDeg": -58,
+            "sweep": 35,
+            "fov": 42
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Cọc móng",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Cọc sâu tới lớp cuội cát",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.04,
+            0.08
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "life:0",
+            "dir": [
+              1,
+              0.45,
+              0.9
+            ],
+            "fromDist": 30,
+            "toDist": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.12
+          ],
+          "camera": {
+            "view": "cutZ"
+          }
+        }
+      ]
     },
     {
-      "id": "xem_drum",
-      "dur": 6,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "drum"
-      }
+      "id": "bowl",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.2067
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 237.6,
+            "height": 561.0,
+            "startDeg": 282,
+            "sweep": -25,
+            "fov": 45
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Ba tầng khán đài 135.000 chỗ",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "4 khán đài",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2067,
+            0.3133
+          ],
+          "camera": {
+            "view": "frontier"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3133,
+            0.42
+          ],
+          "camera": {
+            "view": "low"
+          }
+        }
+      ]
     },
     {
-      "id": "xem_inside",
-      "dur": 6,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "inside"
-      }
+      "id": "sightline",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.53
+          ],
+          "camera": {
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 180,
+            "cutTo": 0,
+            "center": [
+              0,
+              34,
+              0
+            ],
+            "radius": 283.8,
+            "height": 102.0,
+            "startDeg": -36,
+            "sweep": -20,
+            "fov": 42
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Đường nhìn",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.53
+          ],
+          "camera": {
+            "view": "cutClose"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.53
+          ],
+          "camera": {
+            "view": "inside"
+          }
+        }
+      ]
     },
     {
-      "id": "xem_bronzedrum",
-      "dur": 6,
-      "progress": [
-        1,
-        1
+      "id": "giants",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.43
+          ],
+          "camera": {
+            "view": "side"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Trụ thép gần 80 m",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Trụ cao gần 80 m",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.43,
+            0.56
+          ],
+          "camera": {
+            "view": "base"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.53
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "life:3",
+            "dir": [
+              -1,
+              0.35,
+              0.8
+            ],
+            "fromDist": 24,
+            "toDist": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "steel",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.52,
+            0.63
+          ],
+          "camera": {
+            "view": "trussV"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Giàn mái",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "73.000 tấn thép (ước tính)",
+              "from": 1.2,
+              "to": 10.0
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.63,
+            0.74
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              -1,
+              0.42,
+              0.8
+            ],
+            "fromDist": 148.5,
+            "toDist": 57.75
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.63
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "life:6",
+            "dir": [
+              0.7,
+              0.6,
+              -1
+            ],
+            "fromDist": 34,
+            "toDist": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "cranes",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "life:2",
+            "dir": [
+              -0.8,
+              0.4,
+              -0.9
+            ],
+            "fromDist": 26,
+            "toDist": 12
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "1.800 · 1.250 · 800 tấn",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.63
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              70,
+              0
+            ],
+            "radius": 237.6,
+            "height": 225.0,
+            "startDeg": 262,
+            "sweep": -50,
+            "fov": 42
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.63
+          ],
+          "camera": {
+            "view": "street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jack",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.55,
+            0.74
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              70,
+              0
+            ],
+            "radius": 402.6,
+            "height": 105.0,
+            "startDeg": 142,
+            "sweep": 50,
+            "fov": 42
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Kích thủy lực đồng bộ",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.52,
+            0.63
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              50,
+              0
+            ],
+            "radius": 253.44,
+            "height": 4.5,
+            "startDeg": 262,
+            "sweep": -20,
+            "lookUp": 20
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.63,
+            0.74
+          ],
+          "camera": {
+            "view": "cut"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.73
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "deadline:0",
+            "radius": 36,
+            "height": 11,
+            "startDeg": -14,
+            "sweep": 28,
+            "fov": 42
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Nâng khu đầu tiên: 12/2026 (kế hoạch)",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.73
+          ],
+          "camera": {
+            "view": "crown"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.73
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              70,
+              0
+            ],
+            "radius": 204.6,
+            "height": 285.0,
+            "startDeg": 318,
+            "sweep": -50,
+            "fov": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "retract",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.92
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 13.64,
+            "height": 1212.2,
+            "startDeg": 118,
+            "sweep": -35,
+            "fov": 42
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Mái đóng mở",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Mái đóng mở",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.92,
+            0.96
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              88,
+              0
+            ],
+            "radius": 142.56,
+            "height": 22.5,
+            "startDeg": 102,
+            "sweep": -35,
+            "fov": 42
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.96,
+            1.0
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              0
+            ],
+            "radius": 86.4,
+            "height": 21.0,
+            "startDeg": 122,
+            "sweep": -50,
+            "fov": 58
+          },
+          "hide": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storm",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              35,
+              0
+            ],
+            "radius": 506.88,
+            "height": 378.0,
+            "startDeg": 182,
+            "sweep": -40
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Gió nhấc, không chỉ đè",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.95,
+            0.98
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              88,
+              0
+            ],
+            "radius": 241.56,
+            "height": 10.5,
+            "startDeg": -18,
+            "sweep": 35,
+            "fov": 42
+          },
+          "hide": [
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 231,
+            "cutTo": 0,
+            "center": [
+              0,
+              35,
+              0
+            ],
+            "radius": 319.44,
+            "height": 214.2,
+            "startDeg": 40,
+            "sweep": -12
+          },
+          "hide": [
+            "life"
+          ]
+        }
       ],
-      "camera": {
-        "preset": "orbit",
-        "radius": 36,
-        "height": 11,
-        "startDeg": -14,
-        "sweep": 28,
-        "fov": 42,
-        "center": "bronzedrum:0"
-      }
+      "sky": "storm"
+    },
+    {
+      "id": "crowd",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              30,
+              0
+            ],
+            "radius": 237.6,
+            "height": -40.5,
+            "startDeg": 402,
+            "sweep": -14,
+            "lookUp": 15,
+            "fov": 52
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Thoát người",
+              "from": 1.2,
+              "to": 9.8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              0
+            ],
+            "radius": 146.4,
+            "height": 9.8,
+            "startDeg": 2,
+            "sweep": 50,
+            "fov": 58
+          },
+          "hide": [
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "flyover"
+          },
+          "hide": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "front"
+          },
+          "hide": [
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "back"
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "925.651 → 1.225.011 tỷ đồng (cả khu)",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.98,
+            0.98
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 402.6,
+            "height": 261.8,
+            "startDeg": 162,
+            "sweep": 25,
+            "fov": 45
+          },
+          "hide": [
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.95,
+            0.98
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              20,
+              0
+            ],
+            "radius": 74.4,
+            "height": 26.6,
+            "startDeg": 178,
+            "sweep": -50,
+            "fov": 58
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Voi trắng hay trái tim?",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              50,
+              0
+            ],
+            "radius": 429.44,
+            "height": 2.1,
+            "startDeg": 142,
+            "sweep": 20,
+            "lookUp": 20
+          },
+          "hide": [
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              10,
+              0
+            ],
+            "radius": 182.16,
+            "height": 34.5,
+            "startDeg": 382,
+            "sweep": -25,
+            "fov": 45
+          },
+          "hide": [
+            "life"
+          ]
+        }
+      ],
+      "sky": "golden"
+    },
+    {
+      "id": "workers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "life:9",
+            "dir": [
+              0.2,
+              0.5,
+              1
+            ],
+            "fromDist": 38,
+            "toDist": 18
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Ba ca, bốn kíp",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.65,
+            0.68
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0.8,
+              0.96,
+              -1
+            ],
+            "fromDist": 277.2,
+            "toDist": 107.8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.68,
+            0.71
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              70,
+              0
+            ],
+            "radius": 297.0,
+            "height": 90.0,
+            "startDeg": 88,
+            "sweep": 50,
+            "fov": 42
+          }
+        }
+      ],
+      "sky": "night"
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.98,
+            0.98
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 19.8,
+            "height": 382.8,
+            "startDeg": -112,
+            "sweep": 35,
+            "fov": 42
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "135.000 chỗ · dự kiến 7/2027",
+              "from": 1.2,
+              "to": 10.0
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              60,
+              0
+            ],
+            "radius": 144.0,
+            "height": 630.0,
+            "startDeg": 62,
+            "sweep": -40,
+            "fov": 44
+          },
+          "hide": [
+            "life"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              35,
+              0
+            ],
+            "radius": 858.88,
+            "height": 176.4,
+            "startDeg": 62,
+            "sweep": 40
+          },
+          "hide": [
+            "life"
+          ],
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 1.3
+            }
+          ]
+        }
+      ],
+      "sky": "night"
     }
   ]
 }

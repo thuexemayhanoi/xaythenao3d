@@ -126,7 +126,7 @@ def timed_episode(ep_path, tl, out, burn):
                     "id": sc["id"] if len(parts) == 1 else f"{sc['id']}~{k + 1}", "dur": b - a, "frames": cuts[k + 1] - cuts[k]}
             shot["overlays"] = [dict(o) for o in shot.get("overlays", [])]
             for o in shot["overlays"]:
-                t = o["type"] in ("bignum", "money") and number_time(o["value"], cues, a, b)
+                t = o["type"] in ("bignum", "money", "note") and number_time(o.get("value", o.get("text", "")), cues, a, b)
                 if t:
                     o["from"] = round(max(0.3, min(t - a - 0.3, b - a - 3.5)), 2)  # hiện ít nhất khoảng 3 giây
                     o["to"] = round(min(b - a, o["from"] + 7), 2)

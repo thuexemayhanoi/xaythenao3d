@@ -128,6 +128,7 @@ function project(at, progress, offset) {
 window.shotList = ep.shots.map(s => ({ id: s.id, dur: s.dur }));
 window.stageList = Object.values(stages);
 window.viewList = Object.keys(views);
+window.viewSpecs = views;
 window.propList = Object.entries(props).map(([id, p]) => ({ id, anchor: !!p.anchor }));
 const footing = makeFooting({ renderer, scene, skip: [sky] });
 const isCrew = id => propSpec[id]?.type === 'site_life';
@@ -226,7 +227,12 @@ window.auditAt = (shotId, u) => {
     for (let j = 0; j < 5; j++) for (let k = 0; k < 5; k++) sum += lum(((y * 5 + j) * 160 + x * 5 + k) * 4);
     thumb.push(Math.round(sum / 25));
   }
-  return { subject: subject / 14400, edges: edges / 14400, hole: skyPreset === 'space' ? 0 : holeAt(), thumb };
+  // máy quay nằm dưới mặt địa hình (tia thẳng lên chạm mặt đất lớn)
+  const up = new THREE.Raycaster(cam.position.clone(), new THREE.Vector3(0, 1, 0), 0, 600), big = [];
+  scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o !== sky && o.visible && !o.material?.isShaderMaterial && o.material?.side !== THREE.BackSide) { o.geometry.boundingSphere ?? o.geometry.computeBoundingSphere(); const c = o.material?.color, grass = c && c.g > c.r * 1.15 && c.g > c.b * 1.15; if (o.geometry.boundingSphere.radius > (grass ? 40 : 120) && (grass || (o.geometry.attributes.position?.count || 0) > 1500)) big.push(o); } });
+  const old = big.map(o => o.material.side); big.forEach(o => { o.material.side = THREE.DoubleSide; });
+  const under = up.intersectObjects(big, false).length > 0; big.forEach((o, i) => { o.material.side = old[i]; });
+  return { under, subject: subject / 14400, edges: edges / 14400, hole: skyPreset === 'space' ? 0 : holeAt(), thumb };
 };
 // Dò chỗ đứng (render.mjs --stand): thợ đủ lớn trong khung mà lơ lửng hoặc bị chôn, và máy quay nằm dưới mặt đất.
 window.standAt = (shotId, u) => {

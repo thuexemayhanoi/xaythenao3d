@@ -87,7 +87,7 @@ if (args.check) {  // dựng mọi cảnh ở u = 0, 0.5, 1 (không chụp): b�
   fs.mkdirSync(args.outdir, { recursive: true });
   for (const x of args.stills.split(',')) { const [id, u] = x.split('@'); await shot(id, +u, path.join(args.outdir, `${id}_${u}.jpg`)); }
 } else if (args.info) {  // what the shot planner may use: named stages, camera views, props
-  console.log(JSON.stringify(await page.evaluate(() => ({ stages: window.stageList, views: window.viewList, props: window.propList }))));
+  console.log(JSON.stringify(await page.evaluate(() => ({ stages: window.stageList, views: window.viewList, props: window.propList, specs: window.viewSpecs }))));
 } else if (args.frames) {
   const n = +args.frames, dir = args.outdir;
   const [a, b] = args.range ? args.range.split(':').map(Number) : [0, n];

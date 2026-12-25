@@ -217,65 +217,1304 @@
   ],
   "shots": [
     {
-      "id": "xem_hero",
-      "dur": 6,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "id": "hook",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "363 km · dự kiến 2030",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "fly"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "along"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đường sắt 160 km/h nối biên giới Trung Quốc ra biển xây thế nào?",
+              "from": 1
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "xem_xay1",
-      "dur": 6,
-      "progress": [
-        0.31999999999999995,
-        0.38
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "id": "old",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.0,
+            0.0233
+          ],
+          "camera": {
+            "view": "wide"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Giải phóng mặt bằng, dọn tuyến",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Khổ 1.000 mm",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.0233,
+            0.0467
+          ],
+          "camera": {
+            "view": "low"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.0467,
+            0.07
+          ],
+          "camera": {
+            "view": "aerial"
+          }
+        }
+      ]
     },
     {
-      "id": "xem_xay2",
-      "dur": 6,
-      "progress": [
-        0.58,
-        0.62
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "id": "gauge",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.91
+          ],
+          "camera": {
+            "view": "near@via"
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "1.435 mm",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "traffic:1",
+            "dir": [
+              1,
+              0.45,
+              0.8
+            ],
+            "fromDist": 150,
+            "toDist": 60
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.93
+          ],
+          "camera": {
+            "view": "top@via"
+          }
+        }
+      ]
     },
     {
-      "id": "xem_cat",
-      "dur": 6,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      }
+      "id": "route",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.05
+          ],
+          "camera": {
+            "view": "flyHigh"
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Lào Cai – Hải Phòng",
+                "lon": 105.85,
+                "lat": 21.03
+              },
+              "caption": "Đường sắt Lào Cai – Hà Nội – Hải Phòng",
+              "from": 1
+            },
+            {
+              "type": "note",
+              "text": "6 tỉnh, thành phố",
+              "from": 1.2,
+              "to": 9.67
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.13
+          ],
+          "camera": {
+            "view": "top"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.33
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              640,
+              45,
+              70
+            ],
+            "to": [
+              -760,
+              45,
+              70
+            ],
+            "target": [
+              780,
+              4,
+              0
+            ],
+            "targetEnd": [
+              -640,
+              4,
+              0
+            ],
+            "easing": "linear",
+            "fov": 30.2
+          }
+        }
+      ]
     },
     {
-      "id": "xem_tien_bieudo",
-      "dur": 6,
-      "progress": [
-        1,
-        1
+      "id": "mountain",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.35
+          ],
+          "camera": {
+            "view": "near@portal"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Đào hầm, làm cửa hầm",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Dốc phải thật thoải",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.53
+          ],
+          "camera": {
+            "view": "frontier"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.6
+          ],
+          "camera": {
+            "view": "far@portal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.04,
+            0.1067
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Xử lý nền đất yếu: cắm bấc thấm, rải đệm cát",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Đất yếu",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1067,
+            0.1733
+          ],
+          "camera": {
+            "view": "foot@emb"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.1733,
+            0.24
+          ],
+          "camera": {
+            "view": "near@emb2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.93
+          ],
+          "camera": {
+            "view": "top@emb"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "traffic:1",
+            "dir": [
+              -1,
+              0.35,
+              0.7
+            ],
+            "fromDist": 112.5,
+            "toDist": 45.0
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "chase"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Thêm 22.800 tỷ đồng",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electric",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.84,
+            0.88
+          ],
+          "camera": {
+            "view": "up@via"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Cột và dây điện, tường chắn ồn",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Điện khí hóa",
+              "from": 1.2,
+              "to": 9.8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.88,
+            0.92
+          ],
+          "camera": {
+            "view": "pass@via"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.92,
+            0.96
+          ],
+          "camera": {
+            "view": "near@emb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.98,
+            0.98
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              450,
+              5.6,
+              0
+            ],
+            "radius": 57.96,
+            "height": 23.1,
+            "startDeg": 100,
+            "sweep": -14
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Tàu khách · tàu hàng chung ray",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "traffic:1",
+            "dir": [
+              0.5,
+              0.8,
+              -1
+            ],
+            "fromDist": 180.0,
+            "toDist": 72.0
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.97,
+            0.97
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              680,
+              14,
+              -24
+            ],
+            "to": [
+              -770,
+              14,
+              -24
+            ],
+            "target": [
+              800,
+              6,
+              0
+            ],
+            "targetEnd": [
+              -680,
+              6,
+              0
+            ],
+            "easing": "linear",
+            "fov": 33.1
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        }
       ],
-      "camera": {
-        "preset": "orbit",
-        "center": "tien:0",
-        "radius": 104,
-        "height": 16,
-        "startDeg": -12,
-        "sweep": 20,
-        "fov": 40
-      }
+      "sky": "night"
+    },
+    {
+      "id": "stations",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "ga:0",
+            "dir": [
+              1,
+              0.45,
+              0.8
+            ],
+            "fromDist": 170,
+            "toDist": 80
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "19/12/2025: khởi công 5 ga",
+              "from": 1.2,
+              "to": 9.9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.33
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "lifeF:0",
+            "dir": [
+              1,
+              0.45,
+              0.9
+            ],
+            "fromDist": 30,
+            "toDist": 13
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.98,
+            0.98
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "ga:0",
+            "dir": [
+              -1,
+              0.35,
+              0.7
+            ],
+            "fromDist": 127.5,
+            "toDist": 60.0
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge-red",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.42,
+            0.5067
+          ],
+          "camera": {
+            "view": "far@via"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Lao lắp dầm hộp từng nhịp",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Vượt sông lớn",
+              "from": 1.2,
+              "to": 8.5
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5067,
+            0.5933
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              -120,
+              6.5,
+              0
+            ],
+            "radius": 18.14,
+            "height": -5.25,
+            "startDeg": 80,
+            "sweep": -10,
+            "lookUp": 3.9,
+            "fov": 50
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5933,
+            0.68
+          ],
+          "camera": {
+            "view": "frontierLow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.03,
+            0.06
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "lifeD:3",
+            "dir": [
+              -1,
+              0.35,
+              0.8
+            ],
+            "fromDist": 24,
+            "toDist": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.08
+          ],
+          "camera": {
+            "view": "top@emb2"
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Hải Phòng: đạt 94%",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.05,
+            0.08
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              -120,
+              6,
+              0
+            ],
+            "radius": 64.8,
+            "height": 2.25,
+            "startDeg": 262,
+            "sweep": -20,
+            "lookUp": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "tien:0",
+            "radius": 104,
+            "height": 16,
+            "startDeg": -12,
+            "sweep": 20,
+            "fov": 40
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "203.231 → 289.339 tỷ đồng",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.93
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              320,
+              140,
+              -160
+            ],
+            "to": [
+              -740,
+              140,
+              -160
+            ],
+            "target": [
+              800,
+              0,
+              0
+            ],
+            "targetEnd": [
+              -500,
+              0,
+              0
+            ],
+            "easing": "linear",
+            "fov": 28.8
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "tien:0",
+            "radius": 78,
+            "height": 28,
+            "startDeg": 14,
+            "sweep": -22,
+            "fov": 40
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cargo",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "traffic:1",
+            "dir": [
+              -0.6,
+              0.25,
+              -1
+            ],
+            "fromDist": 127.5,
+            "toDist": 51.0
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Từ xe tải sang đường ray",
+              "from": 1.2,
+              "to": 9.9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "ga:0",
+            "dir": [
+              0.5,
+              0.8,
+              -1
+            ],
+            "fromDist": 204.0,
+            "toDist": 96.0
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              -590,
+              18.900000000000002,
+              -24
+            ],
+            "to": [
+              -2040,
+              18.900000000000002,
+              -24
+            ],
+            "target": [
+              -680,
+              6,
+              0
+            ],
+            "targetEnd": [
+              800,
+              6,
+              0
+            ],
+            "easing": "linear",
+            "fov": 46
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passenger",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              80.00000000000011,
+              25,
+              0
+            ],
+            "to": [
+              -780,
+              25,
+              0
+            ],
+            "target": [
+              800,
+              4,
+              0
+            ],
+            "targetEnd": [
+              -600,
+              4,
+              0
+            ],
+            "easing": "linear",
+            "fov": 36.0
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "160 km/h (thiết kế)",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "traffic:1",
+            "dir": [
+              0.2,
+              1,
+              0.9
+            ],
+            "fromDist": 165.0,
+            "toDist": 66.0
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "over@emb"
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.66,
+            0.7267
+          ],
+          "camera": {
+            "view": "frontierTop"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Lắp bản đường ray không đá balát",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Ray hàn liền",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7267,
+            0.7933
+          ],
+          "camera": {
+            "view": "pass@emb"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.7933,
+            0.86
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              -0.6,
+              0.385,
+              1
+            ],
+            "fromDist": 105.0,
+            "toDist": 41.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.7,
+            0.73
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              0.7,
+              0.105,
+              1
+            ],
+            "fromDist": 82.5,
+            "toDist": 30.0
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Học nghề từ dự án",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.63
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "lifeD:6",
+            "dir": [
+              0.7,
+              0.6,
+              -1
+            ],
+            "fromDist": 34,
+            "toDist": 16
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.68,
+            0.71
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              -120,
+              4.55,
+              0
+            ],
+            "radius": 49.68,
+            "height": 19.8,
+            "startDeg": 100,
+            "sweep": -14
+          }
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.43
+          ],
+          "camera": {
+            "view": "far@emb2"
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Chậm nhất 2030 (mục tiêu)",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.43
+          ],
+          "camera": {
+            "view": "cutVia"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.53
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 921.6,
+            "height": 840.0,
+            "startDeg": 202,
+            "sweep": -25
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 1561.6,
+            "height": 392.0,
+            "startDeg": 82,
+            "sweep": 25
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "363 km",
+              "from": 1.2,
+              "to": 8.33
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              -590,
+              14,
+              24
+            ],
+            "to": [
+              -2040,
+              14,
+              24
+            ],
+            "target": [
+              -680,
+              6,
+              0
+            ],
+            "targetEnd": [
+              800,
+              6,
+              0
+            ],
+            "easing": "linear",
+            "fov": 46
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              5,
+              0
+            ],
+            "radius": 633.6,
+            "height": 384.0,
+            "startDeg": 92,
+            "sweep": -22
+          },
+          "hide": [
+            "lifeF",
+            "lifeD",
+            "lifeY"
+          ],
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 3.0
+            }
+          ]
+        }
+      ],
+      "sky": "golden"
     }
   ]
 }

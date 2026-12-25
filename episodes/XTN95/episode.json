@@ -129,69 +129,1430 @@
         0,
         0
       ]
+    },
+    {
+      "id": "deadline",
+      "type": "demo_kit",
+      "part": "deadline",
+      "pos": [
+        6000,
+        0,
+        1600
+      ],
+      "auto": true
     }
   ],
   "shots": [
     {
-      "id": "xem_hero",
-      "dur": 6,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "id": "hook",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.35,
+            0.38
+          ],
+          "camera": {
+            "view": "runway"
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "196.378 tỷ đồng",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "wide"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "hero"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Sân bay xây kịp APEC 2027 trên nền đất yếu thế nào?",
+              "from": 1
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "xem_xay1",
-      "dur": 6,
-      "progress": [
-        0.27,
-        0.32999999999999996
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "id": "why",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.05
+          ],
+          "camera": {
+            "view": "aerial"
+          },
+          "overlays": [
+            {
+              "type": "map",
+              "country": "Việt Nam",
+              "marker": {
+                "name": "Gia Bình",
+                "lon": 106.25,
+                "lat": 21.06
+              },
+              "caption": "Sân bay Gia Bình",
+              "from": 1
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.02,
+            0.05
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 519.75,
+            "height": 577.5,
+            "startDeg": 172,
+            "sweep": -30
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Chia tải cho Nội Bài",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.03,
+            0.06
+          ],
+          "camera": {
+            "view": "top"
+          }
+        }
+      ]
     },
     {
-      "id": "xem_xay2",
-      "dur": 6,
-      "progress": [
-        0.58,
-        0.62
-      ],
-      "camera": {
-        "view": "hero"
-      }
+      "id": "size",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 86.62,
+            "height": 902.34,
+            "startDeg": 62,
+            "sweep": -20
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "4 đường băng (đề xuất)",
+              "from": 1.2,
+              "to": 9.6
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.43
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 311.85,
+            "height": 1010.62,
+            "startDeg": 292,
+            "sweep": -20,
+            "fov": 45
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              131.25,
+              9,
+              -222
+            ],
+            "to": [
+              -437.5,
+              9,
+              -222
+            ],
+            "target": [
+              306.25,
+              0,
+              -250
+            ],
+            "targetEnd": [
+              -262.5,
+              0,
+              -250
+            ],
+            "fov": 28.8
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
     },
     {
-      "id": "xem_cat",
-      "dur": 6,
-      "progress": [
-        1,
-        1
-      ],
-      "camera": {
-        "view": "cut"
-      }
+      "id": "land",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.0,
+            0.04
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "life:0",
+            "dir": [
+              1,
+              0.45,
+              0.9
+            ],
+            "fromDist": 30,
+            "toDist": 13
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "San lấp mặt bằng",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "922,25 ha đất lúa",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.04,
+            0.08
+          ],
+          "camera": {
+            "view": "low"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.12
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 880.69,
+            "height": 269.5,
+            "startDeg": 52,
+            "sweep": 30
+          }
+        }
+      ]
     },
     {
-      "id": "xem_cdm",
-      "dur": 6,
-      "progress": [
-        1,
-        1
+      "id": "mud",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.1,
+            0.13
+          ],
+          "camera": {
+            "view": "runwayCut"
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Nền đất yếu",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.15
+          ],
+          "camera": {
+            "view": "cutZ"
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.08,
+            0.11
+          ],
+          "camera": {
+            "view": "earth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cdm",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "cdm:0",
+            "radius": 36,
+            "height": 11,
+            "startDeg": -14,
+            "sweep": 28,
+            "fov": 42
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Cọc xi măng đất",
+              "from": 1.2,
+              "to": 9.9
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.15,
+            0.18
+          ],
+          "camera": {
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 1,
+            "cutTo": 0,
+            "center": [
+              0,
+              0,
+              -250
+            ],
+            "radius": 46.2,
+            "height": 23.8,
+            "startDeg": 58,
+            "sweep": -16,
+            "fov": 45
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "cdm:0",
+            "radius": 25,
+            "height": 6,
+            "startDeg": 24,
+            "sweep": -34,
+            "fov": 42
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core-test",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "cdm:0",
+            "radius": 42,
+            "height": 22,
+            "startDeg": -30,
+            "sweep": 40,
+            "fov": 42
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Không nhìn thấy thì phải khoan lấy mẫu",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.23
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "lifeTop:3",
+            "dir": [
+              -1,
+              0.35,
+              0.8
+            ],
+            "fromDist": 24,
+            "toDist": 11
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.23
+          ],
+          "camera": {
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 1,
+            "cutTo": 0,
+            "center": [
+              0,
+              0,
+              -250
+            ],
+            "radius": 87.5,
+            "height": 7.0,
+            "startDeg": 94,
+            "sweep": 16,
+            "fov": 45
+          }
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.43
+          ],
+          "camera": {
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 1,
+            "cutTo": 0,
+            "center": [
+              0,
+              0,
+              -250
+            ],
+            "radius": 35.0,
+            "height": 16.8,
+            "startDeg": 90,
+            "sweep": -16,
+            "fov": 45
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Mỗi lớp chia lực rộng thêm",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.43
+          ],
+          "camera": {
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 34.5,
+            "cutTo": 0,
+            "center": [
+              0,
+              5.4,
+              0
+            ],
+            "radius": 83.33,
+            "height": 22.03,
+            "startDeg": -7,
+            "sweep": -14
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3,
+            0.33
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              175,
+              0,
+              0
+            ],
+            "radius": 121.27,
+            "height": 33.0,
+            "startDeg": 362,
+            "sweep": -25,
+            "lookUp": 10,
+            "fov": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "pave",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.2133
+          ],
+          "camera": {
+            "view": "runwayLow"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Làm đường băng",
+              "from": 0.8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2133,
+            0.3067
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              -87.5,
+              12.15,
+              -222
+            ],
+            "to": [
+              -656.25,
+              12.15,
+              -222
+            ],
+            "target": [
+              -262.5,
+              0,
+              -250
+            ],
+            "targetEnd": [
+              306.25,
+              0,
+              -250
+            ]
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Đường băng: đạt 94% (12/2026)",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.3067,
+            0.4
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "life:6",
+            "dir": [
+              0.7,
+              0.6,
+              -1
+            ],
+            "fromDist": 34,
+            "toDist": 16
+          }
+        }
       ],
-      "camera": {
-        "preset": "orbit",
-        "radius": 36,
-        "height": 11,
-        "startDeg": -14,
-        "sweep": 28,
-        "fov": 42,
-        "center": "cdm:0"
-      }
+      "sky": "night"
+    },
+    {
+      "id": "drain",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.53
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              87.5,
+              3,
+              225.5
+            ],
+            "to": [
+              -393.75,
+              3,
+              225.5
+            ],
+            "target": [
+              350,
+              0,
+              237.5
+            ],
+            "targetEnd": [
+              -175,
+              0,
+              237.5
+            ],
+            "fov": 32.4
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Mặt đường phải khô trong chốc lát",
+              "from": 1.2,
+              "to": 8.33
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5,
+            0.53
+          ],
+          "camera": {
+            "preset": "sectionCut",
+            "axis": "x",
+            "cutFrom": 1,
+            "cutTo": 0,
+            "center": [
+              0,
+              0,
+              -250
+            ],
+            "radius": 56.0,
+            "height": 30.8,
+            "startDeg": 46,
+            "sweep": 16,
+            "fov": 45
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "airside"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        }
+      ],
+      "sky": "storm"
+    },
+    {
+      "id": "light",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              43.75,
+              4.050000000000001,
+              225.5
+            ],
+            "to": [
+              -437.5,
+              4.050000000000001,
+              225.5
+            ],
+            "target": [
+              -175,
+              0,
+              237.5
+            ],
+            "targetEnd": [
+              350,
+              0,
+              237.5
+            ],
+            "fov": 45
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Đèn dẫn đường",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              -87.5,
+              9,
+              -278
+            ],
+            "to": [
+              -656.25,
+              9,
+              -278
+            ],
+            "target": [
+              -262.5,
+              0,
+              -250
+            ],
+            "targetEnd": [
+              306.25,
+              0,
+              -250
+            ]
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 146.78,
+            "height": 421.09,
+            "startDeg": -58,
+            "sweep": 20
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        }
+      ],
+      "sky": "night"
+    },
+    {
+      "id": "terminal",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.4,
+            0.4833
+          ],
+          "camera": {
+            "view": "landside"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Cột và sàn nhà ga",
+              "from": 0.8
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.4833,
+            0.5667
+          ],
+          "camera": {
+            "view": "underRoof"
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Nhà ga VIP: phấn đấu cuối tháng 2/2027",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.5667,
+            0.65
+          ],
+          "camera": {
+            "view": "frontier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.85,
+            1
+          ],
+          "camera": {
+            "view": "towerClose"
+          },
+          "overlays": [
+            {
+              "type": "tag",
+              "text": "Kính, tháp điều khiển, máy bay",
+              "from": 0.8
+            },
+            {
+              "type": "note",
+              "text": "Đài kiểm soát không lưu",
+              "from": 1.2,
+              "to": 9.33
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "profile"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              8.64,
+              0
+            ],
+            "radius": 103.32,
+            "height": 9.0,
+            "startDeg": 262,
+            "sweep": -20,
+            "lookUp": 5.4
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              7.56,
+              -28.75
+            ],
+            "radius": 109.44,
+            "height": 21.0,
+            "startDeg": 222,
+            "sweep": -30,
+            "lookUp": 0,
+            "fov": 45
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Nút thắt nằm ở đường nối",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.93
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 528.41,
+            "height": 471.62,
+            "startDeg": 172,
+            "sweep": 20,
+            "fov": 45
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.8,
+            0.83
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 447.56,
+            "height": 731.5,
+            "startDeg": 228,
+            "sweep": -30
+          }
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.6,
+            0.63
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": "deadline:0",
+            "radius": 36,
+            "height": 11,
+            "startDeg": -14,
+            "sweep": 28,
+            "fov": 42
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "141.236 + 55.142 tỷ đồng",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "pier"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "roofClose"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            0.98,
+            0.98
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 74.59,
+            "height": 1142.97,
+            "startDeg": 118,
+            "sweep": -20
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Vùng ồn",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              8,
+              73.75
+            ],
+            "radius": 108.0,
+            "height": 15.0,
+            "startDeg": 82,
+            "sweep": -30,
+            "fov": 50
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 268.54,
+            "height": 1280.12,
+            "startDeg": 348,
+            "sweep": -20,
+            "fov": 45
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "lifeTop:2",
+            "dir": [
+              -0.8,
+              0.4,
+              -0.9
+            ],
+            "fromDist": 26,
+            "toDist": 12
+          },
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Cả vùng cùng khát vật liệu",
+              "from": 1.2,
+              "to": 9.77
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.2,
+            0.23
+          ],
+          "camera": {
+            "preset": "zoomDetail",
+            "target": "frontier",
+            "dir": [
+              -0.6,
+              0.48999999999999994,
+              1
+            ],
+            "fromDist": 195.0,
+            "toDist": 82.5
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.12,
+            0.15
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              175,
+              0,
+              0
+            ],
+            "radius": 205.49,
+            "height": 15.4,
+            "startDeg": 242,
+            "sweep": 25,
+            "lookUp": 10,
+            "fov": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "view": "cut"
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "Hai loại đất, hai cách làm",
+              "from": 1.2,
+              "to": 10
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            0.9,
+            0.93
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              -126.875,
+              12,
+              58.75
+            ],
+            "to": [
+              -136.875,
+              18,
+              143.75
+            ],
+            "target": [
+              -46.875,
+              6,
+              28.75
+            ],
+            "targetEnd": [
+              -76.875,
+              4,
+              66.25
+            ],
+            "fov": 36.0
+          }
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "sectionCut",
+            "axis": "z",
+            "cutFrom": 34.5,
+            "cutTo": 0,
+            "center": [
+              0,
+              5.4,
+              0
+            ],
+            "radius": 157.81,
+            "height": 6.48,
+            "startDeg": 29,
+            "sweep": 14
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "parts": [
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "dolly",
+            "from": [
+              43.75,
+              3,
+              249.5
+            ],
+            "to": [
+              -437.5,
+              3,
+              249.5
+            ],
+            "target": [
+              -175,
+              0,
+              237.5
+            ],
+            "targetEnd": [
+              350,
+              0,
+              237.5
+            ],
+            "fov": 45
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "note",
+              "text": "30 triệu khách (mục tiêu 2030)",
+              "from": 1.2,
+              "to": 6.4
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              8,
+              73.75
+            ],
+            "radius": 183.0,
+            "height": 7.0,
+            "startDeg": -38,
+            "sweep": 30,
+            "fov": 50
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ]
+        },
+        {
+          "weight": 1,
+          "progress": [
+            1,
+            1
+          ],
+          "camera": {
+            "preset": "orbit",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "radius": 649.69,
+            "height": 231.0,
+            "startDeg": -2,
+            "sweep": 30
+          },
+          "hide": [
+            "life",
+            "lifeTop"
+          ],
+          "overlays": [
+            {
+              "type": "title",
+              "kicker": "Xây Thế Nào 3D",
+              "text": "Đăng ký kênh để xem công trình tiếp theo",
+              "from": 0.5
+            }
+          ]
+        }
+      ],
+      "sky": "golden"
     }
   ]
 }

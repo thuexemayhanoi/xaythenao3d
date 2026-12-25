@@ -65,6 +65,9 @@ const BUILD = {
   },
   label: s => el('label3d', `${esc(s.text)}${s.sub ? `<small>${esc(s.sub)}</small>` : ''}`),
   bignum: s => el('bignum', `<div class="n">${esc(s.value)}</div><div class="t">${esc(s.text)}</div>`),
+  // note: ý chính của cảnh, con số tô vàng. tag: tên bước thi công đang thấy trên hình.
+  note: s => el('note', esc(s.text).replace(/(\d[\d.,:/–-]*\d|\d)/g, '<em>$1</em>')),
+  tag: s => el('tag', esc(s.text)),
   disclaimer: s => el('disclaimer', esc(s.text || 'Mô phỏng minh họa')),
   // Shorts dọc: *chữ* tô vàng, con số trong lời tô vàng.
   shortHead: s => el('short-head', `<span class="k">XÂY THẾ NÀO 3D</span><h1>${esc(s.text).replace(/(\d) (?=\S)/g, '$1\u00a0').replace(/\*(.+?)\*/g, '<em>$1</em>')}</h1>`),
