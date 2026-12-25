@@ -28,6 +28,7 @@ function countryMap({ country, marker, caption, sub }) {
   [x0, x1, y0, y1] = [q(xs, .02), q(xs, .98), q(ys, .02), q(ys, .98)];
   const pad = Math.max(x1 - x0, y1 - y0) * 0.35;
   x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+  if (country === 'Việt Nam') [x0, x1, y0, y1] = [101, 118.5, 6.5, 24.5]; // đủ chỗ cho Hoàng Sa, Trường Sa kèm tên
   const k = Math.cos(((y0 + y1) / 2) * Math.PI / 180);
   const W = 330, H = Math.round(W * (y1 - y0) / ((x1 - x0) * k));
   const P = ([lon, lat]) => [((lon - x0) / (x1 - x0)) * W, ((y1 - lat) / (y1 - y0)) * H];
@@ -41,12 +42,16 @@ function countryMap({ country, marker, caption, sub }) {
   svg += targets.map(f => `<path d="${path(f.geometry)}" fill="#ffb43a" stroke="#c46f00" stroke-width="1.5"/>`).join('');
   if (country === 'Việt Nam') {
     svg += VN_ISLANDS.map(i => { const [x, y] = P([i.lon, i.lat]);
-      return `<circle cx="${x}" cy="${y}" r="3" fill="#c46f00"/><text x="${x + 6}" y="${y + 4}" font-size="10" fill="#1d2733">${esc(i.name)}</text>`; }).join('');
+      return [[0, 0], [7, 4], [-6, 6], [3, -6]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="2.4" fill="#ffb43a" stroke="#c46f00"/>`).join('')
+        + i.name.split(' (').map((t, j) => `<text x="${x}" y="${y + 24 + j * 14}" font-size="13" font-weight="700" text-anchor="middle" fill="#1d2733">${esc(j ? '(' + t : t)}</text>`).join(''); }).join('');
   }
   if (marker) {
     const [x, y] = P([marker.lon, marker.lat]);
     svg += `<circle cx="${x}" cy="${y}" r="9" fill="#e2332b" stroke="#fff" stroke-width="3"/>`;
-    if (marker.name) svg += `<text x="${x + 13}" y="${y + 6}" font-size="18" font-weight="800" fill="#1d2733">${esc(marker.name)}</text>`;
+    // tên nằm bên phải; hết chỗ thì sang trái; vẫn không vừa thì xuống dưới, dồn vào trong khung
+    const w = String(marker.name ?? '').length * 10.5, right = x + 13 + w <= W, left = !right && x - 13 - w >= 0;
+    const [tx, ty, anchor] = right ? [x + 13, y + 6, 'start'] : left ? [x - 13, y + 6, 'end'] : [Math.min(Math.max(x, w / 2 + 4), W - w / 2 - 4), y + 30, 'middle'];
+    if (marker.name) svg += `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="18" font-weight="800" fill="#1d2733">${esc(marker.name)}</text>`;
   }
   svg += '</svg>';
   return el('map shadow', `${svg}<div class="cap">${esc(caption ?? country)}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}`);

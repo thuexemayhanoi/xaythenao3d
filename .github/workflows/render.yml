@@ -34,7 +34,7 @@ jobs:
           import json, os, re
           raw = os.environ.get("EPS") or open("render-queue.txt").read()
           eps = [e for e in re.findall(r"XTN\d{2,3}", raw)]
-          n = max(1, min(20, int(os.environ.get("SHARDS") or 10)))
+          n = max(1, min(20, int(os.environ.get("SHARDS") or 6)))
           print("eps=" + json.dumps(eps))
           print("shards=" + json.dumps(list(range(n))))
           print("n=" + str(n))
