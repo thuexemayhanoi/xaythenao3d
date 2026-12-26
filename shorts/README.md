@@ -1,4 +1,4 @@
-# 55 Shorts của kênh Xây Thế Nào 3D
+# 110 Shorts của kênh Xây Thế Nào 3D
 
 Mỗi phim dài có một Short dọc 1080x1920, dài 30–50 giây. Mỗi thư mục `XTNxx/` có:
 
@@ -10,7 +10,7 @@ Mỗi phim dài có một Short dọc 1080x1920, dài 30–50 giây. Mỗi thư 
 | `short.json` | Bản gốc để sửa: lời đọc, cảnh 3D của từng câu, chữ trên hình, SEO |
 | `voice.opus`, `timeline.json` | Giọng đọc và mốc giờ từng câu |
 
-File MP4 không nằm trong repo; chúng ở Google Drive, thư mục "55 Shorts (kèm SEO)".
+File MP4 không nằm trong repo; chúng ở Google Drive, thư mục "55 Shorts (kèm SEO)" cho XTN01–XTN55 và "55 Trailer Shorts 01-55 (XTN56-XTN110, kèm SEO)" cho XTN56–XTN110.
 
 ## Đăng lên YouTube
 1. Tải MP4 lên, dán tiêu đề và mô tả trong JSON, thêm file SRT.
